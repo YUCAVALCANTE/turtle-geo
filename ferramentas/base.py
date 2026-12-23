@@ -34,6 +34,7 @@ GLOSSARIO = {
     "licenca": "licence", "ressalva": "caveat", "metodo": "method", "pergunta": "question", "verificacao": "checks", "projetado": "projected",
     "vizinhos": "neighbours", "soma": "total_sum", "maior": "largest", "menor": "smallest", "media": "mean", "dados": "data", "camada": "layer", "centro": "centre",
     "duplicadas": "duplicates", "antes": "before", "depois": "after", "quantas": "how_many", "estufa": "greenhouse", "melhor": "best", "leitura": "reading",
+    "saltos": "jumps", "bruto": "raw", "limpo": "clean", "barcos": "boats", "comprimento": "length", "costa": "coast_route", "aberto": "open", "cidades": "cities", "grau": "degree",
     "sem_dado": "no_data", "por_mil": "per_thousand", "vaos": "gaps", "vao": "gap", "salto": "jump", "voltas": "turns", "passo": "step", "passos": "steps",
 }
 
