@@ -11,6 +11,7 @@ import { mapaDados } from './mapa-dados.js';
 import { trecho } from './editor.js';
 import { exercicioCodigo } from './codigo.js';
 import { preparar } from './python.js';
+import { MINIMO, botoesAtlas, pontos, tabelaRubrica } from './projeto.js';
 import { conferirNumero, XP, nivelPorXP } from './logica.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
@@ -53,8 +54,9 @@ export function abrirLicao(def, raiz, opts = {}) {
   const xpAntes = st.xp || 0;
   // a fila de passos: cartões, depois exercícios
   const fila = [...(def.cartoes || []).map((c, k) => ({ tipo: 'cartao', c, k })), ...(def.exercicios || []).map(ex => ({ tipo: 'ex', ex }))];
-  let pos = revisao ? 0 : Math.min(E.licao(def.id).passo || 0, Math.max(0, fila.length - 1));
+  let pos = revisao || def.projeto ? 0 : Math.min(E.licao(def.id).passo || 0, Math.max(0, fila.length - 1));
   let erros = 0, pistasUsadas = 0, acertosDePrimeira = 0, perguntas = 0, fim = false;
+  const notas = {}; let atlas = null; // projeto final: parte de cada critério (0 a 1) e o que a pessoa produziu
   if (!revisao) ev('licao_inicio', { licao: def.id });
 
   // topo da tela focada
@@ -141,7 +143,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   function mostrarExercicio(passo) {
     const ex = passo.ex;
     const quem = ex.quem || def.quem || 'turtle';
-    let errouAqui = false, nPista = 0, feito = false;
+    let errouAqui = false, nPista = 0, feito = false, viuSolucao = false;
     const pistasEl = h('div', { class: 'pistas', 'aria-live': 'polite' });
     const pistas = ex.pistas || [];
     const btnPista = h('button', { class: 'btn alt mini', type: 'button', onclick: () => {
@@ -173,6 +175,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     const acertou = fb => {
       if (feito) return; feito = true; btnPista.hidden = true;
       registrar(true);
+      if (ex.criterio) notas[ex.criterio] = passo.repetida || viuSolucao ? .6 : 1;
       som('ok'); reage('feliz');
       mostrarRetorno(true, [L('Isso!', 'That\'s it!'), L('Mandou bem!', 'Nice!'), L('Exato!', 'Exactly!')][pos % 3], fb || ex.explicacao);
       respondeu();
@@ -265,7 +268,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       setTimeout(() => inp.focus(), 50);
     } else if (ex.tipo === 'codigo') {
       tela.classList.add('com-codigo');
-      exercicioCodigo({ ex, corpo, lado, botao, principal, mostrarRetorno, limparRetorno, acertou, errou, verPista: () => btnPista.click(), feito: () => feito, desistir: () => { feito = true; btnPista.hidden = true; repetirDepois(passo); botao(L('Continuar', 'Continue'), () => avancar()); principal.focus({ preventScroll: true }); }, pistasVistas: () => nPista });
+      exercicioCodigo({ aoVerSolucao: () => { viuSolucao = true; }, aoExportar: a => { atlas = a; }, ex, corpo, lado, botao, principal, mostrarRetorno, limparRetorno, acertou, errou, verPista: () => btnPista.click(), feito: () => feito, desistir: () => { feito = true; btnPista.hidden = true; repetirDepois(passo); botao(L('Continuar', 'Continue'), () => avancar()); principal.focus({ preventScroll: true }); }, pistasVistas: () => nPista });
     } else if (ex.tipo === 'bancada') {
       tela.classList.add('com-bancada');
       const montarBancada = () => {
@@ -318,6 +321,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     atualizarBarra();
     limparRetorno(); limpar(aux);
     if (revisao) { opts.revisao.aoFim?.({ acertosDePrimeira, perguntas, palco, botao, aux }); return; }
+    if (def.projeto && pontos(notas) < MINIMO) { projetoAbaixo(); return; }
     const semErro = erros === 0;
     const primeira = E.concluirLicao(def.id, { semErro, pistas: pistasUsadas });
     const ganho = primeira ? (def.tipo === 'desafio' ? XP.desafio : XP.licao) + (semErro ? XP.semErro : 0) : XP.revisao;
@@ -340,6 +344,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         h('li', {}, h('b', {}, `${acertosDePrimeira}/${perguntas}`), h('span', {}, L('de primeira', 'first try'))),
         h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, E.sequencia() === 1 ? L('dia seguido', 'day streak') : L('dias seguidos', 'day streak')))),
       pagina && def.entrega ? rico(def.entrega, 'p', { class: 'fim-entrega' }) : null,
+      def.projeto ? h('div', { class: 'fim-projeto' }, tabelaRubrica(notas), atlas ? botoesAtlas(atlas, notas, def.exercicios.find(x => x.exporta)) : null) : null,
       semErro && primeira ? h('p', { class: 'fim-bonus' }, L(`Sem nenhum erro: +${XP.semErro} XP de bônus.`, `Not a single mistake: +${XP.semErro} bonus XP.`)) : null,
       nDepois > nAntes ? h('p', { class: 'fim-nivel', role: 'status' }, L(`Subiu para o nível ${nDepois}: ${nomeNivel(nDepois)}!`, `Up to level ${nDepois}: ${nomeNivel(nDepois)}!`)) : null,
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
@@ -350,6 +355,17 @@ export function abrirLicao(def, raiz, opts = {}) {
     aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
     if (opts.proxima) botao(L('Próxima lição', 'Next lesson'), () => opts.proxima());
     else botao(L('Voltar ao mapa', 'Back to the map'), () => opts.aoSair?.());
+  }
+
+  // projeto com menos de 75: nada é perdido, a página volta para a prensa
+  function projetoAbaixo() {
+    porLado('iara');
+    tela.classList.remove('com-codigo', 'com-bancada'); tela.classList.add('foco-fim');
+    limpar(palco).append(h('section', { class: 'fim-licao' }, h('p', { class: 'kicker' }, L('A página voltou para a prensa', 'The page went back to the press')), h('h2', { tabindex: '-1' }, L('Falta pouco para o atlas', 'The atlas is nearly there')),
+      h('div', { class: 'fim-projeto' }, tabelaRubrica(notas)), rico({ pt: 'Quem resolve sem abrir a resposta leva o critério inteiro, não importa quantas vezes tente. Refaça quando quiser.', en: 'Solving without opening the answer earns the whole criterion, however many tries it takes. Redo it whenever you like.' })));
+    palco.querySelector('h2').focus({ preventScroll: true });
+    aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
+    botao(L('Refazer o atlas', 'Redo the atlas'), () => { opts.refazer ? opts.refazer() : opts.aoSair?.(); });
   }
 
   mostrar();

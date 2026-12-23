@@ -10,6 +10,18 @@ from gravar import AREIA, FOLHA, MAR, MATA, PAPEL, SOL, TINTA, URUCUM, Gravura, 
 W, H = 560, 420
 
 
+def _serra_mun():
+    """(nome, anel, classe da taxa) dos municípios inventados do mundo 07, os mesmos das lições."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from mundos.lugares import SERRA
+    tx = lambda p, k: None if k is None else sum(k / p * 1000 > c for c in (2.45, 3.02, 4.76))
+    return [(n, a, tx(p, k)) for _, n, p, k, a in SERRA]
+
+
+SERRA_MUN = _serra_mun()
+
+
 def sol(g, x, y, r, n=16, longo=.7):
     for i in range(n):
         a = i / n * 2 * math.pi + .1

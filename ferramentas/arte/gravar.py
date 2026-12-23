@@ -16,6 +16,12 @@ TINTA, PAPEL = "#1d1b18", "#f3ead6"
 MAR, AREIA, SOL, URUCUM, MATA, FOLHA = "#7fb3c9", "#e8c97a", "#e3a13a", "#c8442c", "#6ea38a", "#a8c47a"
 
 
+def _mistura(a, b):
+    """Duas tintas sobrepostas (multiplicação, com o papel cru como branco)."""
+    q = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{min(255, round(x * y / p)):02x}" for x, y, p in zip(q(a), q(b), q("#fbf5e8")))
+
+
 # ---------- caminhos SVG -> pontos ----------
 def subcaminhos(d, passo=5):
     """Lê M L H V C Q Z (maiúsculas e minúsculas) e devolve [(pontos, fechado)]."""
@@ -209,6 +215,19 @@ class Gravura:
         if falhas:
             g = g.difference(self._pontos(g, falhas, 2.2))
         self.cores.append((tom, g))
+        return self
+
+    def sobre(self, d, tom, amp=1.2):
+        """Tinta transparente: onde cai em cima de outra cor, nasce uma terceira, como na prensa de verdade."""
+        self.cor(d, tom, amp)
+        nova = self.cores.pop()[1]
+        partes, livre = [], nova
+        for t, g in reversed(self.cores):
+            i = g.intersection(livre)
+            if i.area > 4:
+                partes.append((_mistura(t, tom), i))
+                livre = livre.difference(g)
+        self.cores += [(tom, nova), *partes]
         return self
 
     def _pontos(self, g, n, tam):

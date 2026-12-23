@@ -282,7 +282,8 @@
   "diario": {
    "pt": "Raster é **grade de números**. Área = pixels × lado².",
    "en": "A raster is a **grid of numbers**. Area = pixels × side²."
-  }
+  },
+  "figura": "m09-1"
  },
  {
   "id": "m09-2",
@@ -1215,7 +1216,8 @@
   "diario": {
    "pt": "**Resolução** = chão dentro de um pixel. Menor que alguns pixels, a coisa some na média.",
    "en": "**Resolution** = ground inside one pixel. Anything smaller than a few pixels vanishes in the average."
-  }
+  },
+  "figura": "m09-2"
  },
  {
   "id": "m09-3",
@@ -1500,7 +1502,8 @@
   "diario": {
    "pt": "**NDVI = (infravermelho − vermelho) ÷ (infravermelho + vermelho).** Água < 0, solo ≈ 0,1, mata > 0,6.",
    "en": "**NDVI = (infrared − red) ÷ (infrared + red).** Water < 0, soil ≈ 0.1, forest > 0.6."
-  }
+  },
+  "figura": "m09-3"
  },
  {
   "id": "m09-4",
@@ -1905,7 +1908,8 @@
   "diario": {
    "pt": "Classe nasce de um **corte** que você escolheu. Teste os vizinhos e diga o quanto muda.",
    "en": "A class is born from a **cut** you chose. Test nearby ones and say how much it changes."
-  }
+  },
+  "figura": "m09-4"
  },
  {
   "id": "m09-missao",

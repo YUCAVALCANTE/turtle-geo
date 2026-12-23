@@ -306,7 +306,8 @@
   "diario": {
    "pt": "**Ponto** para lugar, **linha** para caminho, **polígono** para área. A pergunta escolhe a forma.",
    "en": "**Point** for a place, **line** for a path, **polygon** for an area. The question picks the shape."
-  }
+  },
+  "figura": "m03-1"
  },
  {
   "id": "m03-2",
@@ -572,7 +573,8 @@
   "diario": {
    "pt": "`length` e `area` saem na **unidade das coordenadas**. 1 hectare = 10.000 m².",
    "en": "`length` and `area` come out in the **unit of the coordinates**. 1 hectare = 10,000 m²."
-  }
+  },
+  "figura": "m03-2"
  },
  {
   "id": "m03-3",
@@ -873,7 +875,8 @@
   "diario": {
    "pt": "Contorno que se cruza dá **área errada sem avisar**. Teste `is_valid` e arrume a ordem dos cantos.",
    "en": "An outline that crosses itself gives a **wrong area without warning**. Test `is_valid` and fix the corner order."
-  }
+  },
+  "figura": "m03-3"
  },
  {
   "id": "m03-4",
@@ -1130,7 +1133,8 @@
   "diario": {
    "pt": "`contains` quer o **miolo**; `intersects` aceita **encostar**. A regra da beira precisa estar escrita.",
    "en": "`contains` wants the **interior**; `intersects` accepts **touching**. The edge rule must be written down."
-  }
+  },
+  "figura": "m03-4"
  },
  {
   "id": "m03-missao",

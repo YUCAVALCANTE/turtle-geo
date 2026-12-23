@@ -2807,7 +2807,8 @@
   "diario": {
    "pt": "Toda projeção **deforma alguma coisa**. Escolha a que preserva o que você vai medir.",
    "en": "Every projection **distorts something**. Choose the one that preserves what you will measure."
-  }
+  },
+  "figura": "m04-1"
  },
  {
   "id": "m04-2",
@@ -3072,7 +3073,8 @@
   "diario": {
    "pt": "Coordenada só vale com o **CRS** junto. Guarde em `4326`, meça no **UTM** da região.",
    "en": "A coordinate is only useful with its **CRS**. Store in `4326`, measure in the local **UTM**."
-  }
+  },
+  "figura": "m04-2"
  },
  {
   "id": "m04-3",
@@ -3365,7 +3367,8 @@
   "diario": {
    "pt": "`Transformer.from_crs(de, para, always_xy=True)`. **`set_crs`** etiqueta, **`to_crs`** converte.",
    "en": "`Transformer.from_crs(from, to, always_xy=True)`. **`set_crs`** labels, **`to_crs`** converts."
-  }
+  },
+  "figura": "m04-3"
  },
  {
   "id": "m04-4",
@@ -3623,7 +3626,8 @@
   "diario": {
    "pt": "A Web Mercator **engorda a área** longe do Equador. Para medir, UTM ou uma projeção de áreas iguais.",
    "en": "Web Mercator **swells area** far from the Equator. To measure, use UTM or an equal-area projection."
-  }
+  },
+  "figura": "m04-4"
  },
  {
   "id": "m04-missao",

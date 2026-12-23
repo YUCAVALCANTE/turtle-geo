@@ -249,7 +249,8 @@
   "diario": {
    "pt": "1° de latitude ≈ **111 km** sempre. 1° de longitude ≈ 111 km × **cosseno da latitude**.",
    "en": "1° of latitude ≈ **111 km** always. 1° of longitude ≈ 111 km × **cosine of the latitude**."
-  }
+  },
+  "figura": "m02-1"
  },
  {
   "id": "m02-2",
@@ -497,7 +498,8 @@
   "diario": {
    "pt": "Entre dois pontos em graus, meça com **haversine**. Pitágoras em graus dá um número sem sentido.",
    "en": "Between two points in degrees, measure with **haversine**. Pythagoras in degrees gives a meaningless number."
-  }
+  },
+  "figura": "m02-2"
  },
  {
   "id": "m02-3",
@@ -790,7 +792,8 @@
   "diario": {
    "pt": "Escreva a **unidade no nome** (`raio_m`, `rota_km`) e só compare medidas na mesma unidade.",
    "en": "Write the **unit in the name** (`radius_m`, `route_km`) and only compare measures in the same unit."
-  }
+  },
+  "figura": "m02-3"
  },
  {
   "id": "m02-4",
@@ -1030,7 +1033,8 @@
   "diario": {
    "pt": "GPS de celular erra de **3 a 10 metros**. Quatro casas decimais bastam, e tremido não é caminhada.",
    "en": "Phone GPS is off by **3 to 10 metres**. Four decimals are enough, and a wobble is not a walk."
-  }
+  },
+  "figura": "m02-4"
  },
  {
   "id": "m02-missao",

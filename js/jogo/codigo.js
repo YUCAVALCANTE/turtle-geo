@@ -5,6 +5,7 @@ import { criarEditor, trecho } from './editor.js';
 import { mapaDados } from './mapa-dados.js';
 import { rodar } from './python.js';
 import { som } from './audio.js';
+import { svgSolto } from './projeto.js';
 
 // Os erros do Python em linguagem de gente. O texto original continua embaixo, porque também é para aprender a ler.
 function traduzErro(e) {
@@ -67,7 +68,7 @@ export function exercicioCodigo(c) {
     c.mostrarRetorno(false, L('O Python não abriu aqui', 'Python did not open here'), L('Pode ser a conexão. Tente de novo ou siga vendo a solução comentada; a missão conta do mesmo jeito.', 'It may be your connection. Try again, or go on by reading the explained solution; the mission still counts.'),
       h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt mini', type: 'button', onclick: () => { c.limparRetorno(); mostrarSolucao(); c.acertou(null); } }, L('Ver a solução e seguir', 'See the solution and go on'))));
   }
-  const mostrarSolucao = () => { if (!corpo.querySelector('.solucao')) corpo.append(h('div', { class: 'solucao' }, h('p', { class: 'pista-rot' }, L('Solução comentada', 'Explained solution')), trecho(sol))); };
+  const mostrarSolucao = () => { c.aoVerSolucao?.(); if (!corpo.querySelector('.solucao')) corpo.append(h('div', { class: 'solucao' }, h('p', { class: 'pista-rot' }, L('Solução comentada', 'Explained solution')), trecho(sol))); };
 
   async function executar() {
     if (ocupado || c.feito()) return;
@@ -80,7 +81,7 @@ export function exercicioCodigo(c) {
     principal.disabled = false;
     if (r.falha) { semPython(); return; }
     mostrarSaida(r);
-    if (r.ok && r.verifica === -1) { som('prensa'); c.acertou(ex.certo); ed.area.readOnly = true; return; }
+    if (r.ok && r.verifica === -1) { som('prensa'); if (ex.exporta) c.aoExportar?.({ codigo: ed.valor, saida: r.saida, svg: svgSolto(mapa.el.querySelector('svg')) }); c.acertou(ex.certo); ed.area.readOnly = true; return; }
     tentativas++;
     const v = r.ok ? tx(ex.verifica)[r.verifica] : null;
     const fb = v ? v.fb : traduzErro(r.erro);

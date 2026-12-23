@@ -320,7 +320,8 @@
   "diario": {
    "pt": "GeoDataFrame é tabela com coluna `geometry`. Pergunte sempre: **quantas linhas, que colunas, que CRS**.",
    "en": "A GeoDataFrame is a table with a `geometry` column. Always ask: **how many rows, which columns, which CRS**."
-  }
+  },
+  "figura": "m05-1"
  },
  {
   "id": "m05-2",
@@ -585,7 +586,8 @@
   "diario": {
    "pt": "Filtro: `tabela[(condição) & (condição)]`. Resultado vazio? Olhe `coluna.unique()`.",
    "en": "Filter: `table[(condition) & (condition)]`. Empty result? Look at `column.unique()`."
-  }
+  },
+  "figura": "m05-2"
  },
  {
   "id": "m05-3",
@@ -855,7 +857,8 @@
   "diario": {
    "pt": "**NaN é “não sei”, não é zero.** Conte com `isna()`, deixe fora da média e mostre como “sem dado”.",
    "en": "**NaN means “unknown”, not zero.** Count with `isna()`, leave it out of the mean and show it as “no data”."
-  }
+  },
+  "figura": "m05-3"
  },
  {
   "id": "m05-4",
@@ -1441,7 +1444,8 @@
   "diario": {
    "pt": "Áreas embaixo, pontos em cima. E no rodapé: **fonte, data, licença e o que falta**.",
    "en": "Areas below, points on top. And in the footer: **source, date, licence and what is missing**."
-  }
+  },
+  "figura": "m05-4"
  },
  {
   "id": "m05-missao",

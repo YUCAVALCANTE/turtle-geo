@@ -302,7 +302,8 @@
   "diario": {
    "pt": "Pergunta boa tem **lugar, medida e critério**, e cabe no dado que existe.",
    "en": "A good question has a **place, a measure and a criterion**, and fits the data that exists."
-  }
+  },
+  "figura": "m10-1"
  },
  {
   "id": "m10-2",
@@ -551,7 +552,8 @@
   "diario": {
    "pt": "Anote **fonte, licença, data de acesso e recorte** na hora de baixar.",
    "en": "Note **source, licence, access date and subset** the moment you download."
-  }
+  },
+  "figura": "m10-2"
  },
  {
   "id": "m10-3",
@@ -800,7 +802,8 @@
   "diario": {
    "pt": "Escreva `assert` para o que **precisa** ser verdade e confira a medida por **outro caminho**.",
    "en": "Write `assert` for what **must** be true and check the measure **another way**."
-  }
+  },
+  "figura": "m10-3"
  },
  {
   "id": "m10-4",
@@ -1112,7 +1115,8 @@
   "diario": {
    "pt": "README: **pergunta, dados, método, testes, resultado, ressalvas**. Número sai do código, não da mão.",
    "en": "README: **question, data, method, tests, result, caveats**. Numbers come from the code, not from your hand."
-  }
+  },
+  "figura": "m10-4"
  },
  {
   "id": "m10-missao",

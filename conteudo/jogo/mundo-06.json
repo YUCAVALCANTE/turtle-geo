@@ -322,7 +322,8 @@
   "diario": {
    "pt": "`within`: dentro. `intersects`: qualquer contato. `touches`: só a borda. **Ponto na linha merece conferência.**",
    "en": "`within`: inside. `intersects`: any contact. `touches`: edge only. **A point on the line deserves a check.**"
-  }
+  },
+  "figura": "m06-1"
  },
  {
   "id": "m06-2",
@@ -677,7 +678,8 @@
   "diario": {
    "pt": "Buffer é **distância em linha reta**, na unidade do CRS. Converta para metros antes e diga o raio usado.",
    "en": "A buffer is **straight-line distance**, in the CRS unit. Convert to metres first and state the radius."
-  }
+  },
+  "figura": "m06-2"
  },
  {
   "id": "m06-3",
@@ -929,7 +931,8 @@
   "diario": {
    "pt": "`sjoin` une pela posição. Confira **antes e depois**: mesmo CRS, mesmas linhas, mesma soma.",
    "en": "`sjoin` joins by position. Check **before and after**: same CRS, same rows, same sum."
-  }
+  },
+  "figura": "m06-3"
  },
  {
   "id": "m06-4",
@@ -1186,7 +1189,8 @@
   "diario": {
    "pt": "Depois do `sjoin`, compare **linhas** com **códigos únicos**. Para contar gente, uma linha por código.",
    "en": "After `sjoin`, compare **rows** with **unique codes**. To count people, one row per code."
-  }
+  },
+  "figura": "m06-4"
  },
  {
   "id": "m06-missao",

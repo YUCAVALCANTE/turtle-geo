@@ -260,7 +260,8 @@
   "diario": {
    "pt": "Rede = **nós** (portos) + **arestas** (trechos), cada aresta com suas informações.",
    "en": "Network = **nodes** (ports) + **edges** (stretches), each edge with its information."
-  }
+  },
+  "figura": "m08-1"
  },
  {
   "id": "m08-2",
@@ -793,7 +794,8 @@
   "diario": {
    "pt": "`shortest_path(rede, origem, destino, weight=\"km\")`. **O peso é a pergunta.**",
    "en": "`shortest_path(network, start, end, weight=\"km\")`. **The weight is the question.**"
-  }
+  },
+  "figura": "m08-2"
  },
  {
   "id": "m08-3",
@@ -1332,7 +1334,8 @@
   "diario": {
    "pt": "O melhor caminho depende do **peso**. E minuto calculado é **simulado**: diga a velocidade que você supôs.",
    "en": "The best path depends on the **weight**. And computed minutes are **simulated**: state the speed you assumed."
-  }
+  },
+  "figura": "m08-3"
  },
  {
   "id": "m08-4",
@@ -1869,7 +1872,8 @@
   "diario": {
    "pt": "Fechou? `remove_edge`. Pergunte `has_path` antes de prometer. Ida e volta diferentes pedem `DiGraph`.",
    "en": "Closed? `remove_edge`. Ask `has_path` before promising. Different ways out and back need `DiGraph`."
-  }
+  },
+  "figura": "m08-4"
  },
  {
   "id": "m08-missao",

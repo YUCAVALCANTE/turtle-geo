@@ -12,7 +12,7 @@ import icones  # noqa: E402
 import mapa  # noqa: E402
 from bichos import BICHOS  # noqa: E402
 from cenas import CENAS, ondas  # noqa: E402
-from figuras import FIGURAS  # noqa: E402
+from figuras import todas  # noqa: E402
 from gravar import AREIA, MAR, MATA, PAPEL, SOL, TINTA, URUCUM, Gravura, caminho, elipse, ret  # noqa: E402
 
 IMG = AQUI.parents[1] / "img"
@@ -133,7 +133,7 @@ def main():
         g = f()
         g.falhar(.5)
         total += chapas("cenas", nome, g, 560, 420)
-    for nome, f in FIGURAS.items():
+    for nome, f in todas().items():
         total += chapas("cenas", nome, f(), 560, 420)
     pecas()
     beira("beira", AREIA, "#f3ead6")
