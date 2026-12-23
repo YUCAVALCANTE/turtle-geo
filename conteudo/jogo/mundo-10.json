@@ -1,0 +1,1494 @@
+[
+ {
+  "id": "m10-1",
+  "mundo": "10",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Uma pergunta que cabe no mapa",
+   "en": "A question that fits on a map"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Do assunto à pergunta",
+     "en": "From topic to question"
+    },
+    "texto": [
+     {
+      "pt": "“Quero falar de transporte” é assunto. “Quais municípios do estado ficam a mais de 200 km da capital, em linha reta?” é **pergunta**: tem lugar, medida e critério.",
+      "en": "“I want to talk about transport” is a topic. “Which municipalities in the state are more than 200 km from the capital, in a straight line?” is a **question**: it has a place, a measure and a criterion."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Pergunta espacial",
+      "en": "Spatial question"
+     },
+     "def": {
+      "pt": "Pergunta com lugar, medida e critério, que um mapa ajuda a responder.",
+      "en": "A question with a place, a measure and a criterion, which a map helps to answer."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O dado manda na pergunta",
+     "en": "The data limits the question"
+    },
+    "texto": [
+     {
+      "pt": "Antes de se apaixonar por uma pergunta, veja se existe dado aberto para ela. Sem dado sobre ônibus, não prometa tempo de viagem.",
+      "en": "Before falling for a question, check that open data exists for it. With no bus data, do not promise travel time."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Dá para responder com um mapa e dados públicos?",
+     "en": "Can it be answered with a map and public data?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "s",
+       "texto": {
+        "pt": "Pronta para medir",
+        "en": "Ready to measure"
+       }
+      },
+      {
+       "id": "n",
+       "texto": {
+        "pt": "Ainda vaga",
+        "en": "Still vague"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Quantos municípios de Sergipe têm a sede a mais de 100 km da sede de Aracaju?",
+        "en": "How many municipalities in Sergipe have their seat more than 100 km from Aracaju's?"
+       },
+       "certa": "s",
+       "fb": {
+        "pt": "Tem lugar, medida e limite.",
+        "en": "It has a place, a measure and a limit."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O interior é abandonado?",
+        "en": "Is the countryside abandoned?"
+       },
+       "certa": "n",
+       "fb": {
+        "pt": "Abandonado em quê? Falta a medida.",
+        "en": "Abandoned in what sense? The measure is missing."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Que parte da reserva deixou de ser classificada como mata entre 2024 e 2025?",
+        "en": "What share of the reserve stopped being classed as forest between 2024 and 2025?"
+       },
+       "certa": "s",
+       "fb": {
+        "pt": "Lugar, medida e datas.",
+        "en": "Place, measure and dates."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Onde é bom morar?",
+        "en": "Where is it good to live?"
+       },
+       "certa": "n",
+       "fb": {
+        "pt": "Bom para quem, medido como?",
+        "en": "Good for whom, measured how?"
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A pergunta diz o que medir?",
+      "en": "Does the question say what to measure?"
+     },
+     {
+      "pt": "Procure lugar, medida e critério.",
+      "en": "Look for place, measure and criterion."
+     },
+     {
+      "pt": "“A escola é longe?” é vaga. “Quantos alunos moram a mais de 2 km?” dá para medir.",
+      "en": "“Is the school far?” is vague. “How many pupils live more than 2 km away?” can be measured."
+     }
+    ],
+    "explicacao": {
+     "pt": "Lugar, medida e critério: com os três dá para começar.",
+     "en": "Place, measure and criterion: with all three you can start."
+    },
+    "id": "m10-1.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Ponha as etapas da expedição em ordem.",
+     "en": "Put the steps of the expedition in order."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "embaralho": [
+      3,
+      0,
+      5,
+      1,
+      4,
+      2
+     ],
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Escrever a pergunta",
+        "en": "Write the question"
+       },
+       "fb": {
+        "pt": "Sem pergunta não dá para saber que dado procurar.",
+        "en": "Without a question you cannot know which data to look for."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Achar o dado e anotar fonte e licença",
+        "en": "Find the data and note source and licence"
+       },
+       "fb": {
+        "pt": "A fonte se anota na hora em que se baixa.",
+        "en": "Note the source the moment you download."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Validar linhas, vazios e CRS",
+        "en": "Validate rows, blanks and CRS"
+       },
+       "fb": {
+        "pt": "Validar vem antes de calcular.",
+        "en": "Validation comes before calculation."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Projetar e calcular",
+        "en": "Project and calculate"
+       },
+       "fb": {
+        "pt": "Só se calcula depois de validar.",
+        "en": "Only calculate after validating."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Desenhar o mapa com legenda",
+        "en": "Draw the map with a legend"
+       },
+       "fb": {
+        "pt": "O mapa mostra o resultado do cálculo.",
+        "en": "The map shows the result of the calculation."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Escrever o que o mapa não diz",
+        "en": "Write what the map does not say"
+       },
+       "fb": {
+        "pt": "As ressalvas fecham o trabalho, com o mapa na mão.",
+        "en": "Caveats close the work, map in hand."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Dá para validar um dado que você ainda não baixou?",
+      "en": "Can you validate data you have not downloaded?"
+     },
+     {
+      "pt": "Pergunta, dado, validação, cálculo, mapa, ressalva.",
+      "en": "Question, data, validation, calculation, map, caveat."
+     },
+     {
+      "pt": "Receita: escolher o prato, comprar, conferir a validade, cozinhar, servir.",
+      "en": "A recipe: choose the dish, shop, check dates, cook, serve."
+     }
+    ],
+    "explicacao": {
+     "pt": "A pergunta vem antes de tudo e a ressalva fecha.",
+     "en": "The question comes first and the caveat closes."
+    },
+    "id": "m10-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Sua pergunta é “quem mora longe do hospital?”. Você só tem o ponto da **sede** de cada município. O que fazer?",
+     "en": "Your question is “who lives far from a hospital?”. You only have the point of each municipality's **seat**. What should you do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Reescrever: “quais sedes ficam longe?”, e avisar que a zona rural não aparece",
+       "en": "Rewrite it: “which seats are far?”, and say that rural areas do not show"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "A pergunta passou a caber no dado.",
+       "en": "The question now fits the data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Manter e usar a sede como se fosse todo mundo",
+       "en": "Keep it and use the seat as if it were everybody"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem mora na zona rural sumiria da resposta.",
+       "en": "People in rural areas would vanish from the answer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Inventar pontos de casas",
+       "en": "Make up house points"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí o mapa responde sobre pessoas que não existem.",
+       "en": "Then the map answers about people who do not exist."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O ponto representa quem?",
+      "en": "Who does the point represent?"
+     },
+     {
+      "pt": "A sede, e só ela.",
+      "en": "The seat, and only that."
+     },
+     {
+      "pt": "Com a temperatura de uma estação no aeroporto, fale do aeroporto, não de cada bairro.",
+      "en": "With one station's temperature at the airport, speak of the airport, not of every district."
+     }
+    ],
+    "explicacao": {
+     "pt": "Ajuste a pergunta ao dado, nunca o dado à pergunta.",
+     "en": "Fit the question to the data, never the data to the question."
+    },
+    "id": "m10-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "Pergunta boa tem **lugar, medida e critério**, e cabe no dado que existe.",
+   "en": "A good question has a **place, a measure and a criterion**, and fits the data that exists."
+  }
+ },
+ {
+  "id": "m10-2",
+  "mundo": "10",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Dado de verdade",
+   "en": "Real data"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Todo arquivo tem dono e regra",
+     "en": "Every file has an owner and rules"
+    },
+    "texto": [
+     {
+      "pt": "Dado público não é dado sem dono. A **licença** diz o que você pode fazer: usar, mudar, publicar. Quase sempre pede que se cite a fonte.",
+      "en": "Public data is not ownerless data. The **licence** says what you may do: use, change, publish. It almost always asks you to credit the source."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Licença aberta",
+      "en": "Open licence"
+     },
+     "def": {
+      "pt": "Permissão escrita para usar e redistribuir, em geral citando a fonte. Exemplos: CC BY, ODbL, MIT.",
+      "en": "Written permission to use and share, usually crediting the source. Examples: CC BY, ODbL, MIT."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Este arquivo",
+     "en": "This file"
+    },
+    "texto": [
+     {
+      "pt": "São 371 municípios reais, de cinco estados: Acre, Rio de Janeiro, Rio Grande do Norte, Roraima e Sergipe. O ponto é a **sede** do município, em graus.",
+      "en": "It holds 371 real municipalities from five states: Acre, Rio de Janeiro, Rio Grande do Norte, Roraima and Sergipe. The point is the municipality's **seat**, in degrees."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "tabela[\"uf\"].value_counts()",
+     "en": "table[\"uf\"].value_counts()"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Transforme a tabela em pontos no mapa e conte os municípios de cada estado.",
+     "en": "Turn the table into map points and count each state's municipalities."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\nprint(municipios[\"uf\"].value_counts().to_string())\n\npontos = gpd.GeoDataFrame(\n    municipios,\n    geometry=gpd.points_from_xy(municipios[___], municipios[___]),\n    crs=___,\n)\nprint(\"total:\", len(pontos))\nimprimir(pontos, tinta=\"urucum\", nome=\"Sedes municipais\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\nprint(municipalities[\"uf\"].value_counts().to_string())\n\npoints = gpd.GeoDataFrame(\n    municipalities,\n    geometry=gpd.points_from_xy(municipalities[___], municipalities[___]),\n    crs=___,\n)\nprint(\"total:\", len(points))\nstamp(points, ink=\"annatto\", name=\"Municipal seats\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\nprint(municipios[\"uf\"].value_counts().to_string())\n\npontos = gpd.GeoDataFrame(\n    municipios,\n    geometry=gpd.points_from_xy(municipios[\"lon\"], municipios[\"lat\"]),\n    crs=4326,\n)\nprint(\"total:\", len(pontos))\nimprimir(pontos, tinta=\"urucum\", nome=\"Sedes municipais\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\nprint(municipalities[\"uf\"].value_counts().to_string())\n\npoints = gpd.GeoDataFrame(\n    municipalities,\n    geometry=gpd.points_from_xy(municipalities[\"lon\"], municipalities[\"lat\"]),\n    crs=4326,\n)\nprint(\"total:\", len(points))\nstamp(points, ink=\"annatto\", name=\"Municipal seats\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "pontos.total_bounds[0] < -60",
+       "fb": "O Brasil foi parar em outro lugar. `points_from_xy` quer x primeiro, a **longitude**."
+      },
+      {
+       "teste": "pontos.crs is not None and pontos.crs.to_epsg() in (4326, 4674)",
+       "fb": "Latitude e longitude em graus: `4326`."
+      },
+      {
+       "teste": "len(pontos) == 371",
+       "fb": "O arquivo tem 371 municípios."
+      }
+     ],
+     "en": [
+      {
+       "teste": "points.total_bounds[0] < -60",
+       "fb": "Brazil ended up somewhere else. `points_from_xy` wants x first, the **longitude**."
+      },
+      {
+       "teste": "points.crs is not None and points.crs.to_epsg() in (4326, 4674)",
+       "fb": "Latitude and longitude in degrees: `4326`."
+      },
+      {
+       "teste": "len(points) == 371",
+       "fb": "The file has 371 municipalities."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "x é qual das duas?",
+      "en": "Which of the two is x?"
+     },
+     {
+      "pt": "`\"lon\"`, depois `\"lat\"`, e o CRS dos graus.",
+      "en": "`\"lon\"`, then `\"lat\"`, and the CRS for degrees."
+     },
+     {
+      "pt": "Árvores: `gpd.points_from_xy(arvores[\"lon\"], arvores[\"lat\"])`.",
+      "en": "Trees: `gpd.points_from_xy(trees[\"lon\"], trees[\"lat\"])`."
+     }
+    ],
+    "certo": {
+     "pt": "371 sedes reais, em cinco estados.",
+     "en": "371 real seats, in five states."
+    },
+    "pecas": {
+     "pt": [
+      "\"lon\"",
+      "\"lat\"",
+      "4326",
+      "31985"
+     ],
+     "en": [
+      "\"lon\"",
+      "\"lat\"",
+      "4326",
+      "31985"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "municipios.csv": "codigo,nome,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     },
+     "en": {
+      "municipalities.csv": "code,name,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     }
+    },
+    "painel": {
+     "base": "brasil",
+     "focar": true
+    },
+    "fonte": {
+     "pt": "municípios brasileiros (repositório kelvins/municipios-brasileiros, licença MIT, a partir do IBGE), acesso em 23/12/2026. Recorte: AC, RJ, RN, RR e SE.",
+     "en": "Brazilian municipalities (kelvins/municipios-brasileiros repository, MIT licence, from IBGE), accessed 23 Dec 2026. Subset: AC, RJ, RN, RR and SE."
+    },
+    "id": "m10-2.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "O Rio Grande do Norte tem **167** municípios dos 371 do arquivo. Quantos **por cento**, sem casas decimais?",
+     "en": "Rio Grande do Norte has **167** of the file's 371 municipalities. What **percentage**, with no decimals?"
+    },
+    "valor": 45,
+    "tol": 0.6,
+    "erros": [],
+    "pistas": [
+     {
+      "pt": "Parte dividida pelo todo.",
+      "en": "Part divided by whole."
+     },
+     {
+      "pt": "167 ÷ 371 = 0,4501.",
+      "en": "167 ÷ 371 = 0.4501."
+     },
+     {
+      "pt": "22 de 371 no Acre: 5,9%, ou 6%.",
+      "en": "22 of 371 in Acre: 5.9%, or 6%."
+     }
+    ],
+    "explicacao": {
+     "pt": "45%. Contar por estado sem dizer o recorte daria a ideia errada.",
+     "en": "45%. Counting by state without mentioning the subset would mislead."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m10-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Você achou um arquivo ótimo num blog, sem licença nem autoria. O que fazer?",
+     "en": "You found a great file on a blog, with no licence or author. What should you do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Procurar a fonte original, ou outra com licença clara",
+       "en": "Look for the original source, or another with a clear licence"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Muitas vezes o blog copiou de um órgão público, que publica com data e regra.",
+       "en": "The blog often copied from a public body, which publishes with a date and rules."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Usar e escrever “fonte: internet”",
+       "en": "Use it and write “source: internet”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem licença, o uso não está autorizado, e ninguém consegue conferir.",
+       "en": "Without a licence the use is not authorised, and nobody can check it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Usar sem dizer nada",
+       "en": "Use it without saying anything"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O problema continua, só fica escondido.",
+       "en": "The problem is still there, just hidden."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quem autorizou você a publicar?",
+      "en": "Who authorised you to publish?"
+     },
+     {
+      "pt": "Sem licença escrita, ninguém.",
+      "en": "Without a written licence, nobody."
+     },
+     {
+      "pt": "Foto sem autor num livro: a editora vai atrás de quem fez.",
+      "en": "A photo with no author in a book: the publisher tracks down whoever took it."
+     }
+    ],
+    "explicacao": {
+     "pt": "Sem licença, não entra no atlas.",
+     "en": "No licence, no place in the atlas."
+    },
+    "id": "m10-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Anote **fonte, licença, data de acesso e recorte** na hora de baixar.",
+   "en": "Note **source, licence, access date and subset** the moment you download."
+  }
+ },
+ {
+  "id": "m10-3",
+  "mundo": "10",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O teste antes da pressa",
+   "en": "The test before the rush"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Desconfie com código",
+     "en": "Doubt with code"
+    },
+    "texto": [
+     {
+      "pt": "O `assert` para o programa quando uma frase é falsa. Escreva nele o que **precisa** ser verdade: nenhum código repetido, nenhuma coordenada vazia, todos os pontos dentro do Brasil.",
+      "en": "`assert` stops the program when a statement is false. Write in it what **must** be true: no repeated code, no blank coordinate, every point inside Brazil."
+     }
+    ],
+    "trecho": {
+     "pt": "assert tabela[\"codigo\"].is_unique, \"tem código repetido\"",
+     "en": "assert table[\"code\"].is_unique, \"there is a repeated code\""
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Uma segunda conta",
+     "en": "A second sum"
+    },
+    "texto": [
+     {
+      "pt": "Para validar uma distância, meça de **outro jeito**. O `Geod` do pyproj calcula sobre a Terra curva, sem projeção. Se os dois resultados batem em 1%, o CRS serve.",
+      "en": "To validate a distance, measure it **another way**. pyproj's `Geod` works on the curved Earth, with no projection. If both results agree within 1%, the CRS will do."
+     }
+    ],
+    "quem": "iara",
+    "termo": {
+     "termo": {
+      "pt": "Validação independente",
+      "en": "Independent validation"
+     },
+     "def": {
+      "pt": "Conferir um resultado por um caminho diferente do que o produziu.",
+      "en": "Checking a result by a route different from the one that produced it."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva as três conferências. Se uma for falsa, o programa para.",
+     "en": "Write the three checks. If one is false, the program stops."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\n\ntestes = {\n    \"códigos únicos\": municipios[\"codigo\"].___,\n    \"sem coordenada vazia\": municipios[[\"lat\", \"lon\"]].notna().all().all(),\n    \"dentro do Brasil\": municipios[\"lat\"].between(-34, 6).all() and municipios[\"lon\"].between(___, -34).all(),\n    \"uma capital por estado\": (municipios.groupby(\"uf\")[\"capital\"].sum() == ___).all(),\n}\nfor nome, passou in testes.items():\n    print(\"ok \" if passou else \"FALHOU\", nome)\nassert all(testes.values())\n\npontos = gpd.GeoDataFrame(municipios, geometry=gpd.points_from_xy(municipios[\"lon\"], municipios[\"lat\"]), crs=4326)\nimprimir(pontos, tinta=\"mata\", nome=\"Sedes conferidas\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\n\ntests = {\n    \"unique codes\": municipalities[\"code\"].___,\n    \"no blank coordinates\": municipalities[[\"lat\", \"lon\"]].notna().all().all(),\n    \"inside Brazil\": municipalities[\"lat\"].between(-34, 6).all() and municipalities[\"lon\"].between(___, -34).all(),\n    \"one capital per state\": (municipalities.groupby(\"uf\")[\"capital\"].sum() == ___).all(),\n}\nfor name, passed in tests.items():\n    print(\"ok \" if passed else \"FAILED\", name)\nassert all(tests.values())\n\npoints = gpd.GeoDataFrame(municipalities, geometry=gpd.points_from_xy(municipalities[\"lon\"], municipalities[\"lat\"]), crs=4326)\nstamp(points, ink=\"forest\", name=\"Checked seats\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\n\ntestes = {\n    \"códigos únicos\": municipios[\"codigo\"].is_unique,\n    \"sem coordenada vazia\": municipios[[\"lat\", \"lon\"]].notna().all().all(),\n    \"dentro do Brasil\": municipios[\"lat\"].between(-34, 6).all() and municipios[\"lon\"].between(-74, -34).all(),\n    \"uma capital por estado\": (municipios.groupby(\"uf\")[\"capital\"].sum() == 1).all(),\n}\nfor nome, passou in testes.items():\n    print(\"ok \" if passou else \"FALHOU\", nome)\nassert all(testes.values())\n\npontos = gpd.GeoDataFrame(municipios, geometry=gpd.points_from_xy(municipios[\"lon\"], municipios[\"lat\"]), crs=4326)\nimprimir(pontos, tinta=\"mata\", nome=\"Sedes conferidas\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\n\ntests = {\n    \"unique codes\": municipalities[\"code\"].is_unique,\n    \"no blank coordinates\": municipalities[[\"lat\", \"lon\"]].notna().all().all(),\n    \"inside Brazil\": municipalities[\"lat\"].between(-34, 6).all() and municipalities[\"lon\"].between(-74, -34).all(),\n    \"one capital per state\": (municipalities.groupby(\"uf\")[\"capital\"].sum() == 1).all(),\n}\nfor name, passed in tests.items():\n    print(\"ok \" if passed else \"FAILED\", name)\nassert all(tests.values())\n\npoints = gpd.GeoDataFrame(municipalities, geometry=gpd.points_from_xy(municipalities[\"lon\"], municipalities[\"lat\"]), crs=4326)\nstamp(points, ink=\"forest\", name=\"Checked seats\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(testes) == 4 and all(isinstance(bool(_v), bool) and not callable(_v) for _v in testes.values())",
+       "fb": "Alguma conferência virou função em vez de resposta. `is_unique` não leva parênteses."
+      },
+      {
+       "teste": "_saida.count(\"ok \") == 4",
+       "fb": "As quatro conferências precisam passar."
+      },
+      {
+       "teste": "re.search(r\"between\\(\\s*-7[0-9](\\.\\d+)?\\s*,\\s*-34\", _codigo)",
+       "fb": "O ponto mais a oeste do Brasil fica perto de **-74**. Um limite folgado demais deixa erro passar."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(tests) == 4 and all(isinstance(bool(_v), bool) and not callable(_v) for _v in tests.values())",
+       "fb": "Some check became a function instead of an answer. `is_unique` takes no brackets."
+      },
+      {
+       "teste": "_saida.count(\"ok \") == 4",
+       "fb": "All four checks must pass."
+      },
+      {
+       "teste": "re.search(r\"between\\(\\s*-7[0-9](\\.\\d+)?\\s*,\\s*-34\", _codigo)",
+       "fb": "Brazil's westernmost point is near **-74**. A limit too loose lets errors through."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Até que longitude vai o Brasil, a oeste?",
+      "en": "How far west does Brazil go?"
+     },
+     {
+      "pt": "`is_unique`, `-74` e `1` capital.",
+      "en": "`is_unique`, `-74` and `1` capital."
+     },
+     {
+      "pt": "Idades: `pessoas[\"idade\"].between(0, 120).all()`.",
+      "en": "Ages: `people[\"age\"].between(0, 120).all()`."
+     }
+    ],
+    "certo": {
+     "pt": "Quatro conferências verdes. Agora sim, a análise.",
+     "en": "Four checks passed. Now, the analysis."
+    },
+    "pecas": {
+     "pt": [
+      "is_unique",
+      "-74",
+      "1",
+      "-34"
+     ],
+     "en": [
+      "is_unique",
+      "-74",
+      "1",
+      "-34"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "municipios.csv": "codigo,nome,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     },
+     "en": {
+      "municipalities.csv": "code,name,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     }
+    },
+    "painel": {
+     "base": "brasil",
+     "focar": true
+    },
+    "fonte": {
+     "pt": "municípios brasileiros (repositório kelvins/municipios-brasileiros, licença MIT, a partir do IBGE), acesso em 23/12/2026. Recorte: AC, RJ, RN, RR e SE.",
+     "en": "Brazilian municipalities (kelvins/municipios-brasileiros repository, MIT licence, from IBGE), accessed 23 Dec 2026. Subset: AC, RJ, RN, RR and SE."
+    },
+    "id": "m10-3.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "O `Geod` deu **250,0 km**; no seu mapa projetado deu **272,5 km**. Quantos **por cento** a mais?",
+     "en": "`Geod` gave **250.0 km**; your projected map gave **272.5 km**. How many **per cent** more?"
+    },
+    "valor": 9,
+    "tol": 0.05,
+    "erros": [],
+    "pistas": [
+     {
+      "pt": "Quanto passou, dividido pelo valor de referência.",
+      "en": "How much over, divided by the reference value."
+     },
+     {
+      "pt": "22,5 ÷ 250.",
+      "en": "22.5 ÷ 250."
+     },
+     {
+      "pt": "De 200 para 203: 3 ÷ 200 = 1,5%.",
+      "en": "From 200 to 203: 3 ÷ 200 = 1.5%."
+     }
+    ],
+    "explicacao": {
+     "pt": "9%: o CRS não serve para medir ali. É o erro da Web Mercator no Rio de Janeiro.",
+     "en": "9%: the CRS is no good for measuring there. It is the Web Mercator error in Rio de Janeiro."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m10-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Todos os testes passaram. O resultado está certo?",
+     "en": "All tests passed. Is the result right?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Está livre dos erros que você testou; outros podem existir",
+       "en": "It is free of the errors you tested for; others may exist"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Por isso os testes vão escritos no atlas: quem lê vê o que foi conferido.",
+       "en": "That is why the tests go in the atlas: readers see what was checked."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, com certeza",
+       "en": "Yes, for certain"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Teste só vê o que você perguntou.",
+       "en": "A test only sees what you asked."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não dá para saber nada",
+       "en": "Nothing can be known"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dá: aqueles erros não estão lá.",
+       "en": "It can: those errors are not there."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O teste sabe de um erro em que ninguém pensou?",
+      "en": "Does the test know of an error nobody thought of?"
+     },
+     {
+      "pt": "Ele responde só ao que foi perguntado.",
+      "en": "It answers only what was asked."
+     },
+     {
+      "pt": "Freio revisado não diz nada sobre o pneu.",
+      "en": "Checked brakes say nothing about the tyres."
+     }
+    ],
+    "explicacao": {
+     "pt": "Teste reduz a dúvida e mostra o que foi conferido.",
+     "en": "Tests reduce doubt and show what was checked."
+    },
+    "id": "m10-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "Escreva `assert` para o que **precisa** ser verdade e confira a medida por **outro caminho**.",
+   "en": "Write `assert` for what **must** be true and check the measure **another way**."
+  }
+ },
+ {
+  "id": "m10-4",
+  "mundo": "10",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O bilhete para quem vem depois",
+   "en": "A note for whoever comes next"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O README",
+     "en": "The README"
+    },
+    "texto": [
+     {
+      "pt": "Junto do mapa vai um **README**: a pergunta, os dados, o método, os testes, o resultado e as ressalvas. Quem ler deve conseguir refazer tudo sem falar com você.",
+      "en": "A **README** goes with the map: the question, the data, the method, the tests, the result and the caveats. A reader should be able to redo it all without talking to you."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Análise replicável",
+      "en": "Replicable analysis"
+     },
+     "def": {
+      "pt": "Análise que outra pessoa refaz, com o mesmo dado e o mesmo código, e chega ao mesmo resultado.",
+      "en": "An analysis someone else can redo, with the same data and code, reaching the same result."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Ressalva não é desculpa",
+     "en": "A caveat is not an excuse"
+    },
+    "texto": [
+     {
+      "pt": "Dizer “medi em linha reta, da sede” não enfraquece o trabalho. Mostra exatamente até onde ele vai.",
+      "en": "Saying “I measured in a straight line, from the seat” does not weaken the work. It shows exactly how far it goes."
+     }
+    ],
+    "quem": "siri"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Em que parte do README entra cada frase?",
+     "en": "Which part of the README does each sentence belong to?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "d",
+       "texto": {
+        "pt": "Dados",
+        "en": "Data"
+       }
+      },
+      {
+       "id": "m",
+       "texto": {
+        "pt": "Método",
+        "en": "Method"
+       }
+      },
+      {
+       "id": "r",
+       "texto": {
+        "pt": "Ressalvas",
+        "en": "Caveats"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Baixado em 23/12/2026, licença MIT",
+        "en": "Downloaded 23 Dec 2026, MIT licence"
+       },
+       "certa": "d",
+       "fb": {
+        "pt": "É a certidão do arquivo.",
+        "en": "It is the file's birth certificate."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Projetado para o UTM da capital do estado",
+        "en": "Projected to the UTM of the state capital"
+       },
+       "certa": "m",
+       "fb": {
+        "pt": "É um passo do que você fez.",
+        "en": "It is a step in what you did."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A distância não considera estradas nem rios",
+        "en": "Distance ignores roads and rivers"
+       },
+       "certa": "r",
+       "fb": {
+        "pt": "Diz o que o resultado não cobre.",
+        "en": "It says what the result does not cover."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O ponto é a sede; a zona rural não aparece",
+        "en": "The point is the seat; rural areas do not show"
+       },
+       "certa": "r",
+       "fb": {
+        "pt": "É um limite do que se pode concluir.",
+        "en": "It is a limit on what can be concluded."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A frase fala do arquivo, do que você fez ou do que não dá para dizer?",
+      "en": "Is the sentence about the file, what you did, or what cannot be said?"
+     },
+     {
+      "pt": "Arquivo: dados. Passos: método. Limites: ressalvas.",
+      "en": "File: data. Steps: method. Limits: caveats."
+     },
+     {
+      "pt": "“Farinha comprada na feira”: dados. “Assar por 40 min”: método. “Contém glúten”: ressalva.",
+      "en": "“Flour from the market”: data. “Bake for 40 min”: method. “Contains gluten”: caveat."
+     }
+    ],
+    "explicacao": {
+     "pt": "Dados, método e ressalvas: três perguntas de quem vem depois.",
+     "en": "Data, method and caveats: three questions from whoever comes next."
+    },
+    "id": "m10-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Faça o programa escrever a **ficha** do atlas, com os números saindo do cálculo e não da sua mão.",
+     "en": "Make the program write the atlas **card**, with numbers coming from the calculation and not from your hand."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\n\nsergipe = municipios[municipios[\"uf\"] == ___]\npontos = gpd.GeoDataFrame(sergipe, geometry=gpd.points_from_xy(sergipe[\"lon\"], sergipe[\"lat\"]), crs=4326).to_crs(31984)\nponto_capital = pontos[pontos[\"capital\"] == 1].geometry.iloc[0]\nkm = pontos.distance(ponto_capital) / 1000\n\nlimite_km = 100\nlonge = pontos[km ___ limite_km]\n\nficha = f\"\"\"PERGUNTA: sedes a mais de {limite_km} km de Aracaju\nRESULTADO: {len(___)} de {len(pontos)}\nMÉTODO: linha reta, EPSG:31984\nRESSALVA: só a sede; sem estradas\"\"\"\nprint(ficha)\nimprimir(pontos, tinta=\"mar\", nome=\"Sedes\")\nimprimir(longe, tinta=\"urucum\", nome=\"Mais de 100 km\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\n\nsergipe = municipalities[municipalities[\"uf\"] == ___]\npoints = gpd.GeoDataFrame(sergipe, geometry=gpd.points_from_xy(sergipe[\"lon\"], sergipe[\"lat\"]), crs=4326).to_crs(31984)\ncapital_point = points[points[\"capital\"] == 1].geometry.iloc[0]\nkm = points.distance(capital_point) / 1000\n\nlimit_km = 100\nfar = points[km ___ limit_km]\n\ncard = f\"\"\"QUESTION: seats more than {limit_km} km from Aracaju\nRESULT: {len(___)} of {len(points)}\nMETHOD: straight line, EPSG:31984\nCAVEAT: seat only; no roads\"\"\"\nprint(card)\nstamp(points, ink=\"sea\", name=\"Seats\")\nstamp(far, ink=\"annatto\", name=\"Over 100 km\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\n\nsergipe = municipios[municipios[\"uf\"] == \"SE\"]\npontos = gpd.GeoDataFrame(sergipe, geometry=gpd.points_from_xy(sergipe[\"lon\"], sergipe[\"lat\"]), crs=4326).to_crs(31984)\nponto_capital = pontos[pontos[\"capital\"] == 1].geometry.iloc[0]\nkm = pontos.distance(ponto_capital) / 1000\n\nlimite_km = 100\nlonge = pontos[km > limite_km]\n\nficha = f\"\"\"PERGUNTA: sedes a mais de {limite_km} km de Aracaju\nRESULTADO: {len(longe)} de {len(pontos)}\nMÉTODO: linha reta, EPSG:31984\nRESSALVA: só a sede; sem estradas\"\"\"\nprint(ficha)\nimprimir(pontos, tinta=\"mar\", nome=\"Sedes\")\nimprimir(longe, tinta=\"urucum\", nome=\"Mais de 100 km\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\n\nsergipe = municipalities[municipalities[\"uf\"] == \"SE\"]\npoints = gpd.GeoDataFrame(sergipe, geometry=gpd.points_from_xy(sergipe[\"lon\"], sergipe[\"lat\"]), crs=4326).to_crs(31984)\ncapital_point = points[points[\"capital\"] == 1].geometry.iloc[0]\nkm = points.distance(capital_point) / 1000\n\nlimit_km = 100\nfar = points[km > limit_km]\n\ncard = f\"\"\"QUESTION: seats more than {limit_km} km from Aracaju\nRESULT: {len(far)} of {len(points)}\nMETHOD: straight line, EPSG:31984\nCAVEAT: seat only; no roads\"\"\"\nprint(card)\nstamp(points, ink=\"sea\", name=\"Seats\")\nstamp(far, ink=\"annatto\", name=\"Over 100 km\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(pontos) == 75",
+       "fb": "Sergipe tem a sigla `\"SE\"` e 75 municípios."
+      },
+      {
+       "teste": "len(longe) == 7",
+       "fb": "São as sedes a **mais** de 100 km: sete."
+      },
+      {
+       "teste": "\"7\" in ficha.split(\"\\n\")[1] and \"75\" in ficha.split(\"\\n\")[1]",
+       "fb": "O resultado da ficha deve usar `len(longe)`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(points) == 75",
+       "fb": "Sergipe's code is `\"SE\"`, with 75 municipalities."
+      },
+      {
+       "teste": "len(far) == 7",
+       "fb": "Seats **more** than 100 km away: seven."
+      },
+      {
+       "teste": "\"7\" in card.split(\"\\n\")[1] and \"75\" in card.split(\"\\n\")[1]",
+       "fb": "The card's result should use `len(far)`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "De qual tabela sai o número do resultado?",
+      "en": "Which table does the result number come from?"
+     },
+     {
+      "pt": "`\"SE\"`, `>` e `longe`.",
+      "en": "`\"SE\"`, `>` and `far`."
+     },
+     {
+      "pt": "`f\"{len(barcos)} barcos no porto\"` se atualiza sozinho.",
+      "en": "`f\"{len(boats)} boats in port\"` updates itself."
+     }
+    ],
+    "certo": {
+     "pt": "Mude o limite e a ficha muda junto. Nada digitado à mão.",
+     "en": "Change the limit and the card changes too. Nothing typed by hand."
+    },
+    "pecas": {
+     "pt": [
+      "\"SE\"",
+      ">",
+      "<",
+      "longe",
+      "pontos"
+     ],
+     "en": [
+      "\"SE\"",
+      ">",
+      "<",
+      "far",
+      "points"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "municipios.csv": "codigo,nome,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     },
+     "en": {
+      "municipalities.csv": "code,name,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     }
+    },
+    "painel": {
+     "base": "brasil",
+     "focar": true
+    },
+    "fonte": {
+     "pt": "municípios brasileiros (repositório kelvins/municipios-brasileiros, licença MIT, a partir do IBGE), acesso em 23/12/2026. Recorte: AC, RJ, RN, RR e SE.",
+     "en": "Brazilian municipalities (kelvins/municipios-brasileiros repository, MIT licence, from IBGE), accessed 23 Dec 2026. Subset: AC, RJ, RN, RR and SE."
+    },
+    "id": "m10-4.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual texto fecha bem o atlas?",
+     "en": "Which text closes the atlas well?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Vale para sedes municipais, em linha reta. Não mede tempo, estrada nem acesso a serviço. O próximo passo é usar a rede de estradas.”",
+       "en": "“This holds for municipal seats, in a straight line. It does not measure time, roads or access to services. The next step is to use the road network.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz até onde vai e o que faltaria fazer.",
+       "en": "It says how far it goes and what is still to be done."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Pode conter erros.”",
+       "en": "“May contain errors.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Todo trabalho pode. Quais, e de que tamanho?",
+       "en": "Any work may. Which ones, and how large?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Resultado definitivo e completo.”",
+       "en": "“Final and complete result.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nenhum mapa é.",
+       "en": "No map ever is."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "A frase ajuda alguém a usar bem o mapa?",
+      "en": "Does the sentence help someone use the map well?"
+     },
+     {
+      "pt": "Procure limites concretos.",
+      "en": "Look for concrete limits."
+     },
+     {
+      "pt": "“Trilha medida na seca; na chuva o trecho 3 alaga.”",
+      "en": "“Trail measured in the dry season; stretch 3 floods when it rains.”"
+     }
+    ],
+    "explicacao": {
+     "pt": "Ressalva boa é específica e aponta o próximo passo.",
+     "en": "A good caveat is specific and points to the next step."
+    },
+    "id": "m10-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "README: **pergunta, dados, método, testes, resultado, ressalvas**. Número sai do código, não da mão.",
+   "en": "README: **question, data, method, tests, result, caveats**. Numbers come from the code, not from your hand."
+  }
+ },
+ {
+  "id": "m10-missao",
+  "mundo": "10",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Atlas de uma expedição",
+   "en": "Atlas of an expedition"
+  },
+  "minutos": 20,
+  "quem": "iara",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A página é sua",
+     "en": "The page is yours"
+    },
+    "texto": [
+     {
+      "pt": "Escolha um dos cinco estados e responda: **quais sedes municipais ficam longe da capital?** Você decide o que é “longe” e qual CRS usar. Mais de uma resposta é aceita, desde que as contas se sustentem.",
+      "en": "Choose one of the five states and answer: **which municipal seats are far from the capital?** You decide what “far” means and which CRS to use. More than one answer is accepted, as long as the numbers hold up."
+     },
+     {
+      "pt": "São quatro partes, com peso: **pergunta e fonte** 20, **validação** 25, **procedimento** 30, **mapa e leitura** 25. Com 75 o atlas sai da prensa, e você pode refazer quando quiser.",
+      "en": "There are four parts, with weights: **question and source** 20, **validation** 25, **procedure** 30, **map and reading** 25. At 75 the atlas leaves the press, and you can redo it whenever you like."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "**Pergunta e fonte.** Qual registro abre bem o seu atlas?",
+     "en": "**Question and source.** Which record opens your atlas well?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Quais sedes ficam a mais de X km da sede da capital, em linha reta? Dados: municipios-brasileiros, MIT, do IBGE, acesso em 23/12/2026, uma UF.”",
+       "en": "“Which seats are more than X km from the capital's seat, in a straight line? Data: municipios-brasileiros, MIT, from IBGE, accessed 23 Dec 2026, one state.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Lugar, medida, critério, fonte, licença, data e recorte.",
+       "en": "Place, measure, criterion, source, licence, date and subset."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Quem está isolado no estado? Dados do IBGE.”",
+       "en": "“Who is isolated in the state? IBGE data.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "“Isolado” não tem medida, e a fonte está sem data nem licença.",
+       "en": "“Isolated” has no measure, and the source lacks a date and licence."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Mapa das distâncias. Dados públicos.”",
+       "en": "“Distance map. Public data.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não é pergunta, e ninguém acha o arquivo com isso.",
+       "en": "It is not a question, and nobody could find the file from that."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Dá para medir? Dá para achar o mesmo arquivo?",
+      "en": "Can it be measured? Can the same file be found?"
+     },
+     {
+      "pt": "Procure o critério em km e a licença.",
+      "en": "Look for the criterion in km and the licence."
+     },
+     {
+      "pt": "“Quantas escolas a mais de 2 km do posto? Censo Escolar 2025, CC BY.”",
+      "en": "“How many schools over 2 km from the post? School Census 2025, CC BY.”"
+     }
+    ],
+    "explicacao": {
+     "pt": "A pergunta e a fonte já dizem como conferir.",
+     "en": "The question and the source already say how to check."
+    },
+    "criterio": "fonte",
+    "id": "m10-missao.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "**Validação.** Qual CRS usar para medir no estado do **Rio de Janeiro**? O `Geod` diz que a sede mais distante fica a 268 km.",
+     "en": "**Validation.** Which CRS should be used to measure in **Rio de Janeiro** state? `Geod` says the farthest seat is 268 km away."
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "s",
+       "texto": {
+        "pt": "Serve",
+        "en": "Suitable"
+       }
+      },
+      {
+       "id": "n",
+       "texto": {
+        "pt": "Não serve",
+        "en": "Not suitable"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`31983` (UTM 23 Sul): 268 km",
+        "en": "`31983` (UTM 23 South): 268 km"
+       },
+       "certa": "s",
+       "fb": {
+        "pt": "Bate com o `Geod`.",
+        "en": "It matches `Geod`."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`3857` (Web Mercator): 291 km",
+        "en": "`3857` (Web Mercator): 291 km"
+       },
+       "certa": "n",
+       "fb": {
+        "pt": "Quase 9% a mais: cinco municípios entrariam na lista de “mais de 100 km” por engano.",
+        "en": "Almost 9% more: five municipalities would enter the “over 100 km” list by mistake."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`4326` (graus): 2,5",
+        "en": "`4326` (degrees): 2.5"
+       },
+       "certa": "n",
+       "fb": {
+        "pt": "Grau não é quilômetro.",
+        "en": "Degrees are not kilometres."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual número bate com a segunda conta?",
+      "en": "Which number matches the second sum?"
+     },
+     {
+      "pt": "Compare cada um com 268.",
+      "en": "Compare each with 268."
+     },
+     {
+      "pt": "Balança 1: 10,1 kg; balança 2: 11,4 kg; peso padrão: 10 kg. Fique com a primeira.",
+      "en": "Scale 1: 10.1 kg; scale 2: 11.4 kg; standard weight: 10 kg. Keep the first."
+     }
+    ],
+    "explicacao": {
+     "pt": "O CRS se prova com número, não com costume.",
+     "en": "A CRS is proved with numbers, not habit."
+    },
+    "criterio": "validacao",
+    "id": "m10-missao.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "**Procedimento.** Monte a sua página. UTM de cada estado: AC `31979`, RJ `31983`, RN `31985`, RR `31974`, SE `31984`.",
+     "en": "**Procedure.** Build your page. UTM for each state: AC `31979`, RJ `31983`, RN `31985`, RR `31974`, SE `31984`."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\n\n# 1. sua escolha: AC, RJ, RN, RR ou SE, e um limite em km\nsigla = ___\nlimite_km = ___\nepsg = ___  # UTM da região\n\n# 2. pontos em graus, depois em metros\nestado = municipios[municipios[\"uf\"] == sigla]\npontos = gpd.GeoDataFrame(estado, geometry=gpd.points_from_xy(estado[\"lon\"], estado[\"lat\"]), crs=4326).to_crs(epsg)\n\n# 3. distância até a capital, em km\nponto_capital = pontos[pontos[\"capital\"] == 1].geometry.iloc[0]\npontos[\"km\"] = pontos.distance(ponto_capital) / ___\nlonge = pontos[pontos[\"km\"] > limite_km]\n\nprint(len(longe), \"de\", len(pontos), \"sedes a mais de\", limite_km, \"km\")\nprint(\"mais distante:\", pontos.loc[pontos[\"km\"].idxmax(), \"nome\"], round(pontos[\"km\"].max()), \"km\")\n\n# 4. o mapa do atlas\nimprimir(pontos, tinta=\"mar\", nome=\"Sedes municipais\")\nimprimir(longe, tinta=\"urucum\", nome=f\"Mais de {limite_km} km da capital\")\nimprimir(pontos[pontos[\"capital\"] == 1], tinta=\"tinta\", nome=\"Capital\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\n\n# 1. your choice: AC, RJ, RN, RR or SE, and a limit in km\nabbr = ___\nlimit_km = ___\nepsg = ___  # local UTM\n\n# 2. points in degrees, then in metres\nstate = municipalities[municipalities[\"uf\"] == abbr]\npoints = gpd.GeoDataFrame(state, geometry=gpd.points_from_xy(state[\"lon\"], state[\"lat\"]), crs=4326).to_crs(epsg)\n\n# 3. distance to the capital, in km\ncapital_point = points[points[\"capital\"] == 1].geometry.iloc[0]\npoints[\"km\"] = points.distance(capital_point) / ___\nfar = points[points[\"km\"] > limit_km]\n\nprint(len(far), \"of\", len(points), \"seats more than\", limit_km, \"km\")\nprint(\"farthest:\", points.loc[points[\"km\"].idxmax(), \"name\"], round(points[\"km\"].max()), \"km\")\n\n# 4. the atlas map\nstamp(points, ink=\"sea\", name=\"Municipal seats\")\nstamp(far, ink=\"annatto\", name=f\"Over {limit_km} km from the capital\")\nstamp(points[points[\"capital\"] == 1], ink=\"ink\", name=\"Capital\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\n\n# 1. sua escolha: AC, RJ, RN, RR ou SE, e um limite em km\nsigla = \"RN\"\nlimite_km = 200\nepsg = 31985  # UTM da região\n\n# 2. pontos em graus, depois em metros\nestado = municipios[municipios[\"uf\"] == sigla]\npontos = gpd.GeoDataFrame(estado, geometry=gpd.points_from_xy(estado[\"lon\"], estado[\"lat\"]), crs=4326).to_crs(epsg)\n\n# 3. distância até a capital, em km\nponto_capital = pontos[pontos[\"capital\"] == 1].geometry.iloc[0]\npontos[\"km\"] = pontos.distance(ponto_capital) / 1000\nlonge = pontos[pontos[\"km\"] > limite_km]\n\nprint(len(longe), \"de\", len(pontos), \"sedes a mais de\", limite_km, \"km\")\nprint(\"mais distante:\", pontos.loc[pontos[\"km\"].idxmax(), \"nome\"], round(pontos[\"km\"].max()), \"km\")\n\n# 4. o mapa do atlas\nimprimir(pontos, tinta=\"mar\", nome=\"Sedes municipais\")\nimprimir(longe, tinta=\"urucum\", nome=f\"Mais de {limite_km} km da capital\")\nimprimir(pontos[pontos[\"capital\"] == 1], tinta=\"tinta\", nome=\"Capital\")",
+     "en": "import geopandas as gpd\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\n\n# 1. your choice: AC, RJ, RN, RR or SE, and a limit in km\nabbr = \"RN\"\nlimit_km = 200\nepsg = 31985  # local UTM\n\n# 2. points in degrees, then in metres\nstate = municipalities[municipalities[\"uf\"] == abbr]\npoints = gpd.GeoDataFrame(state, geometry=gpd.points_from_xy(state[\"lon\"], state[\"lat\"]), crs=4326).to_crs(epsg)\n\n# 3. distance to the capital, in km\ncapital_point = points[points[\"capital\"] == 1].geometry.iloc[0]\npoints[\"km\"] = points.distance(capital_point) / 1000\nfar = points[points[\"km\"] > limit_km]\n\nprint(len(far), \"of\", len(points), \"seats more than\", limit_km, \"km\")\nprint(\"farthest:\", points.loc[points[\"km\"].idxmax(), \"name\"], round(points[\"km\"].max()), \"km\")\n\n# 4. the atlas map\nstamp(points, ink=\"sea\", name=\"Municipal seats\")\nstamp(far, ink=\"annatto\", name=f\"Over {limit_km} km from the capital\")\nstamp(points[points[\"capital\"] == 1], ink=\"ink\", name=\"Capital\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "sigla in (\"AC\", \"RJ\", \"RN\", \"RR\", \"SE\") and len(pontos) == len(municipios[municipios[\"uf\"] == sigla]) > 0",
+       "fb": "Escolha uma das cinco siglas do arquivo, entre aspas."
+      },
+      {
+       "teste": "not pontos.crs.is_geographic",
+       "fb": "O CRS ainda está em graus. Use o UTM do seu estado."
+      },
+      {
+       "teste": "pontos[\"km\"].max() < 1000 and pontos[\"km\"].max() > 1",
+       "fb": "Os números não parecem quilômetros. O UTM devolve metros: divida por 1000."
+      },
+      {
+       "teste": "(lambda _g, _c: max(abs(_k / (_g.inv(_a, _b, float(_c[\"lon\"]), float(_c[\"lat\"]))[2] / 1000) - 1) for _k, _a, _b in zip(pontos[\"km\"], estado[\"lon\"], estado[\"lat\"]) if _k > 1) < .007)(__import__(\"pyproj\").Geod(ellps=\"GRS80\"), estado[estado[\"capital\"] == 1].iloc[0])",
+       "fb": "Medi de novo com o `Geod`, sobre a Terra curva, e deu diferente. Esse CRS não é o da região: confira a lista."
+      },
+      {
+       "teste": "0 < len(longe) < len(pontos) and len(longe) == int((pontos[\"km\"] > limite_km).sum())",
+       "fb": "Com esse limite ficou todo mundo ou ninguém. Escolha um que separe os municípios."
+      },
+      {
+       "teste": "len(_camadas) >= 2 and len(_camadas[1][\"feicoes\"]) == len(longe)",
+       "fb": "O mapa precisa mostrar as sedes distantes por cima."
+      }
+     ],
+     "en": [
+      {
+       "teste": "abbr in (\"AC\", \"RJ\", \"RN\", \"RR\", \"SE\") and len(points) == len(municipalities[municipalities[\"uf\"] == abbr]) > 0",
+       "fb": "Choose one of the file's five state codes, in quotes."
+      },
+      {
+       "teste": "not points.crs.is_geographic",
+       "fb": "The CRS is still in degrees. Use your state's UTM."
+      },
+      {
+       "teste": "points[\"km\"].max() < 1000 and points[\"km\"].max() > 1",
+       "fb": "These numbers do not look like kilometres. UTM gives metres: divide by 1000."
+      },
+      {
+       "teste": "(lambda _g, _c: max(abs(_k / (_g.inv(_a, _b, float(_c[\"lon\"]), float(_c[\"lat\"]))[2] / 1000) - 1) for _k, _a, _b in zip(points[\"km\"], state[\"lon\"], state[\"lat\"]) if _k > 1) < .007)(__import__(\"pyproj\").Geod(ellps=\"GRS80\"), state[state[\"capital\"] == 1].iloc[0])",
+       "fb": "I measured again with `Geod`, on the curved Earth, and got something different. This CRS is not the local one: check the list."
+      },
+      {
+       "teste": "0 < len(far) < len(points) and len(far) == int((points[\"km\"] > limit_km).sum())",
+       "fb": "With this limit it is everyone or no one. Choose one that separates the municipalities."
+      },
+      {
+       "teste": "len(_camadas) >= 2 and len(_camadas[1][\"feicoes\"]) == len(far)",
+       "fb": "The map must show the distant seats on top."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual estado você quer imprimir?",
+      "en": "Which state do you want to print?"
+     },
+     {
+      "pt": "Sigla entre aspas, limite entre 50 e 300, o UTM da lista, e metros viram km dividindo por `1000`.",
+      "en": "Code in quotes, a limit between 50 and 300, the UTM from the list, and metres become km dividing by `1000`."
+     },
+     {
+      "pt": "Para Sergipe: `\"SE\"`, `100`, `31984`, `1000`.",
+      "en": "For Sergipe: `\"SE\"`, `100`, `31984`, `1000`."
+     }
+    ],
+    "certo": {
+     "pt": "Medi pelo outro caminho e bateu. É a sua página.",
+     "en": "I measured the other way and it matches. This page is yours."
+    },
+    "pecas": {
+     "pt": [
+      "\"RN\"",
+      "\"RJ\"",
+      "\"AC\"",
+      "\"RR\"",
+      "\"SE\"",
+      "200",
+      "100",
+      "1000"
+     ],
+     "en": [
+      "\"RN\"",
+      "\"RJ\"",
+      "\"AC\"",
+      "\"RR\"",
+      "\"SE\"",
+      "200",
+      "100",
+      "1000"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "municipios.csv": "codigo,nome,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     },
+     "en": {
+      "municipalities.csv": "code,name,uf,lat,lon,capital\n1200013,Acrelândia,AC,-9.82581,-66.8972,0\n1200054,Assis Brasil,AC,-10.9298,-69.5738,0\n1200104,Brasiléia,AC,-10.995,-68.7497,0\n1200138,Bujari,AC,-9.81528,-67.955,0\n1200179,Capixaba,AC,-10.566,-67.686,0\n1200203,Cruzeiro do Sul,AC,-7.62762,-72.6756,0\n1200252,Epitaciolândia,AC,-11.0188,-68.7341,0\n1200302,Feijó,AC,-8.17054,-70.351,0\n1200328,Jordão,AC,-9.1908,-71.9503,0\n1200344,Manoel Urbano,AC,-8.83291,-69.2679,0\n1200351,Marechal Thaumaturgo,AC,-8.93898,-72.7997,0\n1200336,Mâncio Lima,AC,-7.61657,-72.8997,0\n1200385,Plácido de Castro,AC,-10.2806,-67.1371,0\n1200807,Porto Acre,AC,-9.58138,-67.5478,0\n1200393,Porto Walter,AC,-8.26323,-72.7537,0\n1200401,Rio Branco,AC,-9.97499,-67.8243,1\n1200427,Rodrigues Alves,AC,-7.73864,-72.661,0\n1200435,Santa Rosa do Purus,AC,-9.44652,-70.4902,0\n1200500,Sena Madureira,AC,-9.06596,-68.6571,0\n1200450,Senador Guiomard,AC,-10.1497,-67.7362,0\n1200609,Tarauacá,AC,-8.15697,-70.7722,0\n1200708,Xapuri,AC,-10.6516,-68.4969,0\n3300100,Angra dos Reis,RJ,-23.0011,-44.3196,0\n3300159,Aperibé,RJ,-21.6252,-42.1017,0\n3300209,Araruama,RJ,-22.8697,-42.3326,0\n3300225,Areal,RJ,-22.2283,-43.1118,0\n3300233,Armação dos Búzios,RJ,-22.7528,-41.8846,0\n3300258,Arraial do Cabo,RJ,-22.9774,-42.0267,0\n3300407,Barra Mansa,RJ,-22.5481,-44.1752,0\n3300308,Barra do Piraí,RJ,-22.4715,-43.8269,0\n3300456,Belford Roxo,RJ,-22.764,-43.3992,0\n3300506,Bom Jardim,RJ,-22.1545,-42.4251,0\n3300605,Bom Jesus do Itabapoana,RJ,-21.1449,-41.6822,0\n3300704,Cabo Frio,RJ,-22.8894,-42.0286,0\n3300803,Cachoeiras de Macacu,RJ,-22.4658,-42.6523,0\n3300902,Cambuci,RJ,-21.5691,-41.9187,0\n3301009,Campos dos Goytacazes,RJ,-21.7622,-41.3181,0\n3301108,Cantagalo,RJ,-21.9797,-42.3664,0\n3300936,Carapebus,RJ,-22.1821,-41.663,0\n3301157,Cardoso Moreira,RJ,-21.4846,-41.6165,0\n3301207,Carmo,RJ,-21.931,-42.6046,0\n3301306,Casimiro de Abreu,RJ,-22.4812,-42.2066,0\n3300951,Comendador Levy Gasparian,RJ,-22.0404,-43.214,0\n3301405,Conceição de Macabu,RJ,-22.0834,-41.8719,0\n3301504,Cordeiro,RJ,-22.0267,-42.3648,0\n3301603,Duas Barras,RJ,-22.0536,-42.5232,0\n3301702,Duque de Caxias,RJ,-22.7858,-43.3049,0\n3301801,Engenheiro Paulo de Frontin,RJ,-22.5498,-43.6827,0\n3301850,Guapimirim,RJ,-22.5347,-42.9895,0\n3301876,Iguaba Grande,RJ,-22.8495,-42.2299,0\n3301900,Itaboraí,RJ,-22.7565,-42.8639,0\n3302007,Itaguaí,RJ,-22.8636,-43.7798,0\n3302056,Italva,RJ,-21.4296,-41.7014,0\n3302106,Itaocara,RJ,-21.6748,-42.0758,0\n3302205,Itaperuna,RJ,-21.1997,-41.8799,0\n3302254,Itatiaia,RJ,-22.4897,-44.5675,0\n3302270,Japeri,RJ,-22.6435,-43.6602,0\n3302304,Laje do Muriaé,RJ,-21.2091,-42.1271,0\n3302403,Macaé,RJ,-22.3768,-41.7848,0\n3302452,Macuco,RJ,-21.9813,-42.2533,0\n3302502,Magé,RJ,-22.6632,-43.0315,0\n3302601,Mangaratiba,RJ,-22.9594,-44.0409,0\n3302700,Maricá,RJ,-22.9354,-42.8246,0\n3302809,Mendes,RJ,-22.5245,-43.7312,0\n3302858,Mesquita,RJ,-22.8028,-43.4601,0\n3302908,Miguel Pereira,RJ,-22.4572,-43.4803,0\n3303005,Miracema,RJ,-21.4148,-42.1938,0\n3303104,Natividade,RJ,-21.039,-41.9697,0\n3303203,Nilópolis,RJ,-22.8057,-43.4233,0\n3303302,Niterói,RJ,-22.8832,-43.1034,0\n3303401,Nova Friburgo,RJ,-22.2932,-42.5377,0\n3303500,Nova Iguaçu,RJ,-22.7556,-43.4603,0\n3303609,Paracambi,RJ,-22.6078,-43.7108,0\n3303807,Paraty,RJ,-23.2221,-44.7175,0\n3303708,Paraíba do Sul,RJ,-22.1585,-43.304,0\n3303856,Paty do Alferes,RJ,-22.4309,-43.4285,0\n3303906,Petrópolis,RJ,-22.52,-43.1926,0\n3303955,Pinheiral,RJ,-22.5172,-44.0022,0\n3304003,Piraí,RJ,-22.6215,-43.9081,0\n3304102,Porciúncula,RJ,-20.9632,-42.0465,0\n3304110,Porto Real,RJ,-22.4175,-44.2952,0\n3304128,Quatis,RJ,-22.4045,-44.2597,0\n3304144,Queimados,RJ,-22.7102,-43.5518,0\n3304151,Quissamã,RJ,-22.1031,-41.4693,0\n3304201,Resende,RJ,-22.4705,-44.4509,0\n3304300,Rio Bonito,RJ,-22.7181,-42.6276,0\n3304409,Rio Claro,RJ,-22.72,-44.1419,0\n3304508,Rio das Flores,RJ,-22.1692,-43.5856,0\n3304524,Rio das Ostras,RJ,-22.5174,-41.9475,0\n3304557,Rio de Janeiro,RJ,-22.9129,-43.2003,1\n3304607,Santa Maria Madalena,RJ,-21.9547,-42.0098,0\n3304706,Santo Antônio de Pádua,RJ,-21.541,-42.1832,0\n3305406,Sapucaia,RJ,-21.9949,-42.9142,0\n3305505,Saquarema,RJ,-22.9292,-42.5099,0\n3305554,Seropédica,RJ,-22.7526,-43.7155,0\n3305604,Silva Jardim,RJ,-22.6574,-42.3961,0\n3305703,Sumidouro,RJ,-22.0485,-42.6761,0\n3304805,São Fidélis,RJ,-21.6551,-41.756,0\n3304755,São Francisco de Itabapoana,RJ,-21.4702,-41.1091,0\n3304904,São Gonçalo,RJ,-22.8268,-43.0634,0\n3305133,São José de Ubá,RJ,-21.3661,-41.9511,0\n3305158,São José do Vale do Rio Preto,RJ,-22.1525,-42.9327,0\n3305000,São João da Barra,RJ,-21.638,-41.0446,0\n3305109,São João de Meriti,RJ,-22.8058,-43.3729,0\n3305208,São Pedro da Aldeia,RJ,-22.8429,-42.1026,0\n3305307,São Sebastião do Alto,RJ,-21.9578,-42.1328,0\n3305752,Tanguá,RJ,-22.7423,-42.7202,0\n3305802,Teresópolis,RJ,-22.4165,-42.9752,0\n3305901,Trajano de Moraes,RJ,-22.0638,-42.0643,0\n3306008,Três Rios,RJ,-22.1165,-43.2185,0\n3306107,Valença,RJ,-22.2445,-43.7129,0\n3306156,Varre-Sai,RJ,-20.9276,-41.8701,0\n3306206,Vassouras,RJ,-22.4059,-43.6686,0\n3306305,Volta Redonda,RJ,-22.5202,-44.0996,0\n2400109,Acari,RN,-6.4282,-36.6347,0\n2400307,Afonso Bezerra,RN,-5.49229,-36.5075,0\n2400505,Alexandria,RN,-6.40533,-38.0142,0\n2400604,Almino Afonso,RN,-6.1475,-37.7636,0\n2400703,Alto do Rodrigues,RN,-5.28186,-36.75,0\n2400802,Angicos,RN,-5.65792,-36.6094,0\n2400901,Antônio Martins,RN,-6.21367,-37.8834,0\n2401008,Apodi,RN,-5.65349,-37.7946,0\n2401107,Areia Branca,RN,-4.95254,-37.1252,0\n2401206,Arês,RN,-6.18831,-35.1608,0\n2401305,Augusto Severo (Campo Grande),RN,-5.86206,-37.3135,0\n2400208,Açu,RN,-5.58362,-36.914,0\n2401453,Baraúna,RN,-5.06977,-37.6129,0\n2401503,Barcelona,RN,-5.94284,-35.9247,0\n2401404,Baía Formosa,RN,-6.37161,-35.0033,0\n2401602,Bento Fernandes,RN,-5.69906,-35.813,0\n2401651,Bodó,RN,-5.98027,-36.4167,0\n2401701,Bom Jesus,RN,-5.98648,-35.5792,0\n2401800,Brejinho,RN,-6.18566,-35.3591,0\n2402006,Caicó,RN,-6.45441,-37.1067,0\n2401859,Caiçara do Norte,RN,-5.07091,-36.0717,0\n2401909,Caiçara do Rio do Vento,RN,-5.76541,-35.9938,0\n2402105,Campo Redondo,RN,-6.23829,-36.1888,0\n2402204,Canguaretama,RN,-6.37193,-35.1281,0\n2402303,Caraúbas,RN,-5.78387,-37.5586,0\n2402501,Carnaubais,RN,-5.34181,-36.8335,0\n2402402,Carnaúba dos Dantas,RN,-6.55015,-36.5868,0\n2402600,Ceará-Mirim,RN,-5.64323,-35.4247,0\n2402709,Cerro Corá,RN,-6.03503,-36.3503,0\n2402808,Coronel Ezequiel,RN,-6.3748,-36.2223,0\n2402907,Coronel João Pessoa,RN,-6.24974,-38.4441,0\n2403004,Cruzeta,RN,-6.40894,-36.7782,0\n2403103,Currais Novos,RN,-6.25484,-36.5146,0\n2403202,Doutor Severiano,RN,-6.08082,-38.3794,0\n2403301,Encanto,RN,-6.10691,-38.3033,0\n2403400,Equador,RN,-6.93835,-36.717,0\n2403509,Espírito Santo,RN,-6.33563,-35.3052,0\n2403608,Extremoz,RN,-5.70143,-35.3048,0\n2403707,Felipe Guerra,RN,-5.59274,-37.6875,0\n2403756,Fernando Pedroza,RN,-5.69096,-36.5282,0\n2403806,Florânia,RN,-6.12264,-36.8226,0\n2403905,Francisco Dantas,RN,-6.07234,-38.1212,0\n2404002,Frutuoso Gomes,RN,-6.15669,-37.8375,0\n2404101,Galinhos,RN,-5.0909,-36.2754,0\n2404200,Goianinha,RN,-6.26486,-35.1943,0\n2404309,Governador Dix-Sept Rosado,RN,-5.44887,-37.5183,0\n2404408,Grossos,RN,-4.98068,-37.1621,0\n2404507,Guamaré,RN,-5.10619,-36.3222,0\n2404606,Ielmo Marinho,RN,-5.82447,-35.55,0\n2404705,Ipanguaçu,RN,-5.48984,-36.8501,0\n2404804,Ipueira,RN,-6.80596,-37.2045,0\n2404853,Itajá,RN,-5.63894,-36.8712,0\n2404903,Itaú,RN,-5.8363,-37.9912,0\n2405108,Jandaíra,RN,-5.35211,-36.1278,0\n2405207,Janduís,RN,-6.01474,-37.4048,0\n2405306,Januário Cicco (Boa Saúde),RN,-6.16566,-35.6219,0\n2405405,Japi,RN,-6.46544,-35.9346,0\n2405504,Jardim de Angicos,RN,-5.64999,-35.9713,0\n2405603,Jardim de Piranhas,RN,-6.37665,-37.3496,0\n2405702,Jardim do Seridó,RN,-6.58047,-36.7736,0\n2405009,Jaçanã,RN,-6.41856,-36.2031,0\n2406007,José da Penha,RN,-6.31095,-38.2823,0\n2405801,João Câmara,RN,-5.54094,-35.8122,0\n2405900,João Dias,RN,-6.27215,-37.7885,0\n2406106,Jucurutu,RN,-6.0306,-37.009,0\n2406155,Jundiá,RN,-6.26866,-35.3495,0\n2406502,Lagoa Nova,RN,-6.09339,-36.4703,0\n2406601,Lagoa Salgada,RN,-6.12295,-35.4724,0\n2406205,Lagoa d'Anta,RN,-6.39493,-35.5949,0\n2406304,Lagoa de Pedras,RN,-6.15082,-35.4299,0\n2406403,Lagoa de Velhos,RN,-6.0119,-35.8729,0\n2406700,Lajes,RN,-5.69322,-36.247,0\n2406809,Lajes Pintadas,RN,-6.14943,-36.1171,0\n2406908,Lucrécia,RN,-6.10525,-37.8134,0\n2407005,Luís Gomes,RN,-6.40588,-38.3899,0\n2407203,Macau,RN,-5.10795,-36.6318,0\n2407104,Macaíba,RN,-5.85229,-35.3552,0\n2407252,Major Sales,RN,-6.39949,-38.324,0\n2407302,Marcelino Vieira,RN,-6.2846,-38.1642,0\n2407401,Martins,RN,-6.08279,-37.908,0\n2407500,Maxaranguape,RN,-5.52181,-35.2631,0\n2407609,Messias Targino,RN,-6.07194,-37.5158,0\n2407708,Montanhas,RN,-6.48522,-35.2842,0\n2407807,Monte Alegre,RN,-6.07063,-35.3253,0\n2407906,Monte das Gameleiras,RN,-6.43698,-35.7831,0\n2408003,Mossoró,RN,-5.18374,-37.3474,0\n2408102,Natal,RN,-5.79357,-35.1986,1\n2408300,Nova Cruz,RN,-6.47511,-35.4286,0\n2408201,Nísia Floresta,RN,-6.09329,-35.1991,0\n2408409,Olho-d'Água do Borges,RN,-5.9486,-37.7047,0\n2408508,Ouro Branco,RN,-6.6958,-36.9428,0\n2408607,Paraná,RN,-6.47565,-38.3057,0\n2408805,Parazinho,RN,-5.22276,-35.8398,0\n2408706,Paraú,RN,-5.76893,-37.1032,0\n2408904,Parelhas,RN,-6.68491,-36.6566,0\n2403251,Parnamirim,RN,-5.91116,-35.271,0\n2409100,Passa e Fica,RN,-6.43018,-35.6442,0\n2409209,Passagem,RN,-6.27268,-35.37,0\n2409308,Patu,RN,-6.10656,-37.6356,0\n2409407,Pau dos Ferros,RN,-6.10498,-38.2077,0\n2409506,Pedra Grande,RN,-5.14988,-35.876,0\n2409605,Pedra Preta,RN,-5.57352,-36.1084,0\n2409704,Pedro Avelino,RN,-5.5161,-36.3867,0\n2409803,Pedro Velho,RN,-6.4356,-35.2195,0\n2409902,Pendências,RN,-5.2564,-36.7095,0\n2410009,Pilões,RN,-6.26364,-38.0461,0\n2410207,Portalegre,RN,-6.02064,-37.9865,0\n2410256,Porto do Mangue,RN,-5.05441,-36.7887,0\n2410108,Poço Branco,RN,-5.62233,-35.6635,0\n2410405,Pureza,RN,-5.46393,-35.5554,0\n2410504,Rafael Fernandes,RN,-6.18987,-38.2211,0\n2410603,Rafael Godeiro,RN,-6.07244,-37.716,0\n2410702,Riacho da Cruz,RN,-5.92654,-37.949,0\n2410801,Riacho de Santana,RN,-6.25139,-38.3116,0\n2410900,Riachuelo,RN,-5.82156,-35.8215,0\n2408953,Rio do Fogo,RN,-5.2765,-35.3794,0\n2411007,Rodolfo Fernandes,RN,-5.78393,-38.0579,0\n2411106,Ruy Barbosa,RN,-5.88745,-35.933,0\n2411205,Santa Cruz,RN,-6.22475,-36.0193,0\n2409332,Santa Maria,RN,-5.83802,-35.6914,0\n2411403,Santana do Matos,RN,-5.94605,-36.6578,0\n2411429,Santana do Seridó,RN,-6.76643,-36.7312,0\n2411502,Santo Antônio,RN,-6.31195,-35.4739,0\n2413102,Senador Elói de Souza,RN,-6.03334,-35.6978,0\n2413201,Senador Georgino Avelino,RN,-6.1576,-35.1299,0\n2410306,Serra Caiada,RN,-6.10478,-35.7113,0\n2413409,Serra Negra do Norte,RN,-6.66031,-37.3996,0\n2413300,Serra de São Bento,RN,-6.41762,-35.7033,0\n2413359,Serra do Mel,RN,-5.17725,-37.0242,0\n2413508,Serrinha,RN,-6.28181,-35.5,0\n2413557,Serrinha dos Pintos,RN,-6.11087,-37.9548,0\n2413607,Severiano Melo,RN,-5.77666,-37.957,0\n2411601,São Bento do Norte,RN,-5.09259,-35.9587,0\n2411700,São Bento do Trairí,RN,-6.33798,-36.0863,0\n2411809,São Fernando,RN,-6.37975,-37.1864,0\n2411908,São Francisco do Oeste,RN,-5.97472,-38.1519,0\n2412005,São Gonçalo do Amarante,RN,-5.79068,-35.3257,0\n2412203,São José de Mipibu,RN,-6.0773,-35.2417,0\n2412302,São José do Campestre,RN,-6.31087,-35.7067,0\n2412401,São José do Seridó,RN,-6.44002,-36.8746,0\n2412104,São João do Sabugi,RN,-6.71387,-37.2027,0\n2412500,São Miguel,RN,-6.20283,-38.4947,0\n2412559,São Miguel do Gostoso,RN,-5.12302,-35.6354,0\n2412609,São Paulo do Potengi,RN,-5.8994,-35.7642,0\n2412708,São Pedro,RN,-5.90559,-35.6317,0\n2412807,São Rafael,RN,-5.79791,-36.8778,0\n2412906,São Tomé,RN,-5.96404,-36.0798,0\n2413003,São Vicente,RN,-6.21893,-36.6827,0\n2413706,Sítio Novo,RN,-6.11132,-35.909,0\n2413805,Taboleiro Grande,RN,-5.91948,-38.0367,0\n2413904,Taipu,RN,-5.63058,-35.5918,0\n2414001,Tangará,RN,-6.19649,-35.7989,0\n2414100,Tenente Ananias,RN,-6.45823,-38.182,0\n2414159,Tenente Laurentino Cruz,RN,-6.1378,-36.7135,0\n2411056,Tibau,RN,-4.83729,-37.2554,0\n2414209,Tibau do Sul,RN,-6.19176,-35.0866,0\n2414308,Timbaúba dos Batistas,RN,-6.45768,-37.2745,0\n2414407,Touros,RN,-5.20182,-35.4621,0\n2414456,Triunfo Potiguar,RN,-5.85408,-37.1786,0\n2414506,Umarizal,RN,-5.98238,-37.818,0\n2414605,Upanema,RN,-5.63761,-37.2635,0\n2414753,Venha-Ver,RN,-6.32016,-38.4896,0\n2414803,Vera Cruz,RN,-6.04399,-35.428,0\n2415008,Vila Flor,RN,-6.31287,-35.067,0\n2414902,Viçosa,RN,-5.98253,-37.9462,0\n2414704,Várzea,RN,-6.34641,-35.3732,0\n2400406,Água Nova,RN,-6.20351,-38.2941,0\n1400050,Alto Alegre,RR,2.98858,-61.3072,0\n1400027,Amajari,RR,3.64571,-61.3692,0\n1400100,Boa Vista,RR,2.82384,-60.6753,1\n1400159,Bonfim,RR,3.36161,-59.8333,0\n1400175,Cantá,RR,2.60994,-60.6058,0\n1400209,Caracaraí,RR,1.82766,-61.1304,0\n1400233,Caroebe,RR,0.884203,-59.6959,0\n1400282,Iracema,RR,2.18305,-61.0415,0\n1400308,Mucajaí,RR,2.43998,-60.9096,0\n1400407,Normandia,RR,3.8853,-59.6204,0\n1400456,Pacaraima,RR,4.4799,-61.1477,0\n1400472,Rorainópolis,RR,0.939956,-60.4389,0\n1400506,São João da Baliza,RR,0.951659,-59.9133,0\n1400605,São Luiz,RR,1.01019,-60.0419,0\n1400704,Uiramutã,RR,4.60314,-60.1815,0\n2800100,Amparo de São Francisco,SE,-10.1348,-36.935,0\n2800209,Aquidabã,SE,-10.278,-37.0148,0\n2800308,Aracaju,SE,-10.9091,-37.0677,1\n2800407,Arauá,SE,-11.2614,-37.6201,0\n2800506,Areia Branca,SE,-10.758,-37.3251,0\n2800605,Barra dos Coqueiros,SE,-10.8996,-37.0323,0\n2800670,Boquim,SE,-11.1397,-37.6195,0\n2800704,Brejo Grande,SE,-10.4297,-36.4611,0\n2801009,Campo do Brito,SE,-10.7392,-37.4954,0\n2801108,Canhoba,SE,-10.1365,-36.9806,0\n2801207,Canindé de São Francisco,SE,-9.64882,-37.7923,0\n2801306,Capela,SE,-10.5069,-37.0628,0\n2801405,Carira,SE,-10.3524,-37.7002,0\n2801504,Carmópolis,SE,-10.6449,-36.9887,0\n2801603,Cedro de São João,SE,-10.2534,-36.8856,0\n2801702,Cristinápolis,SE,-11.4668,-37.7585,0\n2801900,Cumbe,SE,-10.352,-37.1846,0\n2802007,Divina Pastora,SE,-10.6782,-37.1506,0\n2802106,Estância,SE,-11.2659,-37.4484,0\n2802205,Feira Nova,SE,-10.2616,-37.3147,0\n2802304,Frei Paulo,SE,-10.5513,-37.5279,0\n2802403,Gararu,SE,-9.9722,-37.0869,0\n2802502,General Maynard,SE,-10.6835,-36.9838,0\n2802601,Gracho Cardoso,SE,-10.2252,-37.2006,0\n2802700,Ilha das Flores,SE,-10.4425,-36.5479,0\n2802809,Indiaroba,SE,-11.5157,-37.515,0\n2802908,Itabaiana,SE,-10.6826,-37.4273,0\n2803005,Itabaianinha,SE,-11.2693,-37.7875,0\n2803104,Itabi,SE,-10.1248,-37.1056,0\n2803203,Itaporanga d'Ajuda,SE,-10.99,-37.3078,0\n2803302,Japaratuba,SE,-10.5849,-36.9418,0\n2803401,Japoatã,SE,-10.3477,-36.8045,0\n2803500,Lagarto,SE,-10.9136,-37.6689,0\n2803609,Laranjeiras,SE,-10.7981,-37.1731,0\n2803708,Macambira,SE,-10.6619,-37.5413,0\n2803807,Malhada dos Bois,SE,-10.3418,-36.9252,0\n2803906,Malhador,SE,-10.6649,-37.3004,0\n2804003,Maruim,SE,-10.7308,-37.0856,0\n2804102,Moita Bonita,SE,-10.5769,-37.3512,0\n2804201,Monte Alegre de Sergipe,SE,-10.0256,-37.5616,0\n2804300,Muribeca,SE,-10.4271,-36.9588,0\n2804409,Neópolis,SE,-10.3215,-36.585,0\n2804458,Nossa Senhora Aparecida,SE,-10.3944,-37.4517,0\n2804508,Nossa Senhora da Glória,SE,-10.2158,-37.4211,0\n2804607,Nossa Senhora das Dores,SE,-10.4854,-37.1963,0\n2804706,Nossa Senhora de Lourdes,SE,-10.0772,-37.0615,0\n2804805,Nossa Senhora do Socorro,SE,-10.8468,-37.1231,0\n2804904,Pacatuba,SE,-10.4538,-36.6531,0\n2805000,Pedra Mole,SE,-10.6134,-37.6922,0\n2805109,Pedrinhas,SE,-11.1902,-37.6775,0\n2805208,Pinhão,SE,-10.5677,-37.7242,0\n2805307,Pirambu,SE,-10.7215,-36.8544,0\n2805604,Porto da Folha,SE,-9.91626,-37.2842,0\n2805406,Poço Redondo,SE,-9.80616,-37.6833,0\n2805505,Poço Verde,SE,-10.7151,-38.1813,0\n2805703,Propriá,SE,-10.2138,-36.8442,0\n2805901,Riachuelo,SE,-10.735,-37.1966,0\n2805802,Riachão do Dantas,SE,-11.0729,-37.731,0\n2806008,Ribeirópolis,SE,-10.5357,-37.438,0\n2806107,Rosário do Catete,SE,-10.6904,-37.0357,0\n2806206,Salgado,SE,-11.0288,-37.4804,0\n2806305,Santa Luzia do Itanhy,SE,-11.3536,-37.4586,0\n2806503,Santa Rosa de Lima,SE,-10.6434,-37.1931,0\n2806404,Santana do São Francisco,SE,-10.2922,-36.6105,0\n2806602,Santo Amaro das Brotas,SE,-10.7892,-37.0564,0\n2807105,Simão Dias,SE,-10.7387,-37.8097,0\n2807204,Siriri,SE,-10.5965,-37.1131,0\n2806701,São Cristóvão,SE,-11.0084,-37.2044,0\n2806800,São Domingos,SE,-10.7916,-37.5685,0\n2806909,São Francisco,SE,-10.3442,-36.8869,0\n2807006,São Miguel do Aleixo,SE,-10.3847,-37.3836,0\n2807303,Telha,SE,-10.2064,-36.8818,0\n2807402,Tobias Barreto,SE,-11.1798,-37.9995,0\n2807501,Tomar do Geru,SE,-11.3694,-37.8433,0\n2807600,Umbaúba,SE,-11.3809,-37.6623,0\n"
+     }
+    },
+    "painel": {
+     "base": "brasil",
+     "focar": true
+    },
+    "criterio": "procedimento",
+    "exporta": true,
+    "fonte": {
+     "pt": "municípios brasileiros (repositório kelvins/municipios-brasileiros, licença MIT, a partir do IBGE), acesso em 23/12/2026. Recorte: AC, RJ, RN, RR e SE.",
+     "en": "Brazilian municipalities (kelvins/municipios-brasileiros repository, MIT licence, from IBGE), accessed 23 Dec 2026. Subset: AC, RJ, RN, RR and SE."
+    },
+    "id": "m10-missao.3"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "**Mapa e leitura.** Qual legenda vai embaixo do seu mapa?",
+     "en": "**Map and reading.** Which caption goes under your map?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Em vermelho, sedes acima do limite em linha reta até a capital. O ponto é a sede: a zona rural, as estradas e o tempo de viagem não aparecem.”",
+       "en": "“In red, seats beyond the straight-line limit to the capital. The point is the seat: rural areas, roads and travel time are not shown.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz o que a cor quer dizer e o que o mapa não vê.",
+       "en": "It says what the colour means and what the map does not see."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Em vermelho, os municípios sem acesso à capital.”",
+       "en": "“In red, municipalities with no access to the capital.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Longe não é sem acesso. O mapa só mediu distância.",
+       "en": "Far is not without access. The map only measured distance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Em vermelho, os municípios mais pobres.”",
+       "en": "“In red, the poorest municipalities.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não há nenhum dado de renda aqui.",
+       "en": "There is no income data here."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que a cor vermelha mede no seu mapa?",
+      "en": "What does red measure on your map?"
+     },
+     {
+      "pt": "Distância da sede, em linha reta.",
+      "en": "Distance from the seat, in a straight line."
+     },
+     {
+      "pt": "“Em azul, praças com mais de 1 ha; não diz se estão cuidadas.”",
+      "en": "“In blue, squares over 1 ha; it does not say whether they are well kept.”"
+     }
+    ],
+    "explicacao": {
+     "pt": "Legenda honesta: o que a cor é, e o que ela não é.",
+     "en": "An honest caption: what the colour is, and what it is not."
+    },
+    "criterio": "leitura",
+    "id": "m10-missao.4"
+   }
+  ],
+  "diario": {
+   "pt": "O atlas é seu: **pergunta, dado, teste, mapa e ressalva**. Mude o estado e ele vira outra página.",
+   "en": "The atlas is yours: **question, data, test, map and caveat**. Change the state and it becomes another page."
+  },
+  "projeto": true,
+  "entrega": {
+   "pt": "A última página saiu da prensa com a sua assinatura no método.",
+   "en": "The last page left the press with your signature on the method."
+  }
+ }
+]

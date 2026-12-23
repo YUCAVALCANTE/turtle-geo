@@ -45,6 +45,25 @@ def um_lote(caminho):
         sys.exit("\n".join(ruins))
 
 
+def projeto():
+    """O projeto final aceita mais de uma resposta: cada estado com o UTM dele passa, e um CRS que mede errado não passa."""
+    sys.path.insert(0, str(RAIZ / "js" / "python"))
+    import preludio
+    u = next(x for x in json.loads((RAIZ / "conteudo/jogo/mundo-10.json").read_text(encoding="utf-8")) if x.get("projeto"))
+    ex = next(x for x in u["exercicios"] if x.get("exporta"))
+    for sigla, km, epsg, passa in [("RN", 100, 31985, True), ("SE", 100, 31984, True), ("RJ", 150, 31983, True), ("AC", 300, 31979, True), ("RR", 120, 31974, True),
+                                   ("RJ", 100, 3857, False), ("RN", 100, 31982, False), ("RN", 100, 4326, False), ("SE", 5000, 31984, False), ("SP", 100, 31983, False)]:
+        cod = ex["base"]["pt"]
+        for v in (f'"{sigla}"', str(km), str(epsg), "1000"):
+            cod = cod.replace("___", v, 1)
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            r = json.loads(preludio._rodar(json.dumps({"pacotes": ex["pacotes"], "arquivos": ex["arquivos"]["pt"], "codigo": cod, "verifica": [v["teste"] for v in ex["verifica"]["pt"]]})))
+            os.chdir(RAIZ)
+        assert (r["ok"] and r["verifica"] == -1) == passa, (sigla, km, epsg, r["erro"], r["verifica"], r.get("falha"))
+    print("projeto final: 10 variações")
+
+
 def main():
     if "--lote" in sys.argv:
         return um_lote(sys.argv[2])
@@ -55,6 +74,8 @@ def main():
         rs = list(ex.map(lambda p: subprocess.run([sys.executable, __file__, "--lote", str(p), *v], capture_output=True, text=True), arqs))
     for r in rs:
         print(r.stdout, r.stderr, sep="", end="")
+    if not quais or "10" in quais:
+        projeto()
     sys.exit(any(r.returncode for r in rs))
 
 

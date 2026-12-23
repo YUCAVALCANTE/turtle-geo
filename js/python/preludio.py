@@ -62,8 +62,8 @@ def _shapely(geoms, nomes=None, valores=None):
     return fs
 
 
-def imprimir(camada, tinta="mar", nome=None, coluna=None, linha=False):
-    """Imprime uma camada no mapa do jogo."""
+def imprimir(camada, tinta="mar", nome=None, coluna=None, linha=False, cortes=None):
+    """Imprime uma camada no mapa do jogo. cortes: limites de cima das classes, do menor para o maior."""
     t = TINTAS.get(str(tinta))
     if t is None:
         raise ValueError(f"tinta/ink {tinta!r}: " + ", ".join(sorted(set(TINTAS))))
@@ -96,11 +96,13 @@ def imprimir(camada, tinta="mar", nome=None, coluna=None, linha=False):
     else:
         fs = _de_pontos(list(camada), linha)
     _CAMADAS.append({"tinta": t, "nome": None if nome is None else str(nome), "coluna": coluna, "unidade": unidade, "feicoes": fs[:_LIMITE], **reg})
+    if cortes is not None:
+        _CAMADAS[-1]["cortes"] = sorted(float(c) for c in cortes)
 
 
-def stamp(layer, ink="sea", name=None, column=None, line=False):
+def stamp(layer, ink="sea", name=None, column=None, line=False, breaks=None):
     """Stamps a layer on the game map."""
-    imprimir(layer, ink, name, column, line)
+    imprimir(layer, ink, name, column, line, breaks)
 
 
 def _geopandas_leve():

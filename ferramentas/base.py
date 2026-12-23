@@ -35,9 +35,12 @@ GLOSSARIO = {
     "vizinhos": "neighbours", "soma": "total_sum", "maior": "largest", "menor": "smallest", "media": "mean", "dados": "data", "camada": "layer", "centro": "centre",
     "duplicadas": "duplicates", "antes": "before", "depois": "after", "quantas": "how_many", "estufa": "greenhouse", "melhor": "best", "leitura": "reading",
     "saltos": "jumps", "bruto": "raw", "limpo": "clean", "barcos": "boats", "comprimento": "length", "costa": "coast_route", "aberto": "open", "cidades": "cities", "grau": "degree",
-    "ninho": "nest", "ninhos": "nests", "forma": "shape", "certo": "correct", "entregar": "hand_in", "pedra": "rock", "ponte": "bridge", "cajueiro": "cashew", "barco": "boat", "poco": "well",
+    "ida": "trip", "municipal": "municipal", "estado": "state", "sigla": "abbr", "limite_km": "limit_km", "km_capital": "km_to_capital", "distantes": "far_ones", "percentual": "percentage", "ficha": "card", "tabela": "table", "ponto_capital": "capital_point", "medido": "measured", "testes": "tests", "passou": "passed", "epsg_estado": "state_epsg", "linhas": "rows", "colunas": "columns", "lado": "side", "cortada": "cut_up", "indice": "index", "quando": "when", "pixel_ha": "pixel_ha", "bloco": "block", "grosso": "coarse", "mata_antes": "forest_before", "mata_depois": "forest_after", "nuvem": "cloud", "perda": "loss", "sem_leitura": "no_reading", "visto": "seen", "seca": "dry", "ninho": "nest", "ninhos": "nests", "forma": "shape", "certo": "correct", "entregar": "hand_in", "pedra": "rock", "ponte": "bridge", "cajueiro": "cashew", "barco": "boat", "poco": "well",
     "reprojetar": "reproject", "destino": "target_crs", "exagero": "excess", "web": "web", "utm": "utm", "juiz": "judge", "erros": "errors", "escolhido": "chosen", "hectares": "hectares",
-    "filtro": "filter_", "por_dia": "per_day", "com_dado": "with_data", "sem_regiao": "no_region", "limites": "boundaries",
+    "filtro": "filter_", "vias": "ways", "desenhar": "draw", "grafo": "graph", "curto": "shortest", "rapido": "fastest", "menos_paradas": "fewest_stops", "total_de": "total_of", "limite": "limit", "entrega": "delivery", "descida": "downstream", "subida": "upstream", "melhor_min": "best_min", "pequenos": "small_ones", "demais": "others", "comparaveis": "comparable", "por_casos": "by_cases", "por_taxa": "by_rate", "por_dia": "per_day", "com_dado": "with_data", "sem_regiao": "no_region", "limites": "boundaries",
+    "partes": "parts", "parte": "part", "juntos": "joined", "alcances": "reaches", "repetidas": "repeated", "linhas": "rows", "mancha": "patch",
+    "valor": "value", "dia": "day", "sede": "seat", "casos_ano": "cases_year", "destino_final": "last_stop", "banda": "band", "indice": "index", "limiar": "threshold",
+    "cortes": "breaks", "casos_por_mil": "cases_per_thousand", "ordem": "order", 
     "sem_dado": "no_data", "por_mil": "per_thousand", "vaos": "gaps", "vao": "gap", "salto": "jump", "voltas": "turns", "passo": "step", "passos": "steps",
 }
 
@@ -61,6 +64,8 @@ def _nome(w):
         return w
     if w in GLOSSARIO:
         return GLOSSARIO[w]
+    if w.endswith("_") and w[:-1] in GLOSSARIO:  # pedaço de f-string: "vermelho_{quando}.csv"
+        return GLOSSARIO[w[:-1]] + "_"
     if w.endswith("_") or w in GLOSSARIO.values():
         return w
     if "_" in w:  # nomes compostos: total_km, km_rota

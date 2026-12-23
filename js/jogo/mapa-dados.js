@@ -58,6 +58,8 @@ export function quebras(valores, esquema = 'quantis', k = 4) {
   for (let i = 1; i <= k; i++) q.push(esquema === 'iguais' ? v[0] + ((v[v.length - 1] - v[0]) * i) / k : v[Math.min(v.length - 1, Math.ceil((v.length * i) / k) - 1)]);
   return [...new Set(q)];
 }
+// cortes escolhidos no código: a última classe vai sempre até o maior valor
+const comMaximo = (cortes, fs) => { const m = Math.max(...fs.map(f => (typeof f.v === 'number' ? f.v : -Infinity))); return m > cortes[cortes.length - 1] ? [...cortes, m] : cortes; };
 const classeDe = (x, q) => { const i = q.findIndex(b => x <= b + 1e-9); return i < 0 ? q.length - 1 : i; };
 const tomDe = (i, n) => n === 1 ? 2 : Math.round((i * (RAMPA.length - 1)) / (n - 1));
 
@@ -74,7 +76,7 @@ export function mapaDados(def = {}) {
     const metros = (def.unidade || (cam.length && cam.every(c => c.unidade === 'metros') ? 'metros' : 'graus')) === 'metros';
     const grade = cam.find(c => c.grade);
     let j = op.janela || def.janela || null;
-    if (!metros && def.unidade !== 'metros' && j == null) { const b = limites([...base, ...cam]); j = b ? folga(b) : [-74, -34, -34, 6]; }
+    if (!metros && def.unidade !== 'metros' && j == null) { const b = limites(def.focar && cam.length ? cam : [...base, ...cam]); j = b ? folga(b) : [-74, -34, -34, 6]; }
     if (metros && (j == null || (def.unidade !== 'metros' && def.janela))) { const b = limites(cam); j = b ? folga(b) : [0, 0, 1000, 700]; }
     if (grade && !def.janela) j = [0, 0, grade.grade[0].length, grade.grade.length];
     // proporção certa: um grau de longitude encolhe com a latitude
@@ -112,7 +114,7 @@ export function mapaDados(def = {}) {
       const gc = s('g', { class: 'm-camada', 'data-camada': k, filter: (c.feicoes || []).some(f => /Polygon/.test(f.g?.type)) && c.feicoes.length < 80 ? `url(#${id}-goiva)` : null });
       gc.style.setProperty('--k', k);
       const tem = c.coluna && c.feicoes.some(f => typeof f.v === 'number');
-      const q = tem ? quebras(c.feicoes.map(f => f.v), op.esquema || c.esquema || def.esquema, op.classes || c.classes || def.classes) : null;
+      const q = tem ? c.cortes ? comMaximo(c.cortes, c.feicoes) : quebras(c.feicoes.map(f => f.v), op.esquema || c.esquema || def.esquema, op.classes || c.classes || def.classes) : null;
       c._q = q;
       let n = 0;
       for (const f of c.feicoes || []) {
