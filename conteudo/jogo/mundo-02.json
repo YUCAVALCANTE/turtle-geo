@@ -454,8 +454,8 @@
    {
     "tipo": "numero",
     "pergunta": {
-     "pt": "Um avião vai de Natal a Brasília e a tela mostra **1.758 km**. A 800 km por hora, quantas **horas** leva? (uma casa decimal)",
-     "en": "A plane flies from Natal to Brasília and the screen shows **1,758 km**. At 800 km per hour, how many **hours** does it take? (one decimal)"
+     "pt": "Um avião vai de Natal a Brasília e a tela mostra **1.776 km**. A 800 km por hora, quantas **horas** leva? (uma casa decimal)",
+     "en": "A plane flies from Natal to Brasília and the screen shows **1,776 km**. At 800 km per hour, how many **hours** does it take? (one decimal)"
     },
     "valor": 2.2,
     "tol": 0.05,
@@ -475,8 +475,8 @@
       "en": "Time is distance divided by speed."
      },
      {
-      "pt": "1758 dividido por 800.",
-      "en": "1758 divided by 800."
+      "pt": "1776 dividido por 800.",
+      "en": "1776 divided by 800."
      },
      {
       "pt": "900 km a 600 km/h: 900 ÷ 600 = 1,5 hora.",
@@ -484,8 +484,8 @@
      }
     ],
     "explicacao": {
-     "pt": "1758 ÷ 800 ≈ 2,2 horas, sem contar subida e pouso.",
-     "en": "1758 ÷ 800 ≈ 2.2 hours, not counting take-off and landing."
+     "pt": "1776 ÷ 800 ≈ 2,2 horas, sem contar subida e pouso.",
+     "en": "1776 ÷ 800 ≈ 2.2 hours, not counting take-off and landing."
     },
     "unidade": {
      "pt": "horas",
@@ -1054,8 +1054,8 @@
       "en": "From the Lighthouse to Barra Nova there are two routes: one along the coast and one offshore, in open sea. The community wants to know how many kilometres Turtle saves on the shorter one."
      },
      {
-      "pt": "O primeiro cálculo que chegou dizia “0,33 contra 0,46”. Alguém somou graus e esqueceu a unidade. Refaça.",
-      "en": "The first calculation that came in said “0.33 against 0.46”. Someone added degrees and forgot the unit. Do it again."
+      "pt": "O primeiro cálculo que chegou dizia “0,31 contra 0,48”. Alguém somou graus e esqueceu a unidade. Refaça.",
+      "en": "The first calculation that came in said “0.31 against 0.48”. Someone added degrees and forgot the unit. Do it again."
      }
     ],
     "quem": "iara"

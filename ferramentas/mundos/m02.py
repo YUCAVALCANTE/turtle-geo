@@ -101,9 +101,9 @@ imprimir([natal, recife, salvador], tinta="urucum", linha=True)''',
             op("21 km", "21 km", "Multiplicar por 100 não troca a unidade. O acerto seria coincidência.", "Multiplying by 100 does not change the unit. It would be a coincidence.")],
             [("Qual era a unidade dos números que entraram na conta?", "What was the unit of the numbers that went in?"), ("Raiz de graus ao quadrado continua em graus.", "The root of squared degrees is still in degrees."), ("Se entrasse metro, sairia metro. Entrou grau, saiu grau.", "If metres went in, metres would come out. Degrees in, degrees out.")],
             ("Pitágoras só mede bem quando as coordenadas estão em metros.", "Pythagoras only measures well when coordinates are in metres.")),
-        numero(("Um avião vai de Natal a Brasília e a tela mostra **1.758 km**. A 800 km por hora, quantas **horas** leva? (uma casa decimal)", "A plane flies from Natal to Brasília and the screen shows **1,758 km**. At 800 km per hour, how many **hours** does it take? (one decimal)"), 2.2,
-               [("Tempo é distância dividida por velocidade.", "Time is distance divided by speed."), ("1758 dividido por 800.", "1758 divided by 800."), ("900 km a 600 km/h: 900 ÷ 600 = 1,5 hora.", "900 km at 600 km/h: 900 ÷ 600 = 1.5 hours.")],
-               ("1758 ÷ 800 ≈ 2,2 horas, sem contar subida e pouso.", "1758 ÷ 800 ≈ 2.2 hours, not counting take-off and landing."), tol=.05, unidade=("horas", "hours"), erros=[(.46, "A divisão está ao contrário: é distância por velocidade.", "The division is upside down: distance over speed.", .05)]),
+        numero(("Um avião vai de Natal a Brasília e a tela mostra **1.776 km**. A 800 km por hora, quantas **horas** leva? (uma casa decimal)", "A plane flies from Natal to Brasília and the screen shows **1,776 km**. At 800 km per hour, how many **hours** does it take? (one decimal)"), 2.2,
+               [("Tempo é distância dividida por velocidade.", "Time is distance divided by speed."), ("1776 dividido por 800.", "1776 divided by 800."), ("900 km a 600 km/h: 900 ÷ 600 = 1,5 hora.", "900 km at 600 km/h: 900 ÷ 600 = 1.5 hours.")],
+               ("1776 ÷ 800 ≈ 2,2 horas, sem contar subida e pouso.", "1776 ÷ 800 ≈ 2.2 hours, not counting take-off and landing."), tol=.05, unidade=("horas", "hours"), erros=[(.46, "A divisão está ao contrário: é distância por velocidade.", "The division is upside down: distance over speed.", .05)]),
     ], ("Entre dois pontos em graus, meça com **haversine**. Pitágoras em graus dá um número sem sentido.", "Between two points in degrees, measure with **haversine**. Pythagoras in degrees gives a meaningless number.")),
 
     licao(("Diga a unidade", "Say the unit"), 4, [
@@ -214,7 +214,7 @@ imprimir(mar_aberto, tinta="mata", nome="«Por fora|Offshore»", linha=True)'''
 DESAFIO = licao(("Duas rotas para casa", "Two routes home"), 10, [
     ideia(("Qual caminho a Turtle deve pegar?", "Which way should Turtle go?"), [
         ("Do Farol até Barra Nova existem duas rotas: uma pela costa e outra por fora, no mar aberto. A comunidade quer saber quantos quilômetros a Turtle economiza na mais curta.", "From the Lighthouse to Barra Nova there are two routes: one along the coast and one offshore, in open sea. The community wants to know how many kilometres Turtle saves on the shorter one."),
-        ("O primeiro cálculo que chegou dizia “0,33 contra 0,46”. Alguém somou graus e esqueceu a unidade. Refaça.", "The first calculation that came in said “0.33 against 0.46”. Someone added degrees and forgot the unit. Do it again.")], quem="iara"),
+        ("O primeiro cálculo que chegou dizia “0,31 contra 0,48”. Alguém somou graus e esqueceu a unidade. Refaça.", "The first calculation that came in said “0.31 against 0.48”. Someone added degrees and forgot the unit. Do it again.")], quem="iara"),
 ], [
     codigo(("Some os trechos de cada rota, sempre de um ponto até o **seguinte**. A função do arco já está pronta.", "Add up the legs of each route, always from one point to the **next**. The arc function is ready."),
            HAV + ROTAS + '''
