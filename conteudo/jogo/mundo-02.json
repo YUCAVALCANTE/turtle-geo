@@ -400,6 +400,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "0,21 km, porque o Pitágoras sempre dá a distância em quilômetros",
+       "en": "0.21 km, because Pythagoras always gives a distance in kilometres"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nada na conta transformou graus em quilômetros.",
+       "en": "Nothing in the sum turned degrees into kilometres."
+      }
+     },
+     {
+      "texto": {
        "pt": "Um valor em graus, que não serve como distância",
        "en": "A value in degrees, useless as a distance"
       },
@@ -407,17 +418,6 @@
       "fb": {
        "pt": "Nem quilômetro nem metro. É preciso haversine ou uma projeção em metros.",
        "en": "Neither kilometres nor metres. You need haversine or a projection in metres."
-      }
-     },
-     {
-      "texto": {
-       "pt": "0,21 km",
-       "en": "0.21 km"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Nada na conta transformou graus em quilômetros.",
-       "en": "Nothing in the sum turned degrees into kilometres."
       }
      },
      {
@@ -856,19 +856,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "`-5.2087, -35.3342`, com erro de cerca de 10 metros",
-       "en": "`-5.2087, -35.3342`, with an error of about 10 metres"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Quatro casas dão uns 11 metros, do tamanho do erro do celular.",
-       "en": "Four places are about 11 metres, the size of the phone's error."
-      }
-     },
-     {
-      "texto": {
-       "pt": "As dez casas, porque mais números é mais precisão",
-       "en": "All ten places, because more digits is more precision"
+       "pt": "As dez casas, porque mais números é sempre mais precisão",
+       "en": "All ten places, because more digits always means more precision"
       },
       "ok": false,
       "fb": {
@@ -885,6 +874,17 @@
       "fb": {
        "pt": "Aí o erro passa de 30 quilômetros: já é outra vila.",
        "en": "Then the error is over 30 kilometres: another village altogether."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`-5.2087, -35.3342`, com erro de cerca de 10 metros",
+       "en": "`-5.2087, -35.3342`, with an error of about 10 metres"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Quatro casas dão uns 11 metros, do tamanho do erro do celular.",
+       "en": "Four places are about 11 metres, the size of the phone's error."
       }
      }
     ],
@@ -1195,19 +1195,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Saber de corrente, redes de pesca e barcos: mais curta não é mais segura",
-       "en": "Knowing about currents, fishing nets and boats: shorter is not safer"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "A distância responde só uma parte da pergunta.",
-       "en": "Distance answers only part of the question."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Nada: a menor distância é sempre a melhor",
-       "en": "Nothing: the shortest is always best"
+       "pt": "Nada: o programa já comparou as rotas, e a menor distância é sempre a melhor",
+       "en": "Nothing: the program compared the routes, and the shortest is always best"
       },
       "ok": false,
       "fb": {
@@ -1224,6 +1213,17 @@
       "fb": {
        "pt": "Os pontos têm erro de metros. Mais casas não mudam a decisão.",
        "en": "The points are off by metres. More places do not change the decision."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Saber de corrente, redes e barcos: mais curta não é mais segura",
+       "en": "Knowing about currents, nets and boats: shorter is not safer"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "A distância responde só uma parte da pergunta.",
+       "en": "Distance answers only part of the question."
       }
      }
     ],

@@ -266,19 +266,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Falso para os dois: a borda não conta como dentro",
-       "en": "False for both: the edge does not count as inside"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Por isso a vila some da contagem se ninguém conferir.",
-       "en": "That is why the village drops out of the count unless someone checks."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Verdadeiro para os dois",
-       "en": "True for both"
+       "pt": "Verdadeiro para os dois: a linha pertence aos dois municípios",
+       "en": "True for both: the line belongs to both municipalities"
       },
       "ok": false,
       "fb": {
@@ -295,6 +284,17 @@
       "fb": {
        "pt": "Tamanho não entra na pergunta.",
        "en": "Size is not part of the question."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Falso para os dois: a borda não conta como dentro",
+       "en": "False for both: the edge does not count as inside"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Por isso a vila some da contagem se ninguém conferir.",
+       "en": "That is why the village drops out of the count unless someone checks."
       }
      }
     ],
@@ -622,6 +622,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Sim: quem está dentro do círculo de 5 km consegue chegar ao posto",
+       "en": "Yes: anyone inside the 5 km circle is always able to get to the health post"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O círculo não sabe do rio.",
+       "en": "The circle does not know about the river."
+      }
+     },
+     {
+      "texto": {
        "pt": "O mapa só garante que ela está perto; chegar é outra pergunta",
        "en": "The map only guarantees it is close; getting there is another question"
       },
@@ -629,17 +640,6 @@
       "fb": {
        "pt": "Proximidade em linha reta não é tempo de viagem.",
        "en": "Straight-line closeness is not travel time."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Sim, o círculo decide",
-       "en": "Yes, the circle decides"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "O círculo não sabe do rio.",
-       "en": "The circle does not know about the river."
       }
      },
      {
@@ -875,19 +875,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Levar uma delas para o CRS da outra com `to_crs`",
-       "en": "Take one of them to the other's CRS with `to_crs`"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "As duas precisam estar na mesma folha.",
-       "en": "Both must be on the same sheet."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Usar `set_crs` para o nome ficar igual",
-       "en": "Use `set_crs` so the names match"
+       "pt": "Usar `set_crs` para as duas ficarem com o mesmo nome de CRS",
+       "en": "Use `set_crs` so that both layers carry the same CRS name"
       },
       "ok": false,
       "fb": {
@@ -904,6 +893,17 @@
       "fb": {
        "pt": "Ele avisa que os CRS são diferentes, mas não converte.",
        "en": "It warns that the CRSs differ, but does not convert."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Levar uma delas para o CRS da outra com `to_crs`",
+       "en": "Take one of them to the other's CRS with `to_crs`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "As duas precisam estar na mesma folha.",
+       "en": "Both must be on the same sheet."
       }
      }
     ],
@@ -1144,8 +1144,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, repetição é sempre erro",
-       "en": "Yes, repeats are always a mistake"
+       "pt": "Sim: repetição é sempre erro e faz a soma passar do total de comunidades",
+       "en": "Yes: repeats are always a mistake and push the sum past the total"
       },
       "ok": false,
       "fb": {
@@ -1389,8 +1389,8 @@
      },
      {
       "texto": {
-       "pt": "“27% da população não tem atendimento de saúde.”",
-       "en": "“27% of the population has no health care.”"
+       "pt": "“27% da população não tem atendimento de saúde: são 1.485 pessoas sem nenhum posto que possa recebê-las.”",
+       "en": "“27% of the population has no health care: that is 1,485 people without any post able to receive them.”"
       },
       "ok": false,
       "fb": {

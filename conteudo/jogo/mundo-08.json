@@ -204,19 +204,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Não: sem encontro de verdade, não há nó ali",
-       "en": "No: without a real meeting, there is no node there"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Rede é sobre conexão, não sobre desenho.",
-       "en": "A network is about connection, not drawing."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Sim, as linhas se cruzam no mapa",
-       "en": "Yes, the lines cross on the map"
+       "pt": "Sim: onde duas linhas se cruzam no mapa sempre há ligação",
+       "en": "Yes: wherever two lines cross on the map there is a link"
       },
       "ok": false,
       "fb": {
@@ -233,6 +222,17 @@
       "fb": {
        "pt": "Nome não faz ninguém trocar de canal.",
        "en": "A name does not let anyone change canals."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: sem encontro de verdade, não há nó ali",
+       "en": "No: without a real meeting, there is no node there"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Rede é sobre conexão, não sobre desenho.",
+       "en": "A network is about connection, not drawing."
       }
      }
     ],
@@ -738,17 +738,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O caminho com menos trechos",
-       "en": "The path with the fewest stretches"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Cada trecho vale 1, seja de 2 km ou de 200.",
-       "en": "Each stretch counts as 1, whether 2 km or 200."
-      }
-     },
-     {
-      "texto": {
        "pt": "O caminho com menos quilômetros",
        "en": "The path with the fewest kilometres"
       },
@@ -756,6 +745,17 @@
       "fb": {
        "pt": "Ele não adivinha qual informação usar.",
        "en": "It does not guess which information to use."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O caminho com menos trechos",
+       "en": "The path with the fewest stretches"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Cada trecho vale 1, seja de 2 km ou de 200.",
+       "en": "Each stretch counts as 1, whether 2 km or 200."
       }
      },
      {
@@ -2040,8 +2040,8 @@
      },
      {
       "texto": {
-       "pt": "Ir assim mesmo: são só 3 minutos",
-       "en": "Go anyway: it is only 3 minutes"
+       "pt": "Ir assim mesmo: 3 minutos é pouco e o gelo costuma durar mais",
+       "en": "Go anyway: 3 minutes is very little and ice usually lasts a bit longer"
       },
       "ok": false,
       "fb": {
@@ -2090,6 +2090,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "“O computador comparou todas as rotas possíveis e escolheu a do sul; pode confiar e seguir.”",
+       "en": "“The computer compared every possible route and chose the southern one; just trust it and go.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O computador seguiu o peso que você escolheu.",
+       "en": "The computer followed the weight you chose."
+      }
+     },
+     {
+      "texto": {
        "pt": "“O caminho do sul tem 13 km a mais e uns 56 minutos a menos, pela velocidade média do barco com o rio cheio.”",
        "en": "“The southern way is 13 km longer and about 56 minutes quicker, at the boat's average speed with the river high.”"
       },
@@ -2097,17 +2108,6 @@
       "fb": {
        "pt": "Diz o que se ganha, o que se perde e em que condição.",
        "en": "It says what is gained, what is lost and under which condition."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“O computador mandou.”",
-       "en": "“The computer says so.”"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "O computador seguiu o peso que você escolheu.",
-       "en": "The computer followed the weight you chose."
       }
      },
      {

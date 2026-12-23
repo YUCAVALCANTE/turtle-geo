@@ -6,6 +6,7 @@
 """
 import importlib
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -16,6 +17,42 @@ from mundos.lugares import TERRA  # noqa: E402
 RAIZ = AQUI.parent
 DEST = RAIZ / "conteudo" / "jogo"
 MODULOS = [importlib.import_module(f"mundos.m{n:02d}") for n in range(1, 11) if (AQUI / "mundos" / f"m{n:02d}.py").exists()]
+
+
+def embaralhar_respostas(licoes):
+    """Nos mundos a resposta certa é escrita primeiro; aqui ela ganha um lugar sorteado, igual em toda geração.
+
+    Cada bloco de três perguntas usa uma vez cada lugar (A, B, C), e o mesmo lugar nunca aparece três vezes seguidas.
+    """
+    sorte = random.Random("turtle-geo")
+    fila = []
+    for u in licoes:
+        for ex in u["exercicios"]:
+            if ex["tipo"] != "escolha":
+                continue
+            if not fila:
+                fila = [0, 1, 2]
+                sorte.shuffle(fila)
+            certa = next(o for o in ex["opcoes"] if o["ok"])
+            outras = [o for o in ex["opcoes"] if not o["ok"]]
+            outras.insert(fila.pop(), certa)
+            ex["opcoes"] = outras
+
+
+def conferir_padrao(licoes):
+    """A resposta certa não pode ser adivinhada pelo lugar nem pelo tamanho do texto."""
+    perguntas = [ex for u in licoes for ex in u["exercicios"] if ex["tipo"] == "escolha"]
+    lugares = [next(i for i, o in enumerate(ex["opcoes"]) if o["ok"]) for ex in perguntas]
+    for lugar in range(3):
+        assert lugares.count(lugar) <= 0.4 * len(perguntas), f"resposta certa demais no lugar {'ABC'[lugar]}: {lugares.count(lugar)} de {len(perguntas)}"
+    for k in ("pt", "en"):
+        longas = 0
+        for ex in perguntas:
+            certa = next(len(o["texto"][k]) for o in ex["opcoes"] if o["ok"])
+            outra = max(len(o["texto"][k]) for o in ex["opcoes"] if not o["ok"])
+            longas += certa > outra
+            assert certa <= max(1.6 * outra, outra + 15), (ex["id"], k, f"resposta certa longa demais: {certa} letras contra {outra}")
+        assert longas <= 0.4 * len(perguntas), f"resposta certa é a mais longa em {longas} de {len(perguntas)} perguntas ({k})"
 
 
 def montar():
@@ -33,6 +70,7 @@ def montar():
             ids.append(u["id"])
             licoes.append(u)
         mundos.append({**m.MUNDO, "jogavel": True, "licoes": ids[:-1], "desafio": ids[-1]})
+    embaralhar_respostas(licoes)
     return mundos, licoes
 
 
@@ -73,6 +111,7 @@ def main():
     conferir = "--conferir" in sys.argv
     mundos, licoes = montar()
     conferir_conteudo(licoes)
+    conferir_padrao(licoes)
     enxuto = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n"
     arqs = {DEST / "mundos.json": enxuto({"versao": 1, "mundos": mundos, "bases": bases()})}
     for m in mundos:

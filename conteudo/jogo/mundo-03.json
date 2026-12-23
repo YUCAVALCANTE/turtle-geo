@@ -261,8 +261,8 @@
      },
      {
       "texto": {
-       "pt": "Três: faltou repetir o primeiro canto",
-       "en": "Three: the first corner was not repeated"
+       "pt": "Três: sem repetir o primeiro canto, o contorno fica aberto",
+       "en": "Three: without repeating the first corner, the outline stays open"
       },
       "ok": false,
       "fb": {
@@ -517,6 +517,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Escrever 0,00231 km², porque o Shapely mede em quilômetros",
+       "en": "Write 0.00231 km², because Shapely measures in kilometres"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A conta não tinha quilômetros em lugar nenhum.",
+       "en": "There were no kilometres anywhere in the sum."
+      }
+     },
+     {
+      "texto": {
        "pt": "Passar as coordenadas para metros e medir de novo",
        "en": "Convert the coordinates to metres and measure again"
       },
@@ -524,17 +535,6 @@
       "fb": {
        "pt": "Graus quadrados não viram m² com uma multiplicação só. O próximo mundo mostra como.",
        "en": "Square degrees do not turn into m² with one multiplication. The next world shows how."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Escrever 0,00231 km²",
-       "en": "Write 0.00231 km²"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "A conta não tinha quilômetros em lugar nenhum.",
-       "en": "There were no kilometres anywhere in the sum."
       }
      },
      {
@@ -819,19 +819,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Não: é válido, mas não é o terreno. Falta conferir a ordem dos cantos",
-       "en": "No: it is valid, but it is not the plot. The corner order still has to be checked"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Válido quer dizer que a conta funciona, não que a forma está certa.",
-       "en": "Valid means the sums work, not that the shape is right."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Sim: `is_valid` deu True",
-       "en": "Yes: `is_valid` gave True"
+       "pt": "Sim: `is_valid` deu True, então a forma é a mesma do terreno medido",
+       "en": "Yes: `is_valid` gave True, so the shape matches the plot that was surveyed"
       },
       "ok": false,
       "fb": {
@@ -848,6 +837,17 @@
       "fb": {
        "pt": "A área do torto também era maior que zero.",
        "en": "The twisted one's area was above zero too."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: válido não é correto. Falta conferir a ordem dos cantos",
+       "en": "No: valid is not correct. The corner order still needs checking"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Válido quer dizer que a conta funciona, não que a forma está certa.",
+       "en": "Valid means the sums work, not that the shape is right."
       }
      }
     ],
@@ -1320,24 +1320,24 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“O contorno original se cruzava. Reordenamos os cantos seguindo a beira; a área passou a 29,3 ha.”",
-       "en": "“The original outline crossed itself. We reordered the corners along the edge; the area is now 29.3 ha.”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Diz o defeito, o conserto e o efeito no número.",
-       "en": "It states the flaw, the repair and the effect on the number."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“Usamos make_valid e funcionou.”",
-       "en": "“We used make_valid and it worked.”"
+       "pt": "“Usamos make_valid e funcionou: o programa não mostra mais nenhum erro de geometria no contorno.”",
+       "en": "“We used make_valid and it worked: the program no longer shows any geometry error in the outline.”"
       },
       "ok": false,
       "fb": {
        "pt": "Você não usou, e ele teria mudado a forma da reserva.",
        "en": "You did not, and it would have changed the reserve's shape."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“O contorno se cruzava. Reordenamos os cantos pela beira; a área passou a 29,3 ha.”",
+       "en": "“The outline crossed itself. We reordered the corners along the edge; the area is now 29.3 ha.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz o defeito, o conserto e o efeito no número.",
+       "en": "It states the flaw, the repair and the effect on the number."
       }
      },
      {

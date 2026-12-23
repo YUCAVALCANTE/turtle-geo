@@ -2712,17 +2712,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "A área",
-       "en": "Area"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "É o que a pergunta mede. A forma pode ceder um pouco.",
-       "en": "That is what the question measures. Shape can give a little."
-      }
-     },
-     {
-      "texto": {
        "pt": "Os ângulos das ruas",
        "en": "Street angles"
       },
@@ -2730,6 +2719,17 @@
       "fb": {
        "pt": "Isso ajuda quem navega. Reserva grande no sul sairia ainda maior.",
        "en": "That helps people navigate. A big southern reserve would look even bigger."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A área",
+       "en": "Area"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "É o que a pergunta mede. A forma pode ceder um pouco.",
+       "en": "That is what the question measures. Shape can give a little."
       }
      },
      {
@@ -3020,17 +3020,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Perguntar a quem mandou; se não der, testar a hipótese num lugar conhecido e registrar que é hipótese",
-       "en": "Ask the sender; failing that, test a guess against a known place and record that it is a guess"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "O valor tem cara de UTM, mas há 60 zonas com números parecidos.",
-       "en": "The values look like UTM, but 60 zones have similar numbers."
-      }
-     },
-     {
-      "texto": {
        "pt": "Dizer que é 4326, o mais comum",
        "en": "Say it is 4326, the most common"
       },
@@ -3042,13 +3031,24 @@
      },
      {
       "texto": {
-       "pt": "Usar assim mesmo, os números são precisos",
-       "en": "Use it anyway, the numbers are precise"
+       "pt": "Usar assim mesmo: números com tantos algarismos são precisos e dispensam qualquer explicação",
+       "en": "Use it anyway: numbers with so many digits are precise and need no further explanation"
       },
       "ok": false,
       "fb": {
        "pt": "Precisos em relação a quê? Sem CRS não há lugar.",
        "en": "Precise relative to what? Without a CRS there is no place."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Perguntar a quem mandou; se não der, testar num lugar conhecido e anotar que é hipótese",
+       "en": "Ask the sender; failing that, test at a known place and record that it is a guess"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O valor tem cara de UTM, mas há 60 zonas com números parecidos.",
+       "en": "The values look like UTM, but 60 zones have similar numbers."
       }
      }
     ],
@@ -3237,8 +3237,8 @@
      },
      {
       "texto": {
-       "pt": "No lugar certo: o programa percebe",
-       "en": "In the right place: the program notices"
+       "pt": "No lugar certo: o programa percebe os graus e converte sozinho",
+       "en": "In the right place: the program notices the degrees and converts them"
       },
       "ok": false,
       "fb": {
@@ -3523,17 +3523,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Quem tem terreno no sul do país",
-       "en": "Owners in the south of the country"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Quanto mais longe do Equador, mais a área engorda, e a cobrança junto.",
-       "en": "The further from the Equator, the more the area swells, and the fee with it."
-      }
-     },
-     {
-      "texto": {
        "pt": "Quem tem terreno perto do Equador",
        "en": "Owners near the Equator"
       },
@@ -3541,6 +3530,17 @@
       "fb": {
        "pt": "Lá o exagero é quase zero.",
        "en": "The exaggeration there is almost zero."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quem tem terreno no sul do país",
+       "en": "Owners in the south of the country"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Quanto mais longe do Equador, mais a área engorda, e a cobrança junto.",
+       "en": "The further from the Equator, the more the area swells, and the fee with it."
       }
      },
      {
@@ -3798,8 +3798,8 @@
      },
      {
       "texto": {
-       "pt": "“Usamos a projeção do mapa da internet, que todo mundo conhece.”",
-       "en": "“We used the internet map's projection, which everyone knows.”"
+       "pt": "“Usamos a projeção do mapa da internet, que todo mundo conhece e que aparece igual em qualquer celular ou navegador.”",
+       "en": "“We used the internet map's projection, which everyone knows and which looks the same on any phone or browser.”"
       },
       "ok": false,
       "fb": {
@@ -3837,19 +3837,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Não: o UTM só é bom perto da sua faixa. Use uma projeção de áreas iguais",
-       "en": "No: UTM is only good near its strip. Use an equal-area projection"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "O IBGE usa a cônica equivalente de Albers para as áreas oficiais.",
-       "en": "IBGE uses the Albers equal-area conic for official areas."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Sim, metros são metros",
-       "en": "Yes, metres are metres"
+       "pt": "Sim, metros são metros: o UTM mede certo em qualquer lugar do país inteiro",
+       "en": "Yes, metres are metres: UTM measures correctly anywhere in the country"
       },
       "ok": false,
       "fb": {
@@ -3866,6 +3855,17 @@
       "fb": {
        "pt": "Arredondar não desfaz distorção.",
        "en": "Rounding does not undo distortion."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: o UTM só é bom perto da sua faixa. Use uma projeção de áreas iguais",
+       "en": "No: UTM is only good near its strip. Use an equal-area projection"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O IBGE usa a cônica equivalente de Albers para as áreas oficiais.",
+       "en": "IBGE uses the Albers equal-area conic for official areas."
       }
      }
     ],

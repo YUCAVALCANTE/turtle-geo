@@ -246,19 +246,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Reescrever: “quais sedes ficam longe?”, e avisar que a zona rural não aparece",
-       "en": "Rewrite it: “which seats are far?”, and say that rural areas do not show"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "A pergunta passou a caber no dado.",
-       "en": "The question now fits the data."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Manter e usar a sede como se fosse todo mundo",
-       "en": "Keep it and use the seat as if it were everybody"
+       "pt": "Manter a pergunta e usar a sede como se todo mundo do município morasse nela",
+       "en": "Keep the question and use the seat as if everybody in the municipality lived there"
       },
       "ok": false,
       "fb": {
@@ -275,6 +264,17 @@
       "fb": {
        "pt": "Aí o mapa responde sobre pessoas que não existem.",
        "en": "Then the map answers about people who do not exist."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Reescrever: “quais sedes ficam longe?”, e avisar que a zona rural não aparece",
+       "en": "Rewrite it: “which seats are far?”, and say that rural areas do not show"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "A pergunta passou a caber no dado.",
+       "en": "The question now fits the data."
       }
      }
     ],
@@ -496,6 +496,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Usar e escrever “fonte: internet”, porque o que está público é livre",
+       "en": "Use it and write “source: internet”, because whatever is public is free"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem licença, o uso não está autorizado, e ninguém consegue conferir.",
+       "en": "Without a licence the use is not authorised, and nobody can check it."
+      }
+     },
+     {
+      "texto": {
        "pt": "Procurar a fonte original, ou outra com licença clara",
        "en": "Look for the original source, or another with a clear licence"
       },
@@ -503,17 +514,6 @@
       "fb": {
        "pt": "Muitas vezes o blog copiou de um órgão público, que publica com data e regra.",
        "en": "The blog often copied from a public body, which publishes with a date and rules."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Usar e escrever “fonte: internet”",
-       "en": "Use it and write “source: internet”"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Sem licença, o uso não está autorizado, e ninguém consegue conferir.",
-       "en": "Without a licence the use is not authorised, and nobody can check it."
       }
      },
      {
@@ -746,6 +746,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Sim, com certeza: os testes existem para provar que está tudo certo",
+       "en": "Yes, for certain: tests exist to prove that everything is right"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Teste só vê o que você perguntou.",
+       "en": "A test only sees what you asked."
+      }
+     },
+     {
+      "texto": {
        "pt": "Está livre dos erros que você testou; outros podem existir",
        "en": "It is free of the errors you tested for; others may exist"
       },
@@ -753,17 +764,6 @@
       "fb": {
        "pt": "Por isso os testes vão escritos no atlas: quem lê vê o que foi conferido.",
        "en": "That is why the tests go in the atlas: readers see what was checked."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Sim, com certeza",
-       "en": "Yes, for certain"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Teste só vê o que você perguntou.",
-       "en": "A test only sees what you asked."
       }
      },
      {
@@ -1081,8 +1081,8 @@
      },
      {
       "texto": {
-       "pt": "“Resultado definitivo e completo.”",
-       "en": "“Final and complete result.”"
+       "pt": "“Resultado definitivo e completo: todas as sedes do estado foram medidas e conferidas, e não há mais nada a acrescentar.”",
+       "en": "“Final and complete result: every seat in the state was measured and checked, and there is nothing left to add.”"
       },
       "ok": false,
       "fb": {
@@ -1157,19 +1157,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Quais sedes ficam a mais de X km da sede da capital, em linha reta? Dados: municipios-brasileiros, MIT, do IBGE, acesso em 23/12/2026, uma UF.”",
-       "en": "“Which seats are more than X km from the capital's seat, in a straight line? Data: municipios-brasileiros, MIT, from IBGE, accessed 23 Dec 2026, one state.”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Lugar, medida, critério, fonte, licença, data e recorte.",
-       "en": "Place, measure, criterion, source, licence, date and subset."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“Quem está isolado no estado? Dados do IBGE.”",
-       "en": "“Who is isolated in the state? IBGE data.”"
+       "pt": "“Quem está isolado no estado? Dados oficiais do IBGE, os mais confiáveis do país, baixados da internet este ano.”",
+       "en": "“Who is isolated in the state? Official IBGE data, the most reliable in the country, downloaded this year.”"
       },
       "ok": false,
       "fb": {
@@ -1186,6 +1175,17 @@
       "fb": {
        "pt": "Não é pergunta, e ninguém acha o arquivo com isso.",
        "en": "It is not a question, and nobody could find the file from that."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Quais sedes ficam a mais de X km da sede da capital, em linha reta? Dados: municipios-brasileiros, MIT, do IBGE, acesso em 23/12/2026, uma UF.”",
+       "en": "“Which seats are more than X km from the capital's seat, in a straight line? Data: municipios-brasileiros, MIT, from IBGE, accessed 23 Dec 2026, one state.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Lugar, medida, critério, fonte, licença, data e recorte.",
+       "en": "Place, measure, criterion, source, licence, date and subset."
       }
      }
     ],
@@ -1431,19 +1431,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Em vermelho, sedes acima do limite em linha reta até a capital. O ponto é a sede: a zona rural, as estradas e o tempo de viagem não aparecem.”",
-       "en": "“In red, seats beyond the straight-line limit to the capital. The point is the seat: rural areas, roads and travel time are not shown.”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Diz o que a cor quer dizer e o que o mapa não vê.",
-       "en": "It says what the colour means and what the map does not see."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“Em vermelho, os municípios sem acesso à capital.”",
-       "en": "“In red, municipalities with no access to the capital.”"
+       "pt": "“Em vermelho, os municípios sem acesso à capital: quem mora neles está isolado e não consegue chegar a um hospital.”",
+       "en": "“In red, municipalities with no access to the capital: people there are isolated and cannot reach a hospital.”"
       },
       "ok": false,
       "fb": {
@@ -1460,6 +1449,17 @@
       "fb": {
        "pt": "Não há nenhum dado de renda aqui.",
        "en": "There is no income data here."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Em vermelho, sedes acima do limite em linha reta até a capital. O ponto é a sede: a zona rural, as estradas e o tempo de viagem não aparecem.”",
+       "en": "“In red, seats beyond the straight-line limit to the capital. The point is the seat: rural areas, roads and travel time are not shown.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz o que a cor quer dizer e o que o mapa não vê.",
+       "en": "It says what the colour means and what the map does not see."
       }
      }
     ],
