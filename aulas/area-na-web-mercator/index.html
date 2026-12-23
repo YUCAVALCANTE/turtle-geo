@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Por que a Web Mercator aumenta a área dos lugares · Turtle.geo</title>
+<meta name="description" content="Meça a mesma cidade em Web Mercator e em UTM e veja o exagero em porcentagem. Aprenda a conferir com a área geodésica.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/area-na-web-mercator/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/area-na-web-mercator/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Por que a Web Mercator aumenta a área dos lugares · Turtle.geo">
+<meta property="og:description" content="Meça a mesma cidade em Web Mercator e em UTM e veja o exagero em porcentagem. Aprenda a conferir com a área geodésica.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/area-na-web-mercator/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Por que a Web Mercator aumenta a área dos lugares","description":"Meça a mesma cidade em Web Mercator e em UTM e veja o exagero em porcentagem. Aprenda a conferir com a área geodésica.","url":"https://yucavalcante.com/turtle-geo/aulas/area-na-web-mercator/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Área geodésica"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Por que a Web Mercator aumenta a área dos lugares","item":"https://yucavalcante.com/turtle-geo/aulas/area-na-web-mercator/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m04-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · A serra na folha plana</p>
+      <h1>Por que a Web Mercator aumenta a área dos lugares</h1>
+      <p class="lead">Meça a mesma cidade em Web Mercator e em UTM e veja o exagero em porcentagem. Aprenda a conferir com a área geodésica.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m04-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O tamanho do estrago</h3>
+      <p>Na Web Mercator, a área aumenta conforme a latitude. No litoral do Rio Grande do Norte, o exagero é de 2%. Na serra gaúcha passa de 30%. Em Ushuaia, a área aparece cerca de três vezes maior.</p>
+      <p>Por isso o erro engana: perto do Equador ninguém nota.</p>
+      <h3>Uma conferência que vem de fora</h3>
+      <p>O pyproj também mede direto na superfície curva, sem projeção: é a área <strong>geodésica</strong>. Ela serve de juiz para saber se o CRS escolhido foi bom.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Área geodésica</dt><dd>Área medida na superfície curva da Terra, sem passar por um mapa plano.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Meça a mesma cidade da serra em Web Mercator (<code>3857</code>) e no UTM da região (<code>31982</code>). Quantos <strong>por cento</strong> a primeira exagera?</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from pyproj import Transformer
+from shapely.geometry import Polygon
+
+cidade = Polygon([(-51.20, -29.36), (-51.08, -29.33), (-51.02, -29.42), (-51.10, -29.50), (-51.19, -29.46)])
+
+def reprojetar(forma, destino):
+    t = Transformer.from_crs(4326, destino, always_xy=True)
+    return Polygon([t.transform(x, y) for x, y in forma.exterior.coords])
+
+web_km2 = reprojetar(cidade, 3857).area / 1e6
+utm_km2 = reprojetar(cidade, 31982).area / 1e6
+exagero = (web_km2 / utm_km2 - 1) * 100
+
+print(&quot;Web Mercator:&quot;, round(web_km2, 1), &quot;km²&quot;)
+print(&quot;UTM 22S:&quot;, round(utm_km2, 1), &quot;km²&quot;)
+print(&quot;exagero:&quot;, round(exagero), &quot;%&quot;)
+imprimir(cidade, tinta=&quot;sol&quot;, nome=&quot;Cidade da serra&quot;)</code></pre>
+      <p class="conclusao">Quase um terço a mais, sem nenhum aviso na tela.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>A Web Mercator <strong>engorda a área</strong> longe do Equador. Para medir, UTM ou uma projeção de áreas iguais.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-4">Jogar “Quanto a área engorda”</a></p>
+  </section>
+  <details lang="en"><summary>In English: How much area swells</summary>
+      <p>On Web Mercator, area swells with latitude. On the coast of Rio Grande do Norte the exaggeration is 2%. In the hills of southern Brazil it passes 30%. In Ushuaia, area looks about three times larger.</p>
+      <p>That is why the mistake is sneaky: near the Equator nobody notices.</p>
+      <p>pyproj can also measure straight on the curved surface, with no projection: the <strong>geodesic</strong> area. It acts as a judge of whether the chosen CRS was good.</p>
+    <p>Web Mercator <strong>swells area</strong> far from the Equator. To measure, use UTM or an equal-area projection.</p>
+    <p><a href="../../?lang=en#/licao/m04-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../set-crs-e-to-crs/">set_crs e to_crs: a diferença no GeoPandas</a></li><li>Depois: <a href="../geopandas-geodataframe/">GeoPandas para iniciantes: o que é um GeoDataFrame</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

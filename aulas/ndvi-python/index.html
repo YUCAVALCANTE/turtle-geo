@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>NDVI em Python: como calcular o índice de vegetação · Turtle.geo</title>
+<meta name="description" content="Combine as bandas do vermelho e do infravermelho com NumPy e leia o que o índice diz sobre água, solo e mata.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/ndvi-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/ndvi-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="NDVI em Python: como calcular o índice de vegetação · Turtle.geo">
+<meta property="og:description" content="Combine as bandas do vermelho e do infravermelho com NumPy e leia o que o índice diz sobre água, solo e mata.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/ndvi-python/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"NDVI em Python: como calcular o índice de vegetação","description":"Combine as bandas do vermelho e do infravermelho com NumPy e leia o que o índice diz sobre água, solo e mata.","url":"https://yucavalcante.com/turtle-geo/aulas/ndvi-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Banda"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"NDVI em Python","item":"https://yucavalcante.com/turtle-geo/aulas/ndvi-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m09-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · A mata vista de cima</p>
+      <h1>NDVI em Python: como calcular o índice de vegetação</h1>
+      <p class="lead">Combine as bandas do vermelho e do infravermelho com NumPy e leia o que o índice diz sobre água, solo e mata.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m09-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Bandas</h3>
+      <p>O satélite fotografa em várias <strong>bandas</strong>, uma para cada faixa de luz. Folha viva absorve a luz vermelha para crescer e devolve muito <strong>infravermelho</strong>, que o nosso olho não enxerga.</p>
+      <h3>O índice de vegetação</h3>
+      <p>O <strong>NDVI</strong> compara as duas bandas. Vai de -1 a 1: água fica abaixo de zero, solo exposto perto de 0,1 e mata fechada passa de 0,6.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>ndvi = (infravermelho - vermelho) / (infravermelho + vermelho)</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Banda</dt><dd>Imagem de uma faixa de luz só: azul, verde, vermelho, infravermelho.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Calcule o índice para a imagem inteira de uma vez.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+
+vermelho = np.loadtxt(&quot;vermelho.csv&quot;, delimiter=&quot;,&quot;)
+infravermelho = np.loadtxt(&quot;infravermelho.csv&quot;, delimiter=&quot;,&quot;)
+
+ndvi = (infravermelho - vermelho) / (infravermelho + vermelho)
+
+print(&quot;menor:&quot;, ndvi.min().round(2), &quot;maior:&quot;, ndvi.max().round(2))
+print(&quot;rio:&quot;, ndvi[5, 1].round(2), &quot;mata:&quot;, ndvi[0, 0].round(2), &quot;roçado:&quot;, ndvi[12, 5].round(2))
+imprimir(ndvi, nome=&quot;NDVI&quot;)</code></pre>
+      <p class="conclusao">O rio, o roçado e a mata se separaram em um número só.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>NDVI = (infravermelho − vermelho) ÷ (infravermelho + vermelho).</strong> Água &lt; 0, solo ≈ 0,1, mata &gt; 0,6.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-3">Jogar “A luz que ninguém vê”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The light nobody sees</summary>
+      <p>The satellite photographs in several <strong>bands</strong>, one for each range of light. Living leaves absorb red light to grow and send back plenty of <strong>infrared</strong>, which our eyes cannot see.</p>
+      <p><strong>NDVI</strong> compares the two bands. It runs from -1 to 1: water falls below zero, bare soil sits near 0.1 and dense forest goes above 0.6.</p>
+    <p><strong>NDVI = (infrared − red) ÷ (infrared + red).</strong> Water &lt; 0, soil ≈ 0.1, forest &gt; 0.6.</p>
+    <p><a href="../../?lang=en#/licao/m09-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../resolucao-espacial/">Resolução espacial: 10, 30 ou 60 metros por pixel</a></li><li>Depois: <a href="../limiar-de-ndvi/">Limiar de NDVI: onde cortar para separar a mata</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

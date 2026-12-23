@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Precisão do GPS: quantas casas decimais usar · Turtle.geo</title>
+<meta name="description" content="O GPS do celular erra alguns metros. Entenda o que cada casa decimal vale no chão e por que um ponto parado parece andar.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/precisao-do-gps/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/precisao-do-gps/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Precisão do GPS: quantas casas decimais usar · Turtle.geo">
+<meta property="og:description" content="O GPS do celular erra alguns metros. Entenda o que cada casa decimal vale no chão e por que um ponto parado parece andar.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/precisao-do-gps/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Precisão do GPS: quantas casas decimais usar","description":"O GPS do celular erra alguns metros. Entenda o que cada casa decimal vale no chão e por que um ponto parado parece andar.","url":"https://yucavalcante.com/turtle-geo/aulas/precisao-do-gps/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Precisão do GPS"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Precisão do GPS","item":"https://yucavalcante.com/turtle-geo/aulas/precisao-do-gps/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m02-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 02</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 02 · A jangada e o quilômetro</p>
+      <h1>Precisão do GPS: quantas casas decimais usar</h1>
+      <p class="lead">O GPS do celular erra alguns metros. Entenda o que cada casa decimal vale no chão e por que um ponto parado parece andar.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m02-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m02-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Parado, mas andando</h3>
+      <p>Deixe o celular parado na areia e ele vai anotar pontos um pouco diferentes a cada segundo. O sinal vem de satélites e chega com um erro de alguns metros.</p>
+      <p>Se você somar todos esses tremidos, a tartaruga que dormiu “andou” centenas de metros.</p>
+      <h3>Casas decimais demais</h3>
+      <p>A quarta casa decimal de um grau vale uns <strong>11 metros</strong>; a quinta, 1 metro; a sexta, 11 centímetros. Escrever dez casas não melhora a medida, só finge precisão.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Precisão do GPS</dt><dd>O tamanho do erro esperado. Um celular ao ar livre erra em geral de 3 a 10 metros.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A trilha da Turtle tem tremidos: saltos menores que 10 metros não são movimento. Some só os trechos de <strong>10 metros ou mais</strong>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>saltos_m = [3.1, 48.0, 5.2, 61.5, 2.4, 4.9, 55.3, 7.7, 1.8, 40.2]
+
+bruto_m = sum(saltos_m)
+
+limpo_m = 0
+for salto in saltos_m:
+    if salto &gt;= 10:
+        limpo_m = limpo_m + salto
+
+print(&quot;somando tudo:&quot;, round(bruto_m, 1), &quot;m&quot;)
+print(&quot;sem os tremidos:&quot;, round(limpo_m, 1), &quot;m&quot;)</code></pre>
+      <p class="conclusao">O tremor inventava 25 metros em dez pontos. Num dia inteiro, viram quilômetros.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>GPS de celular erra de <strong>3 a 10 metros</strong>. Quatro casas decimais bastam, e tremido não é caminhada.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m02-4">Jogar “O GPS treme”</a></p>
+  </section>
+  <details lang="en"><summary>In English: GPS wobbles</summary>
+      <p>Leave your phone still on the sand and it will record slightly different points each second. The signal comes from satellites and arrives with an error of a few metres.</p>
+      <p>Add up all those wobbles and the turtle that was asleep has “travelled” hundreds of metres.</p>
+      <p>The fourth decimal place of a degree is about <strong>11 metres</strong>; the fifth, 1 metre; the sixth, 11 centimetres. Writing ten places does not improve the measurement, it only fakes precision.</p>
+    <p>Phone GPS is off by <strong>3 to 10 metres</strong>. Four decimals are enough, and a wobble is not a walk.</p>
+    <p><a href="../../?lang=en#/licao/m02-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../unidades-de-distancia/">Metros, quilômetros e milhas náuticas: unidades em mapas</a></li><li>Depois: <a href="../ponto-linha-poligono/">Ponto, linha e polígono: qual geometria usar</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

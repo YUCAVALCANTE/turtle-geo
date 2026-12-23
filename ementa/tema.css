@@ -1,5 +1,9 @@
 /* Turtle.geo · um atlas em xilogravura de cordel, com camadas de cor como camadas de mapa
    Papel #f3ead6, mar #2f6f86, urucum #b3402a, tinta #1d1b18 (GDD: xilogravura de cordel). */
+@font-face { font-family: "Alfa Slab One"; src: url(../fontes/alfa-slab-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; src: url(../fontes/source-sans-3-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; src: url(../fontes/source-sans-3-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(../fontes/jetbrains-mono-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 :root {
   --fundo: #f3ead6;
   --painel: #fbf5e8;
@@ -39,3 +43,8 @@ h1, h2 { font-weight: 400; letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) { .st-pisca, .st-flutua { animation: none; } }
 .no { box-shadow: 4px 4px 0 #1d1b18; border-width: 3px; } .placa { border-radius: 6px; border: 3px solid #1d1b18; box-shadow: 6px 6px 0 #1d1b18; }
 .pers li:nth-child(1) .p-rosto, .pers li:nth-child(3) .p-rosto { width: min(250px, 100%); }
+
+/* os botões falam a mesma língua do jogo: bloco de tinta entalhado */
+.hero-acoes .btn, .acoes-fim .btn { border-radius: 0; background: none; box-shadow: none; border: 11px solid transparent; border-image: url(../img/ui/moldura-fina.svg) 24 / 16px round; padding: 0 .7rem; color: #1d1b18; background-color: #fbf5e8; background-clip: padding-box; }
+.hero-acoes .btn.primario, .acoes-fim .btn.primario { border-image: url(../img/ui/bloco-urucum.svg) 24 fill / 15px round; background: none; color: #fff; font-family: var(--titulo); font-weight: 400; }
+.acoes-fim { display: flex; flex-wrap: wrap; gap: .6rem; }

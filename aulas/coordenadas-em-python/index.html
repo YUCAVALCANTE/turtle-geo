@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Coordenadas em Python: como guardar pontos sem trocar a ordem · Turtle.geo</title>
+<meta name="description" content="Guarde latitude e longitude com nome em dicionários do Python e leia listas de pontos sem se confundir.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/coordenadas-em-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/coordenadas-em-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Coordenadas em Python: como guardar pontos sem trocar a ordem · Turtle.geo">
+<meta property="og:description" content="Guarde latitude e longitude com nome em dicionários do Python e leia listas de pontos sem se confundir.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/coordenadas-em-python/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Coordenadas em Python: como guardar pontos sem trocar a ordem","description":"Guarde latitude e longitude com nome em dicionários do Python e leia listas de pontos sem se confundir.","url":"https://yucavalcante.com/turtle-geo/aulas/coordenadas-em-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Pontos em Python"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Coordenadas em Python","item":"https://yucavalcante.com/turtle-geo/aulas/coordenadas-em-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m01-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · O farol e a bússola</p>
+      <h1>Coordenadas em Python: como guardar pontos sem trocar a ordem</h1>
+      <p class="lead">Guarde latitude e longitude com nome em dicionários do Python e leia listas de pontos sem se confundir.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m01-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Um ponto com etiqueta</h3>
+      <p>Para não depender da ordem, dá para <strong>dar nome</strong> aos números. Um dicionário do Python faz isso.</p>
+      <p><code>farol[&quot;lat&quot;]</code> devolve a latitude, venha ela onde vier.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>farol = {&quot;nome&quot;: &quot;Farol&quot;, &quot;lat&quot;: -5.21, &quot;lon&quot;: -35.33}
+print(farol[&quot;lat&quot;])</code></pre>
+      <h3>A prensa do jogo</h3>
+      <p>Aqui o Python roda de verdade, no seu navegador. A função <code>imprimir(...)</code> põe seus dados no mapa, com a tinta que você escolher.</p>
+      <p>Tintas: <code>&quot;mar&quot;</code>, <code>&quot;sol&quot;</code>, <code>&quot;urucum&quot;</code>, <code>&quot;mata&quot;</code>, <code>&quot;areia&quot;</code> e <code>&quot;tinta&quot;</code>.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Imprima o farol no mapa. Ele fica 5,21° ao sul e 35,33° a oeste.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>farol = {&quot;nome&quot;: &quot;Farol&quot;, &quot;lat&quot;: -5.21, &quot;lon&quot;: -35.33}
+
+imprimir(farol, tinta=&quot;urucum&quot;)</code></pre>
+      <p class="conclusao">O farol está de pé na ponta da enseada.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Guarde coordenadas <strong>com nome</strong>: <code>{&quot;lat&quot;: ..., &quot;lon&quot;: ...}</code>. Assim a ordem não engana.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-3">Jogar “Pontos em Python”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Points in Python</summary>
+      <p>To avoid depending on order, you can <strong>name</strong> the numbers. A Python dictionary does that.</p>
+      <p><code>lighthouse[&quot;lat&quot;]</code> returns the latitude, wherever it is.</p>
+      <p>Python really runs here, in your browser. The function <code>stamp(...)</code> puts your data on the map, in the ink you choose.</p>
+      <p>Inks: <code>&quot;sea&quot;</code>, <code>&quot;sun&quot;</code>, <code>&quot;annatto&quot;</code>, <code>&quot;forest&quot;</code>, <code>&quot;sand&quot;</code> and <code>&quot;ink&quot;</code>.</p>
+    <p>Store coordinates <strong>with names</strong>: <code>{&quot;lat&quot;: ..., &quot;lon&quot;: ...}</code>. That way order cannot fool you.</p>
+    <p><a href="../../?lang=en#/licao/m01-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../ordem-lat-lon/">Lat, lon ou lon, lat? A ordem das coordenadas no GeoJSON</a></li><li>Depois: <a href="../bounding-box-python/">Bounding box em Python: como achar coordenadas erradas</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

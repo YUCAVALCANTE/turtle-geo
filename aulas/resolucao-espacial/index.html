@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Resolução espacial: 10, 30 ou 60 metros por pixel · Turtle.geo</title>
+<meta name="description" content="Veja uma roça sumir quando o pixel cresce e aprenda a escolher a resolução para a sua pergunta.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/resolucao-espacial/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/resolucao-espacial/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Resolução espacial: 10, 30 ou 60 metros por pixel · Turtle.geo">
+<meta property="og:description" content="Veja uma roça sumir quando o pixel cresce e aprenda a escolher a resolução para a sua pergunta.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/resolucao-espacial/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Resolução espacial: 10, 30 ou 60 metros por pixel","description":"Veja uma roça sumir quando o pixel cresce e aprenda a escolher a resolução para a sua pergunta.","url":"https://yucavalcante.com/turtle-geo/aulas/resolucao-espacial/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Resolução espacial"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Resolução espacial","item":"https://yucavalcante.com/turtle-geo/aulas/resolucao-espacial/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m09-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · A mata vista de cima</p>
+      <h1>Resolução espacial: 10, 30 ou 60 metros por pixel</h1>
+      <p class="lead">Veja uma roça sumir quando o pixel cresce e aprenda a escolher a resolução para a sua pergunta.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09-2-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m09-2-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Resolução espacial</h3>
+      <p><strong>Resolução</strong> é o tamanho do chão dentro de um pixel. Com 10 metros dá para ver um campo de futebol. Uma pessoa, um barco ou uma casa pequena somem na mistura.</p>
+      <h3>O pixel misturado</h3>
+      <p>Pixel de borda pega um pouco de rio e um pouco de mata, e guarda a <strong>média</strong>. Esse número não é de rio nem de mata.</p>
+      <p>Ampliar a imagem não cria detalhe: só deixa o quadradinho maior.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Resolução espacial</dt><dd>Tamanho no chão de um pixel. Quanto menor, mais detalhe.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Junte blocos de <strong>3 × 3</strong> pixels pela média e veja a imagem de 10 m virar uma de 30 m.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+
+imagem = np.loadtxt(&quot;infravermelho.csv&quot;, delimiter=&quot;,&quot;)
+bloco = 3
+linhas, colunas = imagem.shape
+
+# corta em blocos e tira a média de cada um
+cortada = imagem.reshape(linhas // bloco, bloco, colunas // bloco, bloco)
+grosso = cortada.mean(axis=(1, 3))
+
+print(&quot;antes:&quot;, imagem.size, &quot;pixels  depois:&quot;, grosso.size)
+print(&quot;faixa antes:&quot;, imagem.min(), &quot;–&quot;, imagem.max())
+print(&quot;faixa depois:&quot;, round(grosso.min(), 1), &quot;–&quot;, round(grosso.max(), 1))
+imprimir(grosso, nome=&quot;Infravermelho a 30 m&quot;)</code></pre>
+      <p class="conclusao">De 432 para 48 pixels. Os extremos sumiram: a média alisa tudo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Resolução</strong> = chão dentro de um pixel. Menor que alguns pixels, a coisa some na média.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-2">Jogar “O tamanho do quadradinho”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The size of the square</summary>
+      <p><strong>Resolution</strong> is how much ground fits in one pixel. At 10 metres you can see a football pitch. A person, a boat or a small house vanish in the mix.</p>
+      <p>A pixel on the edge catches some river and some forest, and stores the <strong>average</strong>. That number is neither river nor forest.</p>
+      <p>Zooming in does not create detail: it only makes the square bigger.</p>
+    <p><strong>Resolution</strong> = ground inside one pixel. Anything smaller than a few pixels vanishes in the average.</p>
+    <p><a href="../../?lang=en#/licao/m09-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../o-que-e-raster/">O que é raster: imagem de satélite como grade de números</a></li><li>Depois: <a href="../ndvi-python/">NDVI em Python: como calcular o índice de vegetação</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

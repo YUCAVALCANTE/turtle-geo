@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Limiar de NDVI: onde cortar para separar a mata · Turtle.geo</title>
+<meta name="description" content="Toda classe nasce de um corte escolhido por alguém. Teste os vizinhos e conte o quanto o resultado muda.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/limiar-de-ndvi/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/limiar-de-ndvi/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Limiar de NDVI: onde cortar para separar a mata · Turtle.geo">
+<meta property="og:description" content="Toda classe nasce de um corte escolhido por alguém. Teste os vizinhos e conte o quanto o resultado muda.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/limiar-de-ndvi/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Limiar de NDVI: onde cortar para separar a mata","description":"Toda classe nasce de um corte escolhido por alguém. Teste os vizinhos e conte o quanto o resultado muda.","url":"https://yucavalcante.com/turtle-geo/aulas/limiar-de-ndvi/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Corte (limiar)"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Limiar de NDVI","item":"https://yucavalcante.com/turtle-geo/aulas/limiar-de-ndvi/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m09-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · A mata vista de cima</p>
+      <h1>Limiar de NDVI: onde cortar para separar a mata</h1>
+      <p class="lead">Toda classe nasce de um corte escolhido por alguém. Teste os vizinhos e conte o quanto o resultado muda.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m09-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O corte transforma número em nome</h3>
+      <p>Para dizer “isto é mata”, alguém escolhe um <strong>corte</strong>: acima dele é mata, abaixo não é. O pixel não sabe o que é. Quem deu o nome foi você.</p>
+      <h3>Mostre quanto o corte pesa</h3>
+      <p>Teste dois ou três cortes vizinhos. Se a área quase não muda, sua conclusão é firme. Se muda muito, avise.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Corte (limiar)</dt><dd>Valor que separa duas classes. Mudar o corte muda a área encontrada.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Conte a área de <strong>água</strong> e de <strong>mata</strong> e veja quanto a mata muda se o corte for 0,5 ou 0,7.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import numpy as np
+
+vermelho = np.loadtxt(&quot;vermelho.csv&quot;, delimiter=&quot;,&quot;)
+infravermelho = np.loadtxt(&quot;infravermelho.csv&quot;, delimiter=&quot;,&quot;)
+ndvi = (infravermelho - vermelho) / (infravermelho + vermelho)
+pixel_ha = 10 * 10 / 10000
+
+agua = (ndvi &lt; 0).sum() * pixel_ha
+print(&quot;água:&quot;, round(agua, 2), &quot;ha&quot;)
+for corte in [0.5, 0.6, 0.7]:
+    mata = (ndvi &gt;= corte).sum() * pixel_ha
+    print(&quot;corte&quot;, corte, &quot;mata&quot;, round(mata, 2), &quot;ha&quot;)
+
+imprimir((ndvi &gt;= 0.6).astype(int), nome=&quot;1 = classificado como mata&quot;)</code></pre>
+      <p class="conclusao">2,56 hectares com 0,6 e quase o mesmo nos cortes vizinhos.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Classe nasce de um <strong>corte</strong> que você escolheu. Teste os vizinhos e diga o quanto muda.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-4">Jogar “Onde passar a faca”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Where to cut</summary>
+      <p>To say “this is forest”, someone picks a <strong>cut</strong>: above it is forest, below it is not. The pixel does not know what it is. You gave it the name.</p>
+      <p>Try two or three nearby cuts. If the area barely changes, your conclusion is solid. If it changes a lot, say so.</p>
+    <p>A class is born from a <strong>cut</strong> you chose. Test nearby ones and say how much it changes.</p>
+    <p><a href="../../?lang=en#/licao/m09-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../ndvi-python/">NDVI em Python: como calcular o índice de vegetação</a></li><li>Depois: <a href="../pergunta-de-analise-espacial/">Como formular uma pergunta de análise espacial</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

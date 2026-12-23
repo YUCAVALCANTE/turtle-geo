@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ordem das camadas de um mapa e a fonte dos dados · Turtle.geo</title>
+<meta name="description" content="Áreas embaixo, linhas no meio e pontos em cima. E sempre com fonte, data e licença no rodapé.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/camadas-de-um-mapa/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/camadas-de-um-mapa/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Ordem das camadas de um mapa e a fonte dos dados · Turtle.geo">
+<meta property="og:description" content="Áreas embaixo, linhas no meio e pontos em cima. E sempre com fonte, data e licença no rodapé.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/camadas-de-um-mapa/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Ordem das camadas de um mapa e a fonte dos dados","description":"Áreas embaixo, linhas no meio e pontos em cima. E sempre com fonte, data e licença no rodapé.","url":"https://yucavalcante.com/turtle-geo/aulas/camadas-de-um-mapa/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Proveniência"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Ordem das camadas de um mapa e a fonte dos dados","item":"https://yucavalcante.com/turtle-geo/aulas/camadas-de-um-mapa/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m05-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · A feira das camadas</p>
+      <h1>Ordem das camadas de um mapa e a fonte dos dados</h1>
+      <p class="lead">Áreas embaixo, linhas no meio e pontos em cima. E sempre com fonte, data e licença no rodapé.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m05-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Quem fica por cima</h3>
+      <p>Um mapa é uma pilha de camadas. A que você imprime por último cobre as outras. Áreas grandes vão embaixo, linhas no meio e pontos em cima.</p>
+      <h3>A certidão do dado</h3>
+      <p>Todo arquivo precisa de quatro informações: <strong>quem fez, quando, com que licença e o que ele não cobre</strong>. Em inglês, isso se chama *provenance*.</p>
+      <p>Sem isso, ninguém consegue repetir nem contestar o seu mapa.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Proveniência</dt><dd>A história do dado: fonte, data, licença e limites. Vai no rodapé do mapa.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Leia os dois arquivos e imprima na ordem certa: limites primeiro, serviços depois.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import geopandas as gpd
+
+limites = gpd.read_file(&quot;limites.geojson&quot;)
+servicos = gpd.read_file(&quot;servicos.geojson&quot;)
+
+print(&quot;mesmo CRS?&quot;, limites.crs == servicos.crs)
+imprimir(limites, tinta=&quot;areia&quot;, nome=&quot;Limites&quot;)
+imprimir(servicos, tinta=&quot;urucum&quot;, nome=&quot;Serviços&quot;)</code></pre>
+      <p class="conclusao">Os CRS batem e os pontos aparecem por cima.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Áreas embaixo, pontos em cima. E no rodapé: <strong>fonte, data, licença e o que falta</strong>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-4">Jogar “A ordem das tintas”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The order of the inks</summary>
+      <p>A map is a stack of layers. The one you print last covers the others. Large areas go underneath, lines in the middle and points on top.</p>
+      <p>Every file needs four pieces of information: <strong>who made it, when, under which licence and what it does not cover</strong>. This is called *provenance*.</p>
+      <p>Without it nobody can repeat or challenge your map.</p>
+    <p>Areas below, points on top. And in the footer: <strong>source, date, licence and what is missing</strong>.</p>
+    <p><a href="../../?lang=en#/licao/m05-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../dados-ausentes-geopandas/">Dados ausentes no GeoPandas: NaN não é zero</a></li><li>Depois: <a href="../predicados-espaciais/">Within, intersects e touches: predicados espaciais</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

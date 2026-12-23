@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Latitude e longitude: o que são e como ler os sinais · Turtle.geo</title>
+<meta name="description" content="Latitude diz o quanto subir ou descer, longitude o quanto andar para os lados. Veja como ler graus e por que sul e oeste são negativos.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/latitude-e-longitude/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/latitude-e-longitude/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Latitude e longitude: o que são e como ler os sinais · Turtle.geo">
+<meta property="og:description" content="Latitude diz o quanto subir ou descer, longitude o quanto andar para os lados. Veja como ler graus e por que sul e oeste são negativos.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/latitude-e-longitude/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Latitude e longitude: o que são e como ler os sinais","description":"Latitude diz o quanto subir ou descer, longitude o quanto andar para os lados. Veja como ler graus e por que sul e oeste são negativos.","url":"https://yucavalcante.com/turtle-geo/aulas/latitude-e-longitude/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Latitude e longitude"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Latitude e longitude","item":"https://yucavalcante.com/turtle-geo/aulas/latitude-e-longitude/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m01-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · O farol e a bússola</p>
+      <h1>Latitude e longitude: o que são e como ler os sinais</h1>
+      <p class="lead">Latitude diz o quanto subir ou descer, longitude o quanto andar para os lados. Veja como ler graus e por que sul e oeste são negativos.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01-1-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m01-1-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Onde fica o farol?</h3>
+      <p>A Terra é dividida por linhas imaginárias. A <strong>latitude</strong> conta quanto um lugar está ao norte ou ao sul do Equador. A <strong>longitude</strong> conta quanto ele está a leste ou a oeste de Greenwich, em Londres.</p>
+      <p>Nos dois casos a medida é em <strong>graus</strong>.</p>
+      <h3>O sinal de menos tem direção</h3>
+      <p>No computador ninguém escreve “sul”. Ao sul do Equador, a latitude é <strong>negativa</strong>. A oeste de Greenwich, a longitude é <strong>negativa</strong>.</p>
+      <p>Quase todo o Brasil está ao sul e a oeste: menos e menos. Brasília fica perto de <code>-16, -48</code>.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Latitude e longitude</dt><dd>Latitude sobe e desce (norte e sul). Longitude vai para os lados (leste e oeste).</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um pescador anota <strong>latitude 0, longitude -50</strong>. Que linha ele está cruzando?</p>
+      <p><strong>Resposta:</strong> O Equador</p>
+      <p class="conclusao">Latitude 0 é o próprio Equador, que passa por Macapá.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Latitude</strong> sobe e desce, <strong>longitude</strong> vai para os lados. Sul e oeste são negativos.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-1">Jogar “Dois números”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Two numbers</summary>
+      <p>Earth is divided by imaginary lines. <strong>Latitude</strong> counts how far north or south of the Equator a place is. <strong>Longitude</strong> counts how far east or west of Greenwich, in London, it is.</p>
+      <p>Both are measured in <strong>degrees</strong>.</p>
+      <p>Computers do not write “south”. South of the Equator, latitude is <strong>negative</strong>. West of Greenwich, longitude is <strong>negative</strong>.</p>
+      <p>Almost all of Brazil is south and west: minus and minus. Brasília is near <code>-16, -48</code>.</p>
+    <p><strong>Latitude</strong> goes up and down, <strong>longitude</strong> goes sideways. South and west are negative.</p>
+    <p><a href="../../?lang=en#/licao/m01-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Depois: <a href="../ordem-lat-lon/">Lat, lon ou lon, lat? A ordem das coordenadas no GeoJSON</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

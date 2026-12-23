@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Rota interditada: o que fazer quando um trecho fecha · Turtle.geo</title>
+<meta name="description" content="Feche um trecho com remove_edge, verifique se ainda há caminho e entenda redes com sentido único.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/rota-interditada-networkx/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/rota-interditada-networkx/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Rota interditada: o que fazer quando um trecho fecha · Turtle.geo">
+<meta property="og:description" content="Feche um trecho com remove_edge, verifique se ainda há caminho e entenda redes com sentido único.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/rota-interditada-networkx/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Rota interditada: o que fazer quando um trecho fecha","description":"Feche um trecho com remove_edge, verifique se ainda há caminho e entenda redes com sentido único.","url":"https://yucavalcante.com/turtle-geo/aulas/rota-interditada-networkx/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Rede direcionada"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Rota interditada","item":"https://yucavalcante.com/turtle-geo/aulas/rota-interditada-networkx/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m08-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · O rio é a estrada</p>
+      <h1>Rota interditada: o que fazer quando um trecho fecha</h1>
+      <p class="lead">Feche um trecho com remove_edge, verifique se ainda há caminho e entenda redes com sentido único.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m08-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Restrição tira a aresta</h3>
+      <p>Na seca, alguns trechos ficam rasos demais. Na rede, trecho fechado é aresta que sai: <code>remove_edge</code>. O computador recalcula com o que sobrou.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>rede.remove_edge(&quot;Paraná do Meio&quot;, &quot;Lago Verde&quot;)</code></pre>
+      <h3>Subir não é descer</h3>
+      <p>Contra a corrente o barco demora mais. Quando ida e volta têm pesos diferentes, use <code>DiGraph</code>: nele cada sentido é uma aresta.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Rede direcionada</dt><dd>Rede em que cada aresta tem sentido. Ida e volta podem ter pesos diferentes, ou só existir um lado.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Feche o trecho no código, confira se <strong>ainda existe caminho</strong> e recalcule os minutos.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import networkx as nx
+
+# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)
+rede = nx.Graph()
+for de, para, km, minutos in vias:
+    rede.add_edge(de, para, km=km, minutos=minutos)
+
+ida = (&quot;Boca do Igarapé&quot;, &quot;Barra do Boto&quot;)
+antes = nx.shortest_path_length(rede, *ida, weight=&quot;minutos&quot;)
+
+rede.remove_edge(&quot;Paraná do Meio&quot;, &quot;Lago Verde&quot;)
+print(&quot;ainda chega?&quot;, nx.has_path(rede, *ida))
+
+caminho = nx.shortest_path(rede, *ida, weight=&quot;minutos&quot;)
+depois = nx.path_weight(rede, caminho, &quot;minutos&quot;)
+print(&quot;antes:&quot;, antes, &quot;min  depois:&quot;, depois, &quot;min&quot;)
+desenhar([(&quot;Paraná do Meio&quot;, &quot;Lago Verde&quot;)], tinta=&quot;tinta&quot;, nome=&quot;Fechado&quot;)
+desenhar(caminho, tinta=&quot;urucum&quot;, nome=&quot;Nova rota&quot;)</code></pre>
+      <p class="conclusao">Ainda dá para chegar, com 56 minutos a mais.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Fechou? <code>remove_edge</code>. Pergunte <code>has_path</code> antes de prometer. Ida e volta diferentes pedem <code>DiGraph</code>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-4">Jogar “Quando o rio fecha”</a></p>
+  </section>
+  <details lang="en"><summary>In English: When the river closes</summary>
+      <p>In the dry season some stretches get too shallow. In the network, a closed stretch is an edge removed: <code>remove_edge</code>. The computer recalculates with what is left.</p>
+      <p>Against the current the boat takes longer. When going and coming have different weights, use <code>DiGraph</code>: there, each direction is an edge.</p>
+    <p>Closed? <code>remove_edge</code>. Ask <code>has_path</code> before promising. Different ways out and back need <code>DiGraph</code>.</p>
+    <p><a href="../../?lang=en#/licao/m08-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../rota-mais-curta-ou-mais-rapida/">Rota mais curta ou mais rápida? O peso muda o caminho</a></li><li>Depois: <a href="../o-que-e-raster/">O que é raster: imagem de satélite como grade de números</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

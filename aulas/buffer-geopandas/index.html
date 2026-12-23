@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Buffer no GeoPandas em metros · Turtle.geo</title>
+<meta name="description" content="Calcule a área de influência de um posto em metros, com a projeção certa, e diga o raio que você usou.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/buffer-geopandas/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/buffer-geopandas/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Buffer no GeoPandas em metros · Turtle.geo">
+<meta property="og:description" content="Calcule a área de influência de um posto em metros, com a projeção certa, e diga o raio que você usou.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/buffer-geopandas/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Buffer no GeoPandas em metros","description":"Calcule a área de influência de um posto em metros, com a projeção certa, e diga o raio que você usou.","url":"https://yucavalcante.com/turtle-geo/aulas/buffer-geopandas/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Buffer"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Buffer no GeoPandas em metros","item":"https://yucavalcante.com/turtle-geo/aulas/buffer-geopandas/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m06-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 06</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 06 · O posto de saúde</p>
+      <h1>Buffer no GeoPandas em metros</h1>
+      <p class="lead">Calcule a área de influência de um posto em metros, com a projeção certa, e diga o raio que você usou.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m06-2-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m06-2-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Buffer: a mancha em volta</h3>
+      <p>Um <strong>buffer</strong> é a área até certa distância de uma forma. Em volta de um ponto, vira um círculo; em volta de um rio, uma faixa.</p>
+      <h3>Primeiro metros, depois buffer</h3>
+      <p>O <code>buffer</code> usa a unidade do CRS. Em 4326, <code>buffer(6000)</code> quer dizer 6.000 <strong>graus</strong>: a mancha cobriria o planeta. Converta para UTM antes.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>alcance = postos.to_crs(31985).buffer(6000)</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Buffer</dt><dd>Área formada por tudo o que está até uma distância escolhida de uma forma.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Desenhe o alcance de <strong>6 km</strong> em volta de cada posto. O arquivo vem em graus.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import geopandas as gpd
+
+postos = gpd.read_file(&quot;postos.geojson&quot;)
+print(&quot;unidade do arquivo:&quot;, postos.crs.axis_info[0].unit_name)
+
+metros = postos.to_crs(31985)
+alcance = metros.buffer(6000)
+
+print(&quot;área de cada mancha, km²:&quot;, round(alcance.area.iloc[0] / 1e6, 1))
+imprimir(alcance, tinta=&quot;sol&quot;, nome=&quot;Até 6 km&quot;)
+imprimir(postos, tinta=&quot;tinta&quot;, nome=&quot;Postos&quot;)</code></pre>
+      <p class="conclusao">Sete manchas de 113 km², medidas em metros de verdade.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Buffer é <strong>distância em linha reta</strong>, na unidade do CRS. Converta para metros antes e diga o raio usado.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m06-2">Jogar “O alcance do posto”</a></p>
+  </section>
+  <details lang="en"><summary>In English: How far the post reaches</summary>
+      <p>A <strong>buffer</strong> is the area within a certain distance of a shape. Around a point it is a circle; around a river, a strip.</p>
+      <p><code>buffer</code> uses the CRS unit. In 4326, <code>buffer(6000)</code> means 6,000 <strong>degrees</strong>: the patch would cover the planet. Convert to UTM first.</p>
+    <p>A buffer is <strong>straight-line distance</strong>, in the CRS unit. Convert to metres first and state the radius.</p>
+    <p><a href="../../?lang=en#/licao/m06-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../predicados-espaciais/">Within, intersects e touches: predicados espaciais</a></li><li>Depois: <a href="../sjoin-geopandas/">Spatial join no GeoPandas: como usar o sjoin</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

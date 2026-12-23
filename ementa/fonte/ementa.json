@@ -6,7 +6,7 @@
  "slogan": "Read the map. Code the world.",
  "num": 36,
  "linha": "Code Fauna Core",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "light",
  "cores": {
   "fundo": "#f3ead6"
@@ -16,12 +16,12 @@
  },
  "seo": {
   "titulo": {
-   "pt": "Curso de geoprocessamento com Python grátis · Turtle.geo",
-   "en": "Free geospatial Python course · Turtle.geo"
+   "pt": "Ementa do curso de geoprocessamento com Python · Turtle.geo",
+   "en": "Geospatial Python course syllabus · Turtle.geo"
   },
   "desc": {
-   "pt": "Curso grátis de análise geoespacial com Python, jogando: 10 mundos de coordenadas, distâncias, geometrias, projeções, GeoPandas, junção espacial, mapas temáticos, rotas e imagens de satélite, com dados brasileiros. Em breve, em português e inglês.",
-   "en": "Free geospatial analysis with Python course, played as a game: 10 worlds of coordinates, distances, geometries, projections, GeoPandas, spatial joins, thematic maps, routes and satellite imagery, with Brazilian data. Coming soon, in Portuguese and English."
+   "pt": "Ementa do curso grátis de análise geoespacial com Python: 10 mundos de coordenadas, distâncias, geometrias, projeções, GeoPandas, junção espacial, mapas temáticos, rotas e imagens de satélite.",
+   "en": "Syllabus of the free geospatial analysis with Python course: 10 worlds of coordinates, distances, geometries, projections, GeoPandas, spatial joins, thematic maps, routes and satellite imagery."
   },
   "ensina": [
    "geoprocessamento",
@@ -472,9 +472,10 @@
     "en": "Data"
    },
    "ev": {
-    "pt": "Pergunta, fonte e qualidade dos dados (20%).",
-    "en": "Question, source and data quality (20%)."
-   }
+    "pt": "Pergunta, fonte e qualidade dos dados.",
+    "en": "Question, source and data quality."
+   },
+   "peso": 20
   },
   {
    "nome": {
@@ -482,9 +483,10 @@
     "en": "Reference"
    },
    "ev": {
-    "pt": "Validação de CRS, unidades e geometrias (25%).",
-    "en": "Validation of CRS, units and geometries (25%)."
-   }
+    "pt": "Validação de CRS, unidades e geometrias.",
+    "en": "Validation of CRS, units and geometries."
+   },
+   "peso": 25
   },
   {
    "nome": {
@@ -492,9 +494,10 @@
     "en": "Procedure"
    },
    "ev": {
-    "pt": "Procedimento espacial e testes (30%).",
-    "en": "Spatial procedure and tests (30%)."
-   }
+    "pt": "Procedimento espacial e testes.",
+    "en": "Spatial procedure and tests."
+   },
+   "peso": 30
   },
   {
    "nome": {
@@ -502,9 +505,10 @@
     "en": "Map"
    },
    "ev": {
-    "pt": "Mapa, legibilidade e interpretação (25%).",
-    "en": "Map, legibility and interpretation (25%)."
-   }
+    "pt": "Mapa, legibilidade e interpretação.",
+    "en": "Map, legibility and interpretation."
+   },
+   "peso": 25
   }
  ],
  "rubrica_nota": {
@@ -513,8 +517,8 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz os mundos 1 a 5: coordenadas, distâncias, geometrias, projeções e camadas, com editor Python, mapa de camadas e testes espaciais.",
-   "en": "The first slice brings worlds 1 to 5: coordinates, distances, geometries, projections and layers, with a Python editor, a layered map and spatial tests."
+   "pt": "O jogo completo está no ar: 10 mundos, 40 lições e 10 missões, com Python de verdade rodando no navegador. Não precisa instalar nada nem criar conta. Quem conclui recebe certificado com código de validação.",
+   "en": "The full game is live: 10 worlds, 40 lessons and 10 missions, with real Python running in the browser. No install and no account needed. Finishing earns a certificate with a verification code."
   },
   "mundos": [
    "Compass",

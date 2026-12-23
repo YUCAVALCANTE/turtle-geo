@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Como validar uma análise geoespacial com assert e Geod · Turtle.geo</title>
+<meta name="description" content="Escreva testes para o que precisa ser verdade e confira a medida por outro caminho.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/validar-distancias-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/validar-distancias-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Como validar uma análise geoespacial com assert e Geod · Turtle.geo">
+<meta property="og:description" content="Escreva testes para o que precisa ser verdade e confira a medida por outro caminho.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/validar-distancias-python/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Como validar uma análise geoespacial com assert e Geod","description":"Escreva testes para o que precisa ser verdade e confira a medida por outro caminho.","url":"https://yucavalcante.com/turtle-geo/aulas/validar-distancias-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Validação independente"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Como validar uma análise geoespacial com assert e Geod","item":"https://yucavalcante.com/turtle-geo/aulas/validar-distancias-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m10-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · A última página do atlas</p>
+      <h1>Como validar uma análise geoespacial com assert e Geod</h1>
+      <p class="lead">Escreva testes para o que precisa ser verdade e confira a medida por outro caminho.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m10-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Desconfie com código</h3>
+      <p>O <code>assert</code> para o programa quando uma frase é falsa. Escreva nele o que <strong>precisa</strong> ser verdade: nenhum código repetido, nenhuma coordenada vazia, todos os pontos dentro do Brasil.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>assert tabela[&quot;codigo&quot;].is_unique, &quot;tem código repetido&quot;</code></pre>
+      <h3>Uma segunda conta</h3>
+      <p>Para validar uma distância, meça de <strong>outro jeito</strong>. O <code>Geod</code> do pyproj calcula sobre a Terra curva, sem projeção. Se os dois resultados batem em 1%, o CRS serve.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Validação independente</dt><dd>Conferir um resultado por um caminho diferente do que o produziu.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva as três conferências. Se uma for falsa, o programa para.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import geopandas as gpd
+import pandas as pd
+
+municipios = pd.read_csv(&quot;municipios.csv&quot;)
+
+testes = {
+    &quot;códigos únicos&quot;: municipios[&quot;codigo&quot;].is_unique,
+    &quot;sem coordenada vazia&quot;: municipios[[&quot;lat&quot;, &quot;lon&quot;]].notna().all().all(),
+    &quot;dentro do Brasil&quot;: municipios[&quot;lat&quot;].between(-34, 6).all() and municipios[&quot;lon&quot;].between(-74, -34).all(),
+    &quot;uma capital por estado&quot;: (municipios.groupby(&quot;uf&quot;)[&quot;capital&quot;].sum() == 1).all(),
+}
+for nome, passou in testes.items():
+    print(&quot;ok &quot; if passou else &quot;FALHOU&quot;, nome)
+assert all(testes.values())
+
+pontos = gpd.GeoDataFrame(municipios, geometry=gpd.points_from_xy(municipios[&quot;lon&quot;], municipios[&quot;lat&quot;]), crs=4326)
+imprimir(pontos, tinta=&quot;mata&quot;, nome=&quot;Sedes conferidas&quot;)</code></pre>
+      <p class="conclusao">Quatro conferências verdes. Agora sim, a análise.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Escreva <code>assert</code> para o que <strong>precisa</strong> ser verdade e confira a medida por <strong>outro caminho</strong>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-3">Jogar “O teste antes da pressa”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The test before the rush</summary>
+      <p><code>assert</code> stops the program when a statement is false. Write in it what <strong>must</strong> be true: no repeated code, no blank coordinate, every point inside Brazil.</p>
+      <p>To validate a distance, measure it <strong>another way</strong>. pyproj&#x27;s <code>Geod</code> works on the curved Earth, with no projection. If both results agree within 1%, the CRS will do.</p>
+    <p>Write <code>assert</code> for what <strong>must</strong> be true and check the measure <strong>another way</strong>.</p>
+    <p><a href="../../?lang=en#/licao/m10-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../municipios-brasileiros-python/">Municípios brasileiros em Python: abrindo dados abertos</a></li><li>Depois: <a href="../readme-de-analise/">README de uma análise de dados: o que escrever</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

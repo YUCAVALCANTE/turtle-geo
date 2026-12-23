@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Metros, quilômetros e milhas náuticas: unidades em mapas · Turtle.geo</title>
+<meta name="description" content="Escreva a unidade no nome da variável e compare medidas na mesma unidade. Milha náutica, quilômetro e metro na prática.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/unidades-de-distancia/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/unidades-de-distancia/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Metros, quilômetros e milhas náuticas: unidades em mapas · Turtle.geo">
+<meta property="og:description" content="Escreva a unidade no nome da variável e compare medidas na mesma unidade. Milha náutica, quilômetro e metro na prática.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/unidades-de-distancia/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Metros, quilômetros e milhas náuticas: unidades em mapas","description":"Escreva a unidade no nome da variável e compare medidas na mesma unidade. Milha náutica, quilômetro e metro na prática.","url":"https://yucavalcante.com/turtle-geo/aulas/unidades-de-distancia/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Milha náutica"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Metros, quilômetros e milhas náuticas","item":"https://yucavalcante.com/turtle-geo/aulas/unidades-de-distancia/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m02-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 02</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 02 · A jangada e o quilômetro</p>
+      <h1>Metros, quilômetros e milhas náuticas: unidades em mapas</h1>
+      <p class="lead">Escreva a unidade no nome da variável e compare medidas na mesma unidade. Milha náutica, quilômetro e metro na prática.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m02-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m02-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Número sem unidade é meio número</h3>
+      <p>“A praia fica a 3.” Três o quê? Metros, quilômetros, milhas náuticas, minutos de barco? No mar, os mapas usam a <strong>milha náutica</strong>: 1.852 metros.</p>
+      <h3>Ponha a unidade no nome</h3>
+      <p>Em Python, um número não sabe se é metro ou quilômetro. O truque é escrever isso no nome da variável: <code>raio_m</code>, <code>rota_km</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>rota_km = 7.5
+rota_m = rota_km * 1000</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Milha náutica</dt><dd>1.852 metros. Nasceu do grau: é um sexagésimo de um grau de latitude.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O alcance do rádio é de <strong>6 milhas náuticas</strong>. Descubra quais barcos conseguem falar com o farol, convertendo tudo para quilômetros.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>barcos_km = {&quot;Estrela&quot;: 7.9, &quot;Maré Alta&quot;: 14.2, &quot;Peixinho&quot;: 10.8, &quot;Vento Sul&quot;: 11.6}
+
+alcance_km = 6 * 1.852
+
+for nome, km in barcos_km.items():
+    if km &lt;= alcance_km:
+        print(nome, &quot;ouve o farol&quot;)</code></pre>
+      <p class="conclusao">O Vento Sul ficou de fora por meio quilômetro. Sem converter, ninguém entraria.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Escreva a <strong>unidade no nome</strong> (<code>raio_m</code>, <code>rota_km</code>) e só compare medidas na mesma unidade.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m02-3">Jogar “Diga a unidade”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Say the unit</summary>
+      <p>“The beach is 3 away.” Three what? Metres, kilometres, nautical miles, minutes by boat? At sea, charts use the <strong>nautical mile</strong>: 1,852 metres.</p>
+      <p>In Python, a number does not know if it is metres or kilometres. The trick is to write it in the variable name: <code>radius_m</code>, <code>route_km</code>.</p>
+    <p>Write the <strong>unit in the name</strong> (<code>radius_m</code>, <code>route_km</code>) and only compare measures in the same unit.</p>
+    <p><a href="../../?lang=en#/licao/m02-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../haversine-python/">Haversine em Python: distância entre duas coordenadas</a></li><li>Depois: <a href="../precisao-do-gps/">Precisão do GPS: quantas casas decimais usar</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

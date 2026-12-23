@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Contagem ou taxa? Como fazer um mapa coroplético honesto · Turtle.geo</title>
+<meta name="description" content="Número de casos pinta as cidades grandes. Veja quando dividir pela população e como dizer isso na legenda.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/contagem-ou-taxa/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/contagem-ou-taxa/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Contagem ou taxa? Como fazer um mapa coroplético honesto · Turtle.geo">
+<meta property="og:description" content="Número de casos pinta as cidades grandes. Veja quando dividir pela população e como dizer isso na legenda.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/contagem-ou-taxa/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Contagem ou taxa? Como fazer um mapa coroplético honesto","description":"Número de casos pinta as cidades grandes. Veja quando dividir pela população e como dizer isso na legenda.","url":"https://yucavalcante.com/turtle-geo/aulas/contagem-ou-taxa/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Taxa"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Contagem ou taxa? Como fazer um mapa coroplético honesto","item":"https://yucavalcante.com/turtle-geo/aulas/contagem-ou-taxa/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m07-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · O casario colorido</p>
+      <h1>Contagem ou taxa? Como fazer um mapa coroplético honesto</h1>
+      <p class="lead">Número de casos pinta as cidades grandes. Veja quando dividir pela população e como dizer isso na legenda.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07-1-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m07-1-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Mais gente, mais tudo</h3>
+      <p>Serra do Baião teve 284 casos de dengue; Três Umbus, 50. Parece claro onde está o problema. Só que na primeira moram 142 mil pessoas e na segunda, 7.600.</p>
+      <p>Quase tudo que se conta cresce com a população: casos, farmácias, padarias. O mapa de contagens costuma virar um <strong>mapa de onde mora gente</strong>.</p>
+      <h3>Dividir para comparar</h3>
+      <p><strong>Normalizar</strong> é dividir pela base certa: casos por mil habitantes, árvores por km², vagas por criança.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>por_mil = casos / populacao * 1000</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Taxa</dt><dd>Contagem dividida por uma base, como habitantes ou área. Permite comparar lugares de tamanhos diferentes.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Três Umbus teve <strong>50</strong> casos e tem <strong>7.600</strong> habitantes. Quantos casos <strong>por mil habitantes</strong>? Use uma casa decimal.</p>
+      <p><strong>Resposta:</strong> 6,6</p>
+      <p class="conclusao">50 ÷ 7,6 = 6,6 por mil. Em Serra do Baião são 2,0.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Contagem</strong> responde “quanto”. <strong>Taxa</strong> compara lugares de tamanhos diferentes. Diga sempre “por quê”: por mil, por km².</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-1">Jogar “Contagem ou taxa”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Count or rate</summary>
+      <p>Serra do Baião had 284 dengue cases; Três Umbus, 50. It seems clear where the problem is. But 142,000 people live in the first and 7,600 in the second.</p>
+      <p>Almost anything you count grows with population: cases, pharmacies, bakeries. A map of counts tends to become a <strong>map of where people live</strong>.</p>
+      <p><strong>Normalising</strong> means dividing by the right base: cases per thousand people, trees per km², places per child.</p>
+    <p><strong>Counts</strong> answer “how many”. <strong>Rates</strong> compare places of different sizes. Always say “per what”: per thousand, per km².</p>
+    <p><a href="../../?lang=en#/licao/m07-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../duplicatas-no-sjoin/">Duplicatas no sjoin: como não contar duas vezes</a></li><li>Depois: <a href="../quantis-ou-intervalos-iguais/">Quantis ou intervalos iguais: classes de um mapa temático</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

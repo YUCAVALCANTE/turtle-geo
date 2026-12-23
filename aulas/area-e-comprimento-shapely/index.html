@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Área e comprimento com Shapely em Python · Turtle.geo</title>
+<meta name="description" content="Meça trilhas e reservas com length e area, entenda a unidade do resultado e converta metros quadrados em hectares.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/area-e-comprimento-shapely/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/area-e-comprimento-shapely/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Área e comprimento com Shapely em Python · Turtle.geo">
+<meta property="og:description" content="Meça trilhas e reservas com length e area, entenda a unidade do resultado e converta metros quadrados em hectares.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/area-e-comprimento-shapely/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Área e comprimento com Shapely em Python","description":"Meça trilhas e reservas com length e area, entenda a unidade do resultado e converta metros quadrados em hectares.","url":"https://yucavalcante.com/turtle-geo/aulas/area-e-comprimento-shapely/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Hectare"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Área e comprimento com Shapely em Python","item":"https://yucavalcante.com/turtle-geo/aulas/area-e-comprimento-shapely/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m03-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · O contorno do mangue</p>
+      <h1>Área e comprimento com Shapely em Python</h1>
+      <p class="lead">Meça trilhas e reservas com length e area, entenda a unidade do resultado e converta metros quadrados em hectares.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03-2-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m03-2-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Comprimento e área</h3>
+      <p>Toda linha tem <code>length</code> e todo polígono tem <code>area</code>. O resultado vem na <strong>unidade das coordenadas</strong>: se elas estão em metros, o comprimento sai em metros e a área em metros quadrados.</p>
+      <p>Se as coordenadas estivessem em graus, a área sairia em “graus quadrados”, que não existem no chão.</p>
+      <h3>Perímetro também é length</h3>
+      <p>Num polígono, <code>length</code> é a volta inteira do contorno. Serve para saber quanta cerca comprar, não o tamanho do terreno.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Hectare</dt><dd>10.000 metros quadrados, um quadrado de 100 por 100 metros. Pouco mais que um campo de futebol.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Meça a trilha em metros e a reserva em <strong>hectares</strong>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from shapely.geometry import LineString, Polygon
+
+trilha = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])
+reserva = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])
+
+metros = trilha.length
+hectares = reserva.area / 10000
+
+print(&quot;Trilha:&quot;, round(metros), &quot;m&quot;)
+print(&quot;Reserva:&quot;, round(hectares, 1), &quot;ha&quot;)
+imprimir(reserva, tinta=&quot;mata&quot;, nome=&quot;Reserva&quot;)
+imprimir(trilha, tinta=&quot;urucum&quot;, nome=&quot;Trilha&quot;)</code></pre>
+      <p class="conclusao">A trilha passa de um quilômetro e a reserva tem 29,3 hectares.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>length</code> e <code>area</code> saem na <strong>unidade das coordenadas</strong>. 1 hectare = 10.000 m².</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-2">Jogar “Medir a forma”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Measuring the shape</summary>
+      <p>Every line has <code>length</code> and every polygon has <code>area</code>. The result comes in the <strong>unit of the coordinates</strong>: if they are in metres, length is in metres and area in square metres.</p>
+      <p>If the coordinates were in degrees, the area would be in “square degrees”, which do not exist on the ground.</p>
+      <p>On a polygon, <code>length</code> is the whole way round the outline. It tells you how much fence to buy, not how big the plot is.</p>
+    <p><code>length</code> and <code>area</code> come out in the <strong>unit of the coordinates</strong>. 1 hectare = 10,000 m².</p>
+    <p><a href="../../?lang=en#/licao/m03-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../ponto-linha-poligono/">Ponto, linha e polígono: qual geometria usar</a></li><li>Depois: <a href="../poligono-invalido-shapely/">Polígono inválido no Shapely: como achar e corrigir</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

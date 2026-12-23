@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Projeção cartográfica: por que a Groenlândia parece tão grande · Turtle.geo</title>
+<meta name="description" content="Toda projeção deforma alguma coisa. Compare o Brasil com a Groenlândia e aprenda a escolher a projeção certa para medir.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/projecao-cartografica/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/projecao-cartografica/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Projeção cartográfica: por que a Groenlândia parece tão grande · Turtle.geo">
+<meta property="og:description" content="Toda projeção deforma alguma coisa. Compare o Brasil com a Groenlândia e aprenda a escolher a projeção certa para medir.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/projecao-cartografica/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Projeção cartográfica: por que a Groenlândia parece tão grande","description":"Toda projeção deforma alguma coisa. Compare o Brasil com a Groenlândia e aprenda a escolher a projeção certa para medir.","url":"https://yucavalcante.com/turtle-geo/aulas/projecao-cartografica/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Projeção"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Projeção cartográfica","item":"https://yucavalcante.com/turtle-geo/aulas/projecao-cartografica/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m04-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · A serra na folha plana</p>
+      <h1>Projeção cartográfica: por que a Groenlândia parece tão grande</h1>
+      <p class="lead">Toda projeção deforma alguma coisa. Compare o Brasil com a Groenlândia e aprenda a escolher a projeção certa para medir.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04-1-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m04-1-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Todo mapa plano mente um pouco</h3>
+      <p>A Terra é redonda e o papel é plano. Passar de um para o outro é uma <strong>projeção</strong>, e toda projeção estica alguma coisa: a área, a forma, a distância ou a direção.</p>
+      <p>Não existe projeção certa para tudo. Existe a que preserva aquilo que a sua pergunta mede.</p>
+      <h3>O mapa do celular</h3>
+      <p>Os mapas da internet usam a <strong>Web Mercator</strong>. Ela mantém os ângulos das ruas, ótimo para navegar. Em troca, aumenta tudo o que fica longe do Equador.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Projeção</dt><dd>A receita matemática que leva a superfície curva da Terra para o plano.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Você vai desenhar um mapa para comparar o <strong>tamanho</strong> das reservas de norte a sul do Brasil. O que a projeção precisa preservar?</p>
+      <p><strong>Resposta:</strong> A área</p>
+      <p class="conclusao">É o que a pergunta mede. A forma pode ceder um pouco.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Toda projeção <strong>deforma alguma coisa</strong>. Escolha a que preserva o que você vai medir.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-1">Jogar “A casca da laranja”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The orange peel</summary>
+      <p>Earth is round and paper is flat. Going from one to the other is a <strong>projection</strong>, and every projection stretches something: area, shape, distance or direction.</p>
+      <p>There is no projection that is right for everything. There is one that preserves what your question measures.</p>
+      <p>Internet maps use <strong>Web Mercator</strong>. It keeps street angles, great for navigation. In exchange, it enlarges everything far from the Equator.</p>
+    <p>Every projection <strong>distorts something</strong>. Choose the one that preserves what you will measure.</p>
+    <p><a href="../../?lang=en#/licao/m04-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../contains-e-intersects/">Contains e intersects no Shapely: qual é a diferença</a></li><li>Depois: <a href="../epsg-4326-3857-utm/">EPSG 4326, 3857 e UTM: qual CRS usar no Brasil</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

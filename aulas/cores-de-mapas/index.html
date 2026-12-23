@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cores de mapas: paleta sequencial, divergente e qualitativa · Turtle.geo</title>
+<meta name="description" content="Escolha a paleta pelo tipo de dado, mostre o que não tem dado e não dependa só da cor.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/cores-de-mapas/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/cores-de-mapas/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Cores de mapas: paleta sequencial, divergente e qualitativa · Turtle.geo">
+<meta property="og:description" content="Escolha a paleta pelo tipo de dado, mostre o que não tem dado e não dependa só da cor.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/cores-de-mapas/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Cores de mapas: paleta sequencial, divergente e qualitativa","description":"Escolha a paleta pelo tipo de dado, mostre o que não tem dado e não dependa só da cor.","url":"https://yucavalcante.com/turtle-geo/aulas/cores-de-mapas/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Paleta sequencial e divergente"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Cores de mapas","item":"https://yucavalcante.com/turtle-geo/aulas/cores-de-mapas/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m07-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · O casario colorido</p>
+      <h1>Cores de mapas: paleta sequencial, divergente e qualitativa</h1>
+      <p class="lead">Escolha a paleta pelo tipo de dado, mostre o que não tem dado e não dependa só da cor.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m07-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Do claro ao escuro</h3>
+      <p>Dado que vai de pouco a muito pede <strong>uma cor que escurece</strong>. Quem olha entende sem ler: mais tinta, mais quantidade.</p>
+      <p>Se existe um meio com sentido, como zero ou a média, use <strong>duas cores que se afastam</strong> a partir dele. Se são só tipos diferentes, use cores sem ordem.</p>
+      <h3>Quem não distingue as cores</h3>
+      <p>Cerca de 1 em cada 12 homens confunde vermelho com verde. Por isso as tintas daqui também mudam de <strong>risco</strong>: cada classe tem o seu.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Paleta sequencial e divergente</dt><dd>Sequencial: uma cor do claro ao escuro. Divergente: duas cores que se afastam de um meio.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Lajedo Grande não enviou os casos de 2025. Como ele aparece?</p>
+      <p><strong>Resposta:</strong> Em branco, com “sem dado” na legenda</p>
+      <p class="conclusao">Assim ninguém confunde com “poucos casos”.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Pouco a muito: <strong>claro ao escuro</strong>. Com meio: <strong>duas cores</strong>. Sem dado: <strong>fora da escala</strong>. E risco junto com a cor.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-3">Jogar “A cor certa para cada dado”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The right colour for each kind of data</summary>
+      <p>Data running from little to much needs <strong>one colour getting darker</strong>. People understand without reading: more ink, more quantity.</p>
+      <p>If there is a meaningful middle, such as zero or the average, use <strong>two colours moving apart</strong> from it. If they are just different kinds, use colours with no order.</p>
+      <p>About 1 in 12 men confuses red with green. That is why the inks here also change their <strong>hatching</strong>: each class has its own.</p>
+    <p>Little to much: <strong>light to dark</strong>. With a middle: <strong>two colours</strong>. No data: <strong>off the scale</strong>. And hatching along with colour.</p>
+    <p><a href="../../?lang=en#/licao/m07-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../quantis-ou-intervalos-iguais/">Quantis ou intervalos iguais: classes de um mapa temático</a></li><li>Depois: <a href="../legenda-de-mapa/">Legenda de mapa: o que não pode faltar</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

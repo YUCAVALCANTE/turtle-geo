@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>set_crs e to_crs: a diferença no GeoPandas · Turtle.geo</title>
+<meta name="description" content="Um etiqueta, o outro converte. Aprenda a reprojetar coordenadas com pyproj e GeoPandas sem estragar os dados.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/set-crs-e-to-crs/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/set-crs-e-to-crs/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="set_crs e to_crs: a diferença no GeoPandas · Turtle.geo">
+<meta property="og:description" content="Um etiqueta, o outro converte. Aprenda a reprojetar coordenadas com pyproj e GeoPandas sem estragar os dados.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/set-crs-e-to-crs/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"set_crs e to_crs: a diferença no GeoPandas","description":"Um etiqueta, o outro converte. Aprenda a reprojetar coordenadas com pyproj e GeoPandas sem estragar os dados.","url":"https://yucavalcante.com/turtle-geo/aulas/set-crs-e-to-crs/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Reprojetar"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"set_crs e to_crs","item":"https://yucavalcante.com/turtle-geo/aulas/set-crs-e-to-crs/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m04-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · A serra na folha plana</p>
+      <h1>set_crs e to_crs: a diferença no GeoPandas</h1>
+      <p class="lead">Um etiqueta, o outro converte. Aprenda a reprojetar coordenadas com pyproj e GeoPandas sem estragar os dados.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m04-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Reprojetar é calcular de novo</h3>
+      <p>O <strong>pyproj</strong> converte coordenadas de um CRS para outro. O lugar é o mesmo, os números mudam.</p>
+      <p>O <code>always_xy=True</code> garante a ordem <strong>(longitude, latitude)</strong>. Sem ele, o pyproj segue a ordem oficial de cada CRS, e em 4326 ela é latitude primeiro.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from pyproj import Transformer
+t = Transformer.from_crs(4326, 31985, always_xy=True)
+x, y = t.transform(-35.33, -5.21)</code></pre>
+      <h3>Etiqueta não é conversão</h3>
+      <p>Trocar só o nome do CRS sem recalcular é colar a etiqueta errada no pote. No GeoPandas, <code>set_crs</code> <strong>cola a etiqueta</strong>; <code>to_crs</code> <strong>converte os números</strong>.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Reprojetar</dt><dd>Recalcular as coordenadas para outro CRS, sem mudar o lugar.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Leve o farol e o porto para UTM 25 Sul (<code>31985</code>) e meça a distância com Pitágoras, agora em metros.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import math
+from pyproj import Transformer
+
+farol = (-35.33, -5.21)   # (lon, lat)
+porto = (-35.48, -5.29)
+
+t = Transformer.from_crs(4326, 31985, always_xy=True)
+x1, y1 = t.transform(*farol)
+x2, y2 = t.transform(*porto)
+
+metros = math.hypot(x2 - x1, y2 - y1)
+print(&quot;farol em UTM:&quot;, round(x1), round(y1))
+print(&quot;distância:&quot;, round(metros), &quot;m&quot;)</code></pre>
+      <p class="conclusao">Com as coordenadas em metros, Pitágoras voltou a funcionar.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>Transformer.from_crs(de, para, always_xy=True)</code>. <strong><code>set_crs</code></strong> etiqueta, <strong><code>to_crs</code></strong> converte.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-3">Jogar “Trocar de folha”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Changing sheets</summary>
+      <p><strong>pyproj</strong> converts coordinates from one CRS to another. The place is the same, the numbers change.</p>
+      <p><code>always_xy=True</code> guarantees the order <strong>(longitude, latitude)</strong>. Without it, pyproj follows each CRS&#x27;s official order, and in 4326 that is latitude first.</p>
+      <p>Changing only the CRS name without recalculating is putting the wrong label on the jar. In GeoPandas, <code>set_crs</code> <strong>sticks the label</strong>; <code>to_crs</code> <strong>converts the numbers</strong>.</p>
+    <p><code>Transformer.from_crs(from, to, always_xy=True)</code>. <strong><code>set_crs</code></strong> labels, <strong><code>to_crs</code></strong> converts.</p>
+    <p><a href="../../?lang=en#/licao/m04-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../epsg-4326-3857-utm/">EPSG 4326, 3857 e UTM: qual CRS usar no Brasil</a></li><li>Depois: <a href="../area-na-web-mercator/">Por que a Web Mercator aumenta a área dos lugares</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

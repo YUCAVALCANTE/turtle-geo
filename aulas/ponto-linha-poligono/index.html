@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ponto, linha e polígono: qual geometria usar · Turtle.geo</title>
+<meta name="description" content="Lugar, caminho ou área: a pergunta escolhe a geometria. Exemplos com Shapely em Python.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/ponto-linha-poligono/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/ponto-linha-poligono/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Ponto, linha e polígono: qual geometria usar · Turtle.geo">
+<meta property="og:description" content="Lugar, caminho ou área: a pergunta escolhe a geometria. Exemplos com Shapely em Python.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/ponto-linha-poligono/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Ponto, linha e polígono: qual geometria usar","description":"Lugar, caminho ou área: a pergunta escolhe a geometria. Exemplos com Shapely em Python.","url":"https://yucavalcante.com/turtle-geo/aulas/ponto-linha-poligono/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Geometria"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Ponto, linha e polígono","item":"https://yucavalcante.com/turtle-geo/aulas/ponto-linha-poligono/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m03-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · O contorno do mangue</p>
+      <h1>Ponto, linha e polígono: qual geometria usar</h1>
+      <p class="lead">Lugar, caminho ou área: a pergunta escolhe a geometria. Exemplos com Shapely em Python.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03-1-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m03-1-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Ponto, linha, polígono</h3>
+      <p>Quase todo mapa é feito de três formas. O <strong>ponto</strong> marca um lugar. A <strong>linha</strong> liga lugares. O <strong>polígono</strong> cerca uma área.</p>
+      <p>A escolha depende da pergunta. Uma cidade é ponto num mapa do Brasil e polígono num mapa do bairro.</p>
+      <h3>O Shapely desenha</h3>
+      <p>Shapely é a biblioteca do Python para formas. Ela recebe pares <strong>(x, y)</strong>. Neste mundo os números já estão em <strong>metros</strong>, contados a partir do canto do mangue.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>from shapely.geometry import Point, LineString, Polygon
+ninho = Point(300, 200)</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Geometria</dt><dd>A forma de uma coisa no mapa: ponto, linha ou polígono.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Crie as três formas do mangue: um ninho (ponto), a trilha (linha) e a lagoa (polígono).</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from shapely.geometry import Point, LineString, Polygon
+
+ninho = Point(300, 260)
+trilha = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])
+lagoa = Polygon([(620, 460), (860, 480), (800, 660), (640, 620)])
+
+print(ninho.geom_type, trilha.geom_type, lagoa.geom_type)
+imprimir(lagoa, tinta=&quot;mar&quot;, nome=&quot;Lagoa&quot;)
+imprimir(trilha, tinta=&quot;urucum&quot;, nome=&quot;Trilha&quot;)
+imprimir(ninho, tinta=&quot;sol&quot;, nome=&quot;Ninho&quot;)</code></pre>
+      <p class="conclusao">Três formas, três tintas. O mapa já conta uma história.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><strong>Ponto</strong> para lugar, <strong>linha</strong> para caminho, <strong>polígono</strong> para área. A pergunta escolhe a forma.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-1">Jogar “Três formas bastam”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Three shapes are enough</summary>
+      <p>Almost every map is made of three shapes. A <strong>point</strong> marks a place. A <strong>line</strong> joins places. A <strong>polygon</strong> encloses an area.</p>
+      <p>The choice depends on the question. A city is a point on a map of Brazil and a polygon on a neighbourhood map.</p>
+      <p>Shapely is Python&#x27;s library for shapes. It takes <strong>(x, y)</strong> pairs. In this world the numbers are already in <strong>metres</strong>, counted from the corner of the mangrove.</p>
+    <p><strong>Point</strong> for a place, <strong>line</strong> for a path, <strong>polygon</strong> for an area. The question picks the shape.</p>
+    <p><a href="../../?lang=en#/licao/m03-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../precisao-do-gps/">Precisão do GPS: quantas casas decimais usar</a></li><li>Depois: <a href="../area-e-comprimento-shapely/">Área e comprimento com Shapely em Python</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>
