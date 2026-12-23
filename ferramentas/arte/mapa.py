@@ -8,7 +8,7 @@ from cenas import ave, coqueiro, sol
 AGUA = {1, 7, 9}  # mundos que acontecem na água: a cena fica no mar (índices de 0 a 9)
 D = {"w": 1200, "h": 500}
 M = {"w": 390, "h": 800}
-F = {"w": 390, "h": 380}
+F = {"w": 390, "h": 430}
 # posição dos marcos (lições) em cada formato; o CSS usa as mesmas contas, em porcentagem
 PINOS_D = {"esq": [(690, 84), (892, 158), (676, 236), (892, 314), (690, 396)], "dir": [(400, 84), (150, 158), (390, 236), (150, 314), (400, 396)]}
 PINOS_M = [(58, 462), (112, 530), (58, 598), (112, 666), (58, 734)]
@@ -31,7 +31,9 @@ def terra(g, borda, fecha, dentro):
     """Uma terra: praia de areia na beira, papel no miolo, contorno forte. dentro = para que lado fica o miolo (dx, dy)."""
     forma = curva(borda) + " " + fecha
     miolo = curva([(x + dentro[0], y + dentro[1]) for x, y in borda]) + " " + fecha
-    g.cor(forma, AREIA).cor(miolo, PAPEL)
+    g.cor(forma, AREIA)
+    g.cru = getattr(g, 'cru', []) + [g.cores[-1][1]]  # a terra em papel cru: aparece mesmo antes de o mundo ganhar cor
+    g.cor(miolo, PAPEL)
     g.traco(curva(borda), 6)
     # respingo: linha d'água acompanhando a praia
     g.traco(curva([(x - dentro[0] * .62, y - dentro[1] * .62) for x, y in borda]), 2.6, .3)
@@ -102,7 +104,7 @@ def faixa_d(k):
     esq = k % 2 == 0
     lado = lambda n: lambda q: margens_d(q)[n]
     cima = ([(-60, 70), (60, 34), (270, 46)], [(1270, 100), (1190, 60), (1130, 50)]) if k == 0 else (emendar(k - 1, lado(0), -h), emendar(k - 1, lado(1), -h))
-    baixo = ([(240, h - 30), (60, h + 14), (-60, h + 10)], [(1090, h - 20), (1180, h + 10), (1270, h)]) if k == 9 else (emendar(k + 1, lado(0), h), emendar(k + 1, lado(1), h))
+    baixo = ([(150, h - 66), (40, h - 34), (-60, h - 26)], [(1140, h - 60), (1196, h - 36), (1270, h - 30)]) if k == 9 else (emendar(k + 1, lado(0), h), emendar(k + 1, lado(1), h))
     e, d = cima[0] + margens_d(k)[0] + baixo[0], cima[1] + margens_d(k)[1] + baixo[1]
     if k == 0:  # logo abaixo da abertura a terra nasce na beira da folha, sem corte reto
         e[3:4] = []
@@ -128,29 +130,38 @@ def faixa_d(k):
 
 
 def faixa_m(k, fechada=False):
-    """Celular: a cena em cima, a rota embaixo; o mar passa pela direita da cena e abre numa baía para as lições."""
+    """Celular: cada mundo é uma ilha que sai da margem esquerda, com a cena e a cartela dentro; a rota desce pelo canal
+    da direita e, no mundo aberto, entra pelas lições embaixo da ilha. Mundo de água não tem ilha: a cena boia no mar."""
     L = F if fechada else M
     g, h = Gravura(500 + k + (50 if fechada else 0)), L["h"]
-    r = g.r
-    j = lambda a, v=8: a + r.uniform(-v, v)
+    j = lambda a, v=4: a + g.r.uniform(-v, v)
     g.cor(f"M0 -1 H390 V{h + 1} H0Z", MAR, .0)
-    if k in AGUA:
-        e = [(18, 0), (j(10, 4), 120), (j(14, 4), 260), (18, h)] if fechada else [(18, 0), (j(8, 4), 140), (j(14, 4), 330), (j(10, 4), 540), (18, h)]
-        terra(g, [(e[0][0], -40)] + e + [(e[-1][0], h + 40)], f"L-60 {h + 40} L-60 -40 Z", (-9, 0))
-        dentro = lambda x, y: x > 30
+    fim = 422
+    if k not in AGUA:
+        e = [(-40, 14), (j(60), j(13, 3)), (j(210), j(16, 3)), (j(318), 30), (j(347, 3), 92), (j(341, 3), 170), (j(350, 3), 250), (j(343, 3), 330), (j(328), 392), (j(230), j(fim - 6, 3)), (j(90), j(fim - 2, 3)), (-40, fim - 4)]
+        terra(g, e, "Z", (-9, 0))
+        terra_ate = lambda x, y: y < fim + 12
     else:
-        e = ([(18, 0), (j(150), 14), (j(318), 34), (j(346, 4), 130), (j(344, 4), 240), (j(300), 330), (j(130), 362), (18, h)] if fechada else
-             [(18, 0), (j(150), 14), (j(318), 34), (j(346, 4), 130), (j(344, 4), 240), (j(306), 384), (j(120), 412), (j(16, 3), 452), (j(12, 3), 610), (18, h)])
-        terra(g, [(18, -40)] + e + [(18, h + 40)], f"L-60 {h + 40} L-60 -40 Z", (-9, -4))
-
-        def dentro(x, y):
-            return x > 40 and y > 432 or x > 356
+        terra_ate = lambda x, y: False
     pinos = [] if fechada else PINOS_M
-    zonas = [(x - 26, y - 22, x + 262, y + 24) for x, y in pinos]
+    zonas = [(x - 26, y - 22, x + 262, y + 24) for x, y in pinos] + [(352, 0, 400, 440)]
     if k in AGUA:
-        zonas.append((0, 0, 380, 436))
-    ondas_livres(g, dentro, zonas, 400, h, (66, 33), .8)
-    rota = tracejado(g, [*([] if k == 0 and pinos else [(368, -30), (368, 120), (366, 340)] + ([(330, 420)] if pinos else [])), *(pinos + ([(250, 778)] if k < 9 else []) if pinos else []), *([] if k == 9 else [(368, h), (368, h + 30)])], 5)
+        zonas.append((10, 14, 352, 428))
+    ondas_livres(g, lambda x, y: not terra_ate(x, y), zonas, 390, h, (66, 33), .8)
+    canal = [(369, -30), (373, 60), (366, 150), (373, 240), (367, 330)]
+    if fechada:
+        ps = canal + [(371, h), (369, h + 30)]
+    else:
+        ps = (canal + [(352, 424)] if k else []) + pinos + ([(210, 772), (340, 768), (369, h + 30)] if k < 9 else [])
+    if k == 9 and fechada:
+        ps = canal[:4]
+    rota = tracejado(g, ps, 5)
+    if fechada:  # a parada do mundo na rota: um losango vermelho na altura da cartela
+        from shapely.geometry import Polygon
+        x, y = 372, 240
+        g.massa(f"M{x} {y - 17} L{x + 15} {y} L{x} {y + 17} L{x - 15} {y}Z", .5)
+        g.vazar(f"M{x} {y - 11} L{x + 9} {y} L{x} {y + 11} L{x - 9} {y}Z", .3)
+        rota = [r.difference(Polygon([(x - 18, y - 20), (x + 18, y - 20), (x + 18, y + 20), (x - 18, y + 20)])) for r in rota] + [Polygon([(x, y - 10), (x + 8, y), (x, y + 10), (x - 8, y)])]
     return g, rota
 
 

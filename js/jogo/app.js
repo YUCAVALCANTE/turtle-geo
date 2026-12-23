@@ -113,7 +113,7 @@ function abrirAjustes() {
 // ---------- a folha comprida ----------
 const idsMundo = m => [...m.licoes, m.desafio];
 const completo = m => idsMundo(m).every(feita);
-const chapa = (nome, classe = '') => ['cor', 'matriz'].map(c => h('img', { class: `chapa-${c === 'cor' ? 'cor' : 'preta'} ${classe}`, src: `img/mapa/${nome}-${c}.svg`, alt: '', decoding: 'async' }));
+const chapa = (nome, classe = '', chapas = ['cor', 'matriz']) => chapas.map(c => h('img', { class: `chapa-${{ cor: 'cor', matriz: 'preta', terra: 'terra' }[c]} ${classe}`, src: `img/mapa/${nome}-${c}.svg`, alt: '', decoding: 'async' }));
 
 function telaInicio() {
   const st = E.estado();
@@ -140,7 +140,7 @@ function telaInicio() {
         : h('a', { class: 'btn primario grande', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')),
       h('div', { class: 'capa-nivel' },
         h('div', { class: 'barra-xp', role: 'progressbar', 'aria-label': L('XP até o próximo nível', 'XP to next level'), 'aria-valuemin': '0', 'aria-valuemax': String(nv.faixa), 'aria-valuenow': String(nv.dentro) }, h('i', { style: `width:${Math.round((nv.dentro / nv.faixa) * 100)}%` })),
-        h('p', { class: 'small' }, h('b', {}, L(`Nível ${nv.nivel}`, `Level ${nv.nivel}`)), ` · ${nomeNivel(nv.nivel)} · ${feitas}/${C.ordem.length}`))));
+        h('p', { class: 'small' }, h('b', {}, L(`Nível ${nv.nivel}`, `Level ${nv.nivel}`)), ` · ${nomeNivel(nv.nivel)}`, h('br'), L(`${feitas} de ${C.ordem.length} lições feitas`, `${feitas} of ${C.ordem.length} lessons done`)))));
 
   const folheto = (ic, titulo, txt, href, acao) => h('section', { class: 'folheto' }, icone(ic, 'fo-ic'), h('h2', {}, titulo), h('div', { class: 'fo-corpo' }, h('p', {}, txt), h('a', { class: 'btn alt mini', href }, acao)));
   const nConq = conq.filter(c => c.ganha).length;
@@ -162,14 +162,14 @@ function telaInicio() {
 }
 
 // Uma faixa do mapa: o mundo impresso, a cartela com o nome e os cinco marcos na rota
-const AGUA = [1, 7, 9];
+const AGUA = [1, 7, 9], TIRA = ['terra', 'cor', 'matriz'];
 function faixa(m, k, prox) {
   const ids = idsMundo(m), n = ids.filter(feita).length;
   const aberta = ids.some(liberada), aqui = ids.includes(prox), fim = completo(m);
   const nn = m.numero;
   const lista = h('ol', { class: 'marcos', id: `marcos-${nn}` }, ids.map((id, i) => marco(id, id === prox, i)));
   const li = h('li', { class: `faixa ${k % 2 ? 'dir' : 'esq'} ${AGUA.includes(k) ? 'agua' : ''} ${aberta ? 'impressa' : 'por-imprimir'} ${aqui ? 'aqui expandida' : ''} ${fim ? 'completa' : ''}` },
-    h('div', { class: 'faixa-fundo', 'aria-hidden': 'true' }, chapa(`d${nn}`, 'so-d'), chapa(`f${nn}`, 'so-m fechada'), chapa(`m${nn}`, 'so-m aberta')),
+    h('div', { class: 'faixa-fundo', 'aria-hidden': 'true' }, chapa(`d${nn}`, 'so-d', TIRA), chapa(`f${nn}`, 'so-m fechada', TIRA), chapa(`m${nn}`, 'so-m aberta', TIRA)),
     cena(m.lugar, 'faixa-cena'),
     h('div', { class: 'cartela' },
       h('h3', {}, h('span', { class: 'cartela-n' }, t('mundo', { n: nn }), h('span', { class: 'cartela-prog' }, ` · ${n}/${ids.length}`)), h('b', {}, tx(m.titulo))),

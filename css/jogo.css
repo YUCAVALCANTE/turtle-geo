@@ -50,7 +50,7 @@ code { font-family: var(--mono); font-size: .92em; }
 
 /* ---------- a folha comprida ---------- */
 .folha-atlas { width: min(1440px, 100%); margin-inline: auto; container-type: inline-size; position: relative; overflow: hidden; }
-.chapa-cor, .chapa-preta { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.chapa-terra, .chapa-cor, .chapa-preta { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
 .capa { position: relative; aspect-ratio: 1200 / 560; }
 .capa-titulo { position: absolute; left: 27cqw; top: 3.4cqw; width: 36cqw; }
 .capa-nome { font: 400 clamp(2.6rem, 7.1cqw, 6.6rem)/.95 var(--titulo); margin: 0; } .capa-nome b { color: var(--urucum); font-weight: 400; }
@@ -202,14 +202,14 @@ dialog.ajustes { width: min(500px, calc(100vw - 1.5rem)); max-height: calc(100dv
   .so-d, .so-teclado { display: none; } .so-m { display: block; } .so-m-bt { display: inline-flex; }
   .topo-linha { gap: .3rem; } .vt, .controles .xp-pil { display: none; } .marca { font-size: 1.05rem; } .marca-icone { width: 30px; height: 30px; }
   .folha-atlas { max-width: 620px; }
-  .varal::after { display: none; } .fio::before { left: -2.4cqw; width: calc(100% + 3.6cqw); } .fio::after { left: -26px; }
+  .varal::after { display: none; } .fio::before { left: -4cqw; width: calc(100% + 7cqw); } .fio:nth-child(even)::before { left: -3cqw; } .fio::after { left: calc(-3.4cqw - 20px); height: 150px; } .fio:nth-child(even)::after { left: auto; right: calc(-3.4cqw - 20px); }
   .capa { aspect-ratio: auto; padding: 0 5cqw 1.2rem; min-height: 150cqw; display: flex; flex-direction: column; } .capa-fundo { position: absolute; inset: 0 0 auto; height: 143.6cqw; } .capa { background: linear-gradient(var(--papel) 60cqw, var(--mar) 90cqw); }
   .capa-titulo { left: 5cqw; top: 6cqw; width: 90cqw; } .capa-nome { font-size: 12cqw; } .capa-sub { margin: 9.5cqw 0 0 41cqw; font-size: 1rem; line-height: 1.28; }
   .capa-turtle { left: 20cqw; top: 63cqw; width: 78cqw; } .capa-cartela { position: relative; left: auto; bottom: auto; width: 100%; margin-top: 113cqw; }
-  .varal { grid-template-columns: 1fr 1fr; gap: 1.5rem .8rem; padding: 0 3.5cqw 1.6rem; } .folheto { padding: 1.35rem .25rem .2rem; } .folheto h2 { font-size: 1.08rem; } .folheto p { font-size: .93rem; } .fo-ic { width: 32px; height: 32px; }
-  .faixa { aspect-ratio: 390 / 380; } .faixa.expandida { aspect-ratio: 390 / 800; } .faixa .aberta, .expandida .fechada { display: none; } .expandida .aberta { display: block; }
+  .varal { grid-template-columns: 1fr 1fr; gap: 1.5rem .8rem; padding: 0 7cqw 1.6rem; } .folheto { padding: 1.35rem .5rem .3rem; } .folheto h2 { font-size: 1.08rem; } .folheto p { font-size: .93rem; } .fo-ic { width: 32px; height: 32px; }
+  .faixa { aspect-ratio: 390 / 430; } .faixa.expandida { aspect-ratio: 390 / 800; } .faixa .aberta, .expandida .fechada { display: none; } .expandida .aberta { display: block; }
   .faixa-cena, .faixa.dir .faixa-cena, .faixa.dir.agua .faixa-cena { left: 9cqw; top: 6cqw; width: 66cqw; }
-  .cartela, .faixa.dir .cartela { left: 5cqw; top: 56cqw; width: 82cqw; padding: 0 .4rem .2rem; } .cartela-txt { font-size: .95rem; line-height: 1.3; }
+  .cartela, .faixa.dir .cartela { left: 5cqw; top: 57cqw; width: 78cqw; padding: 0 .4rem .2rem; } .cartela-txt { font-size: .95rem; line-height: 1.3; }
   .marcos { display: none; } .expandida .marcos { display: block; } .faixa .p1 { left: 14.87%; top: 57.75%; } .faixa .p2 { left: 28.72%; top: 66.25%; } .faixa .p3 { left: 14.87%; top: 74.75%; } .faixa .p4 { left: 28.72%; top: 83.25%; } .faixa .p5 { left: 14.87%; top: 91.75%; }
   .marco-tira { max-width: 56cqw; } .marco-tira b { font-size: 1rem; } .atual > a { left: -44px; } .atual .marco-pino, .marco-turtle { width: 92px; } .atual .marco-pino { height: 62px; }
   .foco-mesa, .com-codigo .foco-mesa, .com-bancada .foco-mesa { display: flex; flex-direction: column; gap: .8rem; width: calc(100% - 1rem); padding: .7rem 0 1.2rem; align-items: stretch; } .foco-lado, .com-codigo .foco-lado { position: static; max-height: none; } .foco:not(.com-codigo, .com-bancada) .foco-lado { display: flex; align-items: end; justify-content: center; } .foco-lado > .foco-cena { width: 44%; margin: 0; } .lado-bicho { width: 40%; margin: 0 0 -4px; } .lado-siri { width: 34%; margin: 0 5%; } .com-codigo .foco-lado { order: 2; }
