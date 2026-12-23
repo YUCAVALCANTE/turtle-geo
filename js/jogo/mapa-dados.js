@@ -110,12 +110,34 @@ export function mapaDados(def = {}) {
       v.forEach((lin, i) => lin.forEach((x, k) => g.append(s('rect', { x: ox + k * lx, y: oy + i * ly, width: lx + .4, height: ly + .4, class: 'm-pixel', fill: x == null ? COR.tinta : `url(#${id}-r${tomDe(classeDe(x, q), q.length)})` }))));
     }
     const fora = [], rot = s('g', { class: 'm-rotulos' });
+    // rótulos sem trombada: cada nome procura um lado livre do ponto; o nome comprido numa área quebra em duas linhas
+    const corpo = /mapa-missao/.test(def.classe || '') || matchMedia('(max-width: 900px)').matches ? 23 : 17;
+    const ocupados = grade ? [] : [[W - M.r - 50, M.t, W, M.t + 62], ...(def.semEscala ? [] : [[W - 170, H - M.b - 36, W, H - M.b]])], porPor = [];
+    const larg = txt => txt.length * corpo * .52;
+    const livre = q => q[0] >= M.l + 2 && q[2] <= W - M.r - 2 && q[1] >= M.t && q[3] <= H - M.b && !ocupados.some(o => q[0] < o[2] && q[2] > o[0] && q[1] < o[3] && q[3] > o[1]);
+    const rotulo = (txt, x, y, area) => porPor.push([txt, x, y, area]);
+    const porRotulos = () => {
+      for (const [, x, y, area] of porPor) if (!area) ocupados.push([x - 7, y - 7, x + 7, y + 7]);
+      for (const [txt, x, y, area] of porPor) {
+        const m = txt.lastIndexOf(' ', Math.max(txt.indexOf(' '), txt.length * .65)), duas = m > 0 ? [txt.slice(0, m), txt.slice(m + 1)] : null;
+        const jeitos = area ? [larg(txt) > area - 14 && duas ? duas : [txt]] : [[txt], ...(duas ? [duas] : [])];
+        const lados = jeitos.flatMap(linhas => {
+          const w = Math.max(...linhas.map(larg)), a = corpo * linhas.length, sobe = a / 2 + 9;
+          return (area ? [0, corpo * .8, -corpo * .8].map(d => [x, y + d, 'middle', x - w / 2]) : [[x + 13, y, 'start', x + 13], [x - 13, y, 'end', x - 13 - w], [x, y - sobe, 'middle', x - w / 2], [x, y + sobe, 'middle', x - w / 2]]).map(v => [...v, w, a, linhas]);
+        });
+        const v = lados.find(([, vy,, ini, w, a]) => livre([ini, vy - a / 2 + 1, ini + w, vy + a / 2 - 1])) || (area ? lados[0] : null);
+        if (!v) continue; // sem lugar: o nome continua na tabela do mapa
+        const [,,, ini, w, a, linhas] = v;
+        ocupados.push([ini, v[1] - a / 2, ini + w, v[1] + a / 2]);
+        linhas.forEach((l, i) => rot.append(s('text', { x: v[0], y: v[1] - a / 2 + corpo * (i + .82), 'text-anchor': v[2] }, l)));
+      }
+    };
     cam.forEach((c, k) => {
       const gc = s('g', { class: 'm-camada', 'data-camada': k, filter: (c.feicoes || []).some(f => /Polygon/.test(f.g?.type)) && c.feicoes.length < 80 ? `url(#${id}-goiva)` : null });
       gc.style.setProperty('--k', k);
       const tem = c.coluna && c.feicoes.some(f => typeof f.v === 'number');
       const q = tem ? c.cortes ? comMaximo(c.cortes, c.feicoes) : quebras(c.feicoes.map(f => f.v), op.esquema || c.esquema || def.esquema, op.classes || c.classes || def.classes) : null;
-      c._q = q;
+      if (!c.grade) c._q = q;
       let n = 0;
       for (const f of c.feicoes || []) {
         const cs = [...coords(f.g)];
@@ -123,23 +145,24 @@ export function mapaDados(def = {}) {
         for (const p of partes(f.g)) {
           if (/Point/.test(p.type)) (p.type === 'Point' ? [p.coordinates] : p.coordinates).forEach(([x, y]) => {
             gc.append(simbolo(c.tinta, X(x), Y(y), c.feicoes.length > 60 ? 4 : 8));
-            if (f.n && c.feicoes.length <= 14 && c.rotulos !== false) rot.append(s('text', { x: X(x) + (X(x) > W - 130 ? -13 : 13), y: Y(y) + 5, 'text-anchor': X(x) > W - 130 ? 'end' : 'start' }, tx(f.n)));
+            if (f.n && c.feicoes.length <= 14 && c.rotulos !== false) rotulo(tx(f.n), X(x), Y(y));
           });
           else if (/Line/.test(p.type)) gc.append(s('path', { d: d(p), class: 'm-linha-fundo' }), s('path', { d: d(p), class: `m-linha t-${c.tinta}`, stroke: COR[c.tinta] }));
           else {
             const vazio = tem && typeof f.v !== 'number';
             gc.append(s('path', { d: d(p), class: `m-area${vazio ? ' m-vazia' : ''}`, 'fill-rule': 'evenodd', fill: vazio ? '#fbf5e8' : `url(#${id}-${tem ? `r${tomDe(classeDe(f.v, q), q.length)}` : c.tinta})` }));
-            if (f.n && c.feicoes.length <= 14 && c.rotulos !== false) { const b = limites([{ feicoes: [f] }]); rot.append(s('text', { x: X((b[0] + b[2]) / 2), y: Y((b[1] + b[3]) / 2) + 5, 'text-anchor': 'middle' }, tx(f.n))); }
+            if (f.n && c.feicoes.length <= 14 && c.rotulos !== false) { const b = limites([{ feicoes: [f] }]); rotulo(tx(f.n), X((b[0] + b[2]) / 2), Y((b[1] + b[3]) / 2), (b[2] - b[0]) * kx * e); }
           }
         }
       }
       if (n) fora.push([c, n]);
       g.append(gc);
     });
+    porRotulos();
     // escala: comprimento redondo perto de um quinto da folha
     const mPorPx = grade ? 0 : metros ? 1 / e : 111320 / e;
     const esc = s('g', { class: 'm-escala' });
-    if (mPorPx) {
+    if (mPorPx && !def.semEscala) {
       let c = passoBonito(mPorPx * 70); const lar = c / mPorPx;
       esc.append(s('rect', { x: W - M.r - lar - 22, y: H - M.b - 34, width: lar + 16, height: 28, class: 'm-placa' }), s('path', { d: `M${W - M.r - lar - 14} ${H - M.b - 16}v6h${lar}v-6` }), s('text', { x: W - M.r - lar / 2 - 14, y: H - M.b - 17, 'text-anchor': 'middle' }, c >= 1000 ? `${num(c / 1000, 0)} km` : `${num(c, 0)} m`));
     }
@@ -162,7 +185,7 @@ export function mapaDados(def = {}) {
         return h('li', { class: 'leg-classes' }, h('b', {}, tx(c.nome) || c.coluna || L('Valores', 'Values')), h('span', { class: 'leg-faixas' }, q.map((b, i) => h('span', {}, amostra(`url(#${id}-r${tomDe(i, q.length)})`), `${num(i ? q[i - 1] : min)} ${L('a', 'to')} ${num(b)}`)), !c.grade && c.feicoes.some(f => typeof f.v !== 'number') ? h('span', {}, amostra('#fbf5e8'), L('sem dado', 'no data')) : null));
       }
       const t = c.feicoes[0]?.g?.type || '';
-      return h('li', {}, amostra(`url(#${id}-${c.tinta})`, /Point/.test(t) ? simbolo(c.tinta, 17, 11, 8) : /Line/.test(t) ? s('path', { d: 'M3 15L13 7L22 14L31 6', class: `m-linha t-${c.tinta}`, stroke: COR[c.tinta] }) : null),
+      return h('li', {}, amostra(`url(#${id}-${c.tinta})`, /Point/.test(t) ? simbolo(c.tinta, 17, 11, 8) : /Line/.test(t) ? s('g', {}, s('path', { d: 'M3 15L13 7L22 14L31 6', class: 'm-linha-fundo' }), s('path', { d: 'M3 15L13 7L22 14L31 6', class: `m-linha t-${c.tinta}`, stroke: COR[c.tinta] })) : null),
         tx(c.nome) || L(`Camada em ${NOME_TINTA[c.tinta][0]}`, `Layer in ${NOME_TINTA[c.tinta][1]}`));
     })), def.fonte ? h('p', { class: 'mapa-fonte' }, L('Fonte: ', 'Source: '), tx(def.fonte)) : null);
     // a mesma informação em tabela, para quem não vê o mapa

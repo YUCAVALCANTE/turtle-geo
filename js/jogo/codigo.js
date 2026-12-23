@@ -45,7 +45,7 @@ export function exercicioCodigo(c) {
       h('li', {}, 'CRS: ', j.crs?.properties?.name || 'EPSG:4326'), Object.entries(p).map(([k, v]) => h('li', {}, h('code', {}, k), L(', por exemplo ', ', for example '), String(v))));
   }
 
-  limpar(lado).append(h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida)));
+  limpar(lado).append(mapa ? null : c.ilustra(), h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida)));
   const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar', 'Reset'));
   corpo.append(h('div', { class: 'cod' }, dados, ed.el, progresso));
   ed.el.querySelector('.ed-simbolos').append(refazer);

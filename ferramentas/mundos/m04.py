@@ -30,7 +30,7 @@ _n = lambda v: P(f"{v:.1f} milhões de km²".replace(".", ","), f"{v:.1f} millio
 
 def _versao(nome, rot, fb, ok=False):
     d = _J[nome]
-    return {"rotulo": P(*rot), "ok": ok, "fb": P(*fb), "mapa": {"unidade": "metros", "camadas": _lado(nome), "titulo": P("Brasil e Groenlândia, em quilômetros de papel", "Brazil and Greenland, in paper kilometres")},
+    return {"rotulo": P(*rot), "ok": ok, "fb": P(*fb), "mapa": {"unidade": "metros", "semEscala": True, "camadas": _lado(nome), "titulo": P("Brasil e Groenlândia, em quilômetros de papel", "Brazil and Greenland, in paper kilometres")},
             "numeros": [[P("Brasil neste mapa", "Brazil on this map"), _n(d["BRA"]["area"])], [P("Groenlândia neste mapa", "Greenland on this map"), _n(d["GRL"]["area"])], [P("No chão", "On the ground"), P("8,4 e 2,2 milhões de km²", "8.4 and 2.2 million km²")]]}
 
 

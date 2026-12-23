@@ -21,13 +21,14 @@ export function tabelaRubrica(notas) {
 }
 
 // O SVG do jogo depende do CSS da página; para abrir fora daqui, cada peça leva o próprio estilo.
-const PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'paint-order', 'mix-blend-mode', 'letter-spacing'];
+const PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'paint-order', 'letter-spacing'];
 export function svgSolto(svg) {
   const c = svg.cloneNode(true), a = [svg, ...svg.querySelectorAll('*')], b = [c, ...c.querySelectorAll('*')];
   a.forEach((x, i) => {
     if (x.closest('defs')) return;
     const e = getComputedStyle(x);
-    b[i].setAttribute('style', PROPS.map(p => [p, e.getPropertyValue(p)]).filter(([, v]) => v && v !== 'normal' && v !== 'auto').map(([p, v]) => `${p}:${v.replace(/"/g, "'").replace(/url\('[^'#]*#/g, "url('#")}`).join(';'));
+// como atributos, e não como style: a política de segurança da página recusa o atributo style
+    for (const k of PROPS) { const v = e.getPropertyValue(k); if (v && v !== 'normal' && v !== 'auto') b[i].setAttribute(k, v.replace(/url\(["'][^"'#]*#/g, m => `url(${m[4]}#`)); }
     b[i].removeAttribute('class');
   });
   c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');

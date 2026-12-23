@@ -123,7 +123,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   }
 
   function mostrar() {
-    limparRetorno(); limpar(aux);
+    limparRetorno(); limpar(aux); principal.parentNode.querySelectorAll('.foco-btn').forEach(x => { if (x !== principal) x.remove(); });
     atualizarBarra();
     const passo = fila[pos];
     tela.classList.remove('com-codigo', 'com-bancada', 'rodou');
@@ -268,15 +268,21 @@ export function abrirLicao(def, raiz, opts = {}) {
       setTimeout(() => inp.focus(), 50);
     } else if (ex.tipo === 'codigo') {
       tela.classList.add('com-codigo');
-      exercicioCodigo({ aoVerSolucao: () => { viuSolucao = true; }, aoExportar: a => { atlas = a; }, ex, corpo, lado, botao, principal, mostrarRetorno, limparRetorno, acertou, errou, verPista: () => btnPista.click(), feito: () => feito, desistir: () => { feito = true; btnPista.hidden = true; repetirDepois(passo); botao(L('Continuar', 'Continue'), () => avancar()); principal.focus({ preventScroll: true }); }, pistasVistas: () => nPista });
+      exercicioCodigo({ ilustra: () => cena(figura, 'foco-cena'), aoVerSolucao: () => { viuSolucao = true; }, aoExportar: a => { atlas = a; }, ex, corpo, lado, botao, principal, mostrarRetorno, limparRetorno, acertou, errou, verPista: () => btnPista.click(), feito: () => feito, desistir: () => { feito = true; btnPista.hidden = true; repetirDepois(passo); botao(L('Continuar', 'Continue'), () => avancar()); principal.focus({ preventScroll: true }); }, pistasVistas: () => nPista });
     } else if (ex.tipo === 'bancada') {
       tela.classList.add('com-bancada');
       const montarBancada = () => {
         const b = criarBancada(ex.bancada, {
-          aoMeta: () => { if (!feito) acertou(null); },
+          ilustra: () => cena(figura, 'banc-cena'),
+          aoMeta: () => { b.conf?.remove(); if (b.ret) corpo.querySelector('.bancada').append(b.ret); if (!feito) acertou(null); },
           aoErro: d => { errou(null, d || 'bancada'); },
         });
         corpo.append(h('div', { class: 'bancada' }, b.el));
+        // conferir e a explicação do erro moram na faixa de baixo, sempre à vista
+        if (b.conf) {
+          principal.after(b.conf); limpar(retornoEl).append(b.ret);
+          new MutationObserver(() => { if (!feito) rodape.classList.toggle('nao', !!b.ret.childNodes.length && !b.ret.querySelector('.ok')); }).observe(b.ret, { childList: true });
+        }
         if (b.pronta() && !feito) botao(L('Continuar', 'Continue'), () => { if (!feito) { feito = true; registrar(true); } avancar(); });
         else { botao(L('Continuar', 'Continue'), () => {}, { desligado: true }); principal.hidden = true; } // o botão aparece quando a meta é cumprida
       };
@@ -343,7 +349,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         h('li', {}, h('b', {}, `+${ganho}`), h('span', {}, 'XP')),
         h('li', {}, h('b', {}, `${acertosDePrimeira}/${perguntas}`), h('span', {}, L('de primeira', 'first try'))),
         h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, E.sequencia() === 1 ? L('dia seguido', 'day streak') : L('dias seguidos', 'day streak')))),
-      pagina && def.entrega ? rico(def.entrega, 'p', { class: 'fim-entrega' }) : null,
+      pagina && def.entrega && !def.projeto ? rico(def.entrega, 'p', { class: 'fim-entrega' }) : null,
       def.projeto ? h('div', { class: 'fim-projeto' }, tabelaRubrica(notas), atlas ? botoesAtlas(atlas, notas, def.exercicios.find(x => x.exporta)) : null) : null,
       semErro && primeira ? h('p', { class: 'fim-bonus' }, L(`Sem nenhum erro: +${XP.semErro} XP de bônus.`, `Not a single mistake: +${XP.semErro} bonus XP.`)) : null,
       nDepois > nAntes ? h('p', { class: 'fim-nivel', role: 'status' }, L(`Subiu para o nível ${nDepois}: ${nomeNivel(nDepois)}!`, `Up to level ${nDepois}: ${nomeNivel(nDepois)}!`)) : null,
@@ -352,8 +358,9 @@ export function abrirLicao(def, raiz, opts = {}) {
     setTimeout(() => { som(nDepois > nAntes ? 'nivel' : novas.length ? 'conquista' : 'fim'); som('prensa'); reagir(guia, 'festa'); }, 120);
     anunciar(L('Lição concluída.', 'Lesson complete.'));
     palco.querySelector('h2').focus({ preventScroll: true });
-    aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
+    if (opts.proxima || opts.certificado) aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
     if (opts.proxima) botao(L('Próxima lição', 'Next lesson'), () => opts.proxima());
+    else if (opts.certificado?.()) botao(L('Ver o certificado', 'See the certificate'), () => { location.hash = '#/certificado'; });
     else botao(L('Voltar ao mapa', 'Back to the map'), () => opts.aoSair?.());
   }
 

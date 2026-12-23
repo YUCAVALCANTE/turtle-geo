@@ -1,4 +1,5 @@
-// Turtle.geo: as bancadas (missões sem código). Cada uma devolve { el, pronta() }:
+// Turtle.geo: as bancadas (missões sem código). Cada uma devolve { el, conf, ret, pronta() }:
+// - conf e ret: o botão de conferir e a explicação; a lição põe os dois na faixa de baixo, sempre à vista.
 // - pronta(): a meta foi cumprida; ctx.aoMeta() é chamado na primeira vez; ctx.aoErro(detalhe) a cada tentativa errada.
 // Nada exige arrastar: todo controle é botão, campo, lista ou controle deslizante nativo, e todo mapa tem texto equivalente.
 import { t, tx, L, getLang } from './i18n.js';
@@ -43,7 +44,7 @@ function pino(def, ctx) {
     mapa.desenhar(camadas());
     if (!feita) limpar(pedido).append(h('b', {}, L(`Pino ${k + 1} de ${def.alvos.length}: `, `Pin ${k + 1} of ${def.alvos.length}: `)), tx(alvo().pedido));
   }
-  const fincar = h('button', { class: 'btn', type: 'button', onclick: () => {
+  const fincar = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     if (feita) return;
     const a = alvo(), tol = a.tol ?? passo * 1.01, bate = (x, y) => Math.abs(x - y) <= tol;
     if (bate(lat, a.lat) && bate(lon, a.lon)) {
@@ -62,7 +63,7 @@ function pino(def, ctx) {
     som('erro'); aviso(ret, false, fb); ctx.aoErro?.(`pino${k}`);
   } }, L('Fincar o pino', 'Place the pin'));
   atualizar();
-  return { el: h('div', { class: 'bancada-pino' }, pedido, h('div', { class: 'banc-duas' }, h('div', {}, mapa.el, ret), h('div', { class: 'banc-lado painel-pino' }, rosa, h('div', { class: 'painel-num' }, cLat.el, cLon.el, fincar), h('p', { class: 'small' }, L('Também dá para clicar no mapa.', 'You can also click the map.'))))), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-pino' }, pedido, h('div', { class: 'banc-duas' }, h('div', {}, mapa.el), h('div', { class: 'banc-lado painel-pino' }, rosa, h('div', { class: 'painel-num' }, cLat.el, cLon.el), h('p', { class: 'small' }, L('Também dá para clicar no mapa.', 'You can also click the map.'))))), conf: fincar, ret, pronta: () => feita };
 }
 
 // Raio de um buffer: aumentar o alcance até a meta, contando quem fica dentro.
@@ -82,13 +83,13 @@ function raio(def, ctx) {
   const val = h('output', { for: id });
   const atualizar = () => { val.textContent = `${f(km, 1)} km`; const n = def.pontos.filter(dentro).length; conta.textContent = L(`${n} de ${def.pontos.length} comunidades dentro do raio.`, `${n} of ${def.pontos.length} communities inside the radius.`); mapa.desenhar(camadas()); };
   desl.addEventListener('input', () => { km = Number(desl.value); atualizar(); });
-  const conf = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     if (feita) return;
     if (km >= def.certo[0] - 1e-9 && km <= def.certo[1] + 1e-9) { feita = true; desl.disabled = true; som('prensa'); aviso(ret, true, def.ok); ctx.aoMeta(); }
     else { som('erro'); aviso(ret, false, km < def.certo[0] ? def.pouco : def.muito); ctx.aoErro?.(`raio:${km}`); }
   } }, t('conferir'));
   atualizar();
-  return { el: h('div', { class: 'bancada-raio' }, mapa.el, h('div', { class: 'deslizante' }, h('label', { for: id }, L('Raio do buffer', 'Buffer radius')), desl, val), conta, h('div', { class: 'acoes esq' }, conf), ret), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-raio banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, h('div', { class: 'deslizante' }, h('label', { for: id }, L('Raio do buffer', 'Buffer radius')), desl, val), conta)), conf, ret, pronta: () => feita };
 }
 
 // Comparar versões do mesmo mapa (projeções, classes, resoluções) e escolher a que responde à pergunta.
@@ -96,18 +97,18 @@ function comparar(def, ctx) {
   const id = `cp${++serial}`;
   let sel = def.inicial ?? 0, feita = false;
   const vistas = new Set([sel]);
-  const area = h('div', { class: 'cp-area' }), ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
+  const area = h('div', { class: 'cp-area' }), numeros = h('div', {}), ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
   const ver = () => { const o = def.opcoes[sel]; const m = mapaDados({ ...def.mapa, ...o.mapa });
-    limpar(area).append(m.el, o.numeros ? h('dl', { class: 'cp-numeros', role: 'status' }, o.numeros.map(([a, b]) => h('div', {}, h('dt', {}, tx(a)), h('dd', {}, tx(b))))) : null); };
+    limpar(area).append(m.el); limpar(numeros).append(o.numeros ? h('dl', { class: 'cp-numeros', role: 'status' }, o.numeros.map(([a, b]) => h('div', {}, h('dt', {}, tx(a)), h('dd', {}, tx(b))))) : null); };
   const ops = h('fieldset', { class: 'cp-ops' }, h('legend', {}, tx(def.legenda) || L('Versões do mapa', 'Map versions')),
     def.opcoes.map((o, i) => h('label', { class: 'cp-op' }, h('input', { type: 'radio', name: id, value: i, checked: i === sel, onchange: () => { sel = i; vistas.add(i); som('mover'); ver(); } }), rico(o.rotulo, 'span'))));
-  const conf = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     if (feita) return; const o = def.opcoes[sel];
     if (o.ok) { feita = true; ops.querySelectorAll('input').forEach(i => { i.disabled = true; }); som('prensa'); aviso(ret, true, o.fb); ctx.aoMeta(); }
     else { som('erro'); aviso(ret, false, o.fb, vistas.size < def.opcoes.length ? { pt: 'Experimente também as outras versões antes de escolher.', en: 'Try the other versions too before choosing.' } : ''); ctx.aoErro?.(`comparar:${sel}`); }
   } }, tx(def.botao) || L('Ficar com esta versão', 'Keep this version'));
   ver();
-  return { el: h('div', { class: 'bancada-comparar' }, ops, area, h('div', { class: 'acoes esq' }, conf), ret), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-comparar banc-duas' }, h('div', {}, area), h('div', { class: 'banc-lado' }, ops, numeros)), conf, ret, pronta: () => feita };
 }
 
 // Montar um caminho numa rede, parada por parada, e comparar com o melhor caminho para o critério pedido.
@@ -137,13 +138,13 @@ function rota(def, ctx) {
     conf.disabled = aqui !== def.para || feita;
     if (foco) (aqui === def.para ? conf : lista.querySelector('button:not([disabled])'))?.focus();
   }
-  const conf = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     const meu = soma(cam, def.criterio);
     if (meu <= melhor.total + 1e-9) { feita = true; som('prensa'); aviso(ret, true, def.ok); atualizar(); ctx.aoMeta(); }
     else { som('erro'); aviso(ret, false, L(`A rota chega, mas gasta ${f(meu, 1)} ${def.criterio}. Existe outra com menos.`, `The route gets there, but takes ${f(meu, 1)} ${def.criterio}. There is a shorter one.`), def.dica); ctx.aoErro?.(`rota:${cam.join('-')}`.slice(0, 80)); }
   } }, L('Entregar a rota', 'Hand in the route'));
   atualizar();
-  return { el: h('div', { class: 'bancada-rota' }, mapa.el, placar, lista, h('div', { class: 'acoes esq' }, conf), ret), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-rota banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, placar, lista)), conf, ret, pronta: () => feita };
 }
 
 // Imagem em pixels: mexer no corte de um índice até separar as duas classes.
@@ -164,13 +165,13 @@ function corte(def, ctx) {
   const desl = h('input', { id, type: 'range', min: def.min, max: def.max, step: def.passo, value: c }), val = h('output', { for: id });
   const atualizar = () => { limpar(quadro).append(tela()); val.textContent = f(c, 2); const n = cont(); conta.textContent = L(`${n} de ${tot} pixels marcados como ${tx(def.classe)} (${f((n / tot) * 100)}%).`, `${n} of ${tot} pixels marked as ${tx(def.classe)} (${f((n / tot) * 100)}%).`); };
   desl.addEventListener('input', () => { c = Number(desl.value); atualizar(); });
-  const conf = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     if (feita) return;
     if (c >= def.certo[0] - 1e-9 && c <= def.certo[1] + 1e-9) { feita = true; desl.disabled = true; som('prensa'); aviso(ret, true, def.ok); ctx.aoMeta(); }
     else { som('erro'); aviso(ret, false, c < def.certo[0] ? def.pouco : def.muito); ctx.aoErro?.(`corte:${c}`); }
   } }, t('conferir'));
   atualizar();
-  return { el: h('div', { class: 'bancada-corte' }, quadro, h('div', { class: 'deslizante' }, h('label', { for: id }, tx(def.rotulo)), desl, val), conta, h('div', { class: 'acoes esq' }, conf), ret), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-corte banc-duas' }, quadro, h('div', { class: 'banc-lado' }, h('div', { class: 'deslizante' }, h('label', { for: id }, tx(def.rotulo)), desl, val), conta)), conf, ret, pronta: () => feita };
 }
 
 // Consertar um polígono que se cruza: trocar a ordem dos cantos na lista.
@@ -187,13 +188,13 @@ function vertices(def, ctx) {
       h('span', { class: 'cartao-mover' }, [[-1, '↑', L('Subir', 'Move up')], [1, '↓', L('Descer', 'Move down')]].map(([d, s1, r]) => h('button', { type: 'button', class: 'mover', 'aria-label': `${r}: ${tx(def.pontos[i][2])}`, disabled: feita || k + d < 0 || k + d >= ord.length ? true : null, onclick: () => { [ord[k], ord[k + d]] = [ord[k + d], ord[k]]; som('mover'); atualizar([k + d, d]); } }, s1))))));
     if (foco) { const bs = lista.children[foco[0]].querySelectorAll('.mover'); (bs[foco[1] < 0 ? 0 : 1].disabled ? bs[foco[1] < 0 ? 1 : 0] : bs[foco[1] < 0 ? 0 : 1]).focus(); }
   };
-  const conf = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     if (feita) return;
     if (!cruzaSozinha(anel())) { feita = true; som('prensa'); aviso(ret, true, def.ok); atualizar(); ctx.aoMeta(); }
     else { som('erro'); aviso(ret, false, def.fb); ctx.aoErro?.('vertices'); }
   } }, L('Conferir o contorno', 'Check the outline'));
   atualizar();
-  return { el: h('div', { class: 'bancada-vertices' }, h('div', { class: 'banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, lista, h('div', { class: 'acoes esq' }, conf), ret))), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-vertices' }, h('div', { class: 'banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, lista))), conf, ret, pronta: () => feita };
 }
 
 // Ordem das camadas: a primeira da lista é impressa por cima. Cada camada também pode ser escondida.
@@ -208,14 +209,14 @@ function camadas(def, ctx) {
       h('span', { class: 'cartao-mover' }, [[-1, '↑', L('Pôr mais em cima', 'Bring forward')], [1, '↓', L('Pôr mais embaixo', 'Send back')]].map(([d, s1, r]) => h('button', { type: 'button', class: 'mover', 'aria-label': `${r}: ${tx(c.nome)}`, disabled: feita || k + d < 0 || k + d >= ord.length ? true : null, onclick: () => { [ord[k], ord[k + d]] = [ord[k + d], ord[k]]; som('mover'); atualizar([k + d, d]); } }, s1)))); }));
     if (foco) { const bs = lista.children[foco[0]].querySelectorAll('.mover'); [...bs].find(b => !b.disabled)?.focus(); }
   };
-  const conf = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     if (feita) return;
     if (oculta.size) { som('erro'); aviso(ret, false, { pt: 'Tem camada escondida. O mapa pedido mostra todas.', en: 'A layer is hidden. The map requested shows them all.' }); return; }
     if (ord.every((v, k) => v === def.certa[k])) { feita = true; som('prensa'); aviso(ret, true, def.ok); atualizar(); ctx.aoMeta(); }
     else { som('erro'); aviso(ret, false, def.fb); ctx.aoErro?.(`camadas:${ord.join('')}`); }
   } }, L('Conferir as camadas', 'Check the layers'));
   atualizar();
-  return { el: h('div', { class: 'bancada-camadas' }, h('div', { class: 'banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, h('p', { class: 'small' }, L('O número 1 é impresso por cima de todas.', 'Number 1 is printed on top of the others.')), lista, h('div', { class: 'acoes esq' }, conf), ret))), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-camadas' }, h('div', { class: 'banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, h('p', { class: 'small' }, L('O número 1 é impresso por cima de todas.', 'Number 1 is printed on top of the others.')), lista))), conf, ret, pronta: () => feita };
 }
 
 // Classificar: cada item recebe uma categoria (botões de opção nativos).
@@ -233,7 +234,7 @@ function classificar(def, ctx) {
     return { it, fs, fb, nome };
   });
   const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
-  const conferir = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conferir = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     let certas = 0, vazias = 0;
     linhas.forEach(({ it, fs, fb, nome }) => {
       const v = fs.querySelector(`input[name="${nome}"]:checked`)?.value;
@@ -255,7 +256,7 @@ function classificar(def, ctx) {
       ctx.aoErro?.(`classificar:${certas}/${total}`);
     }
   } }, t('conferir'));
-  return { el: h('div', { class: 'bancada-classificar' }, ...linhas.map(l => l.fs), h('div', { class: 'acoes esq' }, conferir), ret), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-classificar banc-duas' }, h('div', {}, ...linhas.map(l => l.fs)), ctx.ilustra?.()), conf: conferir, ret, pronta: () => feita };
 }
 
 // Ordenar: pôr os passos na sequência certa, com os botões ↑ ↓ ou arrastando. def.cartoes vem na ordem CERTA.
@@ -303,7 +304,7 @@ function ordenar(def, ctx) {
       origem = null; som('mover'); desenhar();
     });
   }
-  const conferir = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const conferir = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     const els = [...lista.children];
     let primeiroErro = -1;
     ordem.forEach((k, pos) => {
@@ -333,7 +334,7 @@ function ordenar(def, ctx) {
   desenhar();
   return { el: h('div', { class: 'bancada-ordenar' },
     h('p', { class: 'dica-teclado small' }, L('Use ↑ e ↓ em cada cartão, ou arraste. Depois confira.', 'Use ↑ and ↓ on each card, or drag. Then check.')),
-    lista, h('div', { class: 'acoes esq' }, conferir), ret), pronta: () => feita };
+    h('div', { class: 'banc-duas' }, lista, ctx.ilustra?.())), conf: conferir, ret, pronta: () => feita };
 }
 
 const TIPOS = { tabela, pino, raio, comparar, rota, corte, vertices, camadas, classificar, ordenar };
