@@ -57,11 +57,12 @@ export function exercicioCodigo(c) {
     limpar(saida).append(r.saida ? h('pre', {}, r.saida.replace(/\n$/, '')) : r.erro ? null : h('p', { class: 'saida-vazia' }, L('O código rodou e não escreveu nada.', 'The code ran and printed nothing.')),
       r.erro ? h('div', { class: 'saida-erro' }, rico(traduzErro(r.erro)), r.erro.msg ? h('pre', {}, `${r.erro.linha ? `${L('linha', 'line')} ${r.erro.linha} · ` : ''}${r.erro.tipo}: ${r.erro.msg}`) : null) : null);
     if (mapa && r.camadas) mapa.desenhar(r.camadas, { prensa: true });
+    ed.area.scrollLeft = 0;
     // no celular as peças se recolhem e o resultado sobe para junto do código, que continua à vista
     corpo.closest('.foco').classList.add('rodou');
     const suave = document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth';
     if (matchMedia('(max-width: 900px)').matches) scrollTo({ top: Math.max(0, lado.getBoundingClientRect().top + scrollY - innerHeight * .34), behavior: suave });
-    else if (scrollY < 260) scrollTo({ top: 0, behavior: suave });
+    else scrollTo({ top: 0, behavior: suave });
   }
   function semPython() {
     // Sem rede ou navegador antigo: dá para seguir lendo a solução comentada e o resultado

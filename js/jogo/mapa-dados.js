@@ -6,12 +6,14 @@ import { h, s, limpar } from './ui.js';
 
 export const COR = { mar: '#4f93b0', sol: '#e3a13a', urucum: '#c8442c', mata: '#5d8f7a', tinta: '#1d1b18', areia: '#e8c97a' };
 const NOME_TINTA = { mar: ['mar', 'sea'], sol: ['sol', 'sun'], urucum: ['urucum', 'annatto'], mata: ['mata', 'forest'], tinta: ['tinta preta', 'black ink'], areia: ['areia', 'sand'] };
+// imagens de satélite: água, chão e mata, do claro ao escuro; a mata é verde, a perda de mata é urucum
+const RAMPA_V = ['#a9cbd6', '#f0dfb0', '#c3cc82', '#7d9f62', '#3a634b'];
 const RAMPA = ['#f7e6c4', '#ecc27c', '#d98a4a', '#b8482c', '#6e2316'];
 let serie = 0, BASES = {};
 export const registrarBases = b => { BASES = b || {}; }; // contornos de fundo usados por nome nas lições
-const W = 640, H = 440, M = { l: 52, r: 12, t: 12, b: 30 };
-const num = (v, c = 2) => v.toLocaleString(getLang() === 'en' ? 'en-US' : 'pt-BR', { maximumFractionDigits: c, minimumFractionDigits: 0 });
-export const grau = (v, eixo) => `${num(Math.abs(v), 3)}° ${eixo === 'lat' ? (v < 0 ? 'S' : 'N') : (v < 0 ? L('O', 'W') : L('L', 'E'))}`;
+const W = 640;
+const num = (v, c = 2) => (Math.abs(v) < 1e-9 ? 0 : v).toLocaleString(getLang() === 'en' ? 'en-US' : 'pt-BR', { maximumFractionDigits: c, minimumFractionDigits: 0 });
+export const grau = (v, eixo) => `${num(Math.abs(v), 3)}° ${Math.abs(v) < 1e-9 ? '' : eixo === 'lat' ? (v < 0 ? 'S' : 'N') : (v < 0 ? L('O', 'W') : L('L', 'E'))}`.trim();
 
 function passoBonito(x) { const p = 10 ** Math.floor(Math.log10(x)); return [1, 2, 5, 10].map(k => k * p).find(k => k >= x) || 10 * p; }
 const coords = function* (g) {
@@ -45,6 +47,7 @@ function padroes(id) {
     s('filter', { id: `${id}-goiva`, x: '-5%', y: '-5%', width: '110%', height: '110%' }, s('feTurbulence', { type: 'fractalNoise', baseFrequency: .045, numOctaves: 2, seed: 4, result: 'n' }), s('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: 7, xChannelSelector: 'R', yChannelSelector: 'G' })),
     p('mar', 14, l('M1 8q3-4 6 0', 1.5)), p('sol', 10, s('circle', { cx: 5, cy: 5, r: 1.3, fill: COR.tinta })),
     p('urucum', 9, l('M-2 11L11-2')), p('mata', 12, l('M3 9l3-5l3 5', 1.5)), p('tinta', 8, l('M0 4h8', 1.6)), p('areia', 12, s('circle', { cx: 3, cy: 3, r: 1, fill: COR.tinta }), s('circle', { cx: 9, cy: 9, r: 1, fill: COR.tinta })),
+    ...RAMPA_V.map((c, k) => s('pattern', { id: `${id}-v${k}`, width: 12, height: 12, patternUnits: 'userSpaceOnUse' }, s('rect', { width: 12, height: 12, fill: c }))),
     ...RAMPA.map((c, k) => s('pattern', { id: `${id}-r${k}`, width: 12, height: 12, patternUnits: 'userSpaceOnUse' }, s('rect', { width: 12, height: 12, fill: c }),
       k ? s('path', { d: [null, 'M0 12L12 0', 'M0 6h12M0 12h12', 'M0 12L12 0M0 0L12 12', 'M0 4h12M0 8h12M4 0v12M8 0v12'][k], stroke: k > 2 ? '#fbf5e8' : COR.tinta, 'stroke-opacity': .55, 'stroke-width': 1.1, fill: 'none' }) : null)));
 }
@@ -77,6 +80,12 @@ export function mapaDados(def = {}) {
     const base = typeof def.base === 'string' ? BASES[def.base] || [] : def.base || [];
     const metros = (def.unidade || (cam.length && cam.every(c => c.unidade === 'metros') ? 'metros' : 'graus')) === 'metros';
     const grade = cam.find(c => c.grade);
+    // no celular e nas missões as letras são maiores e pedem margem maior; a imagem de satélite ocupa a folha inteira
+    const corpo = /mapa-missao/.test(def.classe || '') || matchMedia('(max-width: 900px)').matches ? 23 : 17;
+    const cheia = grade && !def.janela;
+    const M = cheia ? { l: 12, r: 12, t: 12, b: 12 } : { l: corpo === 23 ? 74 : 54, r: 12, t: 12, b: 30 };
+    const H = cheia ? Math.min(560, 24 + ((W - 24) * grade.grade.length) / grade.grade[0].length) : 440;
+    const tom = grade && grade.tinta !== 'urucum' ? 'v' : 'r';
     let j = op.janela || def.janela || null;
     if (!metros && def.unidade !== 'metros' && j == null) { const b = limites(def.focar && cam.length ? cam : [...base, ...cam]); j = b ? folga(b) : [-74, -34, -34, 6]; }
     if (metros && (j == null || (def.unidade !== 'metros' && def.janela))) { const b = limites(cam); j = b ? folga(b) : [0, 0, 1000, 700]; }
@@ -109,11 +118,10 @@ export function mapaDados(def = {}) {
       const q = quebras(todos, grade.esquema || 'iguais', new Set(todos).size <= 5 ? 5 : 5); grade._q = q;
       const [ox, oy] = def.janela ? [X(def.janela[0]), Y(def.janela[3])] : [X(0), Y(ny)];
       const ly = def.janela ? (Y(def.janela[1]) - Y(def.janela[3])) / ny : lx;
-      v.forEach((lin, i) => lin.forEach((x, k) => g.append(s('rect', { x: ox + k * lx, y: oy + i * ly, width: lx + .4, height: ly + .4, class: 'm-pixel', fill: x == null ? COR.tinta : `url(#${id}-r${tomDe(classeDe(x, q), q.length)})` }))));
+      v.forEach((lin, i) => lin.forEach((x, k) => g.append(s('rect', { x: ox + k * lx, y: oy + i * ly, width: lx + .4, height: ly + .4, class: 'm-pixel', fill: x == null ? COR.tinta : `url(#${id}-${tom}${tomDe(classeDe(x, q), q.length)})` }))));
     }
     const fora = [], rot = s('g', { class: 'm-rotulos' });
     // rótulos sem trombada: cada nome procura um lado livre do ponto; o nome comprido numa área quebra em duas linhas
-    const corpo = /mapa-missao/.test(def.classe || '') || matchMedia('(max-width: 900px)').matches ? 23 : 17;
     const ocupados = grade ? [] : [[W - M.r - 50, M.t, W, M.t + 62], ...(def.semEscala ? [] : [[W - 170, H - M.b - 36, W, H - M.b]])], porPor = [];
     const larg = txt => txt.length * corpo * .52;
     const livre = q => q[0] >= M.l + 2 && q[2] <= W - M.r - 2 && q[1] >= M.t && q[3] <= H - M.b && !ocupados.some(o => q[0] < o[2] && q[2] > o[0] && q[1] < o[3] && q[3] > o[1]);
@@ -184,7 +192,7 @@ export function mapaDados(def = {}) {
       const amostra = (fill, extra) => s('svg', { viewBox: '0 0 34 22', 'aria-hidden': 'true' }, extra || s('rect', { x: 1.5, y: 1.5, width: 31, height: 19, fill, stroke: COR.tinta, 'stroke-width': 2.4 }));
       if (q?.length) {
         const vs = c.grade ? c.grade.flat() : c.feicoes.map(f => f.v); const min = Math.min(...vs.filter(x => typeof x === 'number'));
-        return h('li', { class: 'leg-classes' }, h('b', {}, tx(c.nome) || c.coluna || L('Valores', 'Values')), h('span', { class: 'leg-faixas' }, q.map((b, i) => h('span', {}, amostra(`url(#${id}-r${tomDe(i, q.length)})`), `${num(i ? q[i - 1] : min)} ${L('a', 'to')} ${num(b)}`)), !c.grade && c.feicoes.some(f => typeof f.v !== 'number') ? h('span', {}, amostra('#fbf5e8'), L('sem dado', 'no data')) : null));
+        return h('li', { class: 'leg-classes' }, h('b', {}, tx(c.nome) || c.coluna || L('Valores', 'Values')), h('span', { class: 'leg-faixas' }, q.map((b, i) => h('span', {}, amostra(`url(#${id}-${c.grade ? tom : 'r'}${tomDe(i, q.length)})`), `${num(i ? q[i - 1] : min)} ${L('a', 'to')} ${num(b)}`)), !c.grade && c.feicoes.some(f => typeof f.v !== 'number') ? h('span', {}, amostra('#fbf5e8'), L('sem dado', 'no data')) : null));
       }
       const t = c.feicoes[0]?.g?.type || '';
       return h('li', {}, amostra(`url(#${id}-${c.tinta})`, /Point/.test(t) ? simbolo(c.tinta, 17, 11, 8) : /Line/.test(t) ? s('g', {}, s('path', { d: 'M3 15L13 7L22 14L31 6', class: 'm-linha-fundo' }), s('path', { d: 'M3 15L13 7L22 14L31 6', class: `m-linha t-${c.tinta}`, stroke: COR[c.tinta] })) : null),

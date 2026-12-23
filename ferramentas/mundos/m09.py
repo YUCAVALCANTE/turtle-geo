@@ -238,7 +238,7 @@ perda = mata_antes & ~mata_depois & ___
 print("«conta apressada|hasty count»:", mata_antes.sum() - mata_depois.sum(), "pixels")
 print("«debaixo da nuvem|under the cloud»:", nuvem.sum(), "pixels")
 print("«perda observada|observed loss»:", perda.sum(), "pixels =", round(perda.sum() * ___ / 10000, 2), "ha")
-imprimir(np.where(nuvem, np.nan, perda.astype(float)), nome="«1 = deixou de ser classificado como mata|1 = no longer classed as forest»")''',
+imprimir(np.where(nuvem, np.nan, perda.astype(float)), tinta="«urucum|annatto»", nome="«1 = deixou de ser classificado como mata|1 = no longer classed as forest»")''',
            '''import numpy as np
 
 def indice(quando):
@@ -257,7 +257,7 @@ perda = mata_antes & ~mata_depois & ~nuvem
 print("«conta apressada|hasty count»:", mata_antes.sum() - mata_depois.sum(), "pixels")
 print("«debaixo da nuvem|under the cloud»:", nuvem.sum(), "pixels")
 print("«perda observada|observed loss»:", perda.sum(), "pixels =", round(perda.sum() * 100 / 10000, 2), "ha")
-imprimir(np.where(nuvem, np.nan, perda.astype(float)), nome="«1 = deixou de ser classificado como mata|1 = no longer classed as forest»")''',
+imprimir(np.where(nuvem, np.nan, perda.astype(float)), tinta="«urucum|annatto»", nome="«1 = deixou de ser classificado como mata|1 = no longer classed as forest»")''',
            [('nuvem.sum() == 8', "A nuvem deixou 8 pixels sem leitura. Quem pergunta isso é `isnan`.", "The cloud left 8 pixels without a reading. `isnan` asks that."),
             ('perda.sum() != 8', "Você ficou só com a nuvem. O `~` quer dizer “não”: `~nuvem`.", "You kept only the cloud. `~` means “not”: `~cloud`."),
             ('perda.sum() == 25', "A perda observada tem 25 pixels.", "The observed loss is 25 pixels."),

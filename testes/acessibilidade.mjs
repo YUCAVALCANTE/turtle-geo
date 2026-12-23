@@ -154,7 +154,7 @@ for (const [modo, opts] of TELAS) {
   await p.goto(BASE + '?lang=en#/'); await p.waitForSelector('.capa-cartela'); await auditar(p, 'início em inglês');
   await p.goto('about:blank'); await p.goto(BASE + `?lang=en#/licao/${IDS[0]}`); await p.waitForSelector('.foco'); await auditar(p, 'lição em inglês');
   await p.goto(BASE + 'ementa/?lang=pt');
-  // a ementa revela os blocos ao rolar: passa por todos antes de auditar
+  // as figuras carregam ao rolar: passa por todas antes de auditar
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
   await p.waitForTimeout(800);
   await auditar(p, 'ementa');

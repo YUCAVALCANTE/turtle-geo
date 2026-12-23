@@ -256,7 +256,7 @@ function classificar(def, ctx) {
       ctx.aoErro?.(`classificar:${certas}/${total}`);
     }
   } }, t('conferir'));
-  return { el: h('div', { class: 'bancada-classificar banc-duas' }, h('div', {}, ...linhas.map(l => l.fs)), ctx.ilustra?.()), conf: conferir, ret, pronta: () => feita };
+  return { el: h('div', { class: 'bancada-classificar banc-duas' }, h('div', {}, h('p', { class: 'cl-ajuda' }, L('Bata um carimbo em cada linha.', 'Stamp each row once.')), ...linhas.map(l => l.fs)), ctx.ilustra?.()), conf: conferir, ret, pronta: () => feita };
 }
 
 // Ordenar: pôr os passos na sequência certa, com os botões ↑ ↓ ou arrastando. def.cartoes vem na ordem CERTA.

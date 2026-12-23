@@ -27,7 +27,7 @@ export function criarEditor({ codigo, pecas = [], rotulo, aoMudar }) {
   area.addEventListener('input', pintar);
   // linha comprida: a beirada direita avisa que o código continua
   const sobra = () => el.classList.toggle('tem-mais', area.scrollLeft + area.clientWidth < area.scrollWidth - 4);
-  area.addEventListener('scroll', () => { cores.scrollLeft = area.scrollLeft; sobra(); });
+  area.addEventListener('scroll', () => { cores.scrollLeft = area.scrollLeft; el.classList.toggle('tem-antes', area.scrollLeft > 4); sobra(); });
   new ResizeObserver(() => sobra()).observe(area);
   const inserir = txt => {
     const i = area.value.indexOf('___');

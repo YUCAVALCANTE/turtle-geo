@@ -17,9 +17,8 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   ok(await p.locator('.voltar-cf').count() === 1, 'ementa sem "< Code Fauna"');
   ok((await p.textContent('#jornada h2')).includes('Quatro atos'), 'título da ementa em português');
   ok(await p.locator('a[href="../"]').count() >= 1, 'a ementa não leva ao jogo (../)');
-  ok(await p.locator('.m-det').count() === 10, 'a ementa não lista os 10 mundos');
-  await p.locator('.no').nth(4).click();
-  ok(await p.locator('#mundo-05').isVisible(), 'tocar num mundo da ementa não abre a ficha dele');
+  ok(await p.locator('.mundo').count() === 10, 'a ementa não lista os 10 mundos');
+  ok(await p.locator('.aulas a').count() === 40, 'a ementa não leva às 40 aulas abertas');
   await p.click('[data-set-lang="en"]');
   ok((await p.textContent('#jornada h2')).includes('Four acts'), 'o botão de idioma não traduziu a ementa');
   ok(await p.evaluate(() => document.documentElement.lang) === 'en', 'lang do documento não mudou');

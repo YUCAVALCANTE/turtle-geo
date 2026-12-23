@@ -68,7 +68,9 @@ def beira(nome, areia, chao):
     g.cor(linha(0) + "L620 60 L-20 60Z", areia, .0).cor(linha(13) + "L620 60 L-20 60Z", chao, .0)
     g.traco(linha(0), 5.4).traco(linha(-9), 2.2, .3)
     g.corte.append(__import__("shapely.geometry", fromlist=["box"]).box(-40, -9, 640, 2))
-    return grava(f"ui/{nome}.svg", svg("0 0 600 44", g.cor_svg(0, 0) + g.matriz_svg(), ' width="600" height="44"'))
+    # a espuma entre as duas linhas cobre o que passa por baixo: o texto some na água, não atravessado pelo traço
+    agua = caminho(__import__("shapely.geometry", fromlist=["Polygon"]).Polygon([(x, max(0, y(x) - 9)) for x in range(-20, 621, 10)] + [(620, 30), (-20, 30)]))
+    return grava(f"ui/{nome}.svg", svg("0 0 600 44", f'<path fill="{MAR}" d="{agua}"/>' + g.cor_svg(0, 0) + g.matriz_svg(), ' width="600" height="44"'))
 
 
 def etiqueta(nome, fundo, semente, w=5, cheia=False):
@@ -103,7 +105,7 @@ def pecas():
         g.traco(f"M{x - 12} 26 H{x + 12}M{x - 12} 34 H{x + 12}", 5)
     for x in (24, 936):
         g.traco(f"M{x - 30} 322 C{x - 14} 312 {x + 14} 312 {x + 30} 322M{x - 40} 308 C{x - 30} 303 {x - 22} 303 {x - 14} 306", 4, .4)
-    corda = lambda x: 30 + 4 * 62 * ((x - 24) / 912) * (1 - (x - 24) / 912)
+    corda = lambda x: 30 + 4 * 24 * ((x - 24) / 912) * (1 - (x - 24) / 912)
     tons = [URUCUM, SOL, "#6ea38a", PAPEL]
     for k in range(13):
         x = 62 + k * 65
@@ -161,6 +163,10 @@ def main():
     for q, f in BICHOS.items():
         vb, corpo = f()
         grava(f"bichos/{q}.svg", svg(vb, corpo.replace('class="palpebra"', 'class="palpebra" opacity="0"')))
+    # o cabo torneado dos carimbos de madeira
+    P = "M8 3 C16 -1 28 -1 36 3 C42 9 38 15 30 17 L30 30 L14 30 L14 17 C6 15 2 9 8 3Z"
+    g = Gravura(78, .5).cor(P, "#dba553", .3).traco(P, 4)
+    grava("ui/cabo.svg", svg("-2 -3 48 33", g.cor_svg(0, 0) + g.matriz_svg(), ' preserveAspectRatio="none"'))
     g = Gravura(77)
     g.cor("M10 40 C60 14 150 8 230 20 C280 26 300 34 312 44 C250 58 80 60 10 40Z", AREIA)
     g.traco("M8 42 C60 16 150 8 230 20 C280 26 302 34 314 44", 5)

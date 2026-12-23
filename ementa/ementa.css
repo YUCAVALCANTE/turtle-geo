@@ -1,0 +1,53 @@
+/* Turtle.geo · ementa: o mesmo mar, papel e madeira do jogo. Usa css/aula.css como base. */
+.ementa .topo-in { max-width: 1180px; }
+.lang { margin-left: auto; display: flex; } .lang button { font: 700 1rem 'Source Sans 3', sans-serif; min-width: 44px; min-height: 44px; background: none; border: 0; color: var(--tinta); cursor: pointer; } .lang button[aria-pressed=true] { background: var(--tinta); color: var(--claro); }
+
+/* abertura: a mesma folha do começo do jogo */
+.abre-mar { position: relative; container-type: inline-size; aspect-ratio: 1200 / 560; background: var(--papel); }
+.ceu, .ceu > img:not(.bicho) { position: absolute; inset: 0; width: 100%; height: 100%; } .ceu .so-m { display: none; }
+.ceu .bicho { position: absolute; left: 51%; top: 31%; width: 43%; height: auto; }
+.abre-mar h1 { position: absolute; left: 27cqw; top: 3cqw; width: 40cqw; margin: 0; font-size: 1rem; }
+.h1-nome { display: block; font-size: clamp(2.6rem, 7.1cqw, 7.4rem); line-height: .95; } .h1-nome b { font-weight: 400; color: #a23a26; }
+.h1-sub { display: block; font: 700 clamp(1.05rem, 1.7cqw, 1.7rem)/1.3 'Source Sans 3', sans-serif; margin-top: .6rem; }
+.cartela { position: absolute; left: 5cqw; bottom: 1.6cqw; width: 41cqw; background: var(--claro) padding-box; border: 13px solid transparent; border-image: url(../img/ui/moldura-dupla.svg) 26 / 26px round; padding: .5rem 1rem; }
+.cartela p { margin: .3rem 0 .6rem; line-height: 1.45; } .cartela .contas { font-weight: 700; margin-bottom: .2rem; }
+
+.ementa .folha { max-width: 1080px; padding-bottom: 1.8rem; } .ementa .folha > h2:first-child { margin-top: .6em; } .ementa h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+.kicker { margin-bottom: 0; } .kicker + h2, .kicker + h3 { margin-top: .1em; }
+.duas, .quatro { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 2.4rem; } .quatro { grid-template-columns: repeat(4, 1fr); gap: .4rem 1.4rem; }
+.faixa-t { text-align: center; } .faixa-t h2 { display: inline-block; margin: 1.4rem 1rem 0; background: var(--tinta) padding-box; color: var(--claro); border: 14px solid transparent; border-image: url(../img/ui/bloco-tinta.svg) 24 fill / 18px round; padding: .1rem 1rem .25rem; }
+
+/* cada ato é uma folha; os mundos se alternam como páginas abertas */
+.ato-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.4rem; border-bottom: 5px solid var(--tinta); padding: .4rem 0 .7rem; } .ato-cab h3 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0; color: var(--urucum); } .ato-cab small { font: 700 1.05rem 'Source Sans 3', sans-serif; color: var(--tinta); margin-right: .7rem; } .ato-cab p { margin: 0; }
+.ementa .mundo { grid-template-columns: 5fr 7fr; gap: 2.4rem; border: 0; padding: 2rem 0 1.4rem; } .mundo + .mundo { border-top: 3px dashed #a23a26 !important; } .mundo:nth-of-type(even) .cena { order: 2; } .mundo:nth-of-type(even) { grid-template-columns: 7fr 5fr; }
+.mundo h4 { font: 400 clamp(1.5rem, 2.8vw, 2.05rem)/1.12 var(--titulo); margin: 0 0 .3rem; } .mundo h4 small { margin-bottom: .2rem; }
+.comp { font-weight: 700; margin: .2rem 0 .8rem; } .mundo dt, .demo dt { font-size: 1rem; } .mundo dd, .demo dd { margin-bottom: .5rem; }
+.mundo h5 { font: 700 1rem 'Source Sans 3', sans-serif; margin: .7rem 0 .2rem; } .aulas { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 1.4rem; } .ementa .aulas li { break-inside: avoid; padding: 0; } .aulas a { display: inline-block; min-height: 30px; padding: .1rem 0; }
+
+/* o ciclo da missão é uma rota com cinco paradas */
+.rota { list-style: none; margin: 1.4rem 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; max-width: none !important; position: relative; }
+.rota::before { content: ''; position: absolute; left: 14px; right: calc(20% - 28px); top: 12px; height: 6px; background: repeating-linear-gradient(90deg, #a23a26 0 16px, transparent 16px 27px); }
+.rota li { position: relative; padding-top: 44px; line-height: 1.4; } .rota li::before { content: ''; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; rotate: 45deg; background: #d2943a; border: 4px solid var(--tinta); outline: 6px solid var(--claro); } .rota li:last-child::before { background: #a23a26; } .rota b { display: block; font: 400 1.15rem var(--titulo); }
+
+.pers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; max-width: none !important; } .pers h3 { margin: .7rem 0 0; font-size: 1.5rem; } .papel { font-weight: 700; color: var(--urucum); margin: 0 0 .4rem; } .pers p { line-height: 1.5; }
+.pers-bicho { height: 210px; display: grid; place-items: end center; background: url(../img/ui/poca.svg) 50% 100% / 100% auto no-repeat; padding-bottom: 26px; } .pers-bicho .bicho { max-width: 92%; height: 178px; object-fit: contain; object-position: 50% 100%; }
+
+.regua { display: flex; border: 5px solid var(--tinta); margin: .6rem 0 1rem; } .rg { display: grid; place-items: center start; padding: .4rem .7rem; font: 400 1.5rem var(--titulo); border-right: 5px solid var(--tinta); } .rg:last-child { border: 0; } .rg b { font-weight: 400; background: var(--claro); padding: 0 .35rem; }
+.rg.p20 { flex: 20; background: #7fb0c6; } .rg.p25 { flex: 25; background: repeating-linear-gradient(135deg, #d2943a 0 9px, #e9c06f 9px 18px); } .rg.p30 { flex: 30; background: #6ea38a; } .rg.p25:last-child { background: repeating-linear-gradient(45deg, #a23a26 0 9px, #c8664a 9px 18px); }
+.lido { display: inline-block; margin-left: .8rem; min-height: 28px; font-weight: 700; }
+.princ { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2.4rem; max-width: none !important; } .princ li { border-top: 4px solid var(--tinta); padding-top: .5rem; } .princ b { display: block; font: 400 1.25rem var(--titulo); }
+
+.rodape-mar { position: relative; margin-top: 4rem; background: var(--tinta); color: var(--claro); padding: 1.6rem 1rem 2rem; } .rodape-mar::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 7px); height: 44px; background: url(../img/ui/beira-tinta.svg) 50% 0 repeat-x; } .rodape-mar p { max-width: 1080px; margin: .5rem auto; } .rodape-mar a { color: var(--claro); display: inline-block; min-height: 30px; margin-right: 1.1rem; }
+
+@media (max-width: 760px) {
+  .abre-mar { aspect-ratio: auto; background: linear-gradient(var(--papel) 50cqw, #7fb0c6 70cqw); } .ceu { inset: 0 0 auto; height: 143.6cqw; } .ceu .so-d { display: none; } .ceu .so-m { display: block; }
+  .ceu .bicho { left: 20cqw; top: 63cqw; width: 78cqw; }
+  .abre-mar h1 { position: relative; left: 5cqw; top: 6cqw; width: 90cqw; } .h1-nome { font-size: 12cqw; } .h1-sub { margin: 9cqw 0 0 41cqw; font-size: 1.05rem; line-height: 1.25; height: 0; }
+  .cartela { position: relative; left: auto; bottom: auto; width: auto; margin: 105cqw 4cqw 0; padding: .5rem .8rem; }
+  .duas, .princ, .pers { grid-template-columns: 1fr; } .quatro { grid-template-columns: 1fr 1fr; }
+  .ementa .mundo, .mundo:nth-of-type(even) { grid-template-columns: 1fr; gap: .8rem; } .mundo:nth-of-type(even) .cena { order: 0; } .ementa .mundo .cena { width: min(100%, 320px); margin: 0 auto; }
+  .aulas { columns: 1; } .aulas a { min-height: 34px; }
+  .rota { grid-template-columns: 1fr; gap: 1.1rem; } .rota::before { left: 12px; right: auto; top: 10px; bottom: 40px; height: auto; width: 6px; background: repeating-linear-gradient(#a23a26 0 16px, transparent 16px 27px); } .rota li { padding: 0 0 0 42px; } .rota li::before { left: 3px; }
+  .pers-bicho { height: auto; padding-top: .6rem; } .pers-bicho .bicho { height: auto; max-height: 190px; width: min(78%, 270px); }
+  .lido { margin: .8rem 0 0; display: block; }
+}
