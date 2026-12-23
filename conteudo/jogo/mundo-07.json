@@ -5454,6 +5454,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Taxa, sempre: é o único jeito justo de comparar municípios de tamanho diferente",
+       "en": "Rate, always: it is the only fair way to compare municipalities of different sizes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A taxa diz onde o risco é maior. Leito se compra por pessoa doente.",
+       "en": "The rate says where risk is higher. Beds are bought per sick person."
+      }
+     },
+     {
+      "texto": {
        "pt": "Contagem: cada doente precisa de um leito, não de uma fração",
        "en": "Count: each patient needs a bed, not a fraction"
       },
@@ -5461,17 +5472,6 @@
       "fb": {
        "pt": "Para dimensionar recurso, o número absoluto é o que vale.",
        "en": "To size resources, the absolute number is what matters."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Taxa, sempre",
-       "en": "Rate, always"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "A taxa diz onde o risco é maior. Leito se compra por pessoa doente.",
-       "en": "The rate says where risk is higher. Beds are bought per sick person."
       }
      },
      {
@@ -11184,17 +11184,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Em branco, com “sem dado” na legenda",
-       "en": "Blank, with “no data” in the legend"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Assim ninguém confunde com “poucos casos”.",
-       "en": "That way nobody mistakes it for “few cases”."
-      }
-     },
-     {
-      "texto": {
        "pt": "Na cor mais clara",
        "en": "In the lightest colour"
       },
@@ -11213,6 +11202,17 @@
       "fb": {
        "pt": "Estimar até pode, mas escondido não.",
        "en": "Estimating may be fine, but not in secret."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Em branco, com “sem dado” na legenda",
+       "en": "Blank, with “no data” in the legend"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Assim ninguém confunde com “poucos casos”.",
+       "en": "That way nobody mistakes it for “few cases”."
       }
      }
     ],
@@ -11245,17 +11245,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Vai contra o costume e, para parte das pessoas, as duas cores se confundem",
-       "en": "It goes against habit and, for some people, the two colours look the same"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Dois tropeços na mesma legenda.",
-       "en": "Two stumbles in one legend."
-      }
-     },
-     {
-      "texto": {
        "pt": "Vermelho gasta mais tinta",
        "en": "Red uses more ink"
       },
@@ -11267,13 +11256,24 @@
      },
      {
       "texto": {
-       "pt": "Nenhum, basta ter legenda",
-       "en": "None, a legend is enough"
+       "pt": "Nenhum: com uma legenda bem escrita, qualquer par de cores funciona igual para todos",
+       "en": "None: with a well-written legend, any pair of colours works just as well for everyone"
       },
       "ok": false,
       "fb": {
        "pt": "A legenda ajuda, mas o primeiro olhar já foi para o lado errado.",
        "en": "The legend helps, but the first glance already went the wrong way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Vai contra o costume e, para parte das pessoas, as duas cores se confundem",
+       "en": "It goes against habit and, for some people, the two colours look the same"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Dois tropeços na mesma legenda.",
+       "en": "Two stumbles in one legend."
       }
      }
     ],
@@ -11488,17 +11488,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Casos de dengue por mil habitantes, 2025. Quatro quantis.”",
-       "en": "“Dengue cases per thousand people, 2025. Four quantiles.”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "O quê, unidade, ano e jeito de cortar.",
-       "en": "What, unit, year and how it was cut."
-      }
-     },
-     {
-      "texto": {
        "pt": "“Os municípios mais perigosos”",
        "en": "“The most dangerous municipalities”"
       },
@@ -11510,8 +11499,19 @@
      },
      {
       "texto": {
-       "pt": "“Dengue: valores altos e baixos”",
-       "en": "“Dengue: high and low values”"
+       "pt": "“Casos de dengue por mil habitantes, 2025. Quatro quantis.”",
+       "en": "“Dengue cases per thousand people, 2025. Four quantiles.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O quê, unidade, ano e jeito de cortar.",
+       "en": "What, unit, year and how it was cut."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Dengue em 2025: municípios com valores altos e com valores baixos”",
+       "en": "“Dengue in 2025: municipalities with high and with low values”"
       },
       "ok": false,
       "fb": {
@@ -11790,8 +11790,8 @@
      },
      {
       "texto": {
-       "pt": "“Serra do Baião é o foco da dengue”",
-       "en": "“Serra do Baião is the dengue hotspot”"
+       "pt": "“Serra do Baião é o foco da dengue: nenhum outro município teve tantos casos”",
+       "en": "“Serra do Baião is the dengue hotspot: no other municipality had so many cases”"
       },
       "ok": false,
       "fb": {

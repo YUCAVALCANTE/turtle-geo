@@ -166,17 +166,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que o arquivo tem 12 linhas",
-       "en": "That the file has 12 rows"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Se são 12 serviços diferentes, se estão completos e no lugar, é outra conferência.",
-       "en": "Whether they are 12 different services, complete and in place, is another check."
-      }
-     },
-     {
-      "texto": {
        "pt": "Que existem 12 serviços na enseada",
        "en": "That there are 12 services in the cove"
       },
@@ -184,6 +173,17 @@
       "fb": {
        "pt": "Pode faltar serviço no arquivo, ou haver um repetido.",
        "en": "Services may be missing from the file, or repeated."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que o arquivo tem 12 linhas",
+       "en": "That the file has 12 rows"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Se são 12 serviços diferentes, se estão completos e no lugar, é outra conferência.",
+       "en": "Whether they are 12 different services, complete and in place, is another check."
       }
      },
      {
@@ -486,19 +486,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ver que valores a coluna tem, com `servicos[\"tipo\"].unique()`",
-       "en": "See which values the column has, with `services[\"kind\"].unique()`"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Assim você compara com o que está escrito, não com o que imagina.",
-       "en": "That way you compare with what is written, not with what you imagine."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Concluir que não existe posto de saúde",
-       "en": "Conclude there are no health posts"
+       "pt": "Concluir que não existe posto de saúde em nenhuma das vilas da enseada",
+       "en": "Conclude that there are no health posts in any village of the cove"
       },
       "ok": false,
       "fb": {
@@ -515,6 +504,17 @@
       "fb": {
        "pt": "O arquivo está bom. O texto do filtro é que não bate.",
        "en": "The file is fine. It is the filter text that does not match."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ver que valores a coluna tem, com `servicos[\"tipo\"].unique()`",
+       "en": "See which values the column has, with `services[\"kind\"].unique()`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Assim você compara com o que está escrito, não com o que imagina.",
+       "en": "That way you compare with what is written, not with what you imagine."
       }
      }
     ],
@@ -823,8 +823,8 @@
      },
      {
       "texto": {
-       "pt": "Com a cor do valor mais baixo",
-       "en": "With the colour of the lowest value"
+       "pt": "Com a cor do valor mais baixo, já que ninguém informou nada",
+       "en": "With the colour of the lowest value, since nobody reported anything"
       },
       "ok": false,
       "fb": {
@@ -1388,17 +1388,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Serviços: cadastro municipal, dez/2026, CC BY. Sem dado de atendimento em 3 de 12.”",
-       "en": "“Services: municipal register, Dec 2026, CC BY. No visit data for 3 of 12.”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Fonte, data, licença e limite. Está tudo ali.",
-       "en": "Source, date, licence and limit. It is all there."
-      }
-     },
-     {
-      "texto": {
        "pt": "“Fonte: internet.”",
        "en": "“Source: the internet.”"
       },
@@ -1410,8 +1399,19 @@
      },
      {
       "texto": {
-       "pt": "“Elaboração própria.”",
-       "en": "“Our own work.”"
+       "pt": "“Serviços: cadastro municipal, dez/2026, CC BY. Sem dado de atendimento em 3 de 12.”",
+       "en": "“Services: municipal register, Dec 2026, CC BY. No visit data for 3 of 12.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Fonte, data, licença e limite. Está tudo ali.",
+       "en": "Source, date, licence and limit. It is all there."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Elaboração própria, com dados oficiais, atualizados e conferidos pela nossa equipe técnica.”",
+       "en": "“Our own work, with official, up-to-date data checked by our whole technical team.”"
       },
       "ok": false,
       "fb": {
@@ -1611,8 +1611,8 @@
      },
      {
       "texto": {
-       "pt": "Preencher “litoral” e não contar a ninguém",
-       "en": "Fill in “coast” and tell no one"
+       "pt": "Preencher “litoral” e seguir em frente sem avisar, porque a posição já diz tudo",
+       "en": "Fill in “coast” and move on without a word, because the position says it all"
       },
       "ok": false,
       "fb": {

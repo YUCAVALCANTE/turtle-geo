@@ -136,17 +136,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O Equador",
-       "en": "The Equator"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Latitude 0 é o próprio Equador, que passa por Macapá.",
-       "en": "Latitude 0 is the Equator itself, which passes through Macapá."
-      }
-     },
-     {
-      "texto": {
        "pt": "O meridiano de Greenwich",
        "en": "The Greenwich meridian"
       },
@@ -165,6 +154,17 @@
       "fb": {
        "pt": "O trópico fica perto da latitude -23,4, que passa por São Paulo.",
        "en": "The tropic is near latitude -23.4, which passes through São Paulo."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O Equador",
+       "en": "The Equator"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Latitude 0 é o próprio Equador, que passa por Macapá.",
+       "en": "Latitude 0 is the Equator itself, which passes through Macapá."
       }
      }
     ],
@@ -197,17 +197,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "latitude -7, longitude -35",
-       "en": "latitude -7, longitude -35"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Um pouco ao sul do Equador e na ponta leste: é a altura de João Pessoa.",
-       "en": "A little south of the Equator and at the eastern tip: about where João Pessoa is."
-      }
-     },
-     {
-      "texto": {
        "pt": "latitude 7, longitude 35",
        "en": "latitude 7, longitude 35"
       },
@@ -215,6 +204,17 @@
       "fb": {
        "pt": "Sem os sinais de menos você foi parar na Etiópia.",
        "en": "Without the minus signs you ended up in Ethiopia."
+      }
+     },
+     {
+      "texto": {
+       "pt": "latitude -7, longitude -35",
+       "en": "latitude -7, longitude -35"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Um pouco ao sul do Equador e na ponta leste: é a altura de João Pessoa.",
+       "en": "A little south of the Equator and at the eastern tip: about where João Pessoa is."
       }
      },
      {
@@ -818,19 +818,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Porque o nome diz qual número é, em qualquer ordem",
-       "en": "Because the name says which number it is, in any order"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: com nome, trocar a ordem não troca o sentido.",
-       "en": "Exactly: with a name, changing the order does not change the meaning."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Porque roda mais rápido",
-       "en": "Because it runs faster"
+       "pt": "Porque buscar pelo nome roda bem mais rápido que pela posição",
+       "en": "Because looking up by name runs much faster than by position"
       },
       "ok": false,
       "fb": {
@@ -847,6 +836,17 @@
       "fb": {
        "pt": "Listas e pares também vão. A diferença é que neles você precisa lembrar a ordem.",
        "en": "Lists and pairs can too. With them, though, you must remember the order."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o nome diz qual número é, em qualquer ordem",
+       "en": "Because the name says which number it is, in any order"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: com nome, trocar a ordem não troca o sentido.",
+       "en": "Exactly: with a name, changing the order does not change the meaning."
       }
      }
     ],
@@ -1282,24 +1282,24 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“C2 e C5 tinham latitude perto de -35; como a enseada fica em -5, concluímos que os eixos estavam trocados e invertemos os dois.”",
-       "en": "“C2 and C5 had latitudes near -35; since the cove is at -5, we concluded the axes were swapped and reversed both.”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Diz o quê, por quê e quais. Outra pessoa consegue conferir.",
-       "en": "It says what, why and which. Someone else can check it."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“Os dados foram limpos.”",
-       "en": "“The data was cleaned.”"
+       "pt": "“Os dados foram limpos e revisados com cuidado, e agora todos os pontos estão corretos no mapa.”",
+       "en": "“The data was carefully cleaned and reviewed, and now every point is correct on the map.”"
       },
       "ok": false,
       "fb": {
        "pt": "Limpos como? Ninguém consegue conferir nem desfazer.",
        "en": "Cleaned how? Nobody can check or undo it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“C2 e C5 tinham latitude perto de -35, fora da enseada: eixos trocados, invertemos.”",
+       "en": "“C2 and C5 had latitudes near -35, outside the cove: swapped axes, so we reversed them.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz o quê, por quê e quais. Outra pessoa consegue conferir.",
+       "en": "It says what, why and which. Someone else can check it."
       }
      },
      {

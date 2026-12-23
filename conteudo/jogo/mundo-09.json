@@ -1160,17 +1160,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Não: casa pequena de madeira cabe dentro de um pixel e se mistura",
-       "en": "No: a small wooden house fits inside a pixel and blends in"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "O satélite não viu. Isso é diferente de não existir.",
-       "en": "The satellite did not see it. That is not the same as it not being there."
-      }
-     },
-     {
-      "texto": {
        "pt": "Sim, o satélite veria",
        "en": "Yes, the satellite would see it"
       },
@@ -1182,13 +1171,24 @@
      },
      {
       "texto": {
-       "pt": "Sim, se a imagem for recente",
-       "en": "Yes, if the image is recent"
+       "pt": "Sim, se a imagem for recente: uma casa sempre aparece como um ponto claro",
+       "en": "Yes, if the image is recent: a house always shows up as a bright dot"
       },
       "ok": false,
       "fb": {
        "pt": "Imagem nova com pixel grande continua sem ver casa.",
        "en": "A new image with big pixels still misses houses."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: casa pequena de madeira cabe dentro de um pixel e se mistura",
+       "en": "No: a small wooden house fits inside a pixel and blends in"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O satélite não viu. Isso é diferente de não existir.",
+       "en": "The satellite did not see it. That is not the same as it not being there."
       }
      }
     ],
@@ -1863,8 +1863,8 @@
      },
      {
       "texto": {
-       "pt": "340 ha, que impressiona mais",
-       "en": "340 ha, it is more impressive"
+       "pt": "340 ha, que impressiona mais e ajuda a associação a ser ouvida",
+       "en": "340 ha, it is more impressive and helps the association to be heard"
       },
       "ok": false,
       "fb": {
@@ -2171,8 +2171,8 @@
      },
      {
       "texto": {
-       "pt": "“O satélite provou que o vizinho desmatou.”",
-       "en": "“The satellite proved the neighbour cleared the forest.”"
+       "pt": "“O satélite provou que o vizinho desmatou 0,25 ha entre as duas datas, e a associação já pode cobrar a multa com base nesta imagem.”",
+       "en": "“The satellite proved the neighbour cleared 0.25 ha between the two dates, and the association can demand a fine based on this image.”"
       },
       "ok": false,
       "fb": {
