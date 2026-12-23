@@ -42,15 +42,22 @@ async function auditar(p, nome) {
   await p.waitForTimeout(350);
   await p.addScriptTag({ content: AXE });
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } }))
-    .violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`));
+    .violations
+    // o axe conta como pequeno o alvo que a beira da tela ou a faixa fixa de baixo cobre em parte: nesse caso vale o tamanho real
+    .map(x => (x.id !== 'target-size' ? x : { ...x, nodes: x.nodes.filter(n => {
+      const r = document.querySelector(n.target.at(-1)).getBoundingClientRect(), chao = Math.min(innerHeight, document.querySelector('.foco-rodape')?.getBoundingClientRect().top ?? innerHeight) - 40;
+      return r.bottom < chao || r.width < 24 || r.height < 24;
+    }) })).filter(x => x.nodes.length)
+    .map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`));
   const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const largos = sobra > 0 ? await p.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 4).map(e => `${e.tagName}.${e.className?.baseVal ?? e.className} ${Math.round(e.getBoundingClientRect().right)}`).join(' | ')) : '';
   const pequenos = await p.evaluate(() => [...document.querySelectorAll('button,a,summary,input,select')].filter(e => {
     const r = e.getBoundingClientRect(); const st = getComputedStyle(e);
     if (st.visibility === 'hidden' || r.width === 0 || e.closest('[hidden],.visualmente-oculto')) return false;
     if (e.type === 'radio' || e.type === 'checkbox') return false; // o alvo é o rótulo inteiro, que tem 44 px
     return (r.width < 24 || r.height < 24) && !e.closest('p, li:not(.trilha-item):not(.gb), td, dd');
   }).map(e => { const r = e.getBoundingClientRect(); return (e.textContent || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30) + ` (${Math.round(r.width)}×${Math.round(r.height)})`; }));
-  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
+  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px: ${largos}`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
   problemas += erros.length;
   console.log(`${erros.length ? '✗' : '✓'} ${nome}`); erros.forEach(e => console.log('    ' + e));
 }
@@ -84,7 +91,7 @@ for (const [modo, opts] of TELAS) {
     await p.evaluate(s => { localStorage.clear(); if (s) localStorage.setItem('turtle-geo:v1', JSON.stringify(s)); }, st || null);
     await p.goto('about:blank');
     await p.goto(BASE + '?lang=pt' + hash);
-    await p.waitForSelector('#app > *:not(.carregando)');
+    await p.waitForSelector('#app > *:not(.vazio)');
   };
 
   await abrir('#/'); await auditar(p, 'início (primeira visita)');

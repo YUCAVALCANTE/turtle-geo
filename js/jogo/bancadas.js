@@ -99,7 +99,7 @@ function comparar(def, ctx) {
   const vistas = new Set([sel]);
   const area = h('div', { class: 'cp-area' }), numeros = h('div', {}), ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
   const ver = () => { const o = def.opcoes[sel]; const m = mapaDados({ ...def.mapa, ...o.mapa });
-    limpar(area).append(m.el); limpar(numeros).append(o.numeros ? h('dl', { class: 'cp-numeros', role: 'status' }, o.numeros.map(([a, b]) => h('div', {}, h('dt', {}, tx(a)), h('dd', {}, tx(b))))) : null); };
+    limpar(area).append(m.el); limpar(numeros).append(o.numeros ? h('div', { role: 'status' }, h('dl', { class: 'cp-numeros' }, o.numeros.map(([a, b]) => h('div', {}, h('dt', {}, tx(a)), h('dd', {}, tx(b)))))) : null); };
   const ops = h('fieldset', { class: 'cp-ops' }, h('legend', {}, tx(def.legenda) || L('Versões do mapa', 'Map versions')),
     def.opcoes.map((o, i) => h('label', { class: 'cp-op' }, h('input', { type: 'radio', name: id, value: i, checked: i === sel, onchange: () => { sel = i; vistas.add(i); som('mover'); ver(); } }), rico(o.rotulo, 'span'))));
   const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
