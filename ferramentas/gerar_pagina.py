@@ -60,7 +60,7 @@ def json_ld():
          "teaches": ["Geoprocessamento", "Python", "GeoPandas", "Shapely", "Sistemas de referência de coordenadas", "Projeções cartográficas", "Junção espacial", "Mapas temáticos", "Análise de redes", "Sensoriamento remoto"],
          "image": URL + "img/og.png", "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
          "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT30H"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT11H"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
          "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']}: {m['titulo']['pt']}", "description": m["competencia"]["pt"]} for m in mundos()]}
     return json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 
