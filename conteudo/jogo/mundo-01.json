@@ -1,0 +1,1384 @@
+[
+ {
+  "id": "m01-1",
+  "mundo": "01",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Dois números",
+   "en": "Two numbers"
+  },
+  "minutos": 2,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Onde fica o farol?",
+     "en": "Where is the lighthouse?"
+    },
+    "texto": [
+     {
+      "pt": "A Terra é dividida por linhas imaginárias. A **latitude** conta quanto um lugar está ao norte ou ao sul do Equador. A **longitude** conta quanto ele está a leste ou a oeste de Greenwich, em Londres.",
+      "en": "Earth is divided by imaginary lines. **Latitude** counts how far north or south of the Equator a place is. **Longitude** counts how far east or west of Greenwich, in London, it is."
+     },
+     {
+      "pt": "Nos dois casos a medida é em **graus**.",
+      "en": "Both are measured in **degrees**."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Latitude e longitude",
+      "en": "Latitude and longitude"
+     },
+     "def": {
+      "pt": "Latitude sobe e desce (norte e sul). Longitude vai para os lados (leste e oeste).",
+      "en": "Latitude goes up and down (north and south). Longitude goes sideways (east and west)."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O sinal de menos tem direção",
+     "en": "The minus sign has a direction"
+    },
+    "texto": [
+     {
+      "pt": "No computador ninguém escreve “sul”. Ao sul do Equador, a latitude é **negativa**. A oeste de Greenwich, a longitude é **negativa**.",
+      "en": "Computers do not write “south”. South of the Equator, latitude is **negative**. West of Greenwich, longitude is **negative**."
+     },
+     {
+      "pt": "Quase todo o Brasil está ao sul e a oeste: menos e menos. Brasília fica perto de `-16, -48`.",
+      "en": "Almost all of Brazil is south and west: minus and minus. Brasília is near `-16, -48`."
+     }
+    ],
+    "quem": "siri"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Finque os três pinos no mapa. Use as setas: cada toque anda um grau.",
+     "en": "Place the three pins on the map. Use the arrows: each tap moves one degree."
+    },
+    "bancada": {
+     "tipo": "pino",
+     "mapa": {
+      "base": "brasil",
+      "janela": [
+       -74.5,
+       -34.5,
+       -33,
+       6
+      ]
+     },
+     "inicial": [
+      -10,
+      -55
+     ],
+     "passo": 1,
+     "alvos": [
+      {
+       "nome": "Brasília",
+       "lat": -16,
+       "lon": -48,
+       "pedido": {
+        "pt": "Brasília, latitude -16 e longitude -48.",
+        "en": "Brasília, latitude -16 and longitude -48."
+       }
+      },
+      {
+       "nome": "Natal",
+       "lat": -6,
+       "lon": -35,
+       "pedido": {
+        "pt": "Natal, 6° ao sul e 35° a oeste.",
+        "en": "Natal, 6° south and 35° west."
+       }
+      },
+      {
+       "nome": "Porto Alegre",
+       "lat": -30,
+       "lon": -51,
+       "pedido": {
+        "pt": "Porto Alegre, 30° S, 51° O.",
+        "en": "Porto Alegre, 30° S, 51° W."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual dos dois números diz o quanto subir ou descer?",
+      "en": "Which of the two numbers says how far up or down?"
+     },
+     {
+      "pt": "Sul e oeste viram números negativos: 6° ao sul é -6.",
+      "en": "South and west become negative numbers: 6° south is -6."
+     },
+     {
+      "pt": "Para fincar 23° S, 43° O: latitude -23 (desça até -23) e longitude -43 (ande para o lado até -43).",
+      "en": "To place 23° S, 43° W: latitude -23 (go down to -23) and longitude -43 (move sideways to -43)."
+     }
+    ],
+    "explicacao": {
+     "pt": "Um par de números leva a um lugar só.",
+     "en": "A pair of numbers leads to a single place."
+    },
+    "id": "m01-1.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Um pescador anota **latitude 0, longitude -50**. Que linha ele está cruzando?",
+     "en": "A fisher writes down **latitude 0, longitude -50**. Which line are they crossing?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O Equador",
+       "en": "The Equator"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Latitude 0 é o próprio Equador, que passa por Macapá.",
+       "en": "Latitude 0 is the Equator itself, which passes through Macapá."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O meridiano de Greenwich",
+       "en": "The Greenwich meridian"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Greenwich é a **longitude** 0. Aqui o zero está na latitude.",
+       "en": "Greenwich is **longitude** 0. Here the zero is in the latitude."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O Trópico de Capricórnio",
+       "en": "The Tropic of Capricorn"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O trópico fica perto da latitude -23,4, que passa por São Paulo.",
+       "en": "The tropic is near latitude -23.4, which passes through São Paulo."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual dos dois números é zero?",
+      "en": "Which of the two numbers is zero?"
+     },
+     {
+      "pt": "A latitude conta a distância até o Equador.",
+      "en": "Latitude counts how far you are from the Equator."
+     },
+     {
+      "pt": "Longitude 0 é Greenwich. E latitude 0? É de onde a latitude começa a contar.",
+      "en": "Longitude 0 is Greenwich. And latitude 0? It is where latitude starts counting."
+     }
+    ],
+    "explicacao": {
+     "pt": "Latitude 0 é o Equador; longitude 0 é Greenwich.",
+     "en": "Latitude 0 is the Equator; longitude 0 is Greenwich."
+    },
+    "id": "m01-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual destes pares pode ser uma cidade no **nordeste do Brasil**?",
+     "en": "Which of these pairs could be a town in **northeast Brazil**?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "latitude -7, longitude -35",
+       "en": "latitude -7, longitude -35"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Um pouco ao sul do Equador e na ponta leste: é a altura de João Pessoa.",
+       "en": "A little south of the Equator and at the eastern tip: about where João Pessoa is."
+      }
+     },
+     {
+      "texto": {
+       "pt": "latitude 7, longitude 35",
+       "en": "latitude 7, longitude 35"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem os sinais de menos você foi parar na Etiópia.",
+       "en": "Without the minus signs you ended up in Ethiopia."
+      }
+     },
+     {
+      "texto": {
+       "pt": "latitude -35, longitude -7",
+       "en": "latitude -35, longitude -7"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os números trocaram de lugar: esse ponto fica no meio do Atlântico Sul.",
+       "en": "The numbers swapped places: this point is in the middle of the South Atlantic."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O Nordeste está acima ou abaixo do Equador?",
+      "en": "Is the Northeast above or below the Equator?"
+     },
+     {
+      "pt": "Sul é negativo, oeste é negativo.",
+      "en": "South is negative, west is negative."
+     },
+     {
+      "pt": "Recife fica em -8, -35. Procure o par parecido.",
+      "en": "Recife is at -8, -35. Look for a similar pair."
+     }
+    ],
+    "explicacao": {
+     "pt": "Sinal errado muda de continente; ordem errada muda de oceano.",
+     "en": "A wrong sign changes continents; a wrong order changes oceans."
+    },
+    "id": "m01-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Latitude** sobe e desce, **longitude** vai para os lados. Sul e oeste são negativos.",
+   "en": "**Latitude** goes up and down, **longitude** goes sideways. South and west are negative."
+  }
+ },
+ {
+  "id": "m01-2",
+  "mundo": "01",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "A ordem dos eixos",
+   "en": "Axis order"
+  },
+  "minutos": 4,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Gente fala de um jeito, máquina de outro",
+     "en": "People say it one way, machines another"
+    },
+    "texto": [
+     {
+      "pt": "O GPS do celular e as pessoas dizem **latitude primeiro**: `-5.8, -35.2`.",
+      "en": "Your phone's GPS and people say **latitude first**: `-5.8, -35.2`."
+     },
+     {
+      "pt": "Muitos programas pensam num gráfico, com **x antes de y**. Como a longitude anda para os lados, ela é o x. Então eles esperam `-35.2, -5.8`.",
+      "en": "Many programs think of a chart, with **x before y**. Since longitude goes sideways, it is the x. So they expect `-35.2, -5.8`."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Ordem dos eixos",
+      "en": "Axis order"
+     },
+     "def": {
+      "pt": "A convenção que diz qual número vem primeiro. GeoJSON, Shapely e GeoPandas usam (longitude, latitude).",
+      "en": "The convention that says which number comes first. GeoJSON, Shapely and GeoPandas use (longitude, latitude)."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O estrago de trocar",
+     "en": "What swapping does"
+    },
+    "texto": [
+     {
+      "pt": "Natal é `-5.8, -35.2`. Trocada, vira latitude -35,2 e longitude -5,8: água, a mais de 4 mil quilômetros dali.",
+      "en": "Natal is `-5.8, -35.2`. Swapped, it becomes latitude -35.2 and longitude -5.8: open water, more than 4,000 kilometres away."
+     },
+     {
+      "pt": "O programa não reclama. Os dois números são válidos. Quem precisa desconfiar é você.",
+      "en": "The program does not complain. Both numbers are valid. You are the one who has to be suspicious."
+     }
+    ],
+    "quem": "iara",
+    "mapa": {
+     "base": "brasil",
+     "janela": [
+      -60,
+      -40,
+      0,
+      5
+     ],
+     "titulo": {
+      "pt": "O mesmo par, nas duas ordens",
+      "en": "The same pair, in both orders"
+     },
+     "camadas": [
+      {
+       "tinta": "mata",
+       "nome": {
+        "pt": "Ordem certa",
+        "en": "Right order"
+       },
+       "feicoes": [
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.2,
+           -5.8
+          ]
+         },
+         "n": "Natal",
+         "v": null
+        }
+       ]
+      },
+      {
+       "tinta": "urucum",
+       "nome": {
+        "pt": "Ordem trocada",
+        "en": "Swapped order"
+       },
+       "feicoes": [
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -5.8,
+           -35.2
+          ]
+         },
+         "n": {
+          "pt": "Natal?",
+          "en": "Natal?"
+         },
+         "v": null
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Separe cada exemplo pela ordem que ele usa.",
+     "en": "Sort each example by the order it uses."
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "lat",
+       "texto": {
+        "pt": "Latitude primeiro",
+        "en": "Latitude first"
+       }
+      },
+      {
+       "id": "lon",
+       "texto": {
+        "pt": "Longitude primeiro",
+        "en": "Longitude first"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Placa na praia: **5,8° S, 35,2° O**",
+        "en": "Beach sign: **5.8° S, 35.2° W**"
+       },
+       "certa": "lat",
+       "fb": {
+        "pt": "Sul e norte são da latitude, e ela veio na frente.",
+        "en": "South and north belong to latitude, and it came first."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Shapely: `Point(-35.2, -5.8)`",
+        "en": "Shapely: `Point(-35.2, -5.8)`"
+       },
+       "certa": "lon",
+       "fb": {
+        "pt": "`Point(x, y)`: o x é a longitude.",
+        "en": "`Point(x, y)`: x is the longitude."
+       }
+      },
+      {
+       "texto": {
+        "pt": "GeoJSON: `\"coordinates\": [-35.2, -5.8]`",
+        "en": "GeoJSON: `\"coordinates\": [-35.2, -5.8]`"
+       },
+       "certa": "lon",
+       "fb": {
+        "pt": "A regra do GeoJSON é longitude e depois latitude.",
+        "en": "The GeoJSON rule is longitude, then latitude."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Mensagem no celular: **me encontra em -5.8, -35.2**",
+        "en": "Text message: **meet me at -5.8, -35.2**"
+       },
+       "certa": "lat",
+       "fb": {
+        "pt": "Natal tem latitude -5,8. Ela apareceu primeiro.",
+        "en": "Natal's latitude is -5.8. It came first."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que número diz norte ou sul?",
+      "en": "Which number says north or south?"
+     },
+     {
+      "pt": "No Nordeste, a latitude é pequena (perto de -5) e a longitude é grande (perto de -35).",
+      "en": "In the Northeast, latitude is small (around -5) and longitude is large (around -35)."
+     },
+     {
+      "pt": "`Point(-43.2, -22.9)` é o Rio: -43,2 é longitude, então a longitude veio primeiro.",
+      "en": "`Point(-43.2, -22.9)` is Rio: -43.2 is longitude, so longitude came first."
+     }
+    ],
+    "explicacao": {
+     "pt": "Placas e pessoas: latitude primeiro. GeoJSON e Shapely: longitude primeiro.",
+     "en": "Signs and people: latitude first. GeoJSON and Shapely: longitude first."
+    },
+    "id": "m01-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Uma planilha tem as colunas **x** e **y**, sem explicação. A primeira linha é `x = -38.5, y = -3.7`. Qual coluna é a latitude?",
+     "en": "A spreadsheet has columns **x** and **y**, with no explanation. The first row is `x = -38.5, y = -3.7`. Which column is latitude?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "y",
+       "en": "y"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "No gráfico, y sobe e desce, como a latitude. E -3,7, -38,5 é Fortaleza: faz sentido.",
+       "en": "On a chart, y goes up and down, like latitude. And -3.7, -38.5 is Fortaleza: it makes sense."
+      }
+     },
+     {
+      "texto": {
+       "pt": "x",
+       "en": "x"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se x fosse a latitude, o ponto cairia em -38,5 de latitude, bem ao sul do Uruguai.",
+       "en": "If x were latitude, the point would fall at latitude -38.5, well south of Uruguay."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não dá para saber nem testar",
+       "en": "There is no way to know or test"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dá, sim: pela convenção de gráfico e conferindo onde o ponto cai.",
+       "en": "There is: use the chart convention and check where the point falls."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Num gráfico, qual eixo sobe e desce?",
+      "en": "On a chart, which axis goes up and down?"
+     },
+     {
+      "pt": "Teste a hipótese: onde cairia o ponto?",
+      "en": "Test the guess: where would the point fall?"
+     },
+     {
+      "pt": "x = -46,6 e y = -23,5 é São Paulo: a latitude está em y.",
+      "en": "x = -46.6 and y = -23.5 is São Paulo: latitude is in y."
+     }
+    ],
+    "explicacao": {
+     "pt": "x é longitude, y é latitude. E sempre vale conferir com um lugar conhecido.",
+     "en": "x is longitude, y is latitude. And it always pays to check with a known place."
+    },
+    "id": "m01-2.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A linha do arquivo diz `[-34.9, -8.1]`, em GeoJSON. Qual é a **latitude** desse ponto?",
+     "en": "The file line says `[-34.9, -8.1]`, in GeoJSON. What is the **latitude** of this point?"
+    },
+    "valor": -8.1,
+    "tol": 0.001,
+    "erros": [
+     {
+      "valor": -34.9,
+      "fb": {
+       "pt": "Esse é o primeiro número, a **longitude**.",
+       "en": "That is the first number, the **longitude**."
+      }
+     },
+     {
+      "valor": 8.1,
+      "fb": {
+       "pt": "Faltou o sinal: Recife fica ao sul do Equador.",
+       "en": "The sign is missing: Recife is south of the Equator."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quem vem primeiro no GeoJSON?",
+      "en": "Which comes first in GeoJSON?"
+     },
+     {
+      "pt": "GeoJSON é [longitude, latitude].",
+      "en": "GeoJSON is [longitude, latitude]."
+     },
+     {
+      "pt": "Em `[-43.2, -22.9]` a latitude é -22,9, o segundo número.",
+      "en": "In `[-43.2, -22.9]` the latitude is -22.9, the second number."
+     }
+    ],
+    "explicacao": {
+     "pt": "É Recife: longitude -34,9 e latitude -8,1.",
+     "en": "It is Recife: longitude -34.9 and latitude -8.1."
+    },
+    "unidade": {
+     "pt": "graus",
+     "en": "degrees"
+    },
+    "id": "m01-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Gente diz **lat, lon**. GeoJSON e Shapely usam **(lon, lat)**, porque é x e depois y.",
+   "en": "People say **lat, lon**. GeoJSON and Shapely use **(lon, lat)**, because it is x and then y."
+  }
+ },
+ {
+  "id": "m01-3",
+  "mundo": "01",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Pontos em Python",
+   "en": "Points in Python"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Um ponto com etiqueta",
+     "en": "A labelled point"
+    },
+    "texto": [
+     {
+      "pt": "Para não depender da ordem, dá para **dar nome** aos números. Um dicionário do Python faz isso.",
+      "en": "To avoid depending on order, you can **name** the numbers. A Python dictionary does that."
+     },
+     {
+      "pt": "`farol[\"lat\"]` devolve a latitude, venha ela onde vier.",
+      "en": "`lighthouse[\"lat\"]` returns the latitude, wherever it is."
+     }
+    ],
+    "trecho": {
+     "pt": "farol = {\"nome\": \"Farol\", \"lat\": -5.21, \"lon\": -35.33}\nprint(farol[\"lat\"])",
+     "en": "lighthouse = {\"name\": \"Lighthouse\", \"lat\": -5.21, \"lon\": -35.33}\nprint(lighthouse[\"lat\"])"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A prensa do jogo",
+     "en": "The game's printing press"
+    },
+    "texto": [
+     {
+      "pt": "Aqui o Python roda de verdade, no seu navegador. A função `imprimir(...)` põe seus dados no mapa, com a tinta que você escolher.",
+      "en": "Python really runs here, in your browser. The function `stamp(...)` puts your data on the map, in the ink you choose."
+     },
+     {
+      "pt": "Tintas: `\"mar\"`, `\"sol\"`, `\"urucum\"`, `\"mata\"`, `\"areia\"` e `\"tinta\"`.",
+      "en": "Inks: `\"sea\"`, `\"sun\"`, `\"annatto\"`, `\"forest\"`, `\"sand\"` and `\"ink\"`."
+     }
+    ],
+    "quem": "siri"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Imprima o farol no mapa. Ele fica 5,21° ao sul e 35,33° a oeste.",
+     "en": "Stamp the lighthouse on the map. It is 5.21° south and 35.33° west."
+    },
+    "base": {
+     "pt": "farol = {\"nome\": \"Farol\", \"lat\": ___, \"lon\": ___}\n\nimprimir(farol, tinta=\"urucum\")",
+     "en": "lighthouse = {\"name\": \"Lighthouse\", \"lat\": ___, \"lon\": ___}\n\nstamp(lighthouse, ink=\"annatto\")"
+    },
+    "solucao": {
+     "pt": "farol = {\"nome\": \"Farol\", \"lat\": -5.21, \"lon\": -35.33}\n\nimprimir(farol, tinta=\"urucum\")",
+     "en": "lighthouse = {\"name\": \"Lighthouse\", \"lat\": -5.21, \"lon\": -35.33}\n\nstamp(lighthouse, ink=\"annatto\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "not (_perto(farol[\"lat\"], -35.33) and _perto(farol[\"lon\"], -5.21))",
+       "fb": "O farol foi parar no meio do oceano: a latitude e a longitude estão trocadas."
+      },
+      {
+       "teste": "farol[\"lat\"] < 0 and farol[\"lon\"] < 0",
+       "fb": "Faltou um sinal de menos. Sul e oeste são negativos."
+      },
+      {
+       "teste": "_perto(farol[\"lat\"], -5.21) and _perto(farol[\"lon\"], -35.33)",
+       "fb": "O farol está perto, mas não no lugar. Confira os números do pedido."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "Falta imprimir o farol no mapa."
+      }
+     ],
+     "en": [
+      {
+       "teste": "not (_perto(lighthouse[\"lat\"], -35.33) and _perto(lighthouse[\"lon\"], -5.21))",
+       "fb": "The lighthouse ended up mid-ocean: latitude and longitude are swapped."
+      },
+      {
+       "teste": "lighthouse[\"lat\"] < 0 and lighthouse[\"lon\"] < 0",
+       "fb": "A minus sign is missing. South and west are negative."
+      },
+      {
+       "teste": "_perto(lighthouse[\"lat\"], -5.21) and _perto(lighthouse[\"lon\"], -35.33)",
+       "fb": "The lighthouse is close, but not in place. Check the numbers in the request."
+      },
+      {
+       "teste": "len(_camadas) == 1",
+       "fb": "The lighthouse still has to be stamped on the map."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que é 5,21° ao sul em número negativo?",
+      "en": "What is 5.21° south as a negative number?"
+     },
+     {
+      "pt": "Em Python a casa decimal é com ponto: `-5.21`.",
+      "en": "In Python, decimals use a point: `-5.21`."
+     },
+     {
+      "pt": "Para Recife seria `\"lat\": -8.1, \"lon\": -34.9`. Faça igual com o farol.",
+      "en": "For Recife it would be `\"lat\": -8.1, \"lon\": -34.9`. Do the same for the lighthouse."
+     }
+    ],
+    "certo": {
+     "pt": "O farol está de pé na ponta da enseada.",
+     "en": "The lighthouse stands at the tip of the cove."
+    },
+    "pecas": {
+     "pt": [
+      "-5.21",
+      "-35.33",
+      "5.21",
+      "35.33"
+     ],
+     "en": [
+      "-5.21",
+      "-35.33",
+      "5.21",
+      "35.33"
+     ]
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "id": "m01-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Agora uma lista de vilas. Percorra a lista e escreva o nome e a latitude de cada uma; depois imprima todas.",
+     "en": "Now a list of villages. Go through the list and print each name and latitude; then stamp them all."
+    },
+    "base": {
+     "pt": "vilas = [\n    {\"nome\": \"Barra Nova\", \"lat\": -5.18, \"lon\": -35.63},\n    {\"nome\": \"Enseada\", \"lat\": -5.29, \"lon\": -35.48},\n    {\"nome\": \"Boqueirão\", \"lat\": -5.46, \"lon\": -35.34},\n]\n\nfor vila in ___:\n    print(vila[\"nome\"], vila[___])\n\nimprimir(vilas, tinta=\"mata\", nome=\"Vilas\")",
+     "en": "villages = [\n    {\"name\": \"Barra Nova\", \"lat\": -5.18, \"lon\": -35.63},\n    {\"name\": \"Enseada\", \"lat\": -5.29, \"lon\": -35.48},\n    {\"name\": \"Boqueirão\", \"lat\": -5.46, \"lon\": -35.34},\n]\n\nfor village in ___:\n    print(village[\"name\"], village[___])\n\nstamp(villages, ink=\"forest\", name=\"Villages\")"
+    },
+    "solucao": {
+     "pt": "vilas = [\n    {\"nome\": \"Barra Nova\", \"lat\": -5.18, \"lon\": -35.63},\n    {\"nome\": \"Enseada\", \"lat\": -5.29, \"lon\": -35.48},\n    {\"nome\": \"Boqueirão\", \"lat\": -5.46, \"lon\": -35.34},\n]\n\nfor vila in vilas:\n    print(vila[\"nome\"], vila[\"lat\"])\n\nimprimir(vilas, tinta=\"mata\", nome=\"Vilas\")",
+     "en": "villages = [\n    {\"name\": \"Barra Nova\", \"lat\": -5.18, \"lon\": -35.63},\n    {\"name\": \"Enseada\", \"lat\": -5.29, \"lon\": -35.48},\n    {\"name\": \"Boqueirão\", \"lat\": -5.46, \"lon\": -35.34},\n]\n\nfor village in villages:\n    print(village[\"name\"], village[\"lat\"])\n\nstamp(villages, ink=\"forest\", name=\"Villages\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "\"-35.63\" not in _saida",
+       "fb": "Saiu a longitude. O pedido é a **latitude**."
+      },
+      {
+       "teste": "all(v in _saida for v in (\"-5.18\", \"-5.29\", \"-5.46\"))",
+       "fb": "Faltou escrever a latitude de alguma vila."
+      },
+      {
+       "teste": "_camadas and len(_camadas[-1][\"feicoes\"]) == 3",
+       "fb": "O mapa precisa das três vilas."
+      }
+     ],
+     "en": [
+      {
+       "teste": "\"-35.63\" not in _saida",
+       "fb": "That is the longitude. The request is the **latitude**."
+      },
+      {
+       "teste": "all(v in _saida for v in (\"-5.18\", \"-5.29\", \"-5.46\"))",
+       "fb": "The latitude of some village is missing."
+      },
+      {
+       "teste": "_camadas and len(_camadas[-1][\"feicoes\"]) == 3",
+       "fb": "The map needs all three villages."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que lista o `for` deve percorrer?",
+      "en": "Which list should the `for` go through?"
+     },
+     {
+      "pt": "A chave da latitude no dicionário é `\"lat\"`, com aspas.",
+      "en": "The key for latitude in the dictionary is `\"lat\"`, with quotes."
+     },
+     {
+      "pt": "Para faróis: `for f in farois:` e dentro `print(f[\"lat\"])`.",
+      "en": "For lighthouses: `for f in lights:` and inside `print(f[\"lat\"])`."
+     }
+    ],
+    "certo": {
+     "pt": "Três vilas impressas de uma vez, cada uma no seu lugar.",
+     "en": "Three villages stamped at once, each in its place."
+    },
+    "pecas": {
+     "pt": [
+      "vilas",
+      "\"lat\"",
+      "\"lon\"",
+      "vila"
+     ],
+     "en": [
+      "villages",
+      "\"lat\"",
+      "\"lon\"",
+      "village"
+     ]
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "id": "m01-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que `vila[\"lat\"]` é mais seguro que `vila[0]`?",
+     "en": "Why is `village[\"lat\"]` safer than `village[0]`?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque o nome diz qual número é, em qualquer ordem",
+       "en": "Because the name says which number it is, in any order"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: com nome, trocar a ordem não troca o sentido.",
+       "en": "Exactly: with a name, changing the order does not change the meaning."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque roda mais rápido",
+       "en": "Because it runs faster"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A velocidade é parecida. O ganho é de clareza.",
+       "en": "Speed is about the same. The gain is clarity."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque só dicionários vão para o mapa",
+       "en": "Because only dictionaries can go on the map"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Listas e pares também vão. A diferença é que neles você precisa lembrar a ordem.",
+       "en": "Lists and pairs can too. With them, though, you must remember the order."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que acontece se alguém montar a lista na outra ordem?",
+      "en": "What happens if someone builds the list in the other order?"
+     },
+     {
+      "pt": "`vila[0]` pega o primeiro, seja ele qual for.",
+      "en": "`village[0]` takes the first one, whatever it is."
+     },
+     {
+      "pt": "Com um nome, o código continua certo mesmo com os números em outra posição.",
+      "en": "With a name, the code stays right even if the numbers move."
+     }
+    ],
+    "explicacao": {
+     "pt": "Dar nome às coisas evita metade dos erros de mapa.",
+     "en": "Naming things avoids half of all map errors."
+    },
+    "id": "m01-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "Guarde coordenadas **com nome**: `{\"lat\": ..., \"lon\": ...}`. Assim a ordem não engana.",
+   "en": "Store coordinates **with names**: `{\"lat\": ..., \"lon\": ...}`. That way order cannot fool you."
+  }
+ },
+ {
+  "id": "m01-4",
+  "mundo": "01",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Desconfiar do ponto",
+   "en": "Doubt the point"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Todo mapa tem limites",
+     "en": "Every map has limits"
+    },
+    "texto": [
+     {
+      "pt": "A latitude só vai de -90 a 90. A longitude, de -180 a 180. Fora disso, o número está errado com certeza.",
+      "en": "Latitude only goes from -90 to 90. Longitude, from -180 to 180. Beyond that, the number is certainly wrong."
+     },
+     {
+      "pt": "Dentro disso ainda pode estar errado. Por isso a gente cria uma **caixa**: os limites da região do trabalho.",
+      "en": "Within that it can still be wrong. So we draw a **box**: the limits of the region we are working in."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Caixa envolvente",
+      "en": "Bounding box"
+     },
+     "def": {
+      "pt": "O retângulo que contém a região: menor e maior longitude, menor e maior latitude. Em inglês, bounding box ou bbox.",
+      "en": "The rectangle that contains the region: smallest and largest longitude and latitude. Also called bbox."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Teste antes de confiar",
+     "en": "Test before trusting"
+    },
+    "texto": [
+     {
+      "pt": "O Python aceita a comparação dupla, como na matemática. Se der `False`, o ponto merece uma segunda olhada.",
+      "en": "Python accepts double comparisons, as in maths. If the result is `False`, the point deserves a second look."
+     }
+    ],
+    "quem": "iara",
+    "trecho": {
+     "pt": "# dentro da faixa de latitude da enseada?\n-5.55 < lat < -4.95",
+     "en": "# inside the cove's latitude range?\n-5.55 < lat < -4.95"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quantos destes quatro pares são **impossíveis** em qualquer lugar da Terra? (latitude, longitude): `(-95, 20)`, `(45, 200)`, `(-5, -35)`, `(80, -170)`",
+     "en": "How many of these four pairs are **impossible** anywhere on Earth? (latitude, longitude): `(-95, 20)`, `(45, 200)`, `(-5, -35)`, `(80, -170)`"
+    },
+    "valor": 2,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "Olhe de novo `(80, -170)`: 80 é menor que 90, e -170 está dentro de -180. Fica no Ártico.",
+       "en": "Look again at `(80, -170)`: 80 is below 90, and -170 is within -180. It is in the Arctic."
+      }
+     },
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "Tem mais um. Confira também as longitudes.",
+       "en": "There is one more. Check the longitudes too."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual é o maior valor que a latitude pode ter?",
+      "en": "What is the largest value latitude can have?"
+     },
+     {
+      "pt": "Latitude de -90 a 90; longitude de -180 a 180.",
+      "en": "Latitude from -90 to 90; longitude from -180 to 180."
+     },
+     {
+      "pt": "`(91, 0)` é impossível: passou do polo. Teste os quatro do mesmo jeito.",
+      "en": "`(91, 0)` is impossible: it is past the pole. Test all four the same way."
+     }
+    ],
+    "explicacao": {
+     "pt": "-95 passa do polo Sul, e 200 passa da volta de 180. Os outros dois existem.",
+     "en": "-95 goes past the South Pole, and 200 goes past the 180 mark. The other two exist."
+    },
+    "id": "m01-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Um pescador mandou cinco pontos. Separe os que caem **dentro da caixa** da enseada: latitude entre -5.55 e -4.95, longitude entre -35.95 e -35.05.",
+     "en": "A fisher sent five points. Keep the ones that fall **inside the box** of the cove: latitude between -5.55 and -4.95, longitude between -35.95 and -35.05."
+    },
+    "base": {
+     "pt": "pontos = [\n    {\"nome\": \"A\", \"lat\": -5.10, \"lon\": -35.20},\n    {\"nome\": \"B\", \"lat\": -35.40, \"lon\": -5.15},\n    {\"nome\": \"C\", \"lat\": -5.05, \"lon\": -35.60},\n    {\"nome\": \"D\", \"lat\": 5.12, \"lon\": -35.45},\n    {\"nome\": \"E\", \"lat\": -5.12, \"lon\": -35.38},\n]\n\ncertos, suspeitos = [], []\nfor p in pontos:\n    if -5.55 < ___ < -4.95 and -35.95 < ___ < -35.05:\n        certos.append(p)\n    else:\n        suspeitos.append(p)\n\nprint(\"certos:\", len(certos))\nimprimir(certos, tinta=\"mata\", nome=\"Dentro da caixa\")\nimprimir(suspeitos, tinta=\"urucum\", nome=\"Suspeitos\")",
+     "en": "points = [\n    {\"name\": \"A\", \"lat\": -5.10, \"lon\": -35.20},\n    {\"name\": \"B\", \"lat\": -35.40, \"lon\": -5.15},\n    {\"name\": \"C\", \"lat\": -5.05, \"lon\": -35.60},\n    {\"name\": \"D\", \"lat\": 5.12, \"lon\": -35.45},\n    {\"name\": \"E\", \"lat\": -5.12, \"lon\": -35.38},\n]\n\nright, suspects = [], []\nfor p in points:\n    if -5.55 < ___ < -4.95 and -35.95 < ___ < -35.05:\n        right.append(p)\n    else:\n        suspects.append(p)\n\nprint(\"right:\", len(right))\nstamp(right, ink=\"forest\", name=\"Inside the box\")\nstamp(suspects, ink=\"annatto\", name=\"Suspects\")"
+    },
+    "solucao": {
+     "pt": "pontos = [\n    {\"nome\": \"A\", \"lat\": -5.10, \"lon\": -35.20},\n    {\"nome\": \"B\", \"lat\": -35.40, \"lon\": -5.15},\n    {\"nome\": \"C\", \"lat\": -5.05, \"lon\": -35.60},\n    {\"nome\": \"D\", \"lat\": 5.12, \"lon\": -35.45},\n    {\"nome\": \"E\", \"lat\": -5.12, \"lon\": -35.38},\n]\n\ncertos, suspeitos = [], []\nfor p in pontos:\n    if -5.55 < p[\"lat\"] < -4.95 and -35.95 < p[\"lon\"] < -35.05:\n        certos.append(p)\n    else:\n        suspeitos.append(p)\n\nprint(\"certos:\", len(certos))\nimprimir(certos, tinta=\"mata\", nome=\"Dentro da caixa\")\nimprimir(suspeitos, tinta=\"urucum\", nome=\"Suspeitos\")",
+     "en": "points = [\n    {\"name\": \"A\", \"lat\": -5.10, \"lon\": -35.20},\n    {\"name\": \"B\", \"lat\": -35.40, \"lon\": -5.15},\n    {\"name\": \"C\", \"lat\": -5.05, \"lon\": -35.60},\n    {\"name\": \"D\", \"lat\": 5.12, \"lon\": -35.45},\n    {\"name\": \"E\", \"lat\": -5.12, \"lon\": -35.38},\n]\n\nright, suspects = [], []\nfor p in points:\n    if -5.55 < p[\"lat\"] < -4.95 and -35.95 < p[\"lon\"] < -35.05:\n        right.append(p)\n    else:\n        suspects.append(p)\n\nprint(\"right:\", len(right))\nstamp(right, ink=\"forest\", name=\"Inside the box\")\nstamp(suspects, ink=\"annatto\", name=\"Suspects\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(certos) > 0",
+       "fb": "Nenhum ponto passou. A primeira faixa é a da **latitude** e a segunda é a da longitude."
+      },
+      {
+       "teste": "sorted(p[\"nome\"] for p in certos) == [\"A\", \"C\", \"E\"]",
+       "fb": "Os pontos certos são três. Confira se você testou `lat` e `lon` do ponto `p`."
+      },
+      {
+       "teste": "len(suspeitos) == 2",
+       "fb": "Os suspeitos deveriam ser dois."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(right) > 0",
+       "fb": "No point passed. The first range is **latitude** and the second is longitude."
+      },
+      {
+       "teste": "sorted(p[\"name\"] for p in right) == [\"A\", \"C\", \"E\"]",
+       "fb": "Three points are right. Check that you tested `lat` and `lon` of the point `p`."
+      },
+      {
+       "teste": "len(suspects) == 2",
+       "fb": "There should be two suspects."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Como você pega a latitude do ponto `p`?",
+      "en": "How do you get the latitude of point `p`?"
+     },
+     {
+      "pt": "A primeira faixa, de -5.55 a -4.95, é de latitude.",
+      "en": "The first range, from -5.55 to -4.95, is latitude."
+     },
+     {
+      "pt": "Para outra lista: `if 0 < v[\"alt\"] < 10 and 0 < v[\"larg\"] < 5:`. Aqui são `p[\"lat\"]` e `p[\"lon\"]`.",
+      "en": "For another list: `if 0 < v[\"h\"] < 10 and 0 < v[\"w\"] < 5:`. Here it is `p[\"lat\"]` and `p[\"lon\"]`."
+     }
+    ],
+    "certo": {
+     "pt": "Os dois suspeitos caíram fora da folha: um está trocado, o outro perdeu o sinal de menos.",
+     "en": "The two suspects fell off the sheet: one is swapped, the other lost its minus sign."
+    },
+    "pecas": {
+     "pt": [
+      "p[\"lat\"]",
+      "p[\"lon\"]",
+      "p",
+      "pontos"
+     ],
+     "en": [
+      "p[\"lat\"]",
+      "p[\"lon\"]",
+      "p",
+      "points"
+     ]
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "id": "m01-4.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O ponto D veio como `lat 5.12`. O que provavelmente aconteceu?",
+     "en": "Point D came as `lat 5.12`. What probably happened?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Perdeu o sinal: era 5,12° **sul**",
+       "en": "It lost its sign: it was 5.12° **south**"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Quem anotou escreveu 5,12 e esqueceu que sul é negativo.",
+       "en": "Whoever wrote it down put 5.12 and forgot that south is negative."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Latitude e longitude trocadas",
+       "en": "Latitude and longitude swapped"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Trocado seria `lat -35.45`. Aqui só o sinal está estranho.",
+       "en": "Swapped would be `lat -35.45`. Here only the sign is odd."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O ponto está certo, é uma ilha ao norte",
+       "en": "The point is right, it is an island to the north"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pode existir algo lá, mas o pescador saiu da enseada, a mais de mil quilômetros.",
+       "en": "There might be something there, but the fisher left from the cove, over a thousand kilometres away."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Compare com os vizinhos: o que muda?",
+      "en": "Compare with its neighbours: what changes?"
+     },
+     {
+      "pt": "5,12 e -5,12 ficam em lados opostos do Equador.",
+      "en": "5.12 and -5.12 are on opposite sides of the Equator."
+     },
+     {
+      "pt": "Um registro `lat 8.1` em Recife teria o mesmo defeito: faltou o menos.",
+      "en": "A record `lat 8.1` in Recife would have the same flaw: the minus is missing."
+     }
+    ],
+    "explicacao": {
+     "pt": "Cada erro deixa uma pista. Sinal perdido espelha o ponto; ordem trocada joga para longe.",
+     "en": "Each mistake leaves a clue. A lost sign mirrors the point; a swapped order throws it far away."
+    },
+    "id": "m01-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "Antes de usar um ponto, passe por uma **caixa** com os limites da região.",
+   "en": "Before using a point, check it against a **box** with the region's limits."
+  }
+ },
+ {
+  "id": "m01-missao",
+  "mundo": "01",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Coletas trocadas",
+   "en": "Swapped samples"
+  },
+  "minutos": 8,
+  "quem": "iara",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O pedido da Dona Iara",
+     "en": "Dona Iara's request"
+    },
+    "texto": [
+     {
+      "pt": "A comunidade da enseada mede a água em seis pontos. Duas pessoas anotaram, cada uma numa ordem, e o mapa saiu com pontos no meio do Atlântico.",
+      "en": "The cove community tests the water at six points. Two people took notes, each in a different order, and the map came out with points in the middle of the Atlantic."
+     },
+     {
+      "pt": "Conserte só o que está trocado, sem apagar nada e dizendo o que fez. Um ponto corrigido em segredo é um erro esperando a vez.",
+      "en": "Fix only what is swapped, delete nothing and say what you did. A point fixed in secret is a mistake waiting its turn."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Todos os pontos deveriam ter latitude perto de -5 e longitude perto de -35. Escreva o teste que descobre os trocados e a linha que destroca.",
+     "en": "Every point should have latitude near -5 and longitude near -35. Write the test that finds the swapped ones and the line that swaps them back."
+    },
+    "base": {
+     "pt": "coletas = [\n    {\"nome\": \"C1\", \"lat\": -5.04, \"lon\": -35.72},\n    {\"nome\": \"C2\", \"lat\": -35.55, \"lon\": -5.18},\n    {\"nome\": \"C3\", \"lat\": -5.20, \"lon\": -35.44},\n    {\"nome\": \"C4\", \"lat\": -5.13, \"lon\": -35.30},\n    {\"nome\": \"C5\", \"lat\": -35.19, \"lon\": -5.25},\n    {\"nome\": \"C6\", \"lat\": -5.38, \"lon\": -35.12},\n]\n\ntotal = 0\nfor c in coletas:\n    if ___:  # como saber que este ponto está trocado?\n        c[\"lat\"], c[\"lon\"] = ___\n        total = total + 1\n\nprint(\"pontos corrigidos:\", total)\nimprimir(coletas, tinta=\"mar\", nome=\"Coletas\")",
+     "en": "samples = [\n    {\"name\": \"C1\", \"lat\": -5.04, \"lon\": -35.72},\n    {\"name\": \"C2\", \"lat\": -35.55, \"lon\": -5.18},\n    {\"name\": \"C3\", \"lat\": -5.20, \"lon\": -35.44},\n    {\"name\": \"C4\", \"lat\": -5.13, \"lon\": -35.30},\n    {\"name\": \"C5\", \"lat\": -35.19, \"lon\": -5.25},\n    {\"name\": \"C6\", \"lat\": -5.38, \"lon\": -35.12},\n]\n\ntotal = 0\nfor c in samples:\n    if ___:  # how do you know this point is swapped?\n        c[\"lat\"], c[\"lon\"] = ___\n        total = total + 1\n\nprint(\"points fixed:\", total)\nstamp(samples, ink=\"sea\", name=\"Samples\")"
+    },
+    "solucao": {
+     "pt": "coletas = [\n    {\"nome\": \"C1\", \"lat\": -5.04, \"lon\": -35.72},\n    {\"nome\": \"C2\", \"lat\": -35.55, \"lon\": -5.18},\n    {\"nome\": \"C3\", \"lat\": -5.20, \"lon\": -35.44},\n    {\"nome\": \"C4\", \"lat\": -5.13, \"lon\": -35.30},\n    {\"nome\": \"C5\", \"lat\": -35.19, \"lon\": -5.25},\n    {\"nome\": \"C6\", \"lat\": -5.38, \"lon\": -35.12},\n]\n\ntotal = 0\nfor c in coletas:\n    if c[\"lat\"] < -30:  # latitude -35 não existe nesta enseada\n        c[\"lat\"], c[\"lon\"] = c[\"lon\"], c[\"lat\"]\n        total = total + 1\n\nprint(\"pontos corrigidos:\", total)\nimprimir(coletas, tinta=\"mar\", nome=\"Coletas\")",
+     "en": "samples = [\n    {\"name\": \"C1\", \"lat\": -5.04, \"lon\": -35.72},\n    {\"name\": \"C2\", \"lat\": -35.55, \"lon\": -5.18},\n    {\"name\": \"C3\", \"lat\": -5.20, \"lon\": -35.44},\n    {\"name\": \"C4\", \"lat\": -5.13, \"lon\": -35.30},\n    {\"name\": \"C5\", \"lat\": -35.19, \"lon\": -5.25},\n    {\"name\": \"C6\", \"lat\": -5.38, \"lon\": -35.12},\n]\n\ntotal = 0\nfor c in samples:\n    if c[\"lat\"] < -30:  # latitude -35 does not exist in this cove\n        c[\"lat\"], c[\"lon\"] = c[\"lon\"], c[\"lat\"]\n        total = total + 1\n\nprint(\"points fixed:\", total)\nstamp(samples, ink=\"sea\", name=\"Samples\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(coletas) == 6",
+       "fb": "Não apague nenhuma coleta: são seis."
+      },
+      {
+       "teste": "total != 6",
+       "fb": "Você destrocou todos, inclusive os que estavam certos. O teste precisa separar uns dos outros."
+      },
+      {
+       "teste": "total > 0",
+       "fb": "Nenhum ponto foi corrigido. Olhe a latitude de C2: em que ela difere das outras?"
+      },
+      {
+       "teste": "all(-6 < c[\"lat\"] < -5 for c in coletas)",
+       "fb": "Ainda tem coleta com latitude estranha."
+      },
+      {
+       "teste": "all(-36 < c[\"lon\"] < -35 for c in coletas)",
+       "fb": "As longitudes ainda não estão perto de -35. Na troca, os dois lados precisam vir em ordem inversa."
+      },
+      {
+       "teste": "total == 2",
+       "fb": "O número de pontos corrigidos deveria ser 2."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(samples) == 6",
+       "fb": "Do not delete any sample: there are six."
+      },
+      {
+       "teste": "total != 6",
+       "fb": "You swapped them all, including the right ones. The test must tell them apart."
+      },
+      {
+       "teste": "total > 0",
+       "fb": "No point was fixed. Look at the latitude of C2: how does it differ from the others?"
+      },
+      {
+       "teste": "all(-6 < c[\"lat\"] < -5 for c in samples)",
+       "fb": "Some sample still has an odd latitude."
+      },
+      {
+       "teste": "all(-36 < c[\"lon\"] < -35 for c in samples)",
+       "fb": "The longitudes are not near -35 yet. In the swap, the two sides must come in reverse order."
+      },
+      {
+       "teste": "total == 2",
+       "fb": "The number of fixed points should be 2."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que a latitude de um ponto trocado tem de diferente?",
+      "en": "What is different about the latitude of a swapped point?"
+     },
+     {
+      "pt": "Nos trocados, `c[\"lat\"]` é menor que -30. E em Python dá para trocar dois valores numa linha só: `a, b = b, a`.",
+      "en": "In swapped ones, `c[\"lat\"]` is below -30. And Python can swap two values in one line: `a, b = b, a`."
+     },
+     {
+      "pt": "Com altura e largura seria: `if v[\"alt\"] > 100:` e `v[\"alt\"], v[\"larg\"] = v[\"larg\"], v[\"alt\"]`.",
+      "en": "With height and width it would be: `if v[\"h\"] > 100:` and `v[\"h\"], v[\"w\"] = v[\"w\"], v[\"h\"]`."
+     }
+    ],
+    "certo": {
+     "pt": "As seis coletas estão na água da enseada, e o relatório diz quantas foram corrigidas.",
+     "en": "All six samples are in the cove's water, and the report says how many were fixed."
+    },
+    "pecas": {
+     "pt": [
+      "c[\"lat\"] < -30",
+      "c[\"lon\"], c[\"lat\"]",
+      "c[\"lat\"], c[\"lon\"]",
+      "c[\"lon\"] < -30"
+     ],
+     "en": [
+      "c[\"lat\"] < -30",
+      "c[\"lon\"], c[\"lat\"]",
+      "c[\"lat\"], c[\"lon\"]",
+      "c[\"lon\"] < -30"
+     ]
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "id": "m01-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "No relatório, qual frase explica melhor o que foi feito?",
+     "en": "In the report, which sentence best explains what was done?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“C2 e C5 tinham latitude perto de -35; como a enseada fica em -5, concluímos que os eixos estavam trocados e invertemos os dois.”",
+       "en": "“C2 and C5 had latitudes near -35; since the cove is at -5, we concluded the axes were swapped and reversed both.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz o quê, por quê e quais. Outra pessoa consegue conferir.",
+       "en": "It says what, why and which. Someone else can check it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Os dados foram limpos.”",
+       "en": "“The data was cleaned.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Limpos como? Ninguém consegue conferir nem desfazer.",
+       "en": "Cleaned how? Nobody can check or undo it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Removemos os pontos com problema.”",
+       "en": "“We removed the problem points.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nenhum ponto foi removido, e remover perderia duas coletas boas.",
+       "en": "No point was removed, and removing them would lose two good samples."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Alguém conseguiria repetir o que você fez só lendo a frase?",
+      "en": "Could someone repeat what you did just by reading the sentence?"
+     },
+     {
+      "pt": "Um bom registro diz o que mudou, em quais pontos e com que justificativa.",
+      "en": "A good record says what changed, in which points and why."
+     },
+     {
+      "pt": "Exemplo: “O ponto 7 estava sem o sinal de sul; trocamos 8,1 por -8,1”.",
+      "en": "Example: “Point 7 was missing its south sign; we changed 8.1 to -8.1”."
+     }
+    ],
+    "explicacao": {
+     "pt": "Corrigir e contar o que corrigiu fazem parte do mesmo trabalho.",
+     "en": "Fixing and telling what you fixed are part of the same job."
+    },
+    "id": "m01-missao.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Teste rápido: `Point(-48.5, -1.5)` no Shapely é Belém. Qual é a **longitude**?",
+     "en": "Quick check: `Point(-48.5, -1.5)` in Shapely is Belém. What is the **longitude**?"
+    },
+    "valor": -48.5,
+    "tol": 0.001,
+    "erros": [
+     {
+      "valor": -1.5,
+      "fb": {
+       "pt": "Essa é a latitude: Belém fica quase no Equador.",
+       "en": "That is the latitude: Belém is almost on the Equator."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O Shapely segue a ordem do gráfico ou a das pessoas?",
+      "en": "Does Shapely follow chart order or people's order?"
+     },
+     {
+      "pt": "`Point(x, y)`, e x é a longitude.",
+      "en": "`Point(x, y)`, and x is the longitude."
+     },
+     {
+      "pt": "Em `Point(-60, -3.1)`, Manaus, a longitude é -60.",
+      "en": "In `Point(-60, -3.1)`, Manaus, the longitude is -60."
+     }
+    ],
+    "explicacao": {
+     "pt": "x primeiro: longitude -48,5.",
+     "en": "x first: longitude -48.5."
+    },
+    "unidade": {
+     "pt": "graus",
+     "en": "degrees"
+    },
+    "id": "m01-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Ponto trocado tem cura: ache pelo valor impossível, destroque e **registre o que fez**.",
+   "en": "Swapped points can be cured: spot the impossible value, swap back and **record what you did**."
+  },
+  "entrega": {
+   "pt": "As seis coletas estão no lugar, e a comunidade já pode comparar a água de um mês para o outro.",
+   "en": "All six samples are in place, and the community can now compare the water from one month to the next."
+  }
+ }
+]

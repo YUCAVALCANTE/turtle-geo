@@ -75,6 +75,11 @@ def main():
     for q, f in BICHOS.items():
         vb, corpo = f()
         grava(f"bichos/{q}.svg", svg(vb, corpo.replace('class="palpebra"', 'class="palpebra" opacity="0"')))
+    g = Gravura(77)
+    g.cor("M10 40 C60 14 150 8 230 20 C280 26 300 34 312 44 C250 58 80 60 10 40Z", AREIA)
+    g.traco("M8 42 C60 16 150 8 230 20 C280 26 302 34 314 44", 5)
+    g.massa("M8 42 C80 54 250 54 314 44 C290 62 220 70 160 70 C90 70 30 60 8 42Z", 1.6)
+    grava("ui/ilhota.svg", svg("0 0 322 76", g.cor_svg(2, 2) + g.matriz_svg()))
     moldura("moldura", TINTA, None, 7, 1)
     moldura("moldura-dupla", TINTA, None, 7, 2, True)
     moldura("moldura-fina", TINTA, None, 4.4, 3)

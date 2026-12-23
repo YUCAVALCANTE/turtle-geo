@@ -1,15 +1,17 @@
 """O mapa dos mundos: uma folha comprida de atlas. O mar serpenteia entre as terras, a rota tracejada passa pelas lições
 e cada mundo é uma faixa. Duas chapas por faixa (matriz e cor) e três formatos: computador, celular e celular fechado."""
+import random
+
 from gravar import AREIA, FOLHA, MAR, PAPEL, SOL, TINTA, URUCUM, Gravura, elipse
 from cenas import ave, coqueiro, sol
 
 AGUA = {1, 7, 9}  # mundos que acontecem na água: a cena fica no mar (índices de 0 a 9)
 D = {"w": 1200, "h": 500}
-M = {"w": 390, "h": 740}
+M = {"w": 390, "h": 800}
 F = {"w": 390, "h": 380}
 # posição dos marcos (lições) em cada formato; o CSS usa as mesmas contas, em porcentagem
 PINOS_D = {"esq": [(690, 84), (892, 158), (676, 236), (892, 314), (690, 396)], "dir": [(400, 84), (150, 158), (390, 236), (150, 314), (400, 396)]}
-PINOS_M = [(58, 398), (112, 464), (58, 530), (112, 596), (58, 662)]
+PINOS_M = [(58, 462), (112, 530), (58, 598), (112, 666), (58, 734)]
 
 
 def curva(ps):
@@ -76,25 +78,39 @@ def interp(borda, y):
     return borda[-1][0]
 
 
+def margens_d(k):
+    """Os pontos das duas praias dentro da faixa k, sempre os mesmos: a faixa vizinha usa estes pontos para emendar a curva."""
+    r = random.Random(900 + k)
+    j = lambda a: a + r.uniform(-16, 16)
+    if k in AGUA:
+        return [(j(110), 110), (j(52), 240), (j(80), 380)], [(j(1100), 110), (j(1150), 240), (j(1124), 380)]
+    if k % 2 == 0:
+        return [(j(480), 100), (j(560), 210), (j(530), 350)], [(j(1120), 110), (j(1158), 240), (j(1124), 390)]
+    return [(j(80), 110), (j(44), 240), (j(76), 390)], [(j(716), 100), (j(640), 210), (j(668), 350)]
+
+
+def emendar(k, qual, h):
+    """Pontos da faixa k com os da vizinha de cima e da de baixo, para a linha passar inteira pela emenda."""
+    if not 0 <= k <= 9:
+        return []
+    return [(x, y + h) for x, y in qual(k)]
+
+
 def faixa_d(k):
     """Computador: a cena fica de um lado, o mar com a rota do outro."""
     g, h = Gravura(400 + k), D["h"]
     esq = k % 2 == 0
-    r = g.r
-    j = lambda a: a + r.uniform(-16, 16)
-    if k in AGUA:
-        e = [(236, 0), (j(110), 90), (j(46), 230), (j(70), 380), (236, h)]
-        d = [(964, 0), (j(1090), 90), (j(1154), 230), (j(1130), 380), (964, h)]
-    elif esq:
-        e = [(236, 0), (j(470), 90), (j(560), 210), (j(540), 340), (j(430), 440), (236, h)]
-        d = [(964, 0), (j(1110), 100), (j(1160), 240), (j(1130), 390), (964, h)]
-    else:
-        e = [(236, 0), (j(80), 100), (j(44), 240), (j(70), 390), (236, h)]
-        d = [(964, 0), (j(730), 90), (j(640), 210), (j(662), 340), (j(770), 440), (964, h)]
+    lado = lambda n: lambda q: margens_d(q)[n]
+    cima = ([(-60, 70), (60, 34), (270, 46)], [(1270, 100), (1190, 60), (1130, 50)]) if k == 0 else (emendar(k - 1, lado(0), -h), emendar(k - 1, lado(1), -h))
+    baixo = ([(240, h - 30), (60, h + 14), (-60, h + 10)], [(1090, h - 20), (1180, h + 10), (1270, h)]) if k == 9 else (emendar(k + 1, lado(0), h), emendar(k + 1, lado(1), h))
+    e, d = cima[0] + margens_d(k)[0] + baixo[0], cima[1] + margens_d(k)[1] + baixo[1]
+    if k == 0:  # logo abaixo da abertura a terra nasce na beira da folha, sem corte reto
+        e[3:4] = []
     g.cor(f"M0 -1 H1200 V{h + 1} H0Z", MAR, .0)
-    terra(g, e, f"L0 {h} L0 0 Z", (-20, 0))
-    terra(g, d, f"L1200 {h} L1200 0 Z", (20, 0))
+    terra(g, e, f"L-90 {e[-1][1]} L-90 {e[0][1]} Z", (-20, 0))
+    terra(g, d, f"L1290 {d[-1][1]} L1290 {d[0][1]} Z", (20, 0))
     pinos = PINOS_D["esq" if esq else "dir"]
+    outro = PINOS_D["dir" if esq else "esq"]
     zonas = [(x - 30, y - 26, x + 220, y + 26) for x, y in pinos]
     if k in AGUA:
         zonas.append((40, 20, 580, 490) if esq else (640, 20, 1180, 490))
@@ -102,11 +118,10 @@ def faixa_d(k):
     ondas_livres(g, lambda x, y: interp(e, y) + 34 < x < interp(d, y) - 34, zonas, 1200, h)
     # um pouco de vida na terra pequena do outro lado
     if k not in AGUA:
-        if esq:
-            coqueiro(g, 1160, 470, 84, -10, .62)
-        else:
-            coqueiro(g, 34, 470, 84, 12, .62)
-    rota = tracejado(g, [(600, -10), *pinos, (600, h + 10)])
+        coqueiro(g, 1172 if esq else 26, 478, 70, -8 if esq else 8, .46)
+    antes = [] if k == 0 else [(x, y - h) for x, y in outro[-2:]]
+    depois = [] if k == 9 else [(x, y + h) for x, y in outro[:2]]
+    rota = tracejado(g, [*antes, *pinos, *depois])
     return g, rota
 
 
@@ -119,21 +134,21 @@ def faixa_m(k, fechada=False):
     g.cor(f"M0 -1 H390 V{h + 1} H0Z", MAR, .0)
     if k in AGUA:
         e = [(18, 0), (j(10, 4), 120), (j(14, 4), 260), (18, h)] if fechada else [(18, 0), (j(8, 4), 140), (j(14, 4), 330), (j(10, 4), 540), (18, h)]
-        terra(g, e, f"L-12 {h} L-12 0 Z", (-9, 0))
+        terra(g, [(e[0][0], -40)] + e + [(e[-1][0], h + 40)], f"L-60 {h + 40} L-60 -40 Z", (-9, 0))
         dentro = lambda x, y: x > 30
     else:
         e = ([(18, 0), (j(150), 14), (j(318), 34), (j(346, 4), 130), (j(344, 4), 240), (j(300), 330), (j(130), 362), (18, h)] if fechada else
-             [(18, 0), (j(150), 14), (j(318), 34), (j(346, 4), 130), (j(344, 4), 240), (j(300), 330), (j(120), 356), (j(16, 3), 400), (j(12, 3), 560), (18, h)])
-        terra(g, e, f"L-12 {h} L-12 0 Z", (-9, -4))
+             [(18, 0), (j(150), 14), (j(318), 34), (j(346, 4), 130), (j(344, 4), 240), (j(306), 384), (j(120), 412), (j(16, 3), 452), (j(12, 3), 610), (18, h)])
+        terra(g, [(18, -40)] + e + [(18, h + 40)], f"L-60 {h + 40} L-60 -40 Z", (-9, -4))
 
         def dentro(x, y):
-            return x > 40 and y > 372 or x > 356
+            return x > 40 and y > 432 or x > 356
     pinos = [] if fechada else PINOS_M
     zonas = [(x - 26, y - 22, x + 262, y + 24) for x, y in pinos]
     if k in AGUA:
-        zonas.append((0, 0, 380, 372))
+        zonas.append((0, 0, 380, 436))
     ondas_livres(g, dentro, zonas, 400, h, (66, 33), .8)
-    rota = tracejado(g, [(368, -8), (368, 120), (366, 300), *([(330, 356)] + pinos + [(250, 712)] if pinos else []), (368, h + 8)], 5)
+    rota = tracejado(g, [*([] if k == 0 and pinos else [(368, -30), (368, 120), (366, 340)] + ([(330, 420)] if pinos else [])), *(pinos + ([(250, 778)] if k < 9 else []) if pinos else []), *([] if k == 9 else [(368, h), (368, h + 30)])], 5)
     return g, rota
 
 
@@ -142,24 +157,24 @@ def abertura(cel=False):
     w, h = (390, 560) if cel else (1200, 560)
     g = Gravura(600 + cel)
     if cel:
-        g.cor("M0 250 C80 236 150 262 230 250 C300 240 350 250 390 244 V561 H0Z", MAR)
-        g.cor("M0 246 C60 226 130 236 176 258 C120 268 60 262 0 276Z", AREIA)
+        g.cor("M-20 250 L0 250 C80 236 150 262 230 250 C300 240 350 250 390 244 H410 V575 H-20Z", MAR)
+        g.cor("M-20 246 L0 246 C60 226 130 236 176 258 C120 268 60 262 0 276 L-20 276Z", AREIA)
         g.traco("M0 250 C80 236 150 262 230 250 C300 240 350 250 390 244", 5)
-        sol(g, 318, 74, 34)
+        sol(g, 326, 62, 27)
         coqueiro(g, 44, 246, 130, 18, .82)
         coqueiro(g, 102, 246, 96, 16, .66)
-        ave(g, 210, 60, .7)
+        ave(g, 250, 226, .6)
         ondas_livres(g, lambda x, y: y > 282 - (x > 200) * 20, [(20, 280, 380, 470)], 400, h, (66, 34), .8)
-        rota = tracejado(g, [(120, 440), (180, 500), (300, 520), (368, 570)], 5)
+        rota = []
     else:
-        g.cor("M0 330 C200 312 380 352 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252 V561 H0Z", MAR)
-        g.cor("M0 326 C140 292 330 300 520 330 C400 350 200 352 0 366Z", AREIA)
+        g.cor("M-20 330 L0 330 C200 312 380 352 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252 H1220 V575 H-20Z", MAR)
+        g.cor("M-20 326 L0 326 C140 292 330 300 520 330 C400 350 200 352 0 366 L-20 366Z", AREIA)
         g.traco("M0 330 C200 312 380 352 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252", 6.4)
         sol(g, 1040, 122, 62)
         coqueiro(g, 60, 326, 190, 26, 1.1)
         coqueiro(g, 150, 326, 138, 26, .9)
-        ave(g, 760, 96, 1.1)
+        ave(g, 830, 60, .9)
         ave(g, 842, 150, .7)
         ondas_livres(g, lambda x, y: y > 356 - max(0, x - 600) * .13, [(150, 360, 600, 560), (640, 270, 1130, 500)], 1200, h)
-        rota = tracejado(g, [(800, 440), (740, 480), (640, 500), (600, 570)])
+        rota = []
     return g, rota, w, h
