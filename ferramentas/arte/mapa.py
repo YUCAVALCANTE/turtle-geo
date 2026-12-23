@@ -118,7 +118,9 @@ def faixa_d(k):
     ondas_livres(g, lambda x, y: interp(e, y) + 34 < x < interp(d, y) - 34, zonas, 1200, h)
     # um pouco de vida na terra pequena do outro lado
     if k not in AGUA:
-        coqueiro(g, 1172 if esq else 26, 478, 70, -8 if esq else 8, .46)
+        cx = 1166 if esq else 34
+        g.cor(elipse(cx, 470, 34, 9), AREIA).traco(f"M{cx - 30} 470 C{cx - 14} 462 {cx + 14} 462 {cx + 30} 470", 4, .4).traco(f"M{cx - 20} 477 h34", 2.6, .6)
+        coqueiro(g, cx, 468, 62, -9 if esq else 9, .4)
     antes = [] if k == 0 else [(x, y - h) for x, y in outro[-2:]]
     depois = [] if k == 9 else [(x, y + h) for x, y in outro[:2]]
     rota = tracejado(g, [*antes, *pinos, *depois])
@@ -167,12 +169,12 @@ def abertura(cel=False):
         ondas_livres(g, lambda x, y: y > 282 - (x > 200) * 20, [(20, 280, 380, 470)], 400, h, (66, 34), .8)
         rota = []
     else:
-        g.cor("M-20 330 L0 330 C200 312 380 352 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252 H1220 V575 H-20Z", MAR)
-        g.cor("M-20 326 L0 326 C140 292 330 300 520 330 C400 350 200 352 0 366 L-20 366Z", AREIA)
-        g.traco("M0 330 C200 312 380 352 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252", 6.4)
+        g.cor("M-20 286 L0 286 C120 268 250 296 380 326 C470 342 560 334 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252 H1220 V575 H-20Z", MAR)
+        g.cor("M-20 282 L0 282 C120 262 260 288 400 326 C330 356 200 400 0 420 L-20 420Z", AREIA)
+        g.traco("M0 286 C120 268 250 296 380 326 C470 342 560 334 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252", 6.4)
         sol(g, 1040, 122, 62)
-        coqueiro(g, 60, 326, 190, 26, 1.1)
-        coqueiro(g, 150, 326, 138, 26, .9)
+        coqueiro(g, 74, 288, 168, 22, 1.0)
+        coqueiro(g, 176, 292, 118, 26, .84)
         ave(g, 830, 60, .9)
         ave(g, 842, 150, .7)
         ondas_livres(g, lambda x, y: y > 356 - max(0, x - 600) * .13, [(150, 360, 600, 560), (640, 270, 1130, 500)], 1200, h)

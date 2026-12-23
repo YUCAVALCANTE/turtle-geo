@@ -58,8 +58,8 @@
    {
     "tipo": "bancada",
     "pergunta": {
-     "pt": "Finque os três pinos no mapa. Use as setas: cada toque anda um grau.",
-     "en": "Place the three pins on the map. Use the arrows: each tap moves one degree."
+     "pt": "Finque os três pinos no mapa. Use a rosa dos ventos: cada toque anda um grau.",
+     "en": "Place the three pins on the map. Use the compass rose: each tap moves one degree."
     },
     "bancada": {
      "tipo": "pino",
@@ -253,7 +253,8 @@
   "diario": {
    "pt": "**Latitude** sobe e desce, **longitude** vai para os lados. Sul e oeste são negativos.",
    "en": "**Latitude** goes up and down, **longitude** goes sideways. South and west are negative."
-  }
+  },
+  "figura": "m01-1"
  },
  {
   "id": "m01-2",
@@ -573,7 +574,8 @@
   "diario": {
    "pt": "Gente diz **lat, lon**. GeoJSON e Shapely usam **(lon, lat)**, porque é x e depois y.",
    "en": "People say **lat, lon**. GeoJSON and Shapely use **(lon, lat)**, because it is x and then y."
-  }
+  },
+  "figura": "m01-2"
  },
  {
   "id": "m01-3",
@@ -872,7 +874,8 @@
   "diario": {
    "pt": "Guarde coordenadas **com nome**: `{\"lat\": ..., \"lon\": ...}`. Assim a ordem não engana.",
    "en": "Store coordinates **with names**: `{\"lat\": ..., \"lon\": ...}`. That way order cannot fool you."
-  }
+  },
+  "figura": "m01-3"
  },
  {
   "id": "m01-4",
@@ -1126,7 +1129,8 @@
   "diario": {
    "pt": "Antes de usar um ponto, passe por uma **caixa** com os limites da região.",
    "en": "Before using a point, check it against a **box** with the region's limits."
-  }
+  },
+  "figura": "m01-4"
  },
  {
   "id": "m01-missao",

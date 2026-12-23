@@ -50,15 +50,15 @@ def ave(g, x, y, s=1.0):
 
 def farol():
     g = Gravura(101)
-    # facho: raios que abrem para os dois lados
+    # facho: raios em lança, entalhados, que afinam até sumir
     for lado in (-1, 1):
-        for k, (a0, a1) in enumerate([(-15, -9), (-5, 1), (5, 11)]):
-            x0, x1 = 300 + lado * 40, 300 + lado * 200
-            g.cor(f"M{x0} {82 + math.tan(math.radians(a0)) * 40:.0f} L{x1} {82 + math.tan(math.radians(a0)) * 200:.0f} L{x1} {82 + math.tan(math.radians(a1)) * 200:.0f} L{x0} {82 + math.tan(math.radians(a1)) * 40:.0f}Z", SOL)
-        for a in (-18, -7, 3, 14):
-            x0, x1 = 300 + lado * 42, 300 + lado * (205 if a in (-7, 3) else 170)
-            t = math.tan(math.radians(a))
-            g.traco(f"M{x0} {82 + t * 42:.0f} L{x1} {82 + t * abs(x1 - 300):.0f}", 5, .8)
+        for ang, comp in ((-15, 176), (-2, 214), (11, 184)):
+            a = math.radians(ang)
+            ux, uy = lado * math.cos(a), math.sin(a)
+            p = lambda t, o: f"{300 + ux * t - uy * o:.0f} {80 + uy * t + ux * o:.0f}"
+            d = f"M{p(42, -5)} L{p(comp * .62, -15)} L{p(comp, 0)} L{p(comp * .62, 15)} L{p(42, 5)}Z"
+            g.cor(d, SOL).traco(d, 4.6)
+            g.hachura(d, math.degrees(math.atan2(uy, ux)), 8, 2.4, 22, falha=.25)
     # torre
     T = "M266 118 L334 118 L352 332 L248 332Z"
     g.cor(T, "#fbf5e8")
@@ -79,7 +79,9 @@ def farol():
     g.cor(C, "#fbf5e8").traco(C, 5.5).cor("M134 272 L160 236 H226 L246 272Z", URUCUM).massa("M134 272 L160 236 H226 L246 272Z")
     g.entalhar("M140 270 L162 239 H224 L240 270Z", 90, 9, 3.4, 13)
     g.massa(ret(180, 294, 20, 42)).goiva("M190 300 V330", 3, .3).traco(ret(154, 290, 16, 16), 4).traco(ret(210, 290, 16, 16), 4)
-    # rochedo
+    # rochedo, com a saia de areia que o prende à praia
+    g.cor("M26 398 C60 362 110 350 150 344 L400 344 C450 350 500 372 530 398 C470 416 90 418 26 398Z", AREIA)
+    g.traco("M30 398 C52 380 66 372 84 366M526 398 C506 382 492 374 474 366", 4.4, .5).traco("M96 404 C200 414 360 414 460 404M150 414 C240 420 330 420 410 414", 3.2, .7)
     R = "M60 388 C70 356 104 352 124 338 C160 326 210 334 246 330 C300 324 360 324 392 338 C424 346 452 352 480 388 C470 400 80 402 60 388Z"
     g.massa(R, 2.4)
     g.entalhar("M80 380 C96 356 130 348 200 342 L380 342 C420 350 446 360 462 382Z", -8, 12, 4.4, 30, 5)

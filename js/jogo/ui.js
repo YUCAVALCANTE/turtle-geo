@@ -72,9 +72,14 @@ export function reagir(el, tipo) {
   el.classList.add('r-' + tipo);
   clearTimeout(el._r); el._r = setTimeout(() => el.classList.remove('r-' + tipo), 1400);
 }
+// Pose que fica: no acerto a nadadeira sobe, no erro a cabeça baixa e o olho semicerra
+export function posar(el, tipo) {
+  el.classList.remove('p-feliz', 'p-erro', 'p-festa');
+  if (tipo) el.classList.add('p-' + tipo);
+}
 
 export function fala(quem, ...conteudo) {
-  return h('div', { class: `fala fala-${quem}` }, bicho(quem, 'fala-bicho'), h('div', { class: 'fala-tira' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
+  return h('div', { class: `fala fala-${quem}` }, h('div', { class: 'fala-poca' }, bicho(quem, 'fala-bicho')), h('div', { class: 'fala-tira' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 
 // Texto do conteúdo com **destaque** e `código` (nada de HTML vindo do JSON)

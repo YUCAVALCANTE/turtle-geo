@@ -44,15 +44,23 @@ export function exercicioCodigo(c) {
       h('li', {}, 'CRS: ', j.crs?.properties?.name || 'EPSG:4326'), Object.entries(p).map(([k, v]) => h('li', {}, h('code', {}, k), L(', por exemplo ', ', for example '), String(v))));
   }
 
-  limpar(lado).append(h('div', { class: 'bancada-mapa' }, mapa?.el, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida));
-  const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar o código', 'Reset the code'));
-  corpo.append(h('div', { class: 'cod' }, dados, ed.el, h('div', { class: 'cod-acoes' }, refazer, h('span', { class: 'small so-teclado' }, L('Ctrl + Enter roda', 'Ctrl + Enter runs'))), progresso));
+  limpar(lado).append(h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida)));
+  const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar', 'Reset'));
+  corpo.append(h('div', { class: 'cod' }, dados, ed.el, progresso));
+  ed.el.querySelector('.ed-simbolos').append(refazer);
+  principal.title = L('Ctrl + Enter também roda', 'Ctrl + Enter also runs');
+  ed.area.addEventListener('focus', () => corpo.closest('.foco')?.classList.remove('rodou'));
   ed.area.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!principal.disabled) principal.click(); } });
 
   function mostrarSaida(r) {
     limpar(saida).append(r.saida ? h('pre', {}, r.saida.replace(/\n$/, '')) : r.erro ? null : h('p', { class: 'saida-vazia' }, L('O código rodou e não escreveu nada.', 'The code ran and printed nothing.')),
       r.erro ? h('div', { class: 'saida-erro' }, rico(traduzErro(r.erro)), r.erro.msg ? h('pre', {}, `${r.erro.linha ? `${L('linha', 'line')} ${r.erro.linha} · ` : ''}${r.erro.tipo}: ${r.erro.msg}`) : null) : null);
     if (mapa && r.camadas) mapa.desenhar(r.camadas);
+    // no celular as peças se recolhem e o resultado sobe para junto do código, que continua à vista
+    corpo.closest('.foco').classList.add('rodou');
+    const suave = document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth';
+    if (matchMedia('(max-width: 900px)').matches) scrollTo({ top: Math.max(0, lado.getBoundingClientRect().top + scrollY - innerHeight * .34), behavior: suave });
+    else if (scrollY < 260) scrollTo({ top: 0, behavior: suave });
   }
   function semPython() {
     // Sem rede ou navegador antigo: dá para seguir lendo a solução comentada e o resultado

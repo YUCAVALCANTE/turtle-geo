@@ -15,41 +15,53 @@ def olho(x, y, r):
 
 
 def turtle():
-    CASCO = "M-104 -92 C-96 -134 -40 -154 20 -152 C80 -150 122 -124 124 -92 C126 -76 118 -66 104 -64 L-90 -64 C-104 -68 -108 -82 -104 -96Z"
-    PLASTRAO = "M-90 -64 L104 -64 C96 -52 60 -46 10 -46 C-40 -46 -80 -52 -90 -64Z"
-    CABECA = "M-90 -98 C-110 -114 -144 -121 -168 -113 C-184 -107 -196 -95 -201 -84 C-192 -68 -168 -59 -140 -59 C-118 -61 -100 -70 -88 -80Z"
-    NAD_F = "M-66 -78 C-90 -56 -130 -32 -176 -10 C-190 -4 -194 4 -184 6 C-140 2 -94 -16 -44 -56"
-    NAD_T = "M90 -72 C112 -60 136 -48 160 -46 C168 -46 168 -39 160 -37 C132 -33 104 -40 84 -56Z"
-    NAD_L = "M-44 -138 C-32 -186 -6 -212 30 -227 C39 -229 41 -222 34 -216 C14 -196 2 -172 -4 -142Z"
-    longe = Gravura(3).cor(NAD_L, "#5d8f7a").traco(NAD_L, 6.5)
-    longe.traco("M-30 -158 C-16 -184 4 -203 24 -215M-20 -156C-8 -178 8 -194 20 -203", 3.4, .6)
-    corpo = Gravura(5).cor(CASCO, "#d2943a").cor(PLASTRAO, AREIA).traco(CASCO, 7.5).traco(PLASTRAO, 5)
-    corpo.traco("M-86 -119 C-40 -138 40 -140 108 -116", 5).traco("M-100 -80 C-40 -86 40 -86 120 -78", 4.6)
-    for x0, x1, y in [(-52, -44, -138), (-9, -4, -147), (32, 36, -147), (72, 75, -139)]:
-        corpo.traco(f"M{x0} {y} L{x1} -131", 5)
-    for x0, x1 in [(-50, -60), (-3, -8), (46, 44), (90, 92)]:
-        corpo.traco(f"M{x0} -133 L{x1} -83", 5)
-    for x in range(-84, 118, 18):
-        corpo.traco(f"M{x} -82 l-2 16", 3.6)
-    # sombra em hachura na base das placas e raios de goiva saindo do alto de cada uma, como no casco da espécie
-    corpo.hachura("M-92 -98 C-40 -104 40 -104 114 -96 L116 -84 C40 -90 -40 -90 -96 -86Z", 66, 7, 2.8, 11, falha=.03)
-    luz = []
-    for x, y in [(-32, -139), (10, -141), (52, -136), (-84, -106), (-36, -112), (14, -114), (62, -111), (98, -102)]:
-        luz.append(f"M{x} {y}q9 -9 18 0M{x + 3} {y + 7}q6 -6 12 0")
-    claro = Gravura(9)
-    for d in luz:
-        claro.traco(d, 3.4, .8)
-    tras = Gravura(7).cor(NAD_T, MATA).traco(NAD_T, 5.4).traco("M104 -56 C120 -48 136 -44 150 -43", 3, .7)
-    frente = Gravura(8).cor(NAD_F, MATA).traco(NAD_F, 6.6)
-    for x, y in [(-90, -46), (-112, -34), (-134, -24), (-156, -14), (-98, -58), (-120, -44)]:
-        frente.massa(f"M{x} {y} l11 -5 l3 9Z", .5)
-    cab = Gravura(11).cor(CABECA, MATA).traco(CABECA, 6.4).traco("M-199 -82 C-190 -76 -178 -73 -162 -76", 3.8, .4)
-    for x, y in [(-142, -97), (-125, -91), (-134, -77), (-117, -76), (-108, -92)]:
-        cab.traco(f"M{x} {y} l8 -6 l8 6 l-8 6Z", 2.8)
-    cab.massa("M-150 -110 l10 -4 l8 3 l-9 5Z", .4).massa("M-134 -112 l9 -2 l6 4 l-8 3Z", .4)
-    return ("-210 -240 390 256", '<g class="bicho turtle"><g class="nada">' + parte("nad-longe", longe) + parte("nad-tras", tras) + parte("casco", corpo)
-            + f'<path fill="{PAPEL}" d="{__import__("gravar").caminho(claro.chapa())}"/>' + parte("nad-frente", frente)
-            + f'<g class="cabeca">{cab.cor_svg()}{cab.matriz_svg()}{olho(-160, -92, 8)}</g></g></g>')
+    """Nadadeiras e pescoço nascem DEBAIXO do casco: a chapa do casco é a última e cobre as raízes, como no animal.
+    Escudos da espécie: vertebrais em zigue-zague no alto, quatro costais grandes no lado e os marginais na beira."""
+    CASCO = "M-108 -86 C-104 -118 -64 -146 -6 -154 C54 -158 106 -132 130 -96 C138 -84 136 -72 122 -68 C60 -60 -40 -60 -92 -66 C-106 -68 -110 -76 -108 -86Z"
+    PLASTRAO = "M-88 -72 L112 -72 C104 -52 62 -42 10 -42 C-42 -42 -78 -50 -88 -72Z"
+    CABECA = "M-60 -116 C-84 -114 -100 -118 -120 -126 C-144 -135 -172 -130 -187 -114 C-196 -105 -202 -95 -199 -86 C-196 -79 -188 -76 -178 -73 C-158 -68 -140 -70 -122 -74 C-104 -76 -84 -66 -56 -64Z"
+    NAD_F = "M-92 -88 C-118 -70 -136 -44 -140 -14 C-142 4 -136 20 -124 27 C-117 30 -113 24 -112 16 C-109 -2 -100 -18 -84 -30 C-66 -42 -44 -50 -22 -56 L-24 -92Z"
+    NAD_T = "M78 -92 C104 -82 138 -66 162 -44 C170 -36 164 -27 152 -28 C124 -30 98 -40 78 -54Z"
+    RABO = "M112 -86 C126 -84 142 -80 154 -72 C140 -70 124 -68 110 -70Z"
+    NAD_L = "M-52 -134 C-46 -176 -24 -208 12 -230 C22 -236 27 -228 22 -220 C8 -198 2 -170 0 -138Z"
+    longe = Gravura(3).cor(NAD_L, "#5d8f7a").traco(NAD_L, 6.2)
+    longe.entalhar("M-40 -146 C-36 -176 -14 -204 12 -222 C2 -200 -6 -176 -8 -146Z", 112, 9, 3, 16).traco("M-32 -158 C-24 -180 -10 -198 6 -211", 3, .7)
+    tras = Gravura(7).cor(RABO, "#5d8f7a").traco(RABO, 4.4).cor(NAD_T, MATA).traco(NAD_T, 5.6)
+    tras.traco("M104 -64 C122 -56 138 -47 152 -37M100 -52 C116 -45 130 -40 142 -36", 2.8, .7)
+    barriga = Gravura(6).cor(PLASTRAO, AREIA).traco(PLASTRAO, 5.4)
+    barriga.traco("M-34 -60 L-30 -45M16 -60 L17 -44M64 -60 L58 -47", 3.4)
+    frente = Gravura(8).cor(NAD_F, MATA).traco(NAD_F, 6.8)
+    # escamas grandes na beirada da frente da nadadeira e miúdas para dentro
+    for x, y, t in [(-125, -44, 1.1), (-130, -22, 1), (-129, -2, .9), (-114, -62, 1.05), (-108, -40, .8), (-114, -20, .75), (-92, -52, .8), (-74, -60, .75), (-99, -70, .8), (-121, 14, .7)]:
+        frente.massa(f"M{x - 6 * t} {y} l{5 * t} {-6 * t} l{7 * t} {2 * t} l{1 * t} {7 * t} l{-7 * t} {4 * t}Z", .4)
+    cab = Gravura(11).cor(CABECA, MATA).cor("M-199 -88 C-184 -86 -166 -84 -152 -78 C-136 -76 -120 -76 -100 -72 L-56 -64 L-60 -72 L-110 -80 L-160 -90Z", "#cfd9b4").traco(CABECA, 6.4)
+    # bico: a boca da tartaruga-verde é reta e cai no canto
+    cab.traco("M-199 -90 C-188 -90 -172 -90 -160 -84 C-155 -82 -152 -81 -148 -80", 3.6, .3).traco("M-194 -101 l5 2", 3)
+    for d in ["M-176 -121 L-160 -127 L-148 -124 L-154 -115 L-170 -114Z", "M-143 -124 L-128 -125 L-118 -119 L-128 -112 L-143 -114Z", "M-184 -112 L-178 -117 L-174 -110 L-180 -105Z",
+              "M-139 -107 L-127 -106 L-124 -97 L-134 -93 L-143 -99Z", "M-120 -108 L-109 -105 L-107 -96 L-118 -95Z", "M-119 -90 L-108 -89 L-106 -82 L-117 -82Z"]:
+        cab.massa(d, .5)
+    cab.traco("M-98 -110 C-94 -100 -94 -90 -98 -80M-88 -108 C-84 -98 -84 -88 -88 -76", 3, .7)
+    corpo = Gravura(5).cor(CASCO, "#d2943a").traco(CASCO, 7.6)
+    corpo.traco("M-104 -86 C-60 -80 60 -80 131 -88", 4.6)
+    for x in range(-88, 126, 21):
+        corpo.traco(f"M{x} -82 l{(x - 10) * .03:.1f} 16", 3.4)
+    zig = [(-96, -106), (-62, -122), (-40, -115), (-14, -131), (12, -120), (38, -131), (64, -117), (88, -120), (112, -106)]
+    corpo.traco("M" + " L".join(f"{x} {y}" for x, y in zig), 4.6)
+    for (x, y), (x1, y1) in zip(zig[2::2], [(-46, -82), (12, -81), (72, -83)]):
+        corpo.traco(f"M{x} {y} L{x1} {y1}", 4.8)
+    for (x, y), (x1, y1) in zip(zig[1::2], [(-55, -138), (-10, -152), (38, -151), (84, -136)]):
+        corpo.traco(f"M{x} {y} L{x1} {y1}", 4.4)
+    # raios que saem do alto de cada escudo, marca da espécie
+    raios = Gravura(9)
+    for cx, cy, y1, xs in [(-66, -113, -88, (-88, -76, -64, -56)), (-14, -121, -88, (-34, -22, -10, 2)), (39, -121, -88, (20, 32, 46, 60)), (92, -111, -90, (80, 92, 104, 114))]:
+        for x in xs:
+            corpo.traco(f"M{cx + (x - cx) * .3:.0f} {cy + 7} L{x} {y1}", 3, .9)
+    for cx, cy in [(-34, -138), (13, -143), (62, -138)]:
+        raios.traco(f"M{cx - 9} {cy + 4} q9 -9 18 -2M{cx - 4} {cy + 9} q6 -6 11 -2", 2.8, .8)
+    corpo.hachura("M-100 -78 C-40 -72 60 -72 128 -80 L122 -70 C60 -63 -40 -63 -92 -68Z", 78, 7, 2.4, 9, falha=.05)
+    claro = f'<path fill="{PAPEL}" d="{__import__("gravar").caminho(raios.chapa())}"/>'
+    return ("-214 -242 396 276", '<g class="bicho turtle"><g class="nada">' + parte("nad-longe", longe) + parte("nad-tras", tras) + parte("barriga", barriga)
+            + parte("nad-frente", frente) + f'<g class="cabeca">{cab.cor_svg()}{cab.matriz_svg()}{olho(-160, -103, 8)}</g>' + parte("casco", corpo) + claro + "</g></g>")
 
 
 def siri():

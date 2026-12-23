@@ -26,6 +26,8 @@ def montar():
         for i, u in enumerate([*m.LICOES, m.DESAFIO], 1):
             u = {"id": f"m{no}-{'missao' if i > len(m.LICOES) else i}", "mundo": no, "tipo": "desafio" if i > len(m.LICOES) else "licao", **u}
             u.pop("seo", None)
+            if (RAIZ / "img" / "cenas" / f"{u['id']}-cor.svg").exists():
+                u["figura"] = u["id"]
             for k, ex in enumerate(u["exercicios"], 1):
                 ex["id"] = f"{u['id']}.{k}"
             ids.append(u["id"])

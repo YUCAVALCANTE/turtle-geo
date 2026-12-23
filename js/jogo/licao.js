@@ -3,7 +3,7 @@
 // Pistas em três degraus, "Revisar conceito" sempre à mão. Errou de primeira? A explicação aparece e a pergunta volta
 // uma vez no fim. Nas missões de código, o Python roda no navegador e cada verificação que falha explica o motivo.
 import { t, tx, L } from './i18n.js';
-import { h, limpar, anunciar, rico, fala, icone, bicho, cena, reagir, tabelaDados } from './ui.js';
+import { h, limpar, anunciar, rico, fala, icone, bicho, cena, reagir, posar, tabelaDados } from './ui.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
 import * as E from './estado.js';
@@ -73,14 +73,14 @@ export function abrirLicao(def, raiz, opts = {}) {
   const aux = h('div', { class: 'foco-aux' });
   const principal = h('button', { class: 'btn primario foco-btn', type: 'button' });
   const rodape = h('footer', { class: 'foco-rodape' }, h('div', { class: 'envelope foco-rodape-linha' }, retornoEl, h('div', { class: 'foco-acoes' }, aux, principal)));
-  const lugar = opts.lugar || 'farol';
+  const lugar = opts.lugar || 'farol', figura = def.figura || lugar;
   const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, h('div', { class: 'foco-mesa' }, lado, palco), rodape);
   // quem fala aparece grande ao lado da folha: a Turtle e a Dona Iara na água, o Siri na ilhota dele
   let quemLado = null;
   function porLado(quem) {
     if (quemLado === quem && lado.querySelector('.foco-cena')) return;
     quemLado = quem;
-    limpar(lado).append(cena(lugar, 'foco-cena'), h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, bicho(quem), quem === 'siri' ? h('img', { class: 'ilhota', src: 'img/ui/ilhota.svg', alt: '' }) : null));
+    limpar(lado).append(cena(figura, 'foco-cena'), h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, bicho(quem), quem === 'siri' ? h('img', { class: 'ilhota', src: 'img/ui/ilhota.svg', alt: '' }) : null));
   }
   // a lição tem código mais adiante? O Python começa a baixar enquanto a pessoa lê
   const comCodigo = (def.exercicios || []).filter(x => x.tipo === 'codigo');
@@ -95,22 +95,24 @@ export function abrirLicao(def, raiz, opts = {}) {
   };
   tela.addEventListener('keydown', teclas);
 
-  const reage = tipo => tela.querySelectorAll('.lado-bicho .vivo, .fala-bicho').forEach(b => reagir(b, tipo));
+  const reage = tipo => tela.querySelectorAll('.lado-bicho .vivo, .fala-bicho').forEach(b => { reagir(b, tipo); posar(b, tipo); });
   function atualizarBarra() {
     const total = fila.length;
     const p = Math.round((Math.min(pos, total) / total) * 100);
     barra.style.setProperty('--p', p);
     barra.setAttribute('aria-valuenow', String(p));
-    contador.textContent = fim ? '' : L(`Passo ${Math.min(pos + 1, total)}/${total}`, `Step ${Math.min(pos + 1, total)}/${total}`);
+    const novos = fila.filter(x => !x.repetida).length;
+    contador.textContent = fim ? '' : pos >= novos ? L('Mais uma chance', 'One more chance') : L(`Passo ${pos + 1}/${novos}`, `Step ${pos + 1}/${novos}`);
   }
   function botao(texto, fn, { desligado = false } = {}) {
-    principal.textContent = texto; principal.disabled = desligado; acaoPrincipal = fn;
+    principal.hidden = false; principal.textContent = texto; principal.disabled = desligado; acaoPrincipal = fn;
   }
-  function limparRetorno() { rodape.classList.remove('ok', 'nao'); limpar(retornoEl); }
+  function limparRetorno() { rodape.classList.remove('ok', 'nao'); tela.classList.remove('respondida'); limpar(retornoEl); }
   function mostrarRetorno(ok, titulo, ...linhas) {
     rodape.classList.remove('ok', 'nao'); rodape.classList.add(ok ? 'ok' : 'nao');
-    limpar(retornoEl).append(h('div', { class: 'ret-icone', 'aria-hidden': 'true' }, icone(ok ? 'certo' : 'errado')),
-      h('div', {}, h('p', { class: 'ret-titulo' }, titulo), ...linhas.filter(Boolean).map(x => x instanceof Node ? x : rico(x))));
+    const rosto = bicho(quemLado || 'turtle', 'ret-bicho'); posar(rosto, ok ? 'feliz' : 'erro');
+    limpar(retornoEl).append(rosto, h('div', { class: 'ret-icone', 'aria-hidden': 'true' }, icone(ok ? 'certo' : 'errado')),
+      h('div', { class: 'ret-txt' }, h('p', { class: 'ret-titulo' }, titulo), ...linhas.filter(Boolean).map(x => x instanceof Node ? x : rico(x))));
   }
   function avancar() {
     pos++;
@@ -122,7 +124,8 @@ export function abrirLicao(def, raiz, opts = {}) {
     limparRetorno(); limpar(aux);
     atualizarBarra();
     const passo = fila[pos];
-    tela.classList.remove('com-codigo', 'com-bancada');
+    tela.classList.remove('com-codigo', 'com-bancada', 'rodou');
+    tela.querySelectorAll('.lado-bicho .vivo').forEach(b => posar(b));
     porLado(passo.tipo === 'cartao' ? passo.c.quem || def.quem || 'turtle' : passo.ex.quem || def.quem || 'turtle');
     palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra');
     if (passo.tipo === 'cartao') {
@@ -171,10 +174,17 @@ export function abrirLicao(def, raiz, opts = {}) {
       if (feito) return; feito = true; btnPista.hidden = true;
       registrar(true);
       som('ok'); reage('feliz');
-      mostrarRetorno(true, [L('Isso!', 'That\'s it!'), L('Mandou bem!', 'Nice!'), L('Exato!', 'Exactly!')][pos % 3], fb, ex.explicacao);
+      mostrarRetorno(true, [L('Isso!', 'That\'s it!'), L('Mandou bem!', 'Nice!'), L('Exato!', 'Exactly!')][pos % 3], fb || ex.explicacao);
+      respondeu();
       anunciar(L('Resposta certa.', 'Correct answer.'));
       botao(L('Continuar', 'Continue'), () => avancar());
       principal.focus({ preventScroll: true });
+    };
+    // no celular a faixa da resposta cobre parte da folha: a tela sobe até a pergunta e as alternativas ficarem à vista
+    const respondeu = () => {
+      tela.classList.add('respondida');
+      const alvo = corpo.querySelector('.opcoes, .campo');
+      if (alvo && matchMedia('(max-width: 900px)').matches) scrollTo({ top: Math.max(0, alvo.getBoundingClientRect().bottom + scrollY - (innerHeight - rodape.offsetHeight) + 14) });
     };
     const errou = (fb, detalhe) => {
       erros++;
@@ -219,7 +229,8 @@ export function abrirLicao(def, raiz, opts = {}) {
         feito = true; btnPista.hidden = true;
         botoes[certa].classList.add('era-certa');
         botoes.forEach(b => b.setAttribute('aria-disabled', 'true'));
-        mostrarRetorno(false, L('Não foi dessa vez', 'Not this time'), fb, h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), tx(ex.opcoes[certa].texto).replace(/\*\*/g, '')), ex.explicacao);
+        mostrarRetorno(false, L('Não foi dessa vez', 'Not this time'), fb, h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), rico(ex.opcoes[certa].texto, 'span')), fb ? null : ex.explicacao);
+        respondeu();
         anunciar(L('Resposta errada. A explicação está no rodapé.', 'Wrong answer. The explanation is at the bottom.'));
         reage('erro');
         repetirDepois(passo);
@@ -245,6 +256,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         if (tentativas < 2) { mostrarRetorno(false, L('Quase lá, tente de novo', 'Almost, try again'), fb, pistas.length && !nPista ? L('Se quiser, abra uma pista.', 'Open a hint if you like.') : null); inp.select(); return; }
         feito = true; inp.readOnly = true; btnPista.hidden = true;
         mostrarRetorno(false, L('Vamos ver a resposta', 'Let\'s see the answer'), fb, h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), String(ex.valor).replace('.', L(',', '.'))), ex.explicacao);
+        respondeu();
         reage('erro');
         repetirDepois(passo);
         botao(L('Continuar', 'Continue'), () => avancar());
@@ -263,7 +275,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         });
         corpo.append(h('div', { class: 'bancada' }, b.el));
         if (b.pronta() && !feito) botao(L('Continuar', 'Continue'), () => { if (!feito) { feito = true; registrar(true); } avancar(); });
-        else botao(L('Cumpra a meta da bancada', 'Reach the bench goal'), () => {}, { desligado: true });
+        else { botao(L('Continuar', 'Continue'), () => {}, { desligado: true }); principal.hidden = true; } // o botão aparece quando a meta é cumprida
       };
       if (ex.previsao) {
         // previsão com grau de certeza antes de mexer
@@ -313,12 +325,14 @@ export function abrirLicao(def, raiz, opts = {}) {
     ev('licao_fim', { licao: def.id, acertou: semErro, detalhe: `erros${erros}:pistas${pistasUsadas}` });
     const nAntes = nivelPorXP(xpAntes).nivel, nDepois = nivelPorXP(E.estado().xp).nivel;
     const novas = novasDesde(opts.C, E.estado(), antesConq);
-    const guia = bicho('turtle', 'fim-bicho');
     const pagina = def.tipo === 'desafio';
-    limpar(lado).append(null);
+    quemLado = null; porLado('turtle');
+    const guia = lado.querySelector('.vivo');
+    posar(guia, 'festa');
+    lado.querySelector('.cena').classList.add('imprimindo');
+    tela.querySelector('.foco-mesa').prepend(h('img', { class: 'bandeirolas', src: 'img/ui/bandeirolas.svg', alt: '', width: 960, height: 330 }));
     tela.classList.remove('com-codigo', 'com-bancada'); tela.classList.add('foco-fim');
     limpar(palco).append(h('section', { class: `fim-licao ${pagina ? 'fim-pagina' : ''}` },
-      h('div', { class: 'fim-cena', 'aria-hidden': 'true' }, bandeirolas(), cena(lugar, 'imprimindo'), guia),
       h('p', { class: 'kicker' }, pagina ? L(`Página ${def.mundo} do atlas impressa`, `Atlas page ${def.mundo} printed`) : L('Lição concluída', 'Lesson complete')),
       h('h2', { tabindex: '-1' }, tx(def.titulo)),
       h('ul', { class: 'fim-placar' },
@@ -340,11 +354,6 @@ export function abrirLicao(def, raiz, opts = {}) {
 
   mostrar();
   return () => { document.body.classList.remove('em-foco'); };
-}
-
-// Bandeirinhas de papel, recortadas, para a festa de fim de lição
-function bandeirolas() {
-  return h('div', { class: 'bandeirolas' }, Array.from({ length: 9 }, (_, k) => h('i', { class: `bd${k % 4}` })));
 }
 
 // Nomes dos níveis: do ovo na areia à lenda dos sete mares

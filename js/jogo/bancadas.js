@@ -26,23 +26,24 @@ function pino(def, ctx) {
   const arred = v => Math.round(v / passo) * passo;
   const camadas = () => [{ tinta: 'mata', nome: { pt: 'Pinos fincados', en: 'Placed pins' }, feicoes: fincados }, ...(feita ? [] : [{ tinta: 'urucum', nome: { pt: 'Seu pino', en: 'Your pin' }, feicoes: [ponto(lon, lat)] }])].filter(c => c.feicoes.length);
   const mapa = mapaDados({ ...def.mapa, camadas: camadas(), aoClicar: (lo, la) => { if (feita) return; lat = arred(la); lon = arred(lo); som('mover'); atualizar(); } });
-  const campo = (eixo, rot, min, max) => {
+  // a rosa dos ventos é o controle: cada ponta anda um passo naquela direção
+  const muda = (dLat, dLon) => { lat = Math.max(-90, Math.min(90, +(lat + dLat).toFixed(6))); lon = Math.max(-180, Math.min(180, +(lon + dLon).toFixed(6))); som('mover'); atualizar(); };
+  const rosa = h('div', { class: 'rosa', role: 'group', 'aria-label': L('Rosa dos ventos: mover o pino', 'Compass rose: move the pin') },
+    [['n', 'N', 'N', 1, 0, L('Subir para o norte', 'Move north')], ['o', 'O', 'W', 0, -1, L('Ir para o oeste', 'Move west')], ['l', 'L', 'E', 0, 1, L('Ir para o leste', 'Move east')], ['s', 'S', 'S', -1, 0, L('Descer para o sul', 'Move south')]]
+      .map(([c, pt, en, a, b, rot]) => h('button', { type: 'button', class: `rosa-p rosa-${c}`, 'aria-label': `${L(pt, en)}: ${rot}`, onclick: () => { if (!feita) muda(a * passo, b * passo); } }, L(pt, en))));
+  const campo = (eixo, rot) => {
     const inp = h('input', { id: `${id}-${eixo}`, type: 'text', inputmode: 'text', autocomplete: 'off', class: 'campo-num' });
-    const muda = d => { if (eixo === 'lat') lat = Math.max(min, Math.min(max, +(lat + d).toFixed(6))); else lon = Math.max(min, Math.min(max, +(lon + d).toFixed(6))); som('mover'); atualizar(); };
-    inp.addEventListener('change', () => { const v = Number(inp.value.replace(',', '.').replace('−', '-')); if (Number.isFinite(v)) { if (eixo === 'lat') lat = v; else lon = v; } atualizar(); });
-    const el = h('div', { class: 'passo-campo' }, h('label', { for: `${id}-${eixo}` }, rot),
-      h('div', { class: 'passo-linha' }, h('button', { type: 'button', class: 'btn alt passo', 'aria-label': eixo === 'lat' ? L('Descer para o sul', 'Move south') : L('Ir para o oeste', 'Move west'), onclick: () => muda(-passo) }, eixo === 'lat' ? '↓' : '←'), inp,
-        h('button', { type: 'button', class: 'btn alt passo', 'aria-label': eixo === 'lat' ? L('Subir para o norte', 'Move north') : L('Ir para o leste', 'Move east'), onclick: () => muda(passo) }, eixo === 'lat' ? '↑' : '→')));
-    return { el, inp };
+    inp.addEventListener('change', () => { const v = Number(inp.value.replace(',', '.').replace('−', '-')); if (Number.isFinite(v)) { if (eixo === 'lat') lat = Math.max(-90, Math.min(90, v)); else lon = Math.max(-180, Math.min(180, v)); } atualizar(); });
+    return { el: h('p', { class: 'passo-campo' }, h('label', { for: `${id}-${eixo}` }, rot), inp), inp };
   };
-  const cLat = campo('lat', L('Latitude', 'Latitude'), -90, 90), cLon = campo('lon', L('Longitude', 'Longitude'), -180, 180);
+  const cLat = campo('lat', L('Latitude', 'Latitude')), cLon = campo('lon', L('Longitude', 'Longitude'));
   const pedido = h('p', { class: 'pedido', role: 'status' });
   function atualizar() {
     cLat.inp.value = String(+lat.toFixed(4)).replace('.', L(',', '.')); cLon.inp.value = String(+lon.toFixed(4)).replace('.', L(',', '.'));
     mapa.desenhar(camadas());
     if (!feita) limpar(pedido).append(h('b', {}, L(`Pino ${k + 1} de ${def.alvos.length}: `, `Pin ${k + 1} of ${def.alvos.length}: `)), tx(alvo().pedido));
   }
-  const fincar = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+  const fincar = h('button', { class: 'btn', type: 'button', onclick: () => {
     if (feita) return;
     const a = alvo(), tol = a.tol ?? passo * 1.01, bate = (x, y) => Math.abs(x - y) <= tol;
     if (bate(lat, a.lat) && bate(lon, a.lon)) {
@@ -61,7 +62,7 @@ function pino(def, ctx) {
     som('erro'); aviso(ret, false, fb); ctx.aoErro?.(`pino${k}`);
   } }, L('Fincar o pino', 'Place the pin'));
   atualizar();
-  return { el: h('div', { class: 'bancada-pino' }, pedido, h('div', { class: 'banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, cLat.el, cLon.el, h('div', { class: 'acoes esq' }, fincar), ret, h('p', { class: 'small' }, L('Também dá para clicar no mapa.', 'You can also click the map.'))))), pronta: () => feita };
+  return { el: h('div', { class: 'bancada-pino' }, pedido, h('div', { class: 'banc-duas' }, h('div', {}, mapa.el, ret), h('div', { class: 'banc-lado painel-pino' }, rosa, h('div', { class: 'painel-num' }, cLat.el, cLon.el, fincar), h('p', { class: 'small' }, L('Também dá para clicar no mapa.', 'You can also click the map.'))))), pronta: () => feita };
 }
 
 // Raio de um buffer: aumentar o alcance até a meta, contando quem fica dentro.

@@ -24,7 +24,7 @@ LICOES = [
              "Computers do not write “south”. South of the Equator, latitude is **negative**. West of Greenwich, longitude is **negative**."),
             ("Quase todo o Brasil está ao sul e a oeste: menos e menos. Brasília fica perto de `-16, -48`.", "Almost all of Brazil is south and west: minus and minus. Brasília is near `-16, -48`.")], quem="siri"),
     ], [
-        banca(("Finque os três pinos no mapa. Use as setas: cada toque anda um grau.", "Place the three pins on the map. Use the arrows: each tap moves one degree."),
+        banca(("Finque os três pinos no mapa. Use a rosa dos ventos: cada toque anda um grau.", "Place the three pins on the map. Use the compass rose: each tap moves one degree."),
               {"tipo": "pino", "mapa": BR, "inicial": [-10, -55], "passo": 1, "alvos": [
                   {"nome": "Brasília", "lat": -16, "lon": -48, "pedido": P("Brasília, latitude -16 e longitude -48.", "Brasília, latitude -16 and longitude -48.")},
                   {"nome": "Natal", "lat": -6, "lon": -35, "pedido": P("Natal, 6° ao sul e 35° a oeste.", "Natal, 6° south and 35° west.")},

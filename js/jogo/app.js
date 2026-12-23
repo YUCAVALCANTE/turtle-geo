@@ -144,11 +144,11 @@ function telaInicio() {
 
   const folheto = (ic, titulo, txt, href, acao) => h('section', { class: 'folheto' }, icone(ic, 'fo-ic'), h('h2', {}, titulo), h('div', { class: 'fo-corpo' }, h('p', {}, txt), h('a', { class: 'btn alt mini', href }, acao)));
   const nConq = conq.filter(c => c.ganha).length;
-  const varal = h('div', { class: 'varal' },
+  const varal = h('div', { class: 'varal' }, [
     folhetoRevisao(C),
     folheto('livro', L('Caderno', 'Notebook'), L('As palavras e as regras das lições que você já fez.', 'The words and rules from the lessons you have done.'), '#/caderno', L('Abrir o caderno', 'Open the notebook')),
     folheto('medalha', L('Coleção', 'Collection'), L(`${nConq} de ${conq.length} carimbos ganhos.`, `${nConq} of ${conq.length} stamps earned.`), '#/colecao', L('Ver os carimbos', 'See the stamps')),
-    folheto('bandeira', L('Já sei um pouco', 'I know a bit'), L('Responda algumas perguntas e comece mais adiante.', 'Answer a few questions and start further on.'), '#/diagnostico', L('Fazer o diagnóstico', 'Take the placement test')));
+    folheto('bandeira', L('Já sei um pouco', 'I know a bit'), L('Responda algumas perguntas e comece mais adiante.', 'Answer a few questions and start further on.'), '#/diagnostico', L('Fazer o diagnóstico', 'Take the placement test'))].map(f => h('div', { class: 'fio' }, f)));
 
   limpar(raiz).append(
     h('div', { class: 'folha-atlas' },
