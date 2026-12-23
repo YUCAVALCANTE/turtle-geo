@@ -70,7 +70,7 @@ function pino(def, ctx) {
 function raio(def, ctx) {
   const id = `rr${++serial}`;
   let km = def.inicial, feita = false;
-  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), conta = h('p', { class: 'conta-viva', role: 'status' });
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), conta = h('p', { class: 'conta-viva', role: 'status' }), lista = h('ul', { class: 'raio-lista' });
   const circ = (c, r) => ({ type: 'Polygon', coordinates: [Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * 2 * Math.PI; return [c.lon + (r / 111.32 / Math.cos(c.lat * Math.PI / 180)) * Math.cos(a), c.lat + (r / 110.6) * Math.sin(a)]; })] });
   const dentro = p => def.centros.some(c => haversine(c, p) <= km);
   const camadas = () => [
@@ -81,7 +81,7 @@ function raio(def, ctx) {
   const mapa = mapaDados({ ...def.mapa, camadas: camadas() });
   const desl = h('input', { id, type: 'range', min: def.min, max: def.max, step: def.passo, value: km });
   const val = h('output', { for: id });
-  const atualizar = () => { val.textContent = `${f(km, 1)} km`; const n = def.pontos.filter(dentro).length; conta.textContent = L(`${n} de ${def.pontos.length} comunidades dentro do raio.`, `${n} of ${def.pontos.length} communities inside the radius.`); mapa.desenhar(camadas()); };
+  const atualizar = () => { val.textContent = `${f(km, 1)} km`; const n = def.pontos.filter(dentro).length; conta.textContent = L(`${n} de ${def.pontos.length} comunidades dentro do raio.`, `${n} of ${def.pontos.length} communities inside the radius.`); lista.replaceChildren(...def.pontos.map(p => h('li', { class: dentro(p) ? 'in' : '' }, p.nome, h('span', { class: 'visualmente-oculto' }, dentro(p) ? L(', dentro', ', inside') : L(', fora', ', outside'))))); mapa.desenhar(camadas()); };
   desl.addEventListener('input', () => { km = Number(desl.value); atualizar(); });
   const conf = h('button', { class: 'btn primario foco-btn', type: 'button', onclick: () => {
     if (feita) return;
@@ -89,7 +89,7 @@ function raio(def, ctx) {
     else { som('erro'); aviso(ret, false, km < def.certo[0] ? def.pouco : def.muito); ctx.aoErro?.(`raio:${km}`); }
   } }, t('conferir'));
   atualizar();
-  return { el: h('div', { class: 'bancada-raio banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, h('div', { class: 'deslizante' }, h('label', { for: id }, L('Raio do buffer', 'Buffer radius')), desl, val), conta)), conf, ret, pronta: () => feita };
+  return { el: h('div', { class: 'bancada-raio banc-duas' }, mapa.el, h('div', { class: 'banc-lado' }, h('div', { class: 'deslizante' }, h('label', { for: id }, L('Raio do buffer', 'Buffer radius')), desl, val), conta, lista)), conf, ret, pronta: () => feita };
 }
 
 // Comparar versões do mesmo mapa (projeções, classes, resoluções) e escolher a que responde à pergunta.

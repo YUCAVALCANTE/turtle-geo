@@ -94,7 +94,7 @@ async function resolverBancada(p, ex) {
   else if (d.tipo === 'camadas') { await arrumar(d.certa.map(i => soLetras(tx(d.camadas[i].nome)))); await conferir(); }
 }
 
-const foto = async (p, nome) => { if (process.env.FOTOS) { await p.waitForTimeout(350); await p.screenshot({ path: path.join(process.env.FOTOS, `${nome}.png`) }); } };
+const foto = async (p, nome) => { if (process.env.FOTOS) { await p.waitForTimeout(1200); await p.screenshot({ path: path.join(process.env.FOTOS, `${nome}.png`) }); } };
 
 async function jogar(p, id, { errarPrimeira = false } = {}) {
   await p.goto(`${BASE}?lang=${LG}#/licao/${id}`);

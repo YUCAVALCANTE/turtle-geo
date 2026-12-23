@@ -71,6 +71,8 @@ export function mapaDados(def = {}) {
   let P = null;
 
   function desenhar(novas, op = {}) {
+    // a prensa bate só quando a bancada abre ou o código roda; arrastar um controle não pode piscar o mapa
+    el.classList.toggle('sem-prensa', el.isConnected && !op.prensa);
     const cam = (novas || def.camadas || []).filter(c => c.visivel !== false);
     const base = typeof def.base === 'string' ? BASES[def.base] || [] : def.base || [];
     const metros = (def.unidade || (cam.length && cam.every(c => c.unidade === 'metros') ? 'metros' : 'graus')) === 'metros';
