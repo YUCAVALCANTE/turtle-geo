@@ -1,0 +1,1702 @@
+[
+ {
+  "id": "m05-1",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Uma tabela com forma",
+   "en": "A table with shapes"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O GeoDataFrame",
+     "en": "The GeoDataFrame"
+    },
+    "texto": [
+     {
+      "pt": "O **GeoPandas** lê um arquivo de mapa e devolve uma tabela. Cada linha é uma coisa do mundo: um posto, uma escola. As colunas são os **atributos**.",
+      "en": "**GeoPandas** reads a map file and returns a table. Each row is something in the world: a health post, a school. The columns are its **attributes**."
+     },
+     {
+      "pt": "Uma coluna é especial, a `geometry`: nela mora a forma.",
+      "en": "One column is special, `geometry`: that is where the shape lives."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Atributo",
+      "en": "Attribute"
+     },
+     "def": {
+      "pt": "Uma informação sobre a coisa que não é a forma dela: nome, tipo, capacidade.",
+      "en": "A piece of information about the thing that is not its shape: name, kind, capacity."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "As três primeiras perguntas",
+     "en": "The first three questions"
+    },
+    "texto": [
+     {
+      "pt": "Antes de qualquer análise, pergunte ao arquivo: **quantas linhas** você tem (`len`), **quais colunas** (`columns`) e **qual o CRS** (`crs`).",
+      "en": "Before any analysis, ask the file: **how many rows** (`len`), **which columns** (`columns`) and **which CRS** (`crs`)."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "import geopandas as gpd\nservicos = gpd.read_file(\"servicos.geojson\")\nprint(len(servicos), servicos.crs)",
+     "en": "import geopandas as gpd\nservices = gpd.read_file(\"services.geojson\")\nprint(len(services), services.crs)"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Abra o arquivo de serviços e responda às três perguntas.",
+     "en": "Open the services file and answer the three questions."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\nservicos = gpd.___(\"servicos.geojson\")\n\nprint(\"linhas:\", ___(servicos))\nprint(\"colunas:\", list(servicos.columns))\nprint(\"CRS:\", servicos.___)\nimprimir(servicos, tinta=\"mar\", nome=\"Serviços\")",
+     "en": "import geopandas as gpd\n\nservices = gpd.___(\"services.geojson\")\n\nprint(\"rows:\", ___(services))\nprint(\"columns:\", list(services.columns))\nprint(\"CRS:\", services.___)\nstamp(services, ink=\"sea\", name=\"Services\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\nservicos = gpd.read_file(\"servicos.geojson\")\n\nprint(\"linhas:\", len(servicos))\nprint(\"colunas:\", list(servicos.columns))\nprint(\"CRS:\", servicos.crs)\nimprimir(servicos, tinta=\"mar\", nome=\"Serviços\")",
+     "en": "import geopandas as gpd\n\nservices = gpd.read_file(\"services.geojson\")\n\nprint(\"rows:\", len(services))\nprint(\"columns:\", list(services.columns))\nprint(\"CRS:\", services.crs)\nstamp(services, ink=\"sea\", name=\"Services\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "\"12\" in _saida",
+       "fb": "Falta contar as linhas, com `len`."
+      },
+      {
+       "teste": "\"4326\" in _saida",
+       "fb": "Falta mostrar o CRS, com `servicos.crs`."
+      },
+      {
+       "teste": "_camadas and len(_camadas[-1][\"feicoes\"]) == 12",
+       "fb": "Os doze serviços precisam ir para o mapa."
+      }
+     ],
+     "en": [
+      {
+       "teste": "\"12\" in _saida",
+       "fb": "The rows still have to be counted, with `len`."
+      },
+      {
+       "teste": "\"4326\" in _saida",
+       "fb": "The CRS still has to be shown, with `services.crs`."
+      },
+      {
+       "teste": "_camadas and len(_camadas[-1][\"feicoes\"]) == 12",
+       "fb": "All twelve services must go on the map."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual função do GeoPandas lê arquivo?",
+      "en": "Which GeoPandas function reads files?"
+     },
+     {
+      "pt": "`read_file` para ler, `len` para contar, `crs` para o sistema.",
+      "en": "`read_file` to read, `len` to count, `crs` for the system."
+     },
+     {
+      "pt": "Com rios: `rios = gpd.read_file(\"rios.geojson\")` e `print(len(rios), rios.crs)`.",
+      "en": "With rivers: `rivers = gpd.read_file(\"rivers.geojson\")` and `print(len(rivers), rivers.crs)`."
+     }
+    ],
+    "certo": {
+     "pt": "Doze serviços, em graus, com cinco atributos cada.",
+     "en": "Twelve services, in degrees, with five attributes each."
+    },
+    "pecas": {
+     "pt": [
+      "read_file",
+      "len",
+      "crs",
+      "columns"
+     ],
+     "en": [
+      "read_file",
+      "len",
+      "crs",
+      "columns"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "servicos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S01\",\"nome\":\"Posto da Enseada\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S02\",\"nome\":\"Escola do Porto\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S03\",\"nome\":\"Posto Pedra Funda\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S04\",\"nome\":\"Escola da Pedra\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S05\",\"nome\":\"Posto da Lagoa\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S06\",\"nome\":\"Escola da Lagoa\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S07\",\"nome\":\"Posto do Farol\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S08\",\"nome\":\"Escola Boqueirão\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S09\",\"nome\":\"Posto Boqueirão\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S10\",\"nome\":\"Escola do Farol\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S11\",\"nome\":\"Posto Barra Nova\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S12\",\"nome\":\"Posto da estrada\",\"tipo\":\"saúde\",\"regiao\":null,\"por_dia\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     },
+     "en": {
+      "services.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"S01\",\"name\":\"Enseada health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S02\",\"name\":\"Port school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S03\",\"name\":\"Pedra Funda health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S04\",\"name\":\"Pedra school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S05\",\"name\":\"Lagoa health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S06\",\"name\":\"Lagoa school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S07\",\"name\":\"Lighthouse health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S08\",\"name\":\"Boqueirão school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S09\",\"name\":\"Boqueirão health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S10\",\"name\":\"Lighthouse school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S11\",\"name\":\"Barra Nova health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S12\",\"name\":\"Roadside health post\",\"kind\":\"health\",\"region\":null,\"per_day\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m05-1.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "`len(servicos)` deu 12. O que isso garante?",
+     "en": "`len(services)` gave 12. What does that guarantee?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Que o arquivo tem 12 linhas",
+       "en": "That the file has 12 rows"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Se são 12 serviços diferentes, se estão completos e no lugar, é outra conferência.",
+       "en": "Whether they are 12 different services, complete and in place, is another check."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que existem 12 serviços na enseada",
+       "en": "That there are 12 services in the cove"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pode faltar serviço no arquivo, ou haver um repetido.",
+       "en": "Services may be missing from the file, or repeated."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que os 12 estão no lugar certo",
+       "en": "That all 12 are in the right place"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Contar linhas não olha a posição.",
+       "en": "Counting rows does not look at position."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que `len` olha de verdade?",
+      "en": "What does `len` actually look at?"
+     },
+     {
+      "pt": "Ele conta linhas da tabela.",
+      "en": "It counts table rows."
+     },
+     {
+      "pt": "Uma lista de chamada com 30 nomes não garante 30 alunos na sala.",
+      "en": "A register with 30 names does not guarantee 30 pupils in the room."
+     }
+    ],
+    "explicacao": {
+     "pt": "Linha de arquivo não é a mesma coisa que coisa no mundo.",
+     "en": "A row in a file is not the same as a thing in the world."
+    },
+    "id": "m05-1.2"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "O que cada coluna guarda?",
+     "en": "What does each column hold?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "a",
+       "texto": {
+        "pt": "Atributo",
+        "en": "Attribute"
+       }
+      },
+      {
+       "id": "g",
+       "texto": {
+        "pt": "Forma",
+        "en": "Shape"
+       }
+      },
+      {
+       "id": "i",
+       "texto": {
+        "pt": "Identificador",
+        "en": "Identifier"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`tipo`: saúde ou escola",
+        "en": "`kind`: health or school"
+       },
+       "certa": "a",
+       "fb": {
+        "pt": "Descreve o serviço, sem dizer onde fica.",
+        "en": "It describes the service without saying where it is."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`geometry`: POINT (-35.495 -5.3)",
+        "en": "`geometry`: POINT (-35.495 -5.3)"
+       },
+       "certa": "g",
+       "fb": {
+        "pt": "É a posição, em (longitude, latitude).",
+        "en": "It is the position, as (longitude, latitude)."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`codigo`: S01, S02, S03…",
+        "en": "`code`: S01, S02, S03…"
+       },
+       "certa": "i",
+       "fb": {
+        "pt": "Serve para reconhecer a mesma coisa em outra tabela.",
+        "en": "It is used to recognise the same thing in another table."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`por_dia`: 40 atendimentos",
+        "en": "`per_day`: 40 visits"
+       },
+       "certa": "a",
+       "fb": {
+        "pt": "É uma medida sobre o serviço.",
+        "en": "It is a measure about the service."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A coluna descreve, posiciona ou identifica?",
+      "en": "Does the column describe, place or identify?"
+     },
+     {
+      "pt": "Só uma guarda forma; só uma não se repete nunca.",
+      "en": "Only one holds shapes; only one never repeats."
+     },
+     {
+      "pt": "Num cadastro de barcos: cor é atributo, matrícula é identificador.",
+      "en": "In a boat register: colour is an attribute, registration number is an identifier."
+     }
+    ],
+    "explicacao": {
+     "pt": "Descrever, posicionar e identificar: três papéis de coluna.",
+     "en": "Describe, place and identify: three roles a column can play."
+    },
+    "id": "m05-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "GeoDataFrame é tabela com coluna `geometry`. Pergunte sempre: **quantas linhas, que colunas, que CRS**.",
+   "en": "A GeoDataFrame is a table with a `geometry` column. Always ask: **how many rows, which columns, which CRS**."
+  },
+  "figura": "m05-1"
+ },
+ {
+  "id": "m05-2",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Só o que interessa",
+   "en": "Only what matters"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Filtrar é perguntar linha por linha",
+     "en": "Filtering asks row by row"
+    },
+    "texto": [
+     {
+      "pt": "`servicos[\"tipo\"] == \"saúde\"` pergunta a cada linha e devolve uma coluna de `True` e `False`. Colocada entre colchetes, ela deixa passar só as verdadeiras.",
+      "en": "`services[\"kind\"] == \"health\"` asks every row and returns a column of `True` and `False`. Placed inside brackets, it lets only the true ones through."
+     }
+    ],
+    "trecho": {
+     "pt": "saude = servicos[servicos[\"tipo\"] == \"saúde\"]",
+     "en": "health = services[services[\"kind\"] == \"health\"]"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Duas condições ao mesmo tempo",
+     "en": "Two conditions at once"
+    },
+    "texto": [
+     {
+      "pt": "Use `&` para “e”, `|` para “ou”, e **parênteses** em volta de cada pergunta. O `and` do Python não funciona aqui, porque são muitas respostas de uma vez.",
+      "en": "Use `&` for “and”, `|` for “or”, and **brackets** around each question. Python's `and` does not work here, because there are many answers at once."
+     }
+    ],
+    "quem": "siri",
+    "termo": {
+     "termo": {
+      "pt": "Filtro por atributo",
+      "en": "Attribute filter"
+     },
+     "def": {
+      "pt": "Escolher linhas pelo valor de uma coluna, sem olhar a posição no mapa.",
+      "en": "Choosing rows by a column's value, without looking at map position."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Separe os postos de **saúde** que ficam no **litoral**.",
+     "en": "Pick out the **health** posts on the **coast**."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\nservicos = gpd.read_file(\"servicos.geojson\")\n\nfiltro = (servicos[\"tipo\"] == ___) & (servicos[___] == \"litoral\")\npostos = servicos[___]\n\nprint(postos[[\"codigo\", \"nome\"]])\nimprimir(servicos, tinta=\"mar\", nome=\"Todos\")\nimprimir(postos, tinta=\"urucum\", nome=\"Saúde no litoral\")",
+     "en": "import geopandas as gpd\n\nservices = gpd.read_file(\"services.geojson\")\n\nfilter_ = (services[\"kind\"] == ___) & (services[___] == \"coast\")\nposts = services[___]\n\nprint(posts[[\"code\", \"name\"]])\nstamp(services, ink=\"sea\", name=\"All\")\nstamp(posts, ink=\"annatto\", name=\"Health on the coast\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\nservicos = gpd.read_file(\"servicos.geojson\")\n\nfiltro = (servicos[\"tipo\"] == \"saúde\") & (servicos[\"regiao\"] == \"litoral\")\npostos = servicos[filtro]\n\nprint(postos[[\"codigo\", \"nome\"]])\nimprimir(servicos, tinta=\"mar\", nome=\"Todos\")\nimprimir(postos, tinta=\"urucum\", nome=\"Saúde no litoral\")",
+     "en": "import geopandas as gpd\n\nservices = gpd.read_file(\"services.geojson\")\n\nfilter_ = (services[\"kind\"] == \"health\") & (services[\"region\"] == \"coast\")\nposts = services[filter_]\n\nprint(posts[[\"code\", \"name\"]])\nstamp(services, ink=\"sea\", name=\"All\")\nstamp(posts, ink=\"annatto\", name=\"Health on the coast\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(postos) > 0",
+       "fb": "Nenhum posto passou. Confira a escrita: `\"saúde\"`, com acento, igual ao arquivo."
+      },
+      {
+       "teste": "len(postos) < 12",
+       "fb": "Passou tudo. Falta pôr o filtro entre os colchetes."
+      },
+      {
+       "teste": "sorted(postos[\"codigo\"]) == [\"S01\", \"S03\", \"S07\", \"S11\"]",
+       "fb": "São quatro postos: S01, S03, S07 e S11."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(posts) > 0",
+       "fb": "No post passed. Check the spelling: `\"health\"`, exactly as in the file."
+      },
+      {
+       "teste": "len(posts) < 12",
+       "fb": "Everything passed. The filter must go between the brackets."
+      },
+      {
+       "teste": "sorted(posts[\"code\"]) == [\"S01\", \"S03\", \"S07\", \"S11\"]",
+       "fb": "There are four posts: S01, S03, S07 and S11."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual coluna diz litoral ou sertão?",
+      "en": "Which column says coast or backlands?"
+     },
+     {
+      "pt": "A coluna é `\"regiao\"`; o que vai nos colchetes finais é `filtro`.",
+      "en": "The column is `\"region\"`; what goes in the last brackets is `filter_`."
+     },
+     {
+      "pt": "Escolas do sertão: `(s[\"tipo\"] == \"escola\") & (s[\"regiao\"] == \"sertão\")`.",
+      "en": "Backland schools: `(s[\"kind\"] == \"school\") & (s[\"region\"] == \"backlands\")`."
+     }
+    ],
+    "certo": {
+     "pt": "Quatro postos de saúde no litoral, com os outros ainda visíveis ao fundo.",
+     "en": "Four health posts on the coast, with the others still visible behind."
+    },
+    "pecas": {
+     "pt": [
+      "\"saúde\"",
+      "\"regiao\"",
+      "filtro",
+      "\"tipo\""
+     ],
+     "en": [
+      "\"health\"",
+      "\"region\"",
+      "filter_",
+      "\"kind\""
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "servicos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S01\",\"nome\":\"Posto da Enseada\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S02\",\"nome\":\"Escola do Porto\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S03\",\"nome\":\"Posto Pedra Funda\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S04\",\"nome\":\"Escola da Pedra\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S05\",\"nome\":\"Posto da Lagoa\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S06\",\"nome\":\"Escola da Lagoa\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S07\",\"nome\":\"Posto do Farol\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S08\",\"nome\":\"Escola Boqueirão\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S09\",\"nome\":\"Posto Boqueirão\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S10\",\"nome\":\"Escola do Farol\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S11\",\"nome\":\"Posto Barra Nova\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S12\",\"nome\":\"Posto da estrada\",\"tipo\":\"saúde\",\"regiao\":null,\"por_dia\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     },
+     "en": {
+      "services.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"S01\",\"name\":\"Enseada health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S02\",\"name\":\"Port school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S03\",\"name\":\"Pedra Funda health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S04\",\"name\":\"Pedra school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S05\",\"name\":\"Lagoa health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S06\",\"name\":\"Lagoa school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S07\",\"name\":\"Lighthouse health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S08\",\"name\":\"Boqueirão school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S09\",\"name\":\"Boqueirão health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S10\",\"name\":\"Lighthouse school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S11\",\"name\":\"Barra Nova health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S12\",\"name\":\"Roadside health post\",\"kind\":\"health\",\"region\":null,\"per_day\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m05-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O filtro usou `\"Saude\"`, sem acento, e o resultado veio vazio, **sem erro**. O que fazer?",
+     "en": "The filter used `\"Health\"`, with a capital, and the result came back empty, **with no error**. What should you do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ver que valores a coluna tem, com `servicos[\"tipo\"].unique()`",
+       "en": "See which values the column has, with `services[\"kind\"].unique()`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Assim você compara com o que está escrito, não com o que imagina.",
+       "en": "That way you compare with what is written, not with what you imagine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Concluir que não existe posto de saúde",
+       "en": "Conclude there are no health posts"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Vazio pode ser resposta ou engano de escrita. Confira antes.",
+       "en": "Empty can be an answer or a spelling slip. Check first."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar o arquivo",
+       "en": "Change the file"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O arquivo está bom. O texto do filtro é que não bate.",
+       "en": "The file is fine. It is the filter text that does not match."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O computador acha que “Saude” e “saúde” são iguais?",
+      "en": "Does the computer think “Health” and “health” are the same?"
+     },
+     {
+      "pt": "Texto se compara letra por letra.",
+      "en": "Text is compared letter by letter."
+     },
+     {
+      "pt": "Procurar “sao paulo” numa lista com “São Paulo” também volta vazio.",
+      "en": "Searching “sao paulo” in a list with “São Paulo” also comes back empty."
+     }
+    ],
+    "explicacao": {
+     "pt": "Resultado vazio merece desconfiança. Olhe os valores que existem.",
+     "en": "An empty result deserves suspicion. Look at the values that exist."
+    },
+    "id": "m05-2.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "São 12 serviços: 7 de saúde e 5 escolas. Do total, 7 ficam no litoral. Quantos passam no filtro **saúde OU litoral**, sabendo que 4 são as duas coisas?",
+     "en": "There are 12 services: 7 health and 5 schools. Of the total, 7 are on the coast. How many pass the filter **health OR coast**, given that 4 are both?"
+    },
+    "valor": 10,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 14,
+      "fb": {
+       "pt": "Você contou duas vezes os quatro que são saúde **e** litoral.",
+       "en": "You counted twice the four that are health **and** coast."
+      }
+     },
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "Esse é o resultado do “e”. No “ou” basta atender a uma.",
+       "en": "That is the “and” result. With “or”, meeting one is enough."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quem é as duas coisas pode ser contado duas vezes?",
+      "en": "Can those that are both be counted twice?"
+     },
+     {
+      "pt": "7 + 7 − 4.",
+      "en": "7 + 7 − 4."
+     },
+     {
+      "pt": "5 azuis, 6 redondos, 2 azuis e redondos: 5 + 6 − 2 = 9.",
+      "en": "5 blue, 6 round, 2 blue and round: 5 + 6 − 2 = 9."
+     }
+    ],
+    "explicacao": {
+     "pt": "7 + 7 − 4 = 10. No “ou”, quem atende às duas entra uma vez só.",
+     "en": "7 + 7 − 4 = 10. With “or”, those meeting both count once."
+    },
+    "id": "m05-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Filtro: `tabela[(condição) & (condição)]`. Resultado vazio? Olhe `coluna.unique()`.",
+   "en": "Filter: `table[(condition) & (condition)]`. Empty result? Look at `column.unique()`."
+  },
+  "figura": "m05-2"
+ },
+ {
+  "id": "m05-3",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O que não foi anotado",
+   "en": "What was not written down"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Vazio não é zero",
+     "en": "Empty is not zero"
+    },
+    "texto": [
+     {
+      "pt": "Três serviços não informaram quantas pessoas atendem por dia. No GeoPandas isso aparece como **NaN**: “não é um número”. Quer dizer “não sei”, e não “zero”.",
+      "en": "Three services did not say how many people they see per day. In GeoPandas that shows as **NaN**: “not a number”. It means “unknown”, not “zero”."
+     },
+     {
+      "pt": "Se você preencher com zero, vai dizer que o posto está vazio. A comunidade vai estranhar.",
+      "en": "If you fill it with zero, you are saying the post is empty. The community will be surprised."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Dado ausente",
+      "en": "Missing data"
+     },
+     "def": {
+      "pt": "Valor que não foi informado. Aparece como NaN ou None e precisa ser contado e declarado.",
+      "en": "A value that was not given. It shows as NaN or None and must be counted and declared."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Contar os vazios",
+     "en": "Counting the blanks"
+    },
+    "texto": [
+     {
+      "pt": "`isna()` pergunta a cada linha se falta o valor, e `notna()`, se ele existe. Somar os `True` conta quantos são.",
+      "en": "`isna()` asks each row whether the value is missing, and `notna()` whether it exists. Adding the `True`s counts them."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "servicos[\"por_dia\"].isna().sum()",
+     "en": "services[\"per_day\"].isna().sum()"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Conte os serviços sem informação e calcule a média de atendimentos **só dos que informaram**.",
+     "en": "Count the services with no information and compute the mean number of visits **only for those that reported**."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\nservicos = gpd.read_file(\"servicos.geojson\")\n\nfaltando = servicos[\"por_dia\"].___().sum()\ncom_dado = servicos[servicos[\"por_dia\"].___()]\nmedia = com_dado[\"por_dia\"].mean()\n\nprint(\"sem informação:\", faltando, \"de\", len(servicos))\nprint(\"média dos que informaram:\", round(media, 1))\nimprimir(com_dado, tinta=\"mata\", nome=\"Informou\")\nimprimir(servicos[servicos[\"por_dia\"].isna()], tinta=\"urucum\", nome=\"Sem dado\")",
+     "en": "import geopandas as gpd\n\nservices = gpd.read_file(\"services.geojson\")\n\nmissing_ones = services[\"per_day\"].___().sum()\nwith_data = services[services[\"per_day\"].___()]\nmean = with_data[\"per_day\"].mean()\n\nprint(\"no information:\", missing_ones, \"of\", len(services))\nprint(\"mean of those that reported:\", round(mean, 1))\nstamp(with_data, ink=\"forest\", name=\"Reported\")\nstamp(services[services[\"per_day\"].isna()], ink=\"annatto\", name=\"No data\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\nservicos = gpd.read_file(\"servicos.geojson\")\n\nfaltando = servicos[\"por_dia\"].isna().sum()\ncom_dado = servicos[servicos[\"por_dia\"].notna()]\nmedia = com_dado[\"por_dia\"].mean()\n\nprint(\"sem informação:\", faltando, \"de\", len(servicos))\nprint(\"média dos que informaram:\", round(media, 1))\nimprimir(com_dado, tinta=\"mata\", nome=\"Informou\")\nimprimir(servicos[servicos[\"por_dia\"].isna()], tinta=\"urucum\", nome=\"Sem dado\")",
+     "en": "import geopandas as gpd\n\nservices = gpd.read_file(\"services.geojson\")\n\nmissing_ones = services[\"per_day\"].isna().sum()\nwith_data = services[services[\"per_day\"].notna()]\nmean = with_data[\"per_day\"].mean()\n\nprint(\"no information:\", missing_ones, \"of\", len(services))\nprint(\"mean of those that reported:\", round(mean, 1))\nstamp(with_data, ink=\"forest\", name=\"Reported\")\nstamp(services[services[\"per_day\"].isna()], ink=\"annatto\", name=\"No data\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "faltando != 9",
+       "fb": "Você contou os que informaram. Quem falta é `isna`."
+      },
+      {
+       "teste": "faltando == 3",
+       "fb": "Três serviços estão sem o dado."
+      },
+      {
+       "teste": "len(com_dado) == 9",
+       "fb": "`com_dado` deve ter os nove que informaram: `notna`."
+      },
+      {
+       "teste": "_perto(media, 61.6667, .01)",
+       "fb": "A média dos nove é perto de 61,7."
+      }
+     ],
+     "en": [
+      {
+       "teste": "missing_ones != 9",
+       "fb": "You counted those that reported. The missing ones are `isna`."
+      },
+      {
+       "teste": "missing_ones == 3",
+       "fb": "Three services have no data."
+      },
+      {
+       "teste": "len(with_data) == 9",
+       "fb": "`with_data` should have the nine that reported: `notna`."
+      },
+      {
+       "teste": "_perto(mean, 61.6667, .01)",
+       "fb": "The mean of the nine is about 61.7."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Uma pergunta acha os vazios, a outra acha os preenchidos. Qual é qual?",
+      "en": "One question finds blanks, the other finds filled ones. Which is which?"
+     },
+     {
+      "pt": "`isna` = está faltando; `notna` = não está faltando.",
+      "en": "`isna` = is missing; `notna` = is not missing."
+     },
+     {
+      "pt": "Fichas sem telefone: `fichas[\"tel\"].isna().sum()`.",
+      "en": "Records without a phone: `records[\"phone\"].isna().sum()`."
+     }
+    ],
+    "certo": {
+     "pt": "Três sem dado, declarados. A média vale para os outros nove.",
+     "en": "Three without data, declared. The mean holds for the other nine."
+    },
+    "pecas": {
+     "pt": [
+      "isna",
+      "notna",
+      "mean",
+      "sum"
+     ],
+     "en": [
+      "isna",
+      "notna",
+      "mean",
+      "sum"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "servicos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S01\",\"nome\":\"Posto da Enseada\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S02\",\"nome\":\"Escola do Porto\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S03\",\"nome\":\"Posto Pedra Funda\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S04\",\"nome\":\"Escola da Pedra\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S05\",\"nome\":\"Posto da Lagoa\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S06\",\"nome\":\"Escola da Lagoa\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S07\",\"nome\":\"Posto do Farol\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S08\",\"nome\":\"Escola Boqueirão\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S09\",\"nome\":\"Posto Boqueirão\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S10\",\"nome\":\"Escola do Farol\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S11\",\"nome\":\"Posto Barra Nova\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S12\",\"nome\":\"Posto da estrada\",\"tipo\":\"saúde\",\"regiao\":null,\"por_dia\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     },
+     "en": {
+      "services.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"S01\",\"name\":\"Enseada health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S02\",\"name\":\"Port school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S03\",\"name\":\"Pedra Funda health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S04\",\"name\":\"Pedra school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S05\",\"name\":\"Lagoa health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S06\",\"name\":\"Lagoa school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S07\",\"name\":\"Lighthouse health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S08\",\"name\":\"Boqueirão school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S09\",\"name\":\"Boqueirão health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S10\",\"name\":\"Lighthouse school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S11\",\"name\":\"Barra Nova health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S12\",\"name\":\"Roadside health post\",\"kind\":\"health\",\"region\":null,\"per_day\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m05-3.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Quatro postos atendem 40, 30, 35 e 25 por dia. Um quinto **não informou**. Qual é a média dos que informaram?",
+     "en": "Four posts see 40, 30, 35 and 25 a day. A fifth **did not report**. What is the mean of those that reported?"
+    },
+    "valor": 32.5,
+    "tol": 0.05,
+    "erros": [
+     {
+      "valor": 26,
+      "fb": {
+       "pt": "Você dividiu por cinco, como se o quinto atendesse zero.",
+       "en": "You divided by five, as if the fifth saw nobody."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Por quantos postos dividir?",
+      "en": "How many posts do you divide by?"
+     },
+     {
+      "pt": "Só pelos quatro que têm número.",
+      "en": "Only by the four with a number."
+     },
+     {
+      "pt": "Notas 8, 6 e uma falta: a média das provas feitas é 7, não 4,7.",
+      "en": "Marks 8, 6 and one absence: the mean of the tests taken is 7, not 4.7."
+     }
+    ],
+    "explicacao": {
+     "pt": "130 ÷ 4 = 32,5.",
+     "en": "130 ÷ 4 = 32.5."
+    },
+    "id": "m05-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "No mapa, como mostrar os três serviços sem informação?",
+     "en": "On the map, how should the three services without information be shown?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Com um símbolo próprio e “sem dado” na legenda",
+       "en": "With their own symbol and “no data” in the legend"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Quem lê sabe que o serviço existe e que o número falta.",
+       "en": "Readers know the service exists and that the number is missing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirando os três do mapa",
+       "en": "Leaving the three off the map"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí parece que não existe serviço naquele lugar.",
+       "en": "Then it looks as if there is no service there."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com a cor do valor mais baixo",
+       "en": "With the colour of the lowest value"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso afirma que eles atendem pouco. Ninguém disse isso.",
+       "en": "That claims they see few people. Nobody said so."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Sumir com o ponto é honesto?",
+      "en": "Is it honest to make the point vanish?"
+     },
+     {
+      "pt": "Ausência também é informação.",
+      "en": "Absence is information too."
+     },
+     {
+      "pt": "No quadro de horários do ônibus, “sem previsão” é melhor que linha em branco.",
+      "en": "On a bus timetable, “no estimate” is better than a blank line."
+     }
+    ],
+    "explicacao": {
+     "pt": "Dado ausente aparece no mapa com nome próprio.",
+     "en": "Missing data appears on the map under its own name."
+    },
+    "id": "m05-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "**NaN é “não sei”, não é zero.** Conte com `isna()`, deixe fora da média e mostre como “sem dado”.",
+   "en": "**NaN means “unknown”, not zero.** Count with `isna()`, leave it out of the mean and show it as “no data”."
+  },
+  "figura": "m05-3"
+ },
+ {
+  "id": "m05-4",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "A ordem das tintas",
+   "en": "The order of the inks"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Quem fica por cima",
+     "en": "What goes on top"
+    },
+    "texto": [
+     {
+      "pt": "Um mapa é uma pilha de camadas. A que você imprime por último cobre as outras. Áreas grandes vão embaixo, linhas no meio e pontos em cima.",
+      "en": "A map is a stack of layers. The one you print last covers the others. Large areas go underneath, lines in the middle and points on top."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "pt": "A certidão do dado",
+     "en": "The data's birth certificate"
+    },
+    "texto": [
+     {
+      "pt": "Todo arquivo precisa de quatro informações: **quem fez, quando, com que licença e o que ele não cobre**. Em inglês, isso se chama *provenance*.",
+      "en": "Every file needs four pieces of information: **who made it, when, under which licence and what it does not cover**. This is called *provenance*."
+     },
+     {
+      "pt": "Sem isso, ninguém consegue repetir nem contestar o seu mapa.",
+      "en": "Without it nobody can repeat or challenge your map."
+     }
+    ],
+    "quem": "iara",
+    "termo": {
+     "termo": {
+      "pt": "Proveniência",
+      "en": "Provenance"
+     },
+     "def": {
+      "pt": "A história do dado: fonte, data, licença e limites. Vai no rodapé do mapa.",
+      "en": "The data's story: source, date, licence and limits. It goes at the foot of the map."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Os pontos sumiram embaixo das áreas. Ponha as camadas na ordem em que tudo aparece.",
+     "en": "The points have vanished under the areas. Put the layers in an order where everything shows."
+    },
+    "bancada": {
+     "tipo": "camadas",
+     "mapa": {
+      "base": "enseada",
+      "janela": [
+       -35.95,
+       -5.55,
+       -35.05,
+       -4.95
+      ]
+     },
+     "embaralho": [
+      2,
+      1,
+      0
+     ],
+     "certa": [
+      0,
+      1,
+      2
+     ],
+     "camadas": [
+      {
+       "tinta": "urucum",
+       "nome": {
+        "pt": "Postos de saúde",
+        "en": "Health posts"
+       },
+       "feicoes": [
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.495,
+           -5.3
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.815,
+           -5.12
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.6,
+           -5.43
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.33,
+           -5.225
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.335,
+           -5.455
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.66,
+           -5.2
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Point",
+          "coordinates": [
+           -35.7,
+           -5.345
+          ]
+         },
+         "n": null,
+         "v": null
+        }
+       ]
+      },
+      {
+       "tinta": "tinta",
+       "nome": {
+        "pt": "Estrada",
+        "en": "Road"
+       },
+       "feicoes": [
+        {
+         "g": {
+          "type": "LineString",
+          "coordinates": [
+           [
+            -35.9,
+            -5.12
+           ],
+           [
+            -35.66,
+            -5.21
+           ],
+           [
+            -35.49,
+            -5.31
+           ],
+           [
+            -35.33,
+            -5.24
+           ]
+          ]
+         },
+         "n": null,
+         "v": null
+        }
+       ]
+      },
+      {
+       "tinta": "areia",
+       "nome": {
+        "pt": "Limites",
+        "en": "Boundaries"
+       },
+       "feicoes": [
+        {
+         "g": {
+          "type": "Polygon",
+          "coordinates": [
+           [
+            [
+             -35.98,
+             -5.06
+            ],
+            [
+             -35.9,
+             -5.08
+            ],
+            [
+             -35.8,
+             -5.07
+            ],
+            [
+             -35.7,
+             -5.1
+            ],
+            [
+             -35.62,
+             -5.16
+            ],
+            [
+             -35.62,
+             -5.36
+            ],
+            [
+             -35.98,
+             -5.36
+            ],
+            [
+             -35.98,
+             -5.06
+            ]
+           ]
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Polygon",
+          "coordinates": [
+           [
+            [
+             -35.62,
+             -5.16
+            ],
+            [
+             -35.56,
+             -5.24
+            ],
+            [
+             -35.5,
+             -5.27
+            ],
+            [
+             -35.42,
+             -5.25
+            ],
+            [
+             -35.42,
+             -5.38
+            ],
+            [
+             -35.62,
+             -5.36
+            ],
+            [
+             -35.62,
+             -5.16
+            ]
+           ]
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Polygon",
+          "coordinates": [
+           [
+            [
+             -35.42,
+             -5.25
+            ],
+            [
+             -35.36,
+             -5.2
+            ],
+            [
+             -35.3,
+             -5.19
+            ],
+            [
+             -35.25,
+             -5.23
+            ],
+            [
+             -35.22,
+             -5.31
+            ],
+            [
+             -35.19,
+             -5.4
+            ],
+            [
+             -35.42,
+             -5.38
+            ],
+            [
+             -35.42,
+             -5.25
+            ]
+           ]
+          ]
+         },
+         "n": null,
+         "v": null
+        },
+        {
+         "g": {
+          "type": "Polygon",
+          "coordinates": [
+           [
+            [
+             -35.98,
+             -5.36
+            ],
+            [
+             -35.62,
+             -5.36
+            ],
+            [
+             -35.42,
+             -5.38
+            ],
+            [
+             -35.19,
+             -5.4
+            ],
+            [
+             -35.15,
+             -5.5
+            ],
+            [
+             -35.13,
+             -5.56
+            ],
+            [
+             -35.98,
+             -5.56
+            ],
+            [
+             -35.98,
+             -5.36
+            ]
+           ]
+          ]
+         },
+         "n": null,
+         "v": null
+        }
+       ]
+      }
+     ],
+     "ok": {
+      "pt": "Pontos em cima, linha no meio, áreas embaixo. Nada some.",
+      "en": "Points on top, line in the middle, areas below. Nothing vanishes."
+     },
+     "fb": {
+      "pt": "Ainda tem camada escondida. Quem é grande cobre quem é pequeno: as áreas ficam por último na lista.",
+      "en": "Something is still hidden. Big covers small: areas go last on the list."
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Qual camada esconde as outras quando fica em cima?",
+      "en": "Which layer hides the others when on top?"
+     },
+     {
+      "pt": "A de áreas. Ela vai para baixo de todas.",
+      "en": "The areas. They go beneath everything."
+     },
+     {
+      "pt": "Na mesa: toalha embaixo, prato no meio, talher em cima.",
+      "en": "On a table: cloth below, plate in the middle, cutlery on top."
+     }
+    ],
+    "explicacao": {
+     "pt": "Áreas embaixo, linhas no meio, pontos em cima.",
+     "en": "Areas below, lines in the middle, points on top."
+    },
+    "id": "m05-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Leia os dois arquivos e imprima na ordem certa: limites primeiro, serviços depois.",
+     "en": "Read both files and print in the right order: boundaries first, services after."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\nlimites = gpd.read_file(\"limites.geojson\")\nservicos = gpd.read_file(\"servicos.geojson\")\n\nprint(\"mesmo CRS?\", limites.crs ___ servicos.crs)\nimprimir(___, tinta=\"areia\", nome=\"Limites\")\nimprimir(___, tinta=\"urucum\", nome=\"Serviços\")",
+     "en": "import geopandas as gpd\n\nboundaries = gpd.read_file(\"boundaries.geojson\")\nservices = gpd.read_file(\"services.geojson\")\n\nprint(\"same CRS?\", boundaries.crs ___ services.crs)\nstamp(___, ink=\"sand\", name=\"Boundaries\")\nstamp(___, ink=\"annatto\", name=\"Services\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\nlimites = gpd.read_file(\"limites.geojson\")\nservicos = gpd.read_file(\"servicos.geojson\")\n\nprint(\"mesmo CRS?\", limites.crs == servicos.crs)\nimprimir(limites, tinta=\"areia\", nome=\"Limites\")\nimprimir(servicos, tinta=\"urucum\", nome=\"Serviços\")",
+     "en": "import geopandas as gpd\n\nboundaries = gpd.read_file(\"boundaries.geojson\")\nservices = gpd.read_file(\"services.geojson\")\n\nprint(\"same CRS?\", boundaries.crs == services.crs)\nstamp(boundaries, ink=\"sand\", name=\"Boundaries\")\nstamp(services, ink=\"annatto\", name=\"Services\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "\"True\" in _saida",
+       "fb": "A comparação entre os dois CRS usa `==` e deve responder True."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "São duas camadas."
+      },
+      {
+       "teste": "_camadas[0][\"feicoes\"][0][\"g\"][\"type\"] == \"Polygon\"",
+       "fb": "Os limites cobriram os serviços. Imprima os limites primeiro."
+      },
+      {
+       "teste": "_camadas[1][\"feicoes\"][0][\"g\"][\"type\"] == \"Point\"",
+       "fb": "Por cima vão os serviços."
+      }
+     ],
+     "en": [
+      {
+       "teste": "\"True\" in _saida",
+       "fb": "Comparing the two CRSs uses `==` and should answer True."
+      },
+      {
+       "teste": "len(_camadas) == 2",
+       "fb": "There are two layers."
+      },
+      {
+       "teste": "_camadas[0][\"feicoes\"][0][\"g\"][\"type\"] == \"Polygon\"",
+       "fb": "The boundaries covered the services. Print the boundaries first."
+      },
+      {
+       "teste": "_camadas[1][\"feicoes\"][0][\"g\"][\"type\"] == \"Point\"",
+       "fb": "The services go on top."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual das duas camadas é feita de áreas?",
+      "en": "Which of the two layers is made of areas?"
+     },
+     {
+      "pt": "Limites embaixo, então eles são impressos antes. Para comparar, `==`.",
+      "en": "Boundaries below, so they are printed first. To compare, `==`."
+     },
+     {
+      "pt": "`imprimir(mar)` e depois `imprimir(barcos)`.",
+      "en": "`stamp(sea)` and then `stamp(boats)`."
+     }
+    ],
+    "certo": {
+     "pt": "Os CRS batem e os pontos aparecem por cima.",
+     "en": "The CRSs match and the points show on top."
+    },
+    "pecas": {
+     "pt": [
+      "limites",
+      "servicos",
+      "==",
+      "="
+     ],
+     "en": [
+      "boundaries",
+      "services",
+      "==",
+      "="
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "servicos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S01\",\"nome\":\"Posto da Enseada\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S02\",\"nome\":\"Escola do Porto\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S03\",\"nome\":\"Posto Pedra Funda\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S04\",\"nome\":\"Escola da Pedra\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S05\",\"nome\":\"Posto da Lagoa\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S06\",\"nome\":\"Escola da Lagoa\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S07\",\"nome\":\"Posto do Farol\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S08\",\"nome\":\"Escola Boqueirão\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S09\",\"nome\":\"Posto Boqueirão\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S10\",\"nome\":\"Escola do Farol\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S11\",\"nome\":\"Posto Barra Nova\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S12\",\"nome\":\"Posto da estrada\",\"tipo\":\"saúde\",\"regiao\":null,\"por_dia\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}",
+      "limites.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"nome\":\"Pedra Funda\",\"regiao\":\"litoral\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"nome\":\"Enseada\",\"regiao\":\"litoral\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"nome\":\"Ponta do Farol\",\"regiao\":\"litoral\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"nome\":\"Lagoa Seca\",\"regiao\":\"sertão\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     },
+     "en": {
+      "services.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"S01\",\"name\":\"Enseada health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S02\",\"name\":\"Port school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S03\",\"name\":\"Pedra Funda health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S04\",\"name\":\"Pedra school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S05\",\"name\":\"Lagoa health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S06\",\"name\":\"Lagoa school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S07\",\"name\":\"Lighthouse health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S08\",\"name\":\"Boqueirão school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S09\",\"name\":\"Boqueirão health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S10\",\"name\":\"Lighthouse school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S11\",\"name\":\"Barra Nova health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S12\",\"name\":\"Roadside health post\",\"kind\":\"health\",\"region\":null,\"per_day\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}",
+      "boundaries.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"Pedra Funda\",\"region\":\"coast\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Enseada\",\"region\":\"coast\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Ponta do Farol\",\"region\":\"coast\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Lagoa Seca\",\"region\":\"backlands\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m05-4.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual rodapé deixa outra pessoa conferir o mapa?",
+     "en": "Which footer lets someone else check the map?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Serviços: cadastro municipal, dez/2026, CC BY. Sem dado de atendimento em 3 de 12.”",
+       "en": "“Services: municipal register, Dec 2026, CC BY. No visit data for 3 of 12.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Fonte, data, licença e limite. Está tudo ali.",
+       "en": "Source, date, licence and limit. It is all there."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Fonte: internet.”",
+       "en": "“Source: the internet.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É como dizer “li num livro”.",
+       "en": "Like saying “I read it in a book”."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Elaboração própria.”",
+       "en": "“Our own work.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O mapa é seu, mas o dado veio de algum lugar.",
+       "en": "The map is yours, but the data came from somewhere."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Você conseguiria achar o mesmo arquivo lendo o rodapé?",
+      "en": "Could you find the same file from the footer?"
+     },
+     {
+      "pt": "Quem, quando, licença, limite.",
+      "en": "Who, when, licence, limit."
+     },
+     {
+      "pt": "“Chuva: estação 82598, INMET, jan/2026, 2 dias sem leitura.”",
+      "en": "“Rain: station 82598, INMET, Jan 2026, 2 days without readings.”"
+     }
+    ],
+    "explicacao": {
+     "pt": "Fonte boa é a que leva outra pessoa ao mesmo arquivo.",
+     "en": "A good source leads someone else to the same file."
+    },
+    "id": "m05-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "Áreas embaixo, pontos em cima. E no rodapé: **fonte, data, licença e o que falta**.",
+   "en": "Areas below, points on top. And in the footer: **source, date, licence and what is missing**."
+  },
+  "figura": "m05-4"
+ },
+ {
+  "id": "m05-missao",
+  "mundo": "05",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "A conta que fecha",
+   "en": "The sum that adds up"
+  },
+  "minutos": 10,
+  "quem": "iara",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Doze serviços, nenhum perdido",
+     "en": "Twelve services, none lost"
+    },
+    "texto": [
+     {
+      "pt": "A prefeitura quer os postos de saúde de cada região. No último relatório, a soma das regiões dava seis, e a lista tinha sete. Ninguém achou o que sumiu.",
+      "en": "The council wants the health posts in each region. In the last report the regions added up to six, and the list had seven. Nobody found the one that vanished."
+     },
+     {
+      "pt": "**Reconciliar** é conferir que as partes somam o todo. Quando não somam, a diferença tem nome.",
+      "en": "**Reconciling** means checking that the parts add up to the whole. When they do not, the difference has a name."
+     }
+    ],
+    "quem": "iara",
+    "termo": {
+     "termo": {
+      "pt": "Reconciliar a contagem",
+      "en": "Reconcile the count"
+     },
+     "def": {
+      "pt": "Conferir que as partes somam o total, explicando toda diferença.",
+      "en": "Check that the parts add up to the total, explaining every difference."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Conte os postos do litoral, do sertão e os **sem região**. As três partes precisam somar o total.",
+     "en": "Count the posts on the coast, in the backlands and those with **no region**. The three parts must add up to the total."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\nlimites = gpd.read_file(\"limites.geojson\")\nservicos = gpd.read_file(\"servicos.geojson\")\npostos = servicos[servicos[\"tipo\"] == ___]\n\nlitoral = postos[postos[\"regiao\"] == \"litoral\"]\nsertao = postos[postos[\"regiao\"] == \"sertão\"]\nsem_regiao = postos[postos[\"regiao\"].___()]\n\nsoma = len(litoral) + len(sertao) + ___\nprint(\"litoral\", len(litoral), \"sertão\", len(sertao), \"sem região\", len(sem_regiao))\nprint(\"a conta fecha?\", soma == len(postos))\n\nimprimir(limites, tinta=\"areia\", nome=\"Limites\")\nimprimir(litoral, tinta=\"mar\", nome=\"Litoral\")\nimprimir(sertao, tinta=\"mata\", nome=\"Sertão\")\nimprimir(sem_regiao, tinta=\"urucum\", nome=\"Sem região\")",
+     "en": "import geopandas as gpd\n\nboundaries = gpd.read_file(\"boundaries.geojson\")\nservices = gpd.read_file(\"services.geojson\")\nposts = services[services[\"kind\"] == ___]\n\ncoast = posts[posts[\"region\"] == \"coast\"]\nbacklands = posts[posts[\"region\"] == \"backlands\"]\nno_region = posts[posts[\"region\"].___()]\n\ntotal_sum = len(coast) + len(backlands) + ___\nprint(\"coast\", len(coast), \"backlands\", len(backlands), \"no region\", len(no_region))\nprint(\"does it add up?\", total_sum == len(posts))\n\nstamp(boundaries, ink=\"sand\", name=\"Boundaries\")\nstamp(coast, ink=\"sea\", name=\"Coast\")\nstamp(backlands, ink=\"forest\", name=\"Backlands\")\nstamp(no_region, ink=\"annatto\", name=\"No region\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\nlimites = gpd.read_file(\"limites.geojson\")\nservicos = gpd.read_file(\"servicos.geojson\")\npostos = servicos[servicos[\"tipo\"] == \"saúde\"]\n\nlitoral = postos[postos[\"regiao\"] == \"litoral\"]\nsertao = postos[postos[\"regiao\"] == \"sertão\"]\nsem_regiao = postos[postos[\"regiao\"].isna()]\n\nsoma = len(litoral) + len(sertao) + len(sem_regiao)\nprint(\"litoral\", len(litoral), \"sertão\", len(sertao), \"sem região\", len(sem_regiao))\nprint(\"a conta fecha?\", soma == len(postos))\n\nimprimir(limites, tinta=\"areia\", nome=\"Limites\")\nimprimir(litoral, tinta=\"mar\", nome=\"Litoral\")\nimprimir(sertao, tinta=\"mata\", nome=\"Sertão\")\nimprimir(sem_regiao, tinta=\"urucum\", nome=\"Sem região\")",
+     "en": "import geopandas as gpd\n\nboundaries = gpd.read_file(\"boundaries.geojson\")\nservices = gpd.read_file(\"services.geojson\")\nposts = services[services[\"kind\"] == \"health\"]\n\ncoast = posts[posts[\"region\"] == \"coast\"]\nbacklands = posts[posts[\"region\"] == \"backlands\"]\nno_region = posts[posts[\"region\"].isna()]\n\ntotal_sum = len(coast) + len(backlands) + len(no_region)\nprint(\"coast\", len(coast), \"backlands\", len(backlands), \"no region\", len(no_region))\nprint(\"does it add up?\", total_sum == len(posts))\n\nstamp(boundaries, ink=\"sand\", name=\"Boundaries\")\nstamp(coast, ink=\"sea\", name=\"Coast\")\nstamp(backlands, ink=\"forest\", name=\"Backlands\")\nstamp(no_region, ink=\"annatto\", name=\"No region\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(postos) == 7",
+       "fb": "O pedido é sobre postos de **saúde**: são sete no arquivo."
+      },
+      {
+       "teste": "len(sem_regiao) == 1",
+       "fb": "Existe um posto sem região anotada. Use `isna` para achá-lo."
+      },
+      {
+       "teste": "soma == len(postos)",
+       "fb": "A soma ainda não fecha. Inclua `len(sem_regiao)`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(posts) == 7",
+       "fb": "The request is about **health** posts: there are seven in the file."
+      },
+      {
+       "teste": "len(no_region) == 1",
+       "fb": "One post has no region noted. Use `isna` to find it."
+      },
+      {
+       "teste": "total_sum == len(posts)",
+       "fb": "The sum does not add up yet. Include `len(no_region)`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quem não está no litoral nem no sertão está onde?",
+      "en": "Those neither on the coast nor in the backlands are where?"
+     },
+     {
+      "pt": "A região dele está vazia: `isna()`. E ele entra na soma.",
+      "en": "Its region is blank: `isna()`. And it goes into the sum."
+     },
+     {
+      "pt": "30 fichas: 18 sim, 10 não, 2 em branco. 18 + 10 + 2 = 30.",
+      "en": "30 forms: 18 yes, 10 no, 2 blank. 18 + 10 + 2 = 30."
+     }
+    ],
+    "certo": {
+     "pt": "4 + 2 + 1 = 7. O posto da estrada apareceu.",
+     "en": "4 + 2 + 1 = 7. The roadside post turned up."
+    },
+    "pecas": {
+     "pt": [
+      "\"saúde\"",
+      "isna",
+      "len(sem_regiao)",
+      "notna"
+     ],
+     "en": [
+      "\"health\"",
+      "isna",
+      "len(no_region)",
+      "notna"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "servicos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S01\",\"nome\":\"Posto da Enseada\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S02\",\"nome\":\"Escola do Porto\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S03\",\"nome\":\"Posto Pedra Funda\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S04\",\"nome\":\"Escola da Pedra\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S05\",\"nome\":\"Posto da Lagoa\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S06\",\"nome\":\"Escola da Lagoa\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S07\",\"nome\":\"Posto do Farol\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S08\",\"nome\":\"Escola Boqueirão\",\"tipo\":\"escola\",\"regiao\":\"sertão\",\"por_dia\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S09\",\"nome\":\"Posto Boqueirão\",\"tipo\":\"saúde\",\"regiao\":\"sertão\",\"por_dia\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S10\",\"nome\":\"Escola do Farol\",\"tipo\":\"escola\",\"regiao\":\"litoral\",\"por_dia\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S11\",\"nome\":\"Posto Barra Nova\",\"tipo\":\"saúde\",\"regiao\":\"litoral\",\"por_dia\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"S12\",\"nome\":\"Posto da estrada\",\"tipo\":\"saúde\",\"regiao\":null,\"por_dia\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}",
+      "limites.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"nome\":\"Pedra Funda\",\"regiao\":\"litoral\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"nome\":\"Enseada\",\"regiao\":\"litoral\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"nome\":\"Ponta do Farol\",\"regiao\":\"litoral\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"nome\":\"Lagoa Seca\",\"regiao\":\"sertão\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     },
+     "en": {
+      "services.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"S01\",\"name\":\"Enseada health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":40},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S02\",\"name\":\"Port school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.47,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S03\",\"name\":\"Pedra Funda health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S04\",\"name\":\"Pedra school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.84,-5.14]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S05\",\"name\":\"Lagoa health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":25},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S06\",\"name\":\"Lagoa school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.62,-5.415]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S07\",\"name\":\"Lighthouse health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":30},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S08\",\"name\":\"Boqueirão school\",\"kind\":\"school\",\"region\":\"backlands\",\"per_day\":60},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.35,-5.47]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S09\",\"name\":\"Boqueirão health post\",\"kind\":\"health\",\"region\":\"backlands\",\"per_day\":null},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S10\",\"name\":\"Lighthouse school\",\"kind\":\"school\",\"region\":\"coast\",\"per_day\":70},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.31,-5.24]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S11\",\"name\":\"Barra Nova health post\",\"kind\":\"health\",\"region\":\"coast\",\"per_day\":35},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"S12\",\"name\":\"Roadside health post\",\"kind\":\"health\",\"region\":null,\"per_day\":20},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}",
+      "boundaries.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"Pedra Funda\",\"region\":\"coast\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Enseada\",\"region\":\"coast\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Ponta do Farol\",\"region\":\"coast\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Lagoa Seca\",\"region\":\"backlands\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m05-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O posto da estrada está sem região. No mapa, ele cai dentro de Pedra Funda, no litoral. O que fazer?",
+     "en": "The roadside post has no region. On the map it falls inside Pedra Funda, on the coast. What should you do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Propor “litoral” pela posição, marcar como inferido e avisar quem cuida do cadastro",
+       "en": "Propose “coast” from its position, mark it as inferred and tell whoever keeps the register"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Você usa a evidência do mapa sem fingir que o dado veio assim.",
+       "en": "You use the map's evidence without pretending the data came that way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Preencher “litoral” e não contar a ninguém",
+       "en": "Fill in “coast” and tell no one"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pode até estar certo. Mas ninguém vai saber que foi você quem decidiu.",
+       "en": "It may even be right. But nobody will know it was your decision."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar o posto para a conta fechar em seis",
+       "en": "Delete the post so the sum closes at six"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Foi assim que ele sumiu no último relatório.",
+       "en": "That is how it vanished from the last report."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O mapa dá uma pista. Ela é o mesmo que o cadastro?",
+      "en": "The map gives a clue. Is that the same as the register?"
+     },
+     {
+      "pt": "Informado e inferido são coisas diferentes, e o relatório precisa dizer qual é qual.",
+      "en": "Reported and inferred are different things, and the report must say which is which."
+     },
+     {
+      "pt": "“Idade estimada pela foto” é diferente de “idade no documento”.",
+      "en": "“Age estimated from the photo” is different from “age on the document”."
+     }
+    ],
+    "explicacao": {
+     "pt": "O que veio no dado e o que você deduziu ficam em colunas separadas.",
+     "en": "What came in the data and what you deduced go in separate columns."
+    },
+    "id": "m05-missao.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Outro arquivo tem 48 escolas: 21 no litoral, 19 no sertão, 5 sem região. Quantas ainda estão **sem explicação**?",
+     "en": "Another file has 48 schools: 21 on the coast, 19 in the backlands, 5 with no region. How many are still **unexplained**?"
+    },
+    "valor": 3,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 8,
+      "fb": {
+       "pt": "As 5 sem região já têm explicação: faltou o dado.",
+       "en": "The 5 with no region are explained: the data is missing."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quanto somam as três partes?",
+      "en": "What do the three parts add up to?"
+     },
+     {
+      "pt": "21 + 19 + 5 = 45.",
+      "en": "21 + 19 + 5 = 45."
+     },
+     {
+      "pt": "De 20 barcos, 11 no porto e 8 no mar: falta 1 para explicar.",
+      "en": "Of 20 boats, 11 in port and 8 at sea: 1 left to explain."
+     }
+    ],
+    "explicacao": {
+     "pt": "48 − 45 = 3. Pode ser uma região escrita de outro jeito, como “Litoral”.",
+     "en": "48 − 45 = 3. It may be a region spelled differently, such as “Coast”."
+    },
+    "id": "m05-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Filtrou? **As partes precisam somar o todo.** O que sobrar ganha nome, não some.",
+   "en": "Filtered? **The parts must add up to the whole.** Whatever is left gets a name, it does not vanish."
+  },
+  "entrega": {
+   "pt": "Os sete postos de saúde estão no mapa, inclusive o que ninguém achava, e a fonte vai no rodapé.",
+   "en": "All seven health posts are on the map, including the one nobody could find, and the source is in the footer."
+  }
+ }
+]

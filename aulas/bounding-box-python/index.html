@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bounding box em Python: como achar coordenadas erradas · Turtle.geo</title>
+<meta name="description" content="Use uma caixa envolvente para conferir se um ponto cai na região certa e achar sinais e eixos trocados.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/bounding-box-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/bounding-box-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Bounding box em Python: como achar coordenadas erradas · Turtle.geo">
+<meta property="og:description" content="Use uma caixa envolvente para conferir se um ponto cai na região certa e achar sinais e eixos trocados.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/bounding-box-python/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Bounding box em Python: como achar coordenadas erradas","description":"Use uma caixa envolvente para conferir se um ponto cai na região certa e achar sinais e eixos trocados.","url":"https://yucavalcante.com/turtle-geo/aulas/bounding-box-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Caixa envolvente"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Bounding box em Python","item":"https://yucavalcante.com/turtle-geo/aulas/bounding-box-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m01-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · O farol e a bússola</p>
+      <h1>Bounding box em Python: como achar coordenadas erradas</h1>
+      <p class="lead">Use uma caixa envolvente para conferir se um ponto cai na região certa e achar sinais e eixos trocados.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m01-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Todo mapa tem limites</h3>
+      <p>A latitude só vai de -90 a 90. A longitude, de -180 a 180. Fora disso, o número está errado com certeza.</p>
+      <p>Dentro disso ainda pode estar errado. Por isso a gente cria uma <strong>caixa</strong>: os limites da região do trabalho.</p>
+      <h3>Teste antes de confiar</h3>
+      <p>O Python aceita a comparação dupla, como na matemática. Se der <code>False</code>, o ponto merece uma segunda olhada.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code># dentro da faixa de latitude da enseada?
+-5.55 &lt; lat &lt; -4.95</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Caixa envolvente</dt><dd>O retângulo que contém a região: menor e maior longitude, menor e maior latitude. Em inglês, bounding box ou bbox.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um pescador mandou cinco pontos. Separe os que caem <strong>dentro da caixa</strong> da enseada: latitude entre -5.55 e -4.95, longitude entre -35.95 e -35.05.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>pontos = [
+    {&quot;nome&quot;: &quot;A&quot;, &quot;lat&quot;: -5.10, &quot;lon&quot;: -35.20},
+    {&quot;nome&quot;: &quot;B&quot;, &quot;lat&quot;: -35.40, &quot;lon&quot;: -5.15},
+    {&quot;nome&quot;: &quot;C&quot;, &quot;lat&quot;: -5.05, &quot;lon&quot;: -35.60},
+    {&quot;nome&quot;: &quot;D&quot;, &quot;lat&quot;: 5.12, &quot;lon&quot;: -35.45},
+    {&quot;nome&quot;: &quot;E&quot;, &quot;lat&quot;: -5.12, &quot;lon&quot;: -35.38},
+]
+
+certos, suspeitos = [], []
+for p in pontos:
+    if -5.55 &lt; p[&quot;lat&quot;] &lt; -4.95 and -35.95 &lt; p[&quot;lon&quot;] &lt; -35.05:
+        certos.append(p)
+    else:
+        suspeitos.append(p)
+
+print(&quot;certos:&quot;, len(certos))
+imprimir(certos, tinta=&quot;mata&quot;, nome=&quot;Dentro da caixa&quot;)
+imprimir(suspeitos, tinta=&quot;urucum&quot;, nome=&quot;Suspeitos&quot;)</code></pre>
+      <p class="conclusao">Os dois suspeitos caíram fora da folha: um está trocado, o outro perdeu o sinal de menos.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Antes de usar um ponto, passe por uma <strong>caixa</strong> com os limites da região.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-4">Jogar “Desconfiar do ponto”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Doubt the point</summary>
+      <p>Latitude only goes from -90 to 90. Longitude, from -180 to 180. Beyond that, the number is certainly wrong.</p>
+      <p>Within that it can still be wrong. So we draw a <strong>box</strong>: the limits of the region we are working in.</p>
+      <p>Python accepts double comparisons, as in maths. If the result is <code>False</code>, the point deserves a second look.</p>
+    <p>Before using a point, check it against a <strong>box</strong> with the region&#x27;s limits.</p>
+    <p><a href="../../?lang=en#/licao/m01-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../coordenadas-em-python/">Coordenadas em Python: como guardar pontos sem trocar a ordem</a></li><li>Depois: <a href="../quantos-km-tem-um-grau/">Quantos quilômetros tem um grau de latitude e de longitude?</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

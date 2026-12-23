@@ -1,11 +1,28 @@
-# Acessibilidade · site da ementa do Turtle.geo
+# Acessibilidade · Turtle.geo
 
-Meta: WCAG 2.2 nível AA.
+Meta: WCAG 2.2 nível AA em todas as páginas (jogo, ementa, aulas abertas e 404).
 
-- Teste automático (`testes/acessibilidade.mjs`, roda no CI): axe-core com as regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas, em português e inglês, no computador (1280 px), no celular (390 px) e em 320 px, com e sem animação, e com todos os mundos da ementa abertos. Também confere rolagem lateral e alvos de toque de pelo menos 24 px.
-- Todo o conteúdo está no HTML antes do JavaScript; o script só troca o idioma, anima o painel e filtra a ementa.
-- Botão de pausar animações no topo (fica guardado no navegador) e respeito a "reduzir movimento" do sistema.
-- Ementa em `<details>`/`<summary>`: abre com teclado e leitor de tela sem script.
-- O mascote tem descrição em texto; a arte decorativa fica escondida dos leitores de tela.
-- Nenhuma informação depende só de cor: status e alertas têm texto.
-- Testes com pessoas e tecnologias assistivas ainda são necessários antes de declarar conformidade total.
+## O que o teste confere
+
+`testes/acessibilidade.mjs` roda no CI a cada pull request, com axe-core (regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas), em três tamanhos: computador, celular e 320 px. Nenhum pull request entra com problema aberto. Além do axe:
+
+- **Rolagem lateral:** nada sai da tela a 320 px (1.4.10).
+- **Alvos de toque:** pelo menos 24 por 24 px (2.5.8). Os botões principais têm 44 px ou mais.
+- **Foco visível e descoberto:** ao andar com Tab, o elemento em foco nunca fica escondido atrás do topo ou da faixa de baixo (2.4.11).
+
+## Como o jogo foi pensado
+
+- **Mapas sem mouse:** toda bancada de mapa tem controles em texto (campos de latitude e longitude, botões, listas) que fazem o mesmo que apontar no desenho. O mapa tem descrição.
+- **Cor nunca sozinha:** camadas e classes usam trama, traço ou rótulo junto com a cor, e toda legenda diz a unidade.
+- **Retorno em texto:** acertos, erros e saída do Python são anunciados a leitores de tela.
+- **Movimento:** as animações param com "reduzir movimento" do sistema ou na opção do próprio jogo.
+- **Texto maior** e sons desligáveis nos ajustes. Nenhuma tarefa tem limite de tempo.
+- **Editor de código:** a tecla Tab não prende o foco, segue para o próximo controle.
+- **Idioma:** português e inglês, com o atributo `lang` acompanhando a escolha.
+
+## Limites conhecidos
+
+- O contorno de xilogravura e o papel com textura são decorativos e ficam fora da árvore de acessibilidade.
+- Ainda falta teste com pessoas que usam leitor de tela, ampliador ou controle por voz. Enquanto isso não acontecer, o projeto não declara conformidade total.
+
+Achou uma barreira? Abra uma issue dizendo a tela, o aparelho e a tecnologia que você usa.

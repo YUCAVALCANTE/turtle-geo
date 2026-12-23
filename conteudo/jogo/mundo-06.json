@@ -1,0 +1,1443 @@
+[
+ {
+  "id": "m06-1",
+  "mundo": "06",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Perguntas entre formas",
+   "en": "Questions between shapes"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Sim ou não",
+     "en": "Yes or no"
+    },
+    "texto": [
+     {
+      "pt": "Um **predicado** é uma pergunta sobre duas formas que se responde com sim ou não. A vila está dentro do município? O rio cruza a estrada?",
+      "en": "A **predicate** is a yes or no question about two shapes. Is the village inside the municipality? Does the river cross the road?"
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Predicado espacial",
+      "en": "Spatial predicate"
+     },
+     "def": {
+      "pt": "Pergunta de sim ou não sobre a posição de duas formas: dentro, toca, cruza.",
+      "en": "A yes or no question about the position of two shapes: within, touches, crosses."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Os quatro mais usados",
+     "en": "The four most used"
+    },
+    "texto": [
+     {
+      "pt": "`within`: está dentro de. `contains`: contém. `intersects`: tem qualquer ponto em comum. `touches`: encosta só na borda.",
+      "en": "`within`: is inside. `contains`: has inside. `intersects`: shares any point. `touches`: meets only at the edge."
+     },
+     {
+      "pt": "`within` e `contains` são a mesma pergunta vista dos dois lados: a vila está dentro da região, a região contém a vila.",
+      "en": "`within` and `contains` are the same question from both sides: the village is within the region, the region contains the village."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "vila.within(regiao)\nregiao.contains(vila)",
+     "en": "village.within(region)\nregion.contains(village)"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Que predicado responde a cada pergunta?",
+     "en": "Which predicate answers each question?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "w",
+       "texto": {
+        "pt": "within",
+        "en": "within"
+       }
+      },
+      {
+       "id": "i",
+       "texto": {
+        "pt": "intersects",
+        "en": "intersects"
+       }
+      },
+      {
+       "id": "t",
+       "texto": {
+        "pt": "touches",
+        "en": "touches"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "A escola fica **dentro** do município?",
+        "en": "Is the school **inside** the municipality?"
+       },
+       "certa": "w",
+       "fb": {
+        "pt": "Um ponto que está dentro de uma área: `within`.",
+        "en": "A point inside an area: `within`."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A estrada passa **em qualquer parte** da reserva?",
+        "en": "Does the road pass through **any part** of the reserve?"
+       },
+       "certa": "i",
+       "fb": {
+        "pt": "A estrada pode entrar e sair. Basta um ponto em comum.",
+        "en": "The road may enter and leave. One shared point is enough."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Que municípios são **vizinhos de cerca**, sem se sobrepor?",
+        "en": "Which municipalities **share a fence** without overlapping?"
+       },
+       "certa": "t",
+       "fb": {
+        "pt": "Encostar só pela borda é `touches`.",
+        "en": "Meeting only at the edge is `touches`."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O açude está **inteiro** na fazenda?",
+        "en": "Is the pond **wholly** on the farm?"
+       },
+       "certa": "w",
+       "fb": {
+        "pt": "“Inteiro” pede `within`. Com `intersects`, um pedacinho bastaria.",
+        "en": "“Wholly” calls for `within`. With `intersects`, a sliver would do."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A pergunta pede tudo, um pedaço ou só a borda?",
+      "en": "Does the question ask for all, a part or just the edge?"
+     },
+     {
+      "pt": "Tudo: `within`. Um pedaço: `intersects`. Só a borda: `touches`.",
+      "en": "All: `within`. A part: `intersects`. Just the edge: `touches`."
+     },
+     {
+      "pt": "“O barco está todo dentro da garagem?” é `within`.",
+      "en": "“Is the whole boat inside the shed?” is `within`."
+     }
+    ],
+    "explicacao": {
+     "pt": "Tudo, um pedaço ou só a borda: cada pergunta tem seu predicado.",
+     "en": "All, a part or just the edge: each question has its predicate."
+    },
+    "id": "m06-1.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Quais comunidades ficam **dentro** da região Lagoa Seca?",
+     "en": "Which communities are **inside** the Lagoa Seca region?"
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\")\npartes = gpd.read_file(\"partes.geojson\")\n\nregiao = partes[partes[\"parte\"] == \"Lagoa Seca\"].geometry.iloc[0]\ndentro = comunidades[comunidades.___(regiao)]\n\nprint(dentro[\"nome\"].tolist())\nimprimir(partes, tinta=\"areia\", nome=\"Regiões\")\nimprimir(comunidades, tinta=\"mar\", nome=\"Comunidades\")\nimprimir(___, tinta=\"urucum\", nome=\"Dentro da Lagoa Seca\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\")\nparts = gpd.read_file(\"parts.geojson\")\n\nregion = parts[parts[\"part\"] == \"Lagoa Seca\"].geometry.iloc[0]\ninside = communities[communities.___(region)]\n\nprint(inside[\"name\"].tolist())\nstamp(parts, ink=\"sand\", name=\"Regions\")\nstamp(communities, ink=\"sea\", name=\"Communities\")\nstamp(___, ink=\"annatto\", name=\"Inside Lagoa Seca\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\")\npartes = gpd.read_file(\"partes.geojson\")\n\nregiao = partes[partes[\"parte\"] == \"Lagoa Seca\"].geometry.iloc[0]\ndentro = comunidades[comunidades.within(regiao)]\n\nprint(dentro[\"nome\"].tolist())\nimprimir(partes, tinta=\"areia\", nome=\"Regiões\")\nimprimir(comunidades, tinta=\"mar\", nome=\"Comunidades\")\nimprimir(dentro, tinta=\"urucum\", nome=\"Dentro da Lagoa Seca\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\")\nparts = gpd.read_file(\"parts.geojson\")\n\nregion = parts[parts[\"part\"] == \"Lagoa Seca\"].geometry.iloc[0]\ninside = communities[communities.within(region)]\n\nprint(inside[\"name\"].tolist())\nstamp(parts, ink=\"sand\", name=\"Regions\")\nstamp(communities, ink=\"sea\", name=\"Communities\")\nstamp(inside, ink=\"annatto\", name=\"Inside Lagoa Seca\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(dentro) > 0",
+       "fb": "Ninguém passou. Um ponto não contém uma região: a pergunta é ao contrário, `within`."
+      },
+      {
+       "teste": "sorted(dentro[\"codigo\"]) == [\"C06\", \"C07\", \"C09\", \"C11\"]",
+       "fb": "São quatro comunidades: C06, C07, C09 e C11."
+      },
+      {
+       "teste": "len(_camadas) == 3 and len(_camadas[-1][\"feicoes\"]) == 4",
+       "fb": "Imprima `dentro` por cima, em urucum."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(inside) > 0",
+       "fb": "Nobody passed. A point does not contain a region: ask it the other way, `within`."
+      },
+      {
+       "teste": "sorted(inside[\"code\"]) == [\"C06\", \"C07\", \"C09\", \"C11\"]",
+       "fb": "There are four communities: C06, C07, C09 and C11."
+      },
+      {
+       "teste": "len(_camadas) == 3 and len(_camadas[-1][\"feicoes\"]) == 4",
+       "fb": "Stamp `inside` on top, in annatto."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A comunidade está na região, ou a região está na comunidade?",
+      "en": "Is the community in the region, or the region in the community?"
+     },
+     {
+      "pt": "`comunidades.within(regiao)` pergunta a cada ponto se ele está dentro.",
+      "en": "`communities.within(region)` asks each point whether it is inside."
+     },
+     {
+      "pt": "Barcos na baía: `barcos[barcos.within(baia)]`.",
+      "en": "Boats in the bay: `boats[boats.within(bay)]`."
+     }
+    ],
+    "certo": {
+     "pt": "Quatro comunidades na Lagoa Seca.",
+     "en": "Four communities in Lagoa Seca."
+    },
+    "pecas": {
+     "pt": [
+      "within",
+      "contains",
+      "touches",
+      "dentro"
+     ],
+     "en": [
+      "within",
+      "contains",
+      "touches",
+      "inside"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "comunidades.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C01\",\"nome\":\"Pedra Funda\",\"pessoas\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C02\",\"nome\":\"Barra Nova\",\"pessoas\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C03\",\"nome\":\"Enseada\",\"pessoas\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C04\",\"nome\":\"Ponta do Farol\",\"pessoas\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C05\",\"nome\":\"Areia Branca do Sul\",\"pessoas\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C06\",\"nome\":\"Lagoa Seca\",\"pessoas\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C07\",\"nome\":\"Boqueirão\",\"pessoas\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C08\",\"nome\":\"Carnaubal\",\"pessoas\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C09\",\"nome\":\"Olho d'Água\",\"pessoas\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C10\",\"nome\":\"Riacho Fundo\",\"pessoas\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C11\",\"nome\":\"Mangue Verde\",\"pessoas\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C12\",\"nome\":\"Serrote\",\"pessoas\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}}]}",
+      "partes.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"parte\":\"Pedra Funda\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"parte\":\"Enseada\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"parte\":\"Ponta do Farol\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"parte\":\"Lagoa Seca\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     },
+     "en": {
+      "communities.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"C01\",\"name\":\"Pedra Funda\",\"people\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C02\",\"name\":\"Barra Nova\",\"people\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C03\",\"name\":\"Enseada\",\"people\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C04\",\"name\":\"Ponta do Farol\",\"people\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C05\",\"name\":\"Areia Branca do Sul\",\"people\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C06\",\"name\":\"Lagoa Seca\",\"people\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C07\",\"name\":\"Boqueirão\",\"people\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C08\",\"name\":\"Carnaubal\",\"people\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C09\",\"name\":\"Olho d'Água\",\"people\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C10\",\"name\":\"Riacho Fundo\",\"people\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C11\",\"name\":\"Mangue Verde\",\"people\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C12\",\"name\":\"Serrote\",\"people\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}}]}",
+      "parts.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"part\":\"Pedra Funda\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"part\":\"Enseada\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"part\":\"Ponta do Farol\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"part\":\"Lagoa Seca\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m06-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Uma vila fica **exatamente em cima** da linha entre dois municípios. O que `within` responde?",
+     "en": "A village sits **exactly on** the line between two municipalities. What does `within` answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Falso para os dois: a borda não conta como dentro",
+       "en": "False for both: the edge does not count as inside"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Por isso a vila some da contagem se ninguém conferir.",
+       "en": "That is why the village drops out of the count unless someone checks."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Verdadeiro para os dois",
+       "en": "True for both"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse seria o `intersects`, que aceita a borda.",
+       "en": "That would be `intersects`, which accepts the edge."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Verdadeiro para o maior",
+       "en": "True for the larger one"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Tamanho não entra na pergunta.",
+       "en": "Size is not part of the question."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Dentro inclui a parede da casa?",
+      "en": "Does inside include the wall of the house?"
+     },
+     {
+      "pt": "`within` pede um ponto no interior, não só na borda.",
+      "en": "`within` needs a point in the interior, not just on the edge."
+     },
+     {
+      "pt": "Quem está parado na soleira não está dentro da sala nem do corredor.",
+      "en": "Someone standing on the threshold is in neither the room nor the hall."
+     }
+    ],
+    "explicacao": {
+     "pt": "Ponto na borda some com `within` e se repete com `intersects`. Confira a soma.",
+     "en": "A point on the edge vanishes with `within` and repeats with `intersects`. Check the total."
+    },
+    "id": "m06-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "`within`: dentro. `intersects`: qualquer contato. `touches`: só a borda. **Ponto na linha merece conferência.**",
+   "en": "`within`: inside. `intersects`: any contact. `touches`: edge only. **A point on the line deserves a check.**"
+  },
+  "figura": "m06-1"
+ },
+ {
+  "id": "m06-2",
+  "mundo": "06",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O alcance do posto",
+   "en": "How far the post reaches"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Buffer: a mancha em volta",
+     "en": "Buffer: the patch around"
+    },
+    "texto": [
+     {
+      "pt": "Um **buffer** é a área até certa distância de uma forma. Em volta de um ponto, vira um círculo; em volta de um rio, uma faixa.",
+      "en": "A **buffer** is the area within a certain distance of a shape. Around a point it is a circle; around a river, a strip."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Buffer",
+      "en": "Buffer"
+     },
+     "def": {
+      "pt": "Área formada por tudo o que está até uma distância escolhida de uma forma.",
+      "en": "The area made of everything within a chosen distance of a shape."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Primeiro metros, depois buffer",
+     "en": "Metres first, then buffer"
+    },
+    "texto": [
+     {
+      "pt": "O `buffer` usa a unidade do CRS. Em 4326, `buffer(6000)` quer dizer 6.000 **graus**: a mancha cobriria o planeta. Converta para UTM antes.",
+      "en": "`buffer` uses the CRS unit. In 4326, `buffer(6000)` means 6,000 **degrees**: the patch would cover the planet. Convert to UTM first."
+     }
+    ],
+    "quem": "iara",
+    "trecho": {
+     "pt": "alcance = postos.to_crs(31985).buffer(6000)",
+     "en": "reach = posts.to_crs(31985).buffer(6000)"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "O posto da Enseada quer alcançar **Riacho Fundo**, mas a equipe só dá conta de **duas** comunidades. Ache o raio.",
+     "en": "The Enseada post wants to reach **Riacho Fundo**, but the team can only cover **two** communities. Find the radius."
+    },
+    "bancada": {
+     "tipo": "raio",
+     "mapa": {
+      "base": "enseada",
+      "janela": [
+       -35.95,
+       -5.55,
+       -35.05,
+       -4.95
+      ]
+     },
+     "centros": [
+      {
+       "lat": -5.3,
+       "lon": -35.495
+      }
+     ],
+     "pontos": [
+      {
+       "lat": -5.11,
+       "lon": -35.82,
+       "nome": "Pedra Funda"
+      },
+      {
+       "lat": -5.185,
+       "lon": -35.64,
+       "nome": "Barra Nova"
+      },
+      {
+       "lat": -5.29,
+       "lon": -35.48,
+       "nome": "Enseada"
+      },
+      {
+       "lat": -5.215,
+       "lon": -35.34,
+       "nome": "Ponta do Farol"
+      },
+      {
+       "lat": -5.33,
+       "lon": -35.25,
+       "nome": "Areia Branca do Sul"
+      },
+      {
+       "lat": -5.42,
+       "lon": -35.6,
+       "nome": "Lagoa Seca"
+      },
+      {
+       "lat": -5.46,
+       "lon": -35.34,
+       "nome": "Boqueirão"
+      },
+      {
+       "lat": -5.3,
+       "lon": -35.88,
+       "nome": "Carnaubal"
+      },
+      {
+       "lat": -5.48,
+       "lon": -35.8,
+       "nome": "Olho d'Água"
+      },
+      {
+       "lat": -5.34,
+       "lon": -35.56,
+       "nome": "Riacho Fundo"
+      },
+      {
+       "lat": -5.5,
+       "lon": -35.52,
+       "nome": "Mangue Verde"
+      },
+      {
+       "lat": -5.25,
+       "lon": -35.74,
+       "nome": "Serrote"
+      }
+     ],
+     "min": 1,
+     "max": 24,
+     "passo": 0.5,
+     "inicial": 3,
+     "certo": [
+      8.5,
+      17.5
+     ],
+     "ok": {
+      "pt": "Enseada e Riacho Fundo dentro, o resto fora. De 8,5 a 17,5 km a resposta é a mesma.",
+      "en": "Enseada and Riacho Fundo inside, the rest outside. From 8.5 to 17.5 km the answer is the same."
+     },
+     "pouco": {
+      "pt": "Riacho Fundo ainda ficou de fora. Aumente o raio.",
+      "en": "Riacho Fundo is still outside. Increase the radius."
+     },
+     "muito": {
+      "pt": "Entrou comunidade demais para a equipe. Diminua.",
+      "en": "Too many communities for the team. Reduce it."
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Quem é o segundo mais próximo do posto?",
+      "en": "Who is second closest to the post?"
+     },
+     {
+      "pt": "Riacho Fundo está a uns 8,5 km.",
+      "en": "Riacho Fundo is about 8.5 km away."
+     },
+     {
+      "pt": "Se a segunda casa está a 40 m e a terceira a 90 m, qualquer raio entre os dois pega duas.",
+      "en": "If the second house is 40 m away and the third 90 m, any radius in between catches two."
+     }
+    ],
+    "explicacao": {
+     "pt": "O raio é uma decisão, e o resultado depende dela. Declare sempre.",
+     "en": "The radius is a decision, and the result depends on it. Always state it."
+    },
+    "id": "m06-2.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Desenhe o alcance de **6 km** em volta de cada posto. O arquivo vem em graus.",
+     "en": "Draw the **6 km** reach around each post. The file comes in degrees."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\npostos = gpd.read_file(\"postos.geojson\")\nprint(\"unidade do arquivo:\", postos.crs.axis_info[0].unit_name)\n\nmetros = postos.to_crs(___)\nalcance = metros.buffer(___)\n\nprint(\"área de cada mancha, km²:\", round(alcance.area.iloc[0] / 1e6, 1))\nimprimir(alcance, tinta=\"sol\", nome=\"Até 6 km\")\nimprimir(postos, tinta=\"tinta\", nome=\"Postos\")",
+     "en": "import geopandas as gpd\n\nposts = gpd.read_file(\"posts.geojson\")\nprint(\"file unit:\", posts.crs.axis_info[0].unit_name)\n\nmetres = posts.to_crs(___)\nreach = metres.buffer(___)\n\nprint(\"area of each patch, km²:\", round(reach.area.iloc[0] / 1e6, 1))\nstamp(reach, ink=\"sun\", name=\"Within 6 km\")\nstamp(posts, ink=\"ink\", name=\"Posts\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\npostos = gpd.read_file(\"postos.geojson\")\nprint(\"unidade do arquivo:\", postos.crs.axis_info[0].unit_name)\n\nmetros = postos.to_crs(31985)\nalcance = metros.buffer(6000)\n\nprint(\"área de cada mancha, km²:\", round(alcance.area.iloc[0] / 1e6, 1))\nimprimir(alcance, tinta=\"sol\", nome=\"Até 6 km\")\nimprimir(postos, tinta=\"tinta\", nome=\"Postos\")",
+     "en": "import geopandas as gpd\n\nposts = gpd.read_file(\"posts.geojson\")\nprint(\"file unit:\", posts.crs.axis_info[0].unit_name)\n\nmetres = posts.to_crs(31985)\nreach = metres.buffer(6000)\n\nprint(\"area of each patch, km²:\", round(reach.area.iloc[0] / 1e6, 1))\nstamp(reach, ink=\"sun\", name=\"Within 6 km\")\nstamp(posts, ink=\"ink\", name=\"Posts\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "not alcance.crs.is_geographic",
+       "fb": "O buffer ainda está em graus. Converta para o UTM da região, `31985`."
+      },
+      {
+       "teste": "alcance.area.iloc[0] > 1000",
+       "fb": "Uma mancha minúscula: `6` são 6 metros. Escreva 6 km em metros."
+      },
+      {
+       "teste": "alcance.crs.to_epsg() == 31985",
+       "fb": "3857 também usa metros, mas esticados. Para medir aqui, use 31985."
+      },
+      {
+       "teste": "_perto(alcance.area.iloc[0], 112900000, .01)",
+       "fb": "Um círculo de 6 km tem perto de 113 km²."
+      }
+     ],
+     "en": [
+      {
+       "teste": "not reach.crs.is_geographic",
+       "fb": "The buffer is still in degrees. Convert to the local UTM, `31985`."
+      },
+      {
+       "teste": "reach.area.iloc[0] > 1000",
+       "fb": "A tiny patch: `6` means 6 metres. Write 6 km in metres."
+      },
+      {
+       "teste": "reach.crs.to_epsg() == 31985",
+       "fb": "3857 also uses metres, but stretched ones. To measure here, use 31985."
+      },
+      {
+       "teste": "_perto(reach.area.iloc[0], 112900000, .01)",
+       "fb": "A 6 km circle has about 113 km²."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Em que unidade está o número dentro do `buffer`?",
+      "en": "What unit is the number inside `buffer` in?"
+     },
+     {
+      "pt": "Zona 25 Sul é `31985`; 6 km são `6000` metros.",
+      "en": "Zone 25 South is `31985`; 6 km is `6000` metres."
+     },
+     {
+      "pt": "500 m em volta de escolas: `escolas.to_crs(31985).buffer(500)`.",
+      "en": "500 m around schools: `schools.to_crs(31985).buffer(500)`."
+     }
+    ],
+    "certo": {
+     "pt": "Sete manchas de 113 km², medidas em metros de verdade.",
+     "en": "Seven patches of 113 km², measured in real metres."
+    },
+    "pecas": {
+     "pt": [
+      "31985",
+      "3857",
+      "6000",
+      "6"
+     ],
+     "en": [
+      "31985",
+      "3857",
+      "6000",
+      "6"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "postos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da Enseada\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Pedra Funda\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da Lagoa\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto do Farol\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Boqueirão\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Barra Nova\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da estrada\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     },
+     "en": {
+      "posts.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"post\":\"Enseada health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Pedra Funda health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Lagoa health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Lighthouse health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Boqueirão health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Barra Nova health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Roadside health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m06-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Uma casa está a 5 km do posto em linha reta, dentro do círculo, mas do outro lado de um rio sem ponte. Ela está “atendida”?",
+     "en": "A house is 5 km from the post in a straight line, inside the circle, but across a river with no bridge. Is it “served”?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O mapa só garante que ela está perto; chegar é outra pergunta",
+       "en": "The map only guarantees it is close; getting there is another question"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Proximidade em linha reta não é tempo de viagem.",
+       "en": "Straight-line closeness is not travel time."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, o círculo decide",
+       "en": "Yes, the circle decides"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O círculo não sabe do rio.",
+       "en": "The circle does not know about the river."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não, toda casa perto de rio fica fora",
+       "en": "No, every house near a river is out"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nem toda. Depende do caminho até lá.",
+       "en": "Not all. It depends on the way there."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O círculo sabe por onde as pessoas andam?",
+      "en": "Does the circle know where people walk?"
+     },
+     {
+      "pt": "Ele mede linha reta e só.",
+      "en": "It measures a straight line and nothing else."
+     },
+     {
+      "pt": "Dois prédios separados por uma avenida sem passarela: 30 m no mapa, 15 minutos a pé.",
+      "en": "Two buildings split by a motorway with no footbridge: 30 m on the map, 15 minutes on foot."
+     }
+    ],
+    "explicacao": {
+     "pt": "Escreva “até 6 km em linha reta”, nunca “atendida”.",
+     "en": "Write “within 6 km in a straight line”, never “served”."
+    },
+    "id": "m06-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Buffer é **distância em linha reta**, na unidade do CRS. Converta para metros antes e diga o raio usado.",
+   "en": "A buffer is **straight-line distance**, in the CRS unit. Convert to metres first and state the radius."
+  },
+  "figura": "m06-2"
+ },
+ {
+  "id": "m06-3",
+  "mundo": "06",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Costurar duas camadas",
+   "en": "Stitching two layers"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Junção espacial",
+     "en": "Spatial join"
+    },
+    "texto": [
+     {
+      "pt": "O `sjoin` cola duas tabelas usando a posição. Cada comunidade ganha as colunas da região em que ela está, sem que ninguém tenha escrito isso no arquivo.",
+      "en": "`sjoin` glues two tables by position. Each community gains the columns of the region it is in, without anyone having written that in the file."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Junção espacial",
+      "en": "Spatial join"
+     },
+     "def": {
+      "pt": "Unir duas tabelas pela posição das formas, e não por uma coluna em comum.",
+      "en": "Joining two tables by the position of their shapes, not by a shared column."
+     }
+    },
+    "trecho": {
+     "pt": "juntos = gpd.sjoin(comunidades, partes, predicate=\"within\")",
+     "en": "joined = gpd.sjoin(communities, parts, predicate=\"within\")"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Quem fica de fora",
+     "en": "Who gets left out"
+    },
+    "texto": [
+     {
+      "pt": "Por padrão, linha sem par **some**. Com `how=\"left\"`, todas as linhas da primeira tabela ficam, e quem não achou par aparece com NaN.",
+      "en": "By default, a row with no match **vanishes**. With `how=\"left\"`, every row of the first table stays, and those without a match show NaN."
+     }
+    ],
+    "quem": "siri"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Descubra a região de cada comunidade e some as **pessoas** por região.",
+     "en": "Find each community's region and add up the **people** per region."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\")\npartes = gpd.read_file(\"partes.geojson\")\n\njuntos = gpd.___(comunidades, partes, how=\"left\", predicate=___)\nresumo = juntos.groupby(\"parte\")[___].sum()\n\nprint(resumo.to_string())\nprint(\"total confere?\", resumo.sum() == comunidades[\"pessoas\"].sum())\nimprimir(partes, tinta=\"areia\", nome=\"Regiões\")\nimprimir(juntos, tinta=\"mata\", nome=\"Pessoas\", coluna=\"pessoas\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\")\nparts = gpd.read_file(\"parts.geojson\")\n\njoined = gpd.___(communities, parts, how=\"left\", predicate=___)\nsummary = joined.groupby(\"part\")[___].sum()\n\nprint(summary.to_string())\nprint(\"does the total match?\", summary.sum() == communities[\"people\"].sum())\nstamp(parts, ink=\"sand\", name=\"Regions\")\nstamp(joined, ink=\"forest\", name=\"People\", column=\"people\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\")\npartes = gpd.read_file(\"partes.geojson\")\n\njuntos = gpd.sjoin(comunidades, partes, how=\"left\", predicate=\"within\")\nresumo = juntos.groupby(\"parte\")[\"pessoas\"].sum()\n\nprint(resumo.to_string())\nprint(\"total confere?\", resumo.sum() == comunidades[\"pessoas\"].sum())\nimprimir(partes, tinta=\"areia\", nome=\"Regiões\")\nimprimir(juntos, tinta=\"mata\", nome=\"Pessoas\", coluna=\"pessoas\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\")\nparts = gpd.read_file(\"parts.geojson\")\n\njoined = gpd.sjoin(communities, parts, how=\"left\", predicate=\"within\")\nsummary = joined.groupby(\"part\")[\"people\"].sum()\n\nprint(summary.to_string())\nprint(\"does the total match?\", summary.sum() == communities[\"people\"].sum())\nstamp(parts, ink=\"sand\", name=\"Regions\")\nstamp(joined, ink=\"forest\", name=\"People\", column=\"people\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(juntos) == 12",
+       "fb": "Cada comunidade deve aparecer uma vez: são 12 linhas."
+      },
+      {
+       "teste": "juntos[\"parte\"].notna().all()",
+       "fb": "Nenhum par foi achado. Um ponto está **dentro** da região: `\"within\"`."
+      },
+      {
+       "teste": "_perto(resumo.sum(), 5515, .0001)",
+       "fb": "Some a coluna `pessoas`; o total é 5.515."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(joined) == 12",
+       "fb": "Each community must appear once: 12 rows."
+      },
+      {
+       "teste": "joined[\"part\"].notna().all()",
+       "fb": "No match was found. A point is **within** the region: `\"within\"`."
+      },
+      {
+       "teste": "_perto(summary.sum(), 5515, .0001)",
+       "fb": "Add the `people` column; the total is 5,515."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual função une tabelas pela posição?",
+      "en": "Which function joins tables by position?"
+     },
+     {
+      "pt": "`sjoin`, com o predicado `\"within\"`, e a soma é de `\"pessoas\"`.",
+      "en": "`sjoin`, with the predicate `\"within\"`, and the sum is of `\"people\"`."
+     },
+     {
+      "pt": "Árvores por praça: `gpd.sjoin(arvores, pracas, predicate=\"within\").groupby(\"praca\").size()`.",
+      "en": "Trees per square: `gpd.sjoin(trees, squares, predicate=\"within\").groupby(\"square\").size()`."
+     }
+    ],
+    "certo": {
+     "pt": "Nenhuma pessoa se perdeu na costura: 5.515 antes e depois.",
+     "en": "Nobody was lost in the stitching: 5,515 before and after."
+    },
+    "pecas": {
+     "pt": [
+      "sjoin",
+      "\"within\"",
+      "\"contains\"",
+      "\"pessoas\""
+     ],
+     "en": [
+      "sjoin",
+      "\"within\"",
+      "\"contains\"",
+      "\"people\""
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "comunidades.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C01\",\"nome\":\"Pedra Funda\",\"pessoas\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C02\",\"nome\":\"Barra Nova\",\"pessoas\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C03\",\"nome\":\"Enseada\",\"pessoas\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C04\",\"nome\":\"Ponta do Farol\",\"pessoas\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C05\",\"nome\":\"Areia Branca do Sul\",\"pessoas\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C06\",\"nome\":\"Lagoa Seca\",\"pessoas\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C07\",\"nome\":\"Boqueirão\",\"pessoas\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C08\",\"nome\":\"Carnaubal\",\"pessoas\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C09\",\"nome\":\"Olho d'Água\",\"pessoas\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C10\",\"nome\":\"Riacho Fundo\",\"pessoas\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C11\",\"nome\":\"Mangue Verde\",\"pessoas\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C12\",\"nome\":\"Serrote\",\"pessoas\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}}]}",
+      "partes.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"parte\":\"Pedra Funda\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"parte\":\"Enseada\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"parte\":\"Ponta do Farol\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"parte\":\"Lagoa Seca\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     },
+     "en": {
+      "communities.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"C01\",\"name\":\"Pedra Funda\",\"people\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C02\",\"name\":\"Barra Nova\",\"people\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C03\",\"name\":\"Enseada\",\"people\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C04\",\"name\":\"Ponta do Farol\",\"people\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C05\",\"name\":\"Areia Branca do Sul\",\"people\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C06\",\"name\":\"Lagoa Seca\",\"people\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C07\",\"name\":\"Boqueirão\",\"people\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C08\",\"name\":\"Carnaubal\",\"people\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C09\",\"name\":\"Olho d'Água\",\"people\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C10\",\"name\":\"Riacho Fundo\",\"people\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C11\",\"name\":\"Mangue Verde\",\"people\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C12\",\"name\":\"Serrote\",\"people\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}}]}",
+      "parts.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"part\":\"Pedra Funda\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.06],[-35.9,-5.08],[-35.8,-5.07],[-35.7,-5.1],[-35.62,-5.16],[-35.62,-5.36],[-35.98,-5.36],[-35.98,-5.06]]]}},{\"type\":\"Feature\",\"properties\":{\"part\":\"Enseada\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.62,-5.16],[-35.56,-5.24],[-35.5,-5.27],[-35.42,-5.25],[-35.42,-5.38],[-35.62,-5.36],[-35.62,-5.16]]]}},{\"type\":\"Feature\",\"properties\":{\"part\":\"Ponta do Farol\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.42,-5.25],[-35.36,-5.2],[-35.3,-5.19],[-35.25,-5.23],[-35.22,-5.31],[-35.19,-5.4],[-35.42,-5.38],[-35.42,-5.25]]]}},{\"type\":\"Feature\",\"properties\":{\"part\":\"Lagoa Seca\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-35.98,-5.36],[-35.62,-5.36],[-35.42,-5.38],[-35.19,-5.4],[-35.15,-5.5],[-35.13,-5.56],[-35.98,-5.56],[-35.98,-5.36]]]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m06-3.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Eram 40 escolas. Depois do `sjoin` com os municípios, sem `how=\"left\"`, sobraram 37 linhas, uma por escola. Quantas escolas **caíram fora** de todos os municípios?",
+     "en": "There were 40 schools. After `sjoin` with the municipalities, without `how=\"left\"`, 37 rows remained, one per school. How many schools **fell outside** every municipality?"
+    },
+    "valor": 3,
+    "tol": 0,
+    "erros": [],
+    "pistas": [
+     {
+      "pt": "O que acontece com quem não acha par?",
+      "en": "What happens to those without a match?"
+     },
+     {
+      "pt": "40 − 37.",
+      "en": "40 − 37."
+     },
+     {
+      "pt": "25 barcos viram 24 linhas: um estava fora de qualquer porto.",
+      "en": "25 boats become 24 rows: one was outside any port."
+     }
+    ],
+    "explicacao": {
+     "pt": "Três sumiram sem aviso. Com `how=\"left\"` elas apareceriam com NaN.",
+     "en": "Three vanished without warning. With `how=\"left\"` they would show up with NaN."
+    },
+    "id": "m06-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "As comunidades estão em 4326 e as regiões em 31985. O que fazer antes do `sjoin`?",
+     "en": "The communities are in 4326 and the regions in 31985. What must be done before `sjoin`?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Levar uma delas para o CRS da outra com `to_crs`",
+       "en": "Take one of them to the other's CRS with `to_crs`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "As duas precisam estar na mesma folha.",
+       "en": "Both must be on the same sheet."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Usar `set_crs` para o nome ficar igual",
+       "en": "Use `set_crs` so the names match"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Só trocaria a etiqueta. Os números continuariam em graus.",
+       "en": "That only swaps the label. The numbers would still be degrees."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada, o `sjoin` converte sozinho",
+       "en": "Nothing, `sjoin` converts by itself"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele avisa que os CRS são diferentes, mas não converte.",
+       "en": "It warns that the CRSs differ, but does not convert."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Graus e metros podem ser comparados?",
+      "en": "Can degrees and metres be compared?"
+     },
+     {
+      "pt": "`set_crs` cola etiqueta, `to_crs` converte.",
+      "en": "`set_crs` sticks a label, `to_crs` converts."
+     },
+     {
+      "pt": "Antes de somar reais com dólares, converta um deles.",
+      "en": "Before adding reais and dollars, convert one of them."
+     }
+    ],
+    "explicacao": {
+     "pt": "Mesmo CRS primeiro, junção depois.",
+     "en": "Same CRS first, join after."
+    },
+    "id": "m06-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "`sjoin` une pela posição. Confira **antes e depois**: mesmo CRS, mesmas linhas, mesma soma.",
+   "en": "`sjoin` joins by position. Check **before and after**: same CRS, same rows, same sum."
+  },
+  "figura": "m06-3"
+ },
+ {
+  "id": "m06-4",
+  "mundo": "06",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Contado duas vezes",
+   "en": "Counted twice"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Duas manchas, uma vila",
+     "en": "Two patches, one village"
+    },
+    "texto": [
+     {
+      "pt": "Com alcance de 12 km, Serrote cai na mancha de **dois** postos. O `sjoin` devolve uma linha para cada par, então Serrote aparece duas vezes. Somar as pessoas dessa tabela conta os mesmos moradores em dobro.",
+      "en": "With a 12 km reach, Serrote falls in the patch of **two** posts. `sjoin` returns one row per pair, so Serrote appears twice. Adding up people in that table counts the same residents double."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "pt": "Uma linha por identificador",
+     "en": "One row per identifier"
+    },
+    "texto": [
+     {
+      "pt": "`drop_duplicates(\"codigo\")` fica com a primeira linha de cada código. Use o **identificador**, não o nome: duas vilas podem ter o mesmo nome.",
+      "en": "`drop_duplicates(\"code\")` keeps the first row of each code. Use the **identifier**, not the name: two villages may share a name."
+     }
+    ],
+    "quem": "siri",
+    "termo": {
+     "termo": {
+      "pt": "Duplicata",
+      "en": "Duplicate"
+     },
+     "def": {
+      "pt": "A mesma coisa do mundo em mais de uma linha. Infla contagens e somas.",
+      "en": "The same real thing in more than one row. It inflates counts and sums."
+     }
+    },
+    "trecho": {
+     "pt": "unicas = juntos.drop_duplicates(\"codigo\")",
+     "en": "unique_ones = joined.drop_duplicates(\"code\")"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Um `sjoin` com três postos deu 14 linhas. Dez comunidades aparecem uma vez, e as outras se repetem **duas vezes** cada. Quantas comunidades diferentes há?",
+     "en": "An `sjoin` with three posts gave 14 rows. Ten communities appear once, and the others appear **twice** each. How many different communities are there?"
+    },
+    "valor": 12,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 14,
+      "fb": {
+       "pt": "Esse é o número de linhas, com as repetidas.",
+       "en": "That is the number of rows, repeats included."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Faltaram as que se repetem.",
+       "en": "The repeated ones are missing."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas linhas sobram depois das dez que aparecem uma vez?",
+      "en": "How many rows remain after the ten that appear once?"
+     },
+     {
+      "pt": "4 linhas, duas para cada: 2 comunidades.",
+      "en": "4 rows, two each: 2 communities."
+     },
+     {
+      "pt": "9 linhas, 5 únicas e o resto em dobro: 5 + 2 = 7.",
+      "en": "9 rows, 5 single and the rest doubled: 5 + 2 = 7."
+     }
+    ],
+    "explicacao": {
+     "pt": "10 + 2 = 12 comunidades em 14 linhas.",
+     "en": "10 + 2 = 12 communities in 14 rows."
+    },
+    "id": "m06-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Com alcance de **12 km**, conte as pessoas sem repetir ninguém.",
+     "en": "With a **12 km** reach, count people without repeating anyone."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\").to_crs(31985)\npostos = gpd.read_file(\"postos.geojson\").to_crs(31985)\n\nalcance = postos.copy()\nalcance[\"geometry\"] = postos.buffer(12000)\n\njuntos = gpd.sjoin(comunidades, alcance, predicate=\"within\")\nunicas = juntos.___(\"codigo\")\n\nprint(\"linhas:\", len(juntos), \"comunidades:\", len(unicas))\nprint(\"pessoas com repetição:\", juntos[\"pessoas\"].sum())\nprint(\"pessoas de verdade:\", ___[\"pessoas\"].sum())\nimprimir(alcance, tinta=\"sol\", nome=\"Até 12 km\")\nimprimir(unicas, tinta=\"mata\", nome=\"Dentro\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\").to_crs(31985)\nposts = gpd.read_file(\"posts.geojson\").to_crs(31985)\n\nreach = posts.copy()\nreach[\"geometry\"] = posts.buffer(12000)\n\njoined = gpd.sjoin(communities, reach, predicate=\"within\")\nunique_ones = joined.___(\"code\")\n\nprint(\"rows:\", len(joined), \"communities:\", len(unique_ones))\nprint(\"people with repeats:\", joined[\"people\"].sum())\nprint(\"actual people:\", ___[\"people\"].sum())\nstamp(reach, ink=\"sun\", name=\"Within 12 km\")\nstamp(unique_ones, ink=\"forest\", name=\"Inside\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\").to_crs(31985)\npostos = gpd.read_file(\"postos.geojson\").to_crs(31985)\n\nalcance = postos.copy()\nalcance[\"geometry\"] = postos.buffer(12000)\n\njuntos = gpd.sjoin(comunidades, alcance, predicate=\"within\")\nunicas = juntos.drop_duplicates(\"codigo\")\n\nprint(\"linhas:\", len(juntos), \"comunidades:\", len(unicas))\nprint(\"pessoas com repetição:\", juntos[\"pessoas\"].sum())\nprint(\"pessoas de verdade:\", unicas[\"pessoas\"].sum())\nimprimir(alcance, tinta=\"sol\", nome=\"Até 12 km\")\nimprimir(unicas, tinta=\"mata\", nome=\"Dentro\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\").to_crs(31985)\nposts = gpd.read_file(\"posts.geojson\").to_crs(31985)\n\nreach = posts.copy()\nreach[\"geometry\"] = posts.buffer(12000)\n\njoined = gpd.sjoin(communities, reach, predicate=\"within\")\nunique_ones = joined.drop_duplicates(\"code\")\n\nprint(\"rows:\", len(joined), \"communities:\", len(unique_ones))\nprint(\"people with repeats:\", joined[\"people\"].sum())\nprint(\"actual people:\", unique_ones[\"people\"].sum())\nstamp(reach, ink=\"sun\", name=\"Within 12 km\")\nstamp(unique_ones, ink=\"forest\", name=\"Inside\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(unicas) == 9",
+       "fb": "Devem sobrar 9 comunidades: uma linha por código."
+      },
+      {
+       "teste": "\"4585\" in _saida",
+       "fb": "A soma final é a de `unicas`, não a de `juntos`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(unique_ones) == 9",
+       "fb": "9 communities should remain: one row per code."
+      },
+      {
+       "teste": "\"4585\" in _saida",
+       "fb": "The final sum is of `unique_ones`, not of `joined`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual método tira as linhas repetidas?",
+      "en": "Which method removes repeated rows?"
+     },
+     {
+      "pt": "`drop_duplicates`, e a última soma usa `unicas`.",
+      "en": "`drop_duplicates`, and the last sum uses `unique_ones`."
+     },
+     {
+      "pt": "Clientes que compraram duas vezes: `vendas.drop_duplicates(\"cliente\")`.",
+      "en": "Customers who bought twice: `sales.drop_duplicates(\"customer\")`."
+     }
+    ],
+    "certo": {
+     "pt": "Eram 4.990 com repetição e 4.585 sem: 405 pessoas contadas em dobro.",
+     "en": "4,990 with repeats and 4,585 without: 405 people counted twice."
+    },
+    "pecas": {
+     "pt": [
+      "drop_duplicates",
+      "unicas",
+      "juntos"
+     ],
+     "en": [
+      "drop_duplicates",
+      "unique_ones",
+      "joined"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "comunidades.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C01\",\"nome\":\"Pedra Funda\",\"pessoas\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C02\",\"nome\":\"Barra Nova\",\"pessoas\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C03\",\"nome\":\"Enseada\",\"pessoas\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C04\",\"nome\":\"Ponta do Farol\",\"pessoas\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C05\",\"nome\":\"Areia Branca do Sul\",\"pessoas\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C06\",\"nome\":\"Lagoa Seca\",\"pessoas\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C07\",\"nome\":\"Boqueirão\",\"pessoas\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C08\",\"nome\":\"Carnaubal\",\"pessoas\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C09\",\"nome\":\"Olho d'Água\",\"pessoas\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C10\",\"nome\":\"Riacho Fundo\",\"pessoas\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C11\",\"nome\":\"Mangue Verde\",\"pessoas\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C12\",\"nome\":\"Serrote\",\"pessoas\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}}]}",
+      "postos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da Enseada\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Pedra Funda\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da Lagoa\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto do Farol\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Boqueirão\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Barra Nova\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da estrada\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     },
+     "en": {
+      "communities.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"C01\",\"name\":\"Pedra Funda\",\"people\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C02\",\"name\":\"Barra Nova\",\"people\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C03\",\"name\":\"Enseada\",\"people\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C04\",\"name\":\"Ponta do Farol\",\"people\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C05\",\"name\":\"Areia Branca do Sul\",\"people\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C06\",\"name\":\"Lagoa Seca\",\"people\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C07\",\"name\":\"Boqueirão\",\"people\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C08\",\"name\":\"Carnaubal\",\"people\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C09\",\"name\":\"Olho d'Água\",\"people\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C10\",\"name\":\"Riacho Fundo\",\"people\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C11\",\"name\":\"Mangue Verde\",\"people\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C12\",\"name\":\"Serrote\",\"people\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}}]}",
+      "posts.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"post\":\"Enseada health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Pedra Funda health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Lagoa health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Lighthouse health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Boqueirão health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Barra Nova health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Roadside health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m06-4.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Agora a pergunta é “quantas comunidades **cada posto** alcança?”. Deve-se tirar as repetidas?",
+     "en": "Now the question is “how many communities does **each post** reach?”. Should repeats be removed?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: Serrote conta para os dois postos, porque os dois a alcançam",
+       "en": "No: Serrote counts for both posts, because both reach it"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "A linha repetida aqui é um par de verdade. Só não some os postos para achar o total.",
+       "en": "The repeated row is a real pair here. Just do not add the posts to get a total."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, repetição é sempre erro",
+       "en": "Yes, repeats are always a mistake"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Tirando, um dos postos perderia Serrote sem motivo.",
+       "en": "Removing them would take Serrote from one post for no reason."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tanto faz",
+       "en": "It makes no difference"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Muda a contagem de um dos postos.",
+       "en": "It changes one post's count."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Uma linha dessa tabela representa o quê?",
+      "en": "What does one row of this table represent?"
+     },
+     {
+      "pt": "Um par: comunidade e posto. A pergunta é sobre pares ou sobre comunidades?",
+      "en": "A pair: community and post. Is the question about pairs or communities?"
+     },
+     {
+      "pt": "Um aluno em dois clubes conta uma vez na escola e uma vez em cada clube.",
+      "en": "A pupil in two clubs counts once in the school and once in each club."
+     }
+    ],
+    "explicacao": {
+     "pt": "Pergunte o que uma linha representa. A resposta decide se a repetição é erro.",
+     "en": "Ask what one row represents. The answer decides whether a repeat is a mistake."
+    },
+    "id": "m06-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "Depois do `sjoin`, compare **linhas** com **códigos únicos**. Para contar gente, uma linha por código.",
+   "en": "After `sjoin`, compare **rows** with **unique codes**. To count people, one row per code."
+  },
+  "figura": "m06-4"
+ },
+ {
+  "id": "m06-missao",
+  "mundo": "06",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Quem está longe do posto?",
+   "en": "Who is far from the post?"
+  },
+  "minutos": 12,
+  "quem": "iara",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Dois mapas errados e convincentes",
+     "en": "Two wrong and convincing maps"
+    },
+    "texto": [
+     {
+      "pt": "O primeiro mapa usou graus e chamou de quilômetros: deu que todo mundo está perto. O segundo contou o cadastro com linhas repetidas: deu mais gente do que mora na enseada.",
+      "en": "The first map used degrees and called them kilometres: it said everyone is close. The second counted the register with repeated rows: it found more people than live in the cove."
+     },
+     {
+      "pt": "Refaça a conta com 6 km, em metros, uma linha por comunidade. Depois diga **quem ficou longe**.",
+      "en": "Redo the sum with 6 km, in metres, one row per community. Then say **who is far away**."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Ache as comunidades a **mais de 6 km** de qualquer posto e some as pessoas. O cadastro veio com linhas repetidas.",
+     "en": "Find the communities **more than 6 km** from any post and add up the people. The register came with repeated rows."
+    },
+    "base": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\")\npostos = gpd.read_file(\"postos.geojson\")\nprint(\"linhas no cadastro:\", len(comunidades))\n\n# 1. uma linha por comunidade, e tudo em metros\ncomunidades = comunidades.___(\"codigo\").to_crs(31985)\nalcance = postos.to_crs(___)\nalcance[\"geometry\"] = alcance.buffer(___)\n\n# 2. quem está dentro de alguma mancha?\njuntos = gpd.sjoin(comunidades, alcance, predicate=\"within\")\nlonge = comunidades[~comunidades[\"codigo\"].isin(juntos[\"codigo\"])]\n\nprint(\"longe:\", longe[\"nome\"].tolist())\nprint(\"pessoas longe:\", longe[\"pessoas\"].sum(), \"de\", comunidades[\"pessoas\"].sum())\nimprimir(alcance, tinta=\"sol\", nome=\"Até 6 km, linha reta\")\nimprimir(juntos, tinta=\"mata\", nome=\"Perto\")\nimprimir(longe, tinta=\"urucum\", nome=\"Longe\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\")\nposts = gpd.read_file(\"posts.geojson\")\nprint(\"rows in the register:\", len(communities))\n\n# 1. one row per community, and everything in metres\ncommunities = communities.___(\"code\").to_crs(31985)\nreach = posts.to_crs(___)\nreach[\"geometry\"] = reach.buffer(___)\n\n# 2. who is inside some patch?\njoined = gpd.sjoin(communities, reach, predicate=\"within\")\nfar = communities[~communities[\"code\"].isin(joined[\"code\"])]\n\nprint(\"far:\", far[\"name\"].tolist())\nprint(\"people far away:\", far[\"people\"].sum(), \"of\", communities[\"people\"].sum())\nstamp(reach, ink=\"sun\", name=\"Within 6 km, straight line\")\nstamp(joined, ink=\"forest\", name=\"Near\")\nstamp(far, ink=\"annatto\", name=\"Far\")"
+    },
+    "solucao": {
+     "pt": "import geopandas as gpd\n\ncomunidades = gpd.read_file(\"comunidades.geojson\")\npostos = gpd.read_file(\"postos.geojson\")\nprint(\"linhas no cadastro:\", len(comunidades))\n\n# 1. uma linha por comunidade, e tudo em metros\ncomunidades = comunidades.drop_duplicates(\"codigo\").to_crs(31985)\nalcance = postos.to_crs(31985)\nalcance[\"geometry\"] = alcance.buffer(6000)\n\n# 2. quem está dentro de alguma mancha?\njuntos = gpd.sjoin(comunidades, alcance, predicate=\"within\")\nlonge = comunidades[~comunidades[\"codigo\"].isin(juntos[\"codigo\"])]\n\nprint(\"longe:\", longe[\"nome\"].tolist())\nprint(\"pessoas longe:\", longe[\"pessoas\"].sum(), \"de\", comunidades[\"pessoas\"].sum())\nimprimir(alcance, tinta=\"sol\", nome=\"Até 6 km, linha reta\")\nimprimir(juntos, tinta=\"mata\", nome=\"Perto\")\nimprimir(longe, tinta=\"urucum\", nome=\"Longe\")",
+     "en": "import geopandas as gpd\n\ncommunities = gpd.read_file(\"communities.geojson\")\nposts = gpd.read_file(\"posts.geojson\")\nprint(\"rows in the register:\", len(communities))\n\n# 1. one row per community, and everything in metres\ncommunities = communities.drop_duplicates(\"code\").to_crs(31985)\nreach = posts.to_crs(31985)\nreach[\"geometry\"] = reach.buffer(6000)\n\n# 2. who is inside some patch?\njoined = gpd.sjoin(communities, reach, predicate=\"within\")\nfar = communities[~communities[\"code\"].isin(joined[\"code\"])]\n\nprint(\"far:\", far[\"name\"].tolist())\nprint(\"people far away:\", far[\"people\"].sum(), \"of\", communities[\"people\"].sum())\nstamp(reach, ink=\"sun\", name=\"Within 6 km, straight line\")\nstamp(joined, ink=\"forest\", name=\"Near\")\nstamp(far, ink=\"annatto\", name=\"Far\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(comunidades) == 12",
+       "fb": "O cadastro ainda tem linhas repetidas. São 12 comunidades diferentes."
+      },
+      {
+       "teste": "alcance.crs.to_epsg() == 31985",
+       "fb": "As manchas precisam estar no mesmo CRS das comunidades, `31985`."
+      },
+      {
+       "teste": "_perto(alcance.area.iloc[0], 112900000, .02)",
+       "fb": "O raio pedido é de 6 km, ou `6000` metros."
+      },
+      {
+       "teste": "len(longe) == 6 and longe[\"pessoas\"].sum() == 1485",
+       "fb": "Devem ficar longe 6 comunidades e 1.485 pessoas."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(communities) == 12",
+       "fb": "The register still has repeated rows. There are 12 different communities."
+      },
+      {
+       "teste": "reach.crs.to_epsg() == 31985",
+       "fb": "The patches must be in the same CRS as the communities, `31985`."
+      },
+      {
+       "teste": "_perto(reach.area.iloc[0], 112900000, .02)",
+       "fb": "The requested radius is 6 km, or `6000` metres."
+      },
+      {
+       "teste": "len(far) == 6 and far[\"people\"].sum() == 1485",
+       "fb": "6 communities and 1,485 people should be far away."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que estava errado em cada um dos dois mapas?",
+      "en": "What was wrong with each of the two maps?"
+     },
+     {
+      "pt": "Tire as repetidas por código, converta para `31985` e use `6000`.",
+      "en": "Drop repeats by code, convert to `31985` and use `6000`."
+     },
+     {
+      "pt": "Pontos de ônibus a 400 m: `paradas.to_crs(31985).buffer(400)`.",
+      "en": "Bus stops within 400 m: `stops.to_crs(31985).buffer(400)`."
+     }
+    ],
+    "certo": {
+     "pt": "Seis comunidades e 1.485 pessoas a mais de 6 km de um posto.",
+     "en": "Six communities and 1,485 people more than 6 km from a post."
+    },
+    "pecas": {
+     "pt": [
+      "drop_duplicates",
+      "31985",
+      "6000",
+      "4326",
+      "6"
+     ],
+     "en": [
+      "drop_duplicates",
+      "31985",
+      "6000",
+      "4326",
+      "6"
+     ]
+    },
+    "pacotes": [
+     "geopandas"
+    ],
+    "arquivos": {
+     "pt": {
+      "comunidades.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C01\",\"nome\":\"Pedra Funda\",\"pessoas\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C02\",\"nome\":\"Barra Nova\",\"pessoas\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C03\",\"nome\":\"Enseada\",\"pessoas\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C03\",\"nome\":\"Enseada\",\"pessoas\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C04\",\"nome\":\"Ponta do Farol\",\"pessoas\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C05\",\"nome\":\"Areia Branca do Sul\",\"pessoas\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C06\",\"nome\":\"Lagoa Seca\",\"pessoas\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C07\",\"nome\":\"Boqueirão\",\"pessoas\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C02\",\"nome\":\"Barra Nova\",\"pessoas\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C08\",\"nome\":\"Carnaubal\",\"pessoas\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C09\",\"nome\":\"Olho d'Água\",\"pessoas\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C10\",\"nome\":\"Riacho Fundo\",\"pessoas\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C11\",\"nome\":\"Mangue Verde\",\"pessoas\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C12\",\"nome\":\"Serrote\",\"pessoas\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"C03\",\"nome\":\"Enseada\",\"pessoas\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}}]}",
+      "postos.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da Enseada\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Pedra Funda\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da Lagoa\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto do Farol\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Boqueirão\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto Barra Nova\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"posto\":\"Posto da estrada\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     },
+     "en": {
+      "communities.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"C01\",\"name\":\"Pedra Funda\",\"people\":820},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.82,-5.11]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C02\",\"name\":\"Barra Nova\",\"people\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C03\",\"name\":\"Enseada\",\"people\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C03\",\"name\":\"Enseada\",\"people\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C04\",\"name\":\"Ponta do Farol\",\"people\":410},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.215]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C05\",\"name\":\"Areia Branca do Sul\",\"people\":530},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.25,-5.33]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C06\",\"name\":\"Lagoa Seca\",\"people\":390},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.42]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C07\",\"name\":\"Boqueirão\",\"people\":270},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.34,-5.46]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C02\",\"name\":\"Barra Nova\",\"people\":640},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.64,-5.185]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C08\",\"name\":\"Carnaubal\",\"people\":180},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.88,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C09\",\"name\":\"Olho d'Água\",\"people\":220},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.8,-5.48]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C10\",\"name\":\"Riacho Fundo\",\"people\":310},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.56,-5.34]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C11\",\"name\":\"Mangue Verde\",\"people\":150},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.52,-5.5]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C12\",\"name\":\"Serrote\",\"people\":95},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.74,-5.25]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"C03\",\"name\":\"Enseada\",\"people\":1500},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.48,-5.29]}}]}",
+      "posts.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"post\":\"Enseada health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.495,-5.3]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Pedra Funda health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.815,-5.12]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Lagoa health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.6,-5.43]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Lighthouse health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.33,-5.225]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Boqueirão health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.335,-5.455]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Barra Nova health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.66,-5.2]}},{\"type\":\"Feature\",\"properties\":{\"post\":\"Roadside health post\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[-35.7,-5.345]}}]}"
+     }
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "fonte": {
+     "pt": "cenário inventado da Enseada do Cordel, versão de dezembro de 2026, CC BY-NC-SA.",
+     "en": "invented scenario of Enseada do Cordel, December 2026 version, CC BY-NC-SA."
+    },
+    "id": "m06-missao.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "São 1.485 pessoas longe, de um total de 5.515. Quantos **por cento**, sem casas decimais?",
+     "en": "1,485 people are far away, out of 5,515. What **percentage** is that, with no decimals?"
+    },
+    "valor": 27,
+    "tol": 0.6,
+    "erros": [],
+    "pistas": [
+     {
+      "pt": "Parte dividida pelo todo.",
+      "en": "Part divided by whole."
+     },
+     {
+      "pt": "1.485 ÷ 5.515 = 0,269.",
+      "en": "1,485 ÷ 5,515 = 0.269."
+     },
+     {
+      "pt": "60 de 240 pessoas: 0,25, ou 25%.",
+      "en": "60 of 240 people: 0.25, or 25%."
+     }
+    ],
+    "explicacao": {
+     "pt": "Cerca de 27%: mais de uma em cada quatro pessoas.",
+     "en": "About 27%: more than one in four people."
+    },
+    "unidade": {
+     "pt": "%",
+     "en": "%"
+    },
+    "id": "m06-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual frase pode ir para a secretaria de saúde?",
+     "en": "Which sentence can go to the health department?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“1.485 pessoas (27%) moram em comunidades a mais de 6 km, em linha reta, do posto mais próximo. Estradas e tempo de viagem não foram medidos.”",
+       "en": "“1,485 people (27%) live in communities more than 6 km, in a straight line, from the nearest post. Roads and travel time were not measured.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Número, unidade, critério e o que o mapa não sabe.",
+       "en": "Number, unit, criterion and what the map does not know."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“27% da população não tem atendimento de saúde.”",
+       "en": "“27% of the population has no health care.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O mapa mediu distância, não atendimento.",
+       "en": "The map measured distance, not care."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“1.485 pessoas levam mais de uma hora até o posto.”",
+       "en": "“1,485 people take over an hour to reach a post.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ninguém mediu tempo aqui.",
+       "en": "Nobody measured time here."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que foi medido de verdade?",
+      "en": "What was actually measured?"
+     },
+     {
+      "pt": "Distância em linha reta, do ponto da comunidade ao posto.",
+      "en": "Straight-line distance, from the community's point to the post."
+     },
+     {
+      "pt": "“A escola fica a 2 km” não diz se o ônibus passa.",
+      "en": "“The school is 2 km away” does not say whether the bus runs."
+     }
+    ],
+    "explicacao": {
+     "pt": "Perto no mapa não é o mesmo que fácil de chegar.",
+     "en": "Close on the map is not the same as easy to reach."
+    },
+    "id": "m06-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Metros antes do buffer, uma linha por código, e a frase final diz **linha reta**.",
+   "en": "Metres before the buffer, one row per code, and the final sentence says **straight line**."
+  },
+  "entrega": {
+   "pt": "A enseada sabe quem mora longe do posto, e a conta agora se sustenta.",
+   "en": "The cove knows who lives far from a health post, and now the numbers hold up."
+  }
+ }
+]

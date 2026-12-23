@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Como filtrar linhas no GeoPandas · Turtle.geo</title>
+<meta name="description" content="Combine condições para separar só o que interessa no mapa e descubra por que um filtro volta vazio.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/filtrar-geopandas/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/filtrar-geopandas/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Como filtrar linhas no GeoPandas · Turtle.geo">
+<meta property="og:description" content="Combine condições para separar só o que interessa no mapa e descubra por que um filtro volta vazio.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/filtrar-geopandas/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Como filtrar linhas no GeoPandas","description":"Combine condições para separar só o que interessa no mapa e descubra por que um filtro volta vazio.","url":"https://yucavalcante.com/turtle-geo/aulas/filtrar-geopandas/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Filtro por atributo"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Como filtrar linhas no GeoPandas","item":"https://yucavalcante.com/turtle-geo/aulas/filtrar-geopandas/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m05-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · A feira das camadas</p>
+      <h1>Como filtrar linhas no GeoPandas</h1>
+      <p class="lead">Combine condições para separar só o que interessa no mapa e descubra por que um filtro volta vazio.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05-2-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m05-2-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Filtrar é perguntar linha por linha</h3>
+      <p><code>servicos[&quot;tipo&quot;] == &quot;saúde&quot;</code> pergunta a cada linha e devolve uma coluna de <code>True</code> e <code>False</code>. Colocada entre colchetes, ela deixa passar só as verdadeiras.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>saude = servicos[servicos[&quot;tipo&quot;] == &quot;saúde&quot;]</code></pre>
+      <h3>Duas condições ao mesmo tempo</h3>
+      <p>Use <code>&amp;</code> para “e”, <code>|</code> para “ou”, e <strong>parênteses</strong> em volta de cada pergunta. O <code>and</code> do Python não funciona aqui, porque são muitas respostas de uma vez.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Filtro por atributo</dt><dd>Escolher linhas pelo valor de uma coluna, sem olhar a posição no mapa.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Separe os postos de <strong>saúde</strong> que ficam no <strong>litoral</strong>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import geopandas as gpd
+
+servicos = gpd.read_file(&quot;servicos.geojson&quot;)
+
+filtro = (servicos[&quot;tipo&quot;] == &quot;saúde&quot;) &amp; (servicos[&quot;regiao&quot;] == &quot;litoral&quot;)
+postos = servicos[filtro]
+
+print(postos[[&quot;codigo&quot;, &quot;nome&quot;]])
+imprimir(servicos, tinta=&quot;mar&quot;, nome=&quot;Todos&quot;)
+imprimir(postos, tinta=&quot;urucum&quot;, nome=&quot;Saúde no litoral&quot;)</code></pre>
+      <p class="conclusao">Quatro postos de saúde no litoral, com os outros ainda visíveis ao fundo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Filtro: <code>tabela[(condição) &amp; (condição)]</code>. Resultado vazio? Olhe <code>coluna.unique()</code>.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-2">Jogar “Só o que interessa”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Only what matters</summary>
+      <p><code>services[&quot;kind&quot;] == &quot;health&quot;</code> asks every row and returns a column of <code>True</code> and <code>False</code>. Placed inside brackets, it lets only the true ones through.</p>
+      <p>Use <code>&amp;</code> for “and”, <code>|</code> for “or”, and <strong>brackets</strong> around each question. Python&#x27;s <code>and</code> does not work here, because there are many answers at once.</p>
+    <p>Filter: <code>table[(condition) &amp; (condition)]</code>. Empty result? Look at <code>column.unique()</code>.</p>
+    <p><a href="../../?lang=en#/licao/m05-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../geopandas-geodataframe/">GeoPandas para iniciantes: o que é um GeoDataFrame</a></li><li>Depois: <a href="../dados-ausentes-geopandas/">Dados ausentes no GeoPandas: NaN não é zero</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

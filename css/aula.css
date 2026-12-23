@@ -1,0 +1,37 @@
+/* Turtle.geo · aulas abertas: a folha do atlas, impressa em xilogravura, para ler sem JavaScript */
+@font-face { font-family: 'Alfa Slab One'; src: url(../fontes/alfa-slab-one-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; src: url(../fontes/source-sans-3-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; font-weight: 700; src: url(../fontes/source-sans-3-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url(../fontes/jetbrains-mono-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+:root { --papel: #f3ead6; --claro: #fbf5e8; --tinta: #1d1b18; --urucum: #8f2f1c; --titulo: 'Alfa Slab One', Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, monospace; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); background: #82b4cb url(../img/ui/agua.svg); font: 400 1.12rem/1.6 'Source Sans 3', system-ui, sans-serif; overflow-wrap: break-word; }
+a { color: var(--urucum); text-underline-offset: .18em; } a:hover { color: var(--tinta); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--claro); }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; }
+h1 { font-size: clamp(1.8rem, 4.6vw, 2.9rem); margin: .1em 0 .4em; } h2 { font-size: 1.55rem; margin: 1.7em 0 .5em; } h3 { font-size: 1.15rem; margin: 1.3em 0 .3em; }
+.pular { position: absolute; left: 12px; top: -80px; background: var(--tinta); color: var(--claro); padding: 10px 16px; z-index: 9; } .pular:focus { top: 12px; }
+.topo { background: var(--papel); border-bottom: 5px solid var(--tinta); }
+.topo-in { max-width: 980px; margin: 0 auto; padding: .4rem 1rem; display: flex; align-items: center; gap: 1rem; }
+.voltar-cf { display: inline-flex; align-items: center; min-height: 44px; min-width: 24px; color: var(--tinta); font-weight: 700; text-decoration: none; }
+.marca { display: flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--tinta); font: 400 1.3rem var(--titulo); text-decoration: none; } .marca b { font-weight: 400; color: var(--urucum); }
+.btn { display: inline-block; font: 400 1.05rem/1.1 var(--titulo); color: var(--claro); text-decoration: none; background: #ad4b36 padding-box; border: 11px solid transparent; border-image: url(../img/ui/bloco-urucum.svg) 24 fill / 14px round; padding: .15rem .6rem; }
+.btn:hover { background-color: #38332b; color: var(--claro); border-image-source: url(../img/ui/bloco-tinta.svg); } .topo .btn { margin-left: auto; font-size: .98rem; }
+.folha { max-width: 980px; margin: 1.6rem auto 2rem; background: var(--claro); background-clip: padding-box; border: 14px solid transparent; border-image: url(../img/ui/moldura.svg) 24 / 26px round; padding: .6rem clamp(.6rem, 4vw, 2.6rem) 1.6rem; }
+.folha p, .folha ul { max-width: 68ch; }
+.trilha { font-size: .98rem; } .trilha a { display: inline-block; min-height: 26px; }
+.kicker { color: var(--urucum); font-weight: 700; margin: .8rem 0 .2rem; } .lead { font-size: 1.25rem; }
+.abre { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.6rem; align-items: center; } .cena { position: relative; aspect-ratio: 560 / 420; } .cena img { position: absolute; inset: 0; width: 100%; height: 100%; } .cena .matriz { mix-blend-mode: multiply; }
+code { font: 400 .9em var(--mono); background: #efe3c6; padding: 0 .25em; }
+.codigo { background: #29251f padding-box; color: #f6ead0; border: 13px solid transparent; border-image: url(../img/ui/bloco-tinta.svg) 24 fill / 17px round; padding: .2rem .5rem; overflow-x: auto; line-height: 1.5; } .codigo code { white-space: pre-wrap; overflow-wrap: anywhere; background: none; padding: 0; font-size: .92rem; }
+.conclusao { border-left: 6px solid #5d8f7a; padding-left: .9rem; }
+dl { margin: 0; } dt { font: 400 1.1rem var(--titulo); color: var(--urucum); } dd { margin: 0 0 .6rem; max-width: 68ch; }
+.caderno p { border: 12px solid transparent; border-image: url(../img/ui/bloco-areia.svg) 24 fill / 15px round; padding: .4rem .8rem; font-size: 1.18rem; } .caderno code { background: #fbf5e8; }
+.rolagem { overflow-x: auto; } table { border-collapse: collapse; } th, td { text-align: left; padding: .35rem .7rem; border-bottom: 2px solid var(--tinta); } th { background: var(--tinta); color: var(--claro); }
+details { margin-top: 1.8rem; border-top: 3px solid var(--tinta); padding-top: .6rem; } summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+.vizinhas ul { padding: 0; list-style: none; } .vizinhas li { padding: .2rem 0; }
+.mundo { display: grid; grid-template-columns: 210px 1fr; gap: 1.6rem; align-items: center; border-top: 3px solid var(--tinta); padding: 1rem 0; } .mundo h2 { margin: 0 0 .4rem; } .mundo small { display: block; font: 700 1rem 'Source Sans 3', sans-serif; color: var(--urucum); } .mundo ul { margin: 0; padding-left: 1.1rem; } .mundo li { padding: .18rem 0; }
+.rodape { background: var(--papel); border-top: 5px solid var(--tinta); padding: 1rem; } .rodape p { max-width: 980px; margin: .3rem auto; }
+@media (max-width: 640px) { .abre, .mundo { grid-template-columns: 1fr; } .mundo .cena { width: 170px; } .abre .cena { max-width: 300px; } .vt { display: none; } .folha { margin: .8rem .4rem 1.4rem; } .topo-in { gap: .6rem; padding: .4rem .6rem; } }
+@media (max-width: 360px) { .marca { font-size: 1.05rem; } .marca img { display: none; } }
+@media print { body { background: none; } .topo, .rodape, .vizinhas, .btn { display: none; } }

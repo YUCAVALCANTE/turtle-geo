@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>README de uma análise de dados: o que escrever · Turtle.geo</title>
+<meta name="description" content="Pergunta, dados, método, testes, resultado e ressalvas: o bilhete que deixa outra pessoa repetir o seu mapa.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/readme-de-analise/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/readme-de-analise/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="README de uma análise de dados: o que escrever · Turtle.geo">
+<meta property="og:description" content="Pergunta, dados, método, testes, resultado e ressalvas: o bilhete que deixa outra pessoa repetir o seu mapa.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/readme-de-analise/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"README de uma análise de dados: o que escrever","description":"Pergunta, dados, método, testes, resultado e ressalvas: o bilhete que deixa outra pessoa repetir o seu mapa.","url":"https://yucavalcante.com/turtle-geo/aulas/readme-de-analise/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Análise replicável"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"README de uma análise de dados","item":"https://yucavalcante.com/turtle-geo/aulas/readme-de-analise/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m10-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · A última página do atlas</p>
+      <h1>README de uma análise de dados: o que escrever</h1>
+      <p class="lead">Pergunta, dados, método, testes, resultado e ressalvas: o bilhete que deixa outra pessoa repetir o seu mapa.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m10-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O README</h3>
+      <p>Junto do mapa vai um <strong>README</strong>: a pergunta, os dados, o método, os testes, o resultado e as ressalvas. Quem ler deve conseguir refazer tudo sem falar com você.</p>
+      <h3>Ressalva não é desculpa</h3>
+      <p>Dizer “medi em linha reta, da sede” não enfraquece o trabalho. Mostra exatamente até onde ele vai.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Análise replicável</dt><dd>Análise que outra pessoa refaz, com o mesmo dado e o mesmo código, e chega ao mesmo resultado.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Faça o programa escrever a <strong>ficha</strong> do atlas, com os números saindo do cálculo e não da sua mão.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import geopandas as gpd
+import pandas as pd
+
+municipios = pd.read_csv(&quot;municipios.csv&quot;)
+
+sergipe = municipios[municipios[&quot;uf&quot;] == &quot;SE&quot;]
+pontos = gpd.GeoDataFrame(sergipe, geometry=gpd.points_from_xy(sergipe[&quot;lon&quot;], sergipe[&quot;lat&quot;]), crs=4326).to_crs(31984)
+ponto_capital = pontos[pontos[&quot;capital&quot;] == 1].geometry.iloc[0]
+km = pontos.distance(ponto_capital) / 1000
+
+limite_km = 100
+longe = pontos[km &gt; limite_km]
+
+ficha = f&quot;&quot;&quot;PERGUNTA: sedes a mais de {limite_km} km de Aracaju
+RESULTADO: {len(longe)} de {len(pontos)}
+MÉTODO: linha reta, EPSG:31984
+RESSALVA: só a sede; sem estradas&quot;&quot;&quot;
+print(ficha)
+imprimir(pontos, tinta=&quot;mar&quot;, nome=&quot;Sedes&quot;)
+imprimir(longe, tinta=&quot;urucum&quot;, nome=&quot;Mais de 100 km&quot;)</code></pre>
+      <p class="conclusao">Mude o limite e a ficha muda junto. Nada digitado à mão.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>README: <strong>pergunta, dados, método, testes, resultado, ressalvas</strong>. Número sai do código, não da mão.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-4">Jogar “O bilhete para quem vem depois”</a></p>
+  </section>
+  <details lang="en"><summary>In English: A note for whoever comes next</summary>
+      <p>A <strong>README</strong> goes with the map: the question, the data, the method, the tests, the result and the caveats. A reader should be able to redo it all without talking to you.</p>
+      <p>Saying “I measured in a straight line, from the seat” does not weaken the work. It shows exactly how far it goes.</p>
+    <p>README: <strong>question, data, method, tests, result, caveats</strong>. Numbers come from the code, not from your hand.</p>
+    <p><a href="../../?lang=en#/licao/m10-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../validar-distancias-python/">Como validar uma análise geoespacial com assert e Geod</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

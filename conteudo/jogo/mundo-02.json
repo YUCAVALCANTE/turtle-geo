@@ -1,0 +1,1260 @@
+[
+ {
+  "id": "m02-1",
+  "mundo": "02",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Um grau encolhe",
+   "en": "A degree shrinks"
+  },
+  "minutos": 4,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Quanto vale um grau?",
+     "en": "How much is a degree?"
+    },
+    "texto": [
+     {
+      "pt": "Subir ou descer 1° de **latitude** anda sempre perto de **111 km**, em qualquer lugar do mundo.",
+      "en": "Going up or down 1° of **latitude** always covers about **111 km**, anywhere in the world."
+     },
+     {
+      "pt": "Já 1° de **longitude** depende de onde você está. As linhas de longitude se encontram nos polos, então o espaço entre elas vai fechando.",
+      "en": "But 1° of **longitude** depends on where you are. Longitude lines meet at the poles, so the gap between them closes up."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Grau",
+      "en": "Degree"
+     },
+     "def": {
+      "pt": "Medida de ângulo. Só vira distância quando se sabe a latitude.",
+      "en": "A measure of angle. It only becomes a distance once you know the latitude."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A conta do encolhimento",
+     "en": "The shrinking sum"
+    },
+    "texto": [
+     {
+      "pt": "O tamanho de 1° de longitude é 111 km vezes o **cosseno** da latitude. No Equador, cosseno 1: vale 111 km. A 60°, cosseno 0,5: vale metade.",
+      "en": "The size of 1° of longitude is 111 km times the **cosine** of the latitude. At the Equator the cosine is 1: 111 km. At 60° it is 0.5: half of that."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "import math\nmath.cos(math.radians(60))  # 0.5",
+     "en": "import math\nmath.cos(math.radians(60))  # 0.5"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "De Natal (latitude -5,8) até a altura de Recife (latitude -8,1), indo reto para o sul. Quantos **quilômetros** são, usando 111 km por grau?",
+     "en": "From Natal (latitude -5.8) down to Recife's level (latitude -8.1), going straight south. How many **kilometres** is that, using 111 km per degree?"
+    },
+    "valor": 255.3,
+    "tol": 1.5,
+    "erros": [
+     {
+      "valor": 2.3,
+      "fb": {
+       "pt": "2,3 é a diferença em **graus**. Falta transformar em quilômetros.",
+       "en": "2.3 is the difference in **degrees**. It still has to become kilometres."
+      },
+      "tol": 0.05
+     },
+     {
+      "valor": 1542.9,
+      "fb": {
+       "pt": "Você somou as latitudes. A distância sai da diferença entre elas.",
+       "en": "You added the latitudes. The distance comes from the difference."
+      },
+      "tol": 3
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantos graus separam as duas latitudes?",
+      "en": "How many degrees separate the two latitudes?"
+     },
+     {
+      "pt": "8,1 menos 5,8 dá 2,3 graus.",
+      "en": "8.1 minus 5.8 is 2.3 degrees."
+     },
+     {
+      "pt": "De -10 a -13 seriam 3 graus: 3 × 111 = 333 km.",
+      "en": "From -10 to -13 it would be 3 degrees: 3 × 111 = 333 km."
+     }
+    ],
+    "explicacao": {
+     "pt": "2,3 graus × 111 km = 255 km.",
+     "en": "2.3 degrees × 111 km = 255 km."
+    },
+    "unidade": {
+     "pt": "km",
+     "en": "km"
+    },
+    "id": "m02-1.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Calcule quantos quilômetros tem 1° de longitude em cada cidade. Complete a conta com o cosseno da latitude.",
+     "en": "Work out how many kilometres 1° of longitude has at each city. Complete the sum with the cosine of the latitude."
+    },
+    "base": {
+     "pt": "import math\n\ncidades = {\"Macapá\": 0.0, \"Natal\": -5.8, \"Porto Alegre\": -30.0, \"Ushuaia\": -54.8}\n\nfor nome, lat in cidades.items():\n    km_grau = 111 * math.___(math.radians(___))\n    print(nome, round(km_grau, 1), \"km\")",
+     "en": "import math\n\ncities = {\"Macapá\": 0.0, \"Natal\": -5.8, \"Porto Alegre\": -30.0, \"Ushuaia\": -54.8}\n\nfor name, lat in cities.items():\n    km_degree = 111 * math.___(math.radians(___))\n    print(name, round(km_degree, 1), \"km\")"
+    },
+    "solucao": {
+     "pt": "import math\n\ncidades = {\"Macapá\": 0.0, \"Natal\": -5.8, \"Porto Alegre\": -30.0, \"Ushuaia\": -54.8}\n\nfor nome, lat in cidades.items():\n    km_grau = 111 * math.cos(math.radians(lat))\n    print(nome, round(km_grau, 1), \"km\")",
+     "en": "import math\n\ncities = {\"Macapá\": 0.0, \"Natal\": -5.8, \"Porto Alegre\": -30.0, \"Ushuaia\": -54.8}\n\nfor name, lat in cities.items():\n    km_degree = 111 * math.cos(math.radians(lat))\n    print(name, round(km_degree, 1), \"km\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "\"-\" not in _saida",
+       "fb": "Saiu distância negativa. O **cosseno** não faz isso aqui; o seno faz."
+      },
+      {
+       "teste": "\"111.0\" in _saida",
+       "fb": "No Equador o grau vale os 111 km inteiros. Confira a função usada."
+      },
+      {
+       "teste": "\"96.1\" in _saida and \"64.0\" in _saida",
+       "fb": "A conta precisa usar a latitude de cada cidade, que está em `lat`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "\"-\" not in _saida",
+       "fb": "A distance came out negative. The **cosine** does not do that here; the sine does."
+      },
+      {
+       "teste": "\"111.0\" in _saida",
+       "fb": "At the Equator a degree is worth the full 111 km. Check the function used."
+      },
+      {
+       "teste": "\"96.1\" in _saida and \"64.0\" in _saida",
+       "fb": "The sum must use each city's latitude, which is in `lat`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual função dá 1 no Equador e 0 no polo?",
+      "en": "Which function gives 1 at the Equator and 0 at the pole?"
+     },
+     {
+      "pt": "O cosseno: `math.cos`. Ele quer radianos, por isso o `math.radians` em volta.",
+      "en": "The cosine: `math.cos`. It wants radians, hence the `math.radians` around it."
+     },
+     {
+      "pt": "Para uma latitude só: `111 * math.cos(math.radians(45))` dá 78,5.",
+      "en": "For a single latitude: `111 * math.cos(math.radians(45))` gives 78.5."
+     }
+    ],
+    "certo": {
+     "pt": "Em Ushuaia, o mesmo grau vale quase a metade do que vale em Macapá.",
+     "en": "In Ushuaia the same degree is worth about half of what it is in Macapá."
+    },
+    "pecas": {
+     "pt": [
+      "cos",
+      "sin",
+      "lat",
+      "nome"
+     ],
+     "en": [
+      "cos",
+      "sin",
+      "lat",
+      "name"
+     ]
+    },
+    "semMapa": true,
+    "id": "m02-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Dois barcos andam 1° de longitude para leste: um em Macapá, outro em Porto Alegre. Qual andou mais?",
+     "en": "Two boats travel 1° of longitude east: one at Macapá, one at Porto Alegre. Which went further?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O de Macapá",
+       "en": "The Macapá one"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "No Equador os meridianos estão mais afastados: 111 km contra uns 96.",
+       "en": "At the Equator the meridians are furthest apart: 111 km against about 96."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O de Porto Alegre",
+       "en": "The Porto Alegre one"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: quanto mais longe do Equador, mais juntas ficam as linhas.",
+       "en": "The other way round: the further from the Equator, the closer the lines."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Andaram igual, 1° é 1°",
+       "en": "The same, 1° is 1°"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O ângulo é igual, o chão percorrido não.",
+       "en": "The angle is the same, the ground covered is not."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Onde as linhas de longitude ficam mais afastadas?",
+      "en": "Where are longitude lines furthest apart?"
+     },
+     {
+      "pt": "Elas se encontram nos polos.",
+      "en": "They meet at the poles."
+     },
+     {
+      "pt": "Entre Belém e Buenos Aires, 1° vale mais em Belém, que fica perto do Equador.",
+      "en": "Between Belém and Buenos Aires, 1° is worth more in Belém, near the Equator."
+     }
+    ],
+    "explicacao": {
+     "pt": "Grau de longitude encolhe na direção dos polos.",
+     "en": "Degrees of longitude shrink towards the poles."
+    },
+    "id": "m02-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "1° de latitude ≈ **111 km** sempre. 1° de longitude ≈ 111 km × **cosseno da latitude**.",
+   "en": "1° of latitude ≈ **111 km** always. 1° of longitude ≈ 111 km × **cosine of the latitude**."
+  },
+  "figura": "m02-1"
+ },
+ {
+  "id": "m02-2",
+  "mundo": "02",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "A linha mais curta é curva",
+   "en": "The shortest line is a curve"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Medir por cima da esfera",
+     "en": "Measuring over the sphere"
+    },
+    "texto": [
+     {
+      "pt": "Num papel, a menor distância é uma linha reta. Na Terra, é um arco. Para medir esse arco usa-se a fórmula de **haversine**.",
+      "en": "On paper, the shortest distance is a straight line. On Earth it is an arc. To measure that arc we use the **haversine** formula."
+     },
+     {
+      "pt": "Ninguém precisa decorar. O que importa é saber o que entra (dois pontos em graus) e o que sai (quilômetros).",
+      "en": "Nobody has to memorise it. What matters is what goes in (two points in degrees) and what comes out (kilometres)."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Haversine",
+      "en": "Haversine"
+     },
+     "def": {
+      "pt": "Fórmula que calcula a distância entre dois pontos por cima de uma esfera do tamanho da Terra.",
+      "en": "Formula for the distance between two points over a sphere the size of Earth."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O erro de quem usa Pitágoras em graus",
+     "en": "The Pythagoras-in-degrees mistake"
+    },
+    "texto": [
+     {
+      "pt": "Fazer a raiz de `(diferença de lat)² + (diferença de lon)²` devolve um número em **graus**. Ele não é quilômetro nem metro, e nem dá para comparar dois deles com justiça.",
+      "en": "Taking the root of `(lat difference)² + (lon difference)²` returns a number in **degrees**. It is not kilometres or metres, and you cannot even compare two of them fairly."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "A função já está pronta. Use-a para medir Natal até Recife e Natal até Salvador.",
+     "en": "The function is ready. Use it to measure Natal to Recife and Natal to Salvador."
+    },
+    "base": {
+     "pt": "import math\n\ndef distancia_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\nnatal = (-5.8, -35.2)\nrecife = (-8.1, -34.9)\nsalvador = (-13.0, -38.5)\n\nkm_recife = distancia_km(natal, ___)\nkm_salvador = ___\nprint(\"Recife:\", round(km_recife), \"km\")\nprint(\"Salvador:\", round(km_salvador), \"km\")\nimprimir([natal, recife, salvador], tinta=\"urucum\", linha=True)",
+     "en": "import math\n\ndef distance_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\nnatal = (-5.8, -35.2)\nrecife = (-8.1, -34.9)\nsalvador = (-13.0, -38.5)\n\nkm_recife = distance_km(natal, ___)\nkm_salvador = ___\nprint(\"Recife:\", round(km_recife), \"km\")\nprint(\"Salvador:\", round(km_salvador), \"km\")\nstamp([natal, recife, salvador], ink=\"annatto\", line=True)"
+    },
+    "solucao": {
+     "pt": "import math\n\ndef distancia_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\nnatal = (-5.8, -35.2)\nrecife = (-8.1, -34.9)\nsalvador = (-13.0, -38.5)\n\nkm_recife = distancia_km(natal, recife)\nkm_salvador = distancia_km(natal, salvador)\nprint(\"Recife:\", round(km_recife), \"km\")\nprint(\"Salvador:\", round(km_salvador), \"km\")\nimprimir([natal, recife, salvador], tinta=\"urucum\", linha=True)",
+     "en": "import math\n\ndef distance_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\nnatal = (-5.8, -35.2)\nrecife = (-8.1, -34.9)\nsalvador = (-13.0, -38.5)\n\nkm_recife = distance_km(natal, recife)\nkm_salvador = distance_km(natal, salvador)\nprint(\"Recife:\", round(km_recife), \"km\")\nprint(\"Salvador:\", round(km_salvador), \"km\")\nstamp([natal, recife, salvador], ink=\"annatto\", line=True)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "km_recife > 1",
+       "fb": "A distância até Recife deu quase zero: você mediu de Natal até Natal."
+      },
+      {
+       "teste": "_perto(km_recife, 257.88, .01)",
+       "fb": "Natal a Recife deveria dar perto de 258 km."
+      },
+      {
+       "teste": "_perto(km_salvador, 878.54, .01)",
+       "fb": "Confira os dois pontos da segunda medida: de `natal` até `salvador`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "km_recife > 1",
+       "fb": "The distance to Recife is almost zero: you measured Natal to Natal."
+      },
+      {
+       "teste": "_perto(km_recife, 257.88, .01)",
+       "fb": "Natal to Recife should be about 258 km."
+      },
+      {
+       "teste": "_perto(km_salvador, 878.54, .01)",
+       "fb": "Check the two points in the second measure: from `natal` to `salvador`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que a função recebe entre os parênteses?",
+      "en": "What does the function take between its brackets?"
+     },
+     {
+      "pt": "Dois pontos: o de partida e o de chegada, separados por vírgula.",
+      "en": "Two points: the start and the end, separated by a comma."
+     },
+     {
+      "pt": "De Recife a Salvador seria `distancia_km(recife, salvador)`.",
+      "en": "From Recife to Salvador it would be `distance_km(recife, salvador)`."
+     }
+    ],
+    "certo": {
+     "pt": "São 258 km até Recife e 879 km até Salvador, por cima da curva da Terra.",
+     "en": "It is 258 km to Recife and 879 km to Salvador, over the curve of the Earth."
+    },
+    "pecas": {
+     "pt": [
+      "recife",
+      "salvador",
+      "distancia_km(natal, salvador)",
+      "natal"
+     ],
+     "en": [
+      "recife",
+      "salvador",
+      "distance_km(natal, salvador)",
+      "natal"
+     ]
+    },
+    "painel": {
+     "base": "brasil",
+     "janela": [
+      -46,
+      -17,
+      -30,
+      -2
+     ]
+    },
+    "id": "m02-2.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Alguém calculou a distância entre duas vilas com Pitágoras direto nos graus e obteve **0,21**. O que esse número é?",
+     "en": "Someone worked out the distance between two villages with Pythagoras straight on the degrees and got **0.21**. What is that number?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Um valor em graus, que não serve como distância",
+       "en": "A value in degrees, useless as a distance"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Nem quilômetro nem metro. É preciso haversine ou uma projeção em metros.",
+       "en": "Neither kilometres nor metres. You need haversine or a projection in metres."
+      }
+     },
+     {
+      "texto": {
+       "pt": "0,21 km",
+       "en": "0.21 km"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nada na conta transformou graus em quilômetros.",
+       "en": "Nothing in the sum turned degrees into kilometres."
+      }
+     },
+     {
+      "texto": {
+       "pt": "21 km",
+       "en": "21 km"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Multiplicar por 100 não troca a unidade. O acerto seria coincidência.",
+       "en": "Multiplying by 100 does not change the unit. It would be a coincidence."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Qual era a unidade dos números que entraram na conta?",
+      "en": "What was the unit of the numbers that went in?"
+     },
+     {
+      "pt": "Raiz de graus ao quadrado continua em graus.",
+      "en": "The root of squared degrees is still in degrees."
+     },
+     {
+      "pt": "Se entrasse metro, sairia metro. Entrou grau, saiu grau.",
+      "en": "If metres went in, metres would come out. Degrees in, degrees out."
+     }
+    ],
+    "explicacao": {
+     "pt": "Pitágoras só mede bem quando as coordenadas estão em metros.",
+     "en": "Pythagoras only measures well when coordinates are in metres."
+    },
+    "id": "m02-2.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Um avião vai de Natal a Brasília e a tela mostra **1.776 km**. A 800 km por hora, quantas **horas** leva? (uma casa decimal)",
+     "en": "A plane flies from Natal to Brasília and the screen shows **1,776 km**. At 800 km per hour, how many **hours** does it take? (one decimal)"
+    },
+    "valor": 2.2,
+    "tol": 0.05,
+    "erros": [
+     {
+      "valor": 0.46,
+      "fb": {
+       "pt": "A divisão está ao contrário: é distância por velocidade.",
+       "en": "The division is upside down: distance over speed."
+      },
+      "tol": 0.05
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Tempo é distância dividida por velocidade.",
+      "en": "Time is distance divided by speed."
+     },
+     {
+      "pt": "1776 dividido por 800.",
+      "en": "1776 divided by 800."
+     },
+     {
+      "pt": "900 km a 600 km/h: 900 ÷ 600 = 1,5 hora.",
+      "en": "900 km at 600 km/h: 900 ÷ 600 = 1.5 hours."
+     }
+    ],
+    "explicacao": {
+     "pt": "1776 ÷ 800 ≈ 2,2 horas, sem contar subida e pouso.",
+     "en": "1776 ÷ 800 ≈ 2.2 hours, not counting take-off and landing."
+    },
+    "unidade": {
+     "pt": "horas",
+     "en": "hours"
+    },
+    "id": "m02-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Entre dois pontos em graus, meça com **haversine**. Pitágoras em graus dá um número sem sentido.",
+   "en": "Between two points in degrees, measure with **haversine**. Pythagoras in degrees gives a meaningless number."
+  },
+  "figura": "m02-2"
+ },
+ {
+  "id": "m02-3",
+  "mundo": "02",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Diga a unidade",
+   "en": "Say the unit"
+  },
+  "minutos": 4,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Número sem unidade é meio número",
+     "en": "A number without a unit is half a number"
+    },
+    "texto": [
+     {
+      "pt": "“A praia fica a 3.” Três o quê? Metros, quilômetros, milhas náuticas, minutos de barco? No mar, os mapas usam a **milha náutica**: 1.852 metros.",
+      "en": "“The beach is 3 away.” Three what? Metres, kilometres, nautical miles, minutes by boat? At sea, charts use the **nautical mile**: 1,852 metres."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Milha náutica",
+      "en": "Nautical mile"
+     },
+     "def": {
+      "pt": "1.852 metros. Nasceu do grau: é um sexagésimo de um grau de latitude.",
+      "en": "1,852 metres. It was born from the degree: one sixtieth of a degree of latitude."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Ponha a unidade no nome",
+     "en": "Put the unit in the name"
+    },
+    "texto": [
+     {
+      "pt": "Em Python, um número não sabe se é metro ou quilômetro. O truque é escrever isso no nome da variável: `raio_m`, `rota_km`.",
+      "en": "In Python, a number does not know if it is metres or kilometres. The trick is to write it in the variable name: `radius_m`, `route_km`."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "rota_km = 7.5\nrota_m = rota_km * 1000",
+     "en": "route_km = 7.5\nroute_m = route_km * 1000"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Que unidade combina com cada medida?",
+     "en": "Which unit suits each measurement?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "m",
+       "texto": {
+        "pt": "Metros",
+        "en": "Metres"
+       }
+      },
+      {
+       "id": "km",
+       "texto": {
+        "pt": "Quilômetros",
+        "en": "Kilometres"
+       }
+      },
+      {
+       "id": "g",
+       "texto": {
+        "pt": "Graus",
+        "en": "Degrees"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Largura de uma rua",
+        "en": "Width of a street"
+       },
+       "certa": "m",
+       "fb": {
+        "pt": "Uma rua tem uns 8 metros. Em quilômetros seria 0,008.",
+        "en": "A street is about 8 metres wide. In kilometres that is 0.008."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Distância entre duas capitais",
+        "en": "Distance between two state capitals"
+       },
+       "certa": "km",
+       "fb": {
+        "pt": "São centenas de milhares de metros: quilômetro fica legível.",
+        "en": "It is hundreds of thousands of metres: kilometres are easier to read."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O valor `-35.48` que veio do GPS",
+        "en": "The value `-35.48` that came from the GPS"
+       },
+       "certa": "g",
+       "fb": {
+        "pt": "É uma longitude, um ângulo. Ainda não é distância.",
+        "en": "It is a longitude, an angle. It is not a distance yet."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Erro de um celular ao ar livre",
+        "en": "Error of a phone outdoors"
+       },
+       "certa": "m",
+       "fb": {
+        "pt": "Fica em torno de 3 a 10 metros.",
+        "en": "It is around 3 to 10 metres."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que tamanho a coisa tem de verdade?",
+      "en": "How big is the thing really?"
+     },
+     {
+      "pt": "Coordenada é ângulo; rua e erro de celular são pequenos.",
+      "en": "A coordinate is an angle; a street and a phone's error are small."
+     },
+     {
+      "pt": "Altura de um coqueiro: metros. Comprimento do rio São Francisco: quilômetros.",
+      "en": "Height of a palm tree: metres. Length of the São Francisco river: kilometres."
+     }
+    ],
+    "explicacao": {
+     "pt": "A unidade certa deixa o número fácil de imaginar.",
+     "en": "The right unit makes the number easy to picture."
+    },
+    "id": "m02-3.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A carta náutica diz que o recife fica a **5 milhas náuticas**. Quantos **quilômetros** são?",
+     "en": "The nautical chart says the reef is **5 nautical miles** away. How many **kilometres** is that?"
+    },
+    "valor": 9.26,
+    "tol": 0.05,
+    "erros": [
+     {
+      "valor": 9260,
+      "fb": {
+       "pt": "Isso é em **metros**. O pedido é em quilômetros.",
+       "en": "That is in **metres**. The request is in kilometres."
+      },
+      "tol": 5
+     },
+     {
+      "valor": 8.05,
+      "fb": {
+       "pt": "Você usou a milha terrestre, de 1.609 m. No mar é 1.852 m.",
+       "en": "You used the land mile, 1,609 m. At sea it is 1,852 m."
+      },
+      "tol": 0.05
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantos metros tem uma milha náutica?",
+      "en": "How many metres are in a nautical mile?"
+     },
+     {
+      "pt": "5 × 1.852 metros. Depois divida por mil.",
+      "en": "5 × 1,852 metres. Then divide by a thousand."
+     },
+     {
+      "pt": "2 milhas: 2 × 1852 = 3704 m = 3,704 km.",
+      "en": "2 miles: 2 × 1852 = 3704 m = 3.704 km."
+     }
+    ],
+    "explicacao": {
+     "pt": "5 × 1.852 = 9.260 metros, ou 9,26 km.",
+     "en": "5 × 1,852 = 9,260 metres, or 9.26 km."
+    },
+    "unidade": {
+     "pt": "km",
+     "en": "km"
+    },
+    "id": "m02-3.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O alcance do rádio é de **6 milhas náuticas**. Descubra quais barcos conseguem falar com o farol, convertendo tudo para quilômetros.",
+     "en": "The radio reaches **6 nautical miles**. Find out which boats can talk to the lighthouse, converting everything to kilometres."
+    },
+    "base": {
+     "pt": "barcos_km = {\"Estrela\": 7.9, \"Maré Alta\": 14.2, \"Peixinho\": 10.8, \"Vento Sul\": 11.6}\n\nalcance_km = 6 * ___\n\nfor nome, km in barcos_km.items():\n    if km ___ alcance_km:\n        print(nome, \"ouve o farol\")",
+     "en": "boats_km = {\"Estrela\": 7.9, \"Maré Alta\": 14.2, \"Peixinho\": 10.8, \"Vento Sul\": 11.6}\n\nreach_km = 6 * ___\n\nfor name, km in boats_km.items():\n    if km ___ reach_km:\n        print(name, \"hears the lighthouse\")"
+    },
+    "solucao": {
+     "pt": "barcos_km = {\"Estrela\": 7.9, \"Maré Alta\": 14.2, \"Peixinho\": 10.8, \"Vento Sul\": 11.6}\n\nalcance_km = 6 * 1.852\n\nfor nome, km in barcos_km.items():\n    if km <= alcance_km:\n        print(nome, \"ouve o farol\")",
+     "en": "boats_km = {\"Estrela\": 7.9, \"Maré Alta\": 14.2, \"Peixinho\": 10.8, \"Vento Sul\": 11.6}\n\nreach_km = 6 * 1.852\n\nfor name, km in boats_km.items():\n    if km <= reach_km:\n        print(name, \"hears the lighthouse\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "alcance_km < 1000",
+       "fb": "O alcance ficou em metros, mas os barcos estão em quilômetros. Compare na mesma unidade."
+      },
+      {
+       "teste": "_perto(alcance_km, 11.112, .001)",
+       "fb": "Uma milha náutica tem 1,852 km."
+      },
+      {
+       "teste": "\"Maré Alta\" not in _saida",
+       "fb": "Saíram os barcos que estão longe. Confira o sinal da comparação."
+      },
+      {
+       "teste": "\"Peixinho\" in _saida and \"Estrela\" in _saida and \"Vento Sul\" not in _saida",
+       "fb": "Dois barcos ouvem: Estrela e Peixinho."
+      }
+     ],
+     "en": [
+      {
+       "teste": "reach_km < 1000",
+       "fb": "The reach is in metres, but the boats are in kilometres. Compare in the same unit."
+      },
+      {
+       "teste": "_perto(reach_km, 11.112, .001)",
+       "fb": "A nautical mile is 1.852 km."
+      },
+      {
+       "teste": "\"Maré Alta\" not in _saida",
+       "fb": "The far boats came out. Check the comparison sign."
+      },
+      {
+       "teste": "\"Peixinho\" in _saida and \"Estrela\" in _saida and \"Vento Sul\" not in _saida",
+       "fb": "Two boats can hear: Estrela and Peixinho."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quanto vale uma milha náutica em quilômetros?",
+      "en": "How long is a nautical mile in kilometres?"
+     },
+     {
+      "pt": "1.852 metros são `1.852` quilômetros (no Python a vírgula é um ponto).",
+      "en": "1,852 metres are `1.852` kilometres."
+     },
+     {
+      "pt": "Com 3 milhas: `3 * 1.852` dá 5,556 km; quem está a 5 km ouve porque `5 <= 5.556`.",
+      "en": "With 3 miles: `3 * 1.852` is 5.556 km; someone 5 km away hears because `5 <= 5.556`."
+     }
+    ],
+    "certo": {
+     "pt": "O Vento Sul ficou de fora por meio quilômetro. Sem converter, ninguém entraria.",
+     "en": "Vento Sul missed out by half a kilometre. Without converting, nobody would get in."
+    },
+    "pecas": {
+     "pt": [
+      "1.852",
+      "1852",
+      "<=",
+      ">"
+     ],
+     "en": [
+      "1.852",
+      "1852",
+      "<=",
+      ">"
+     ]
+    },
+    "semMapa": true,
+    "id": "m02-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "Escreva a **unidade no nome** (`raio_m`, `rota_km`) e só compare medidas na mesma unidade.",
+   "en": "Write the **unit in the name** (`radius_m`, `route_km`) and only compare measures in the same unit."
+  },
+  "figura": "m02-3"
+ },
+ {
+  "id": "m02-4",
+  "mundo": "02",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O GPS treme",
+   "en": "GPS wobbles"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Parado, mas andando",
+     "en": "Still, but moving"
+    },
+    "texto": [
+     {
+      "pt": "Deixe o celular parado na areia e ele vai anotar pontos um pouco diferentes a cada segundo. O sinal vem de satélites e chega com um erro de alguns metros.",
+      "en": "Leave your phone still on the sand and it will record slightly different points each second. The signal comes from satellites and arrives with an error of a few metres."
+     },
+     {
+      "pt": "Se você somar todos esses tremidos, a tartaruga que dormiu “andou” centenas de metros.",
+      "en": "Add up all those wobbles and the turtle that was asleep has “travelled” hundreds of metres."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Precisão do GPS",
+      "en": "GPS accuracy"
+     },
+     "def": {
+      "pt": "O tamanho do erro esperado. Um celular ao ar livre erra em geral de 3 a 10 metros.",
+      "en": "The size of the expected error. A phone outdoors is usually off by 3 to 10 metres."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Casas decimais demais",
+     "en": "Too many decimals"
+    },
+    "texto": [
+     {
+      "pt": "A quarta casa decimal de um grau vale uns **11 metros**; a quinta, 1 metro; a sexta, 11 centímetros. Escrever dez casas não melhora a medida, só finge precisão.",
+      "en": "The fourth decimal place of a degree is about **11 metres**; the fifth, 1 metre; the sixth, 11 centimetres. Writing ten places does not improve the measurement, it only fakes precision."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Um relatório diz que a tartaruga está em `-5.2087461938, -35.3341920571`, medido por um celular. O que é honesto escrever?",
+     "en": "A report says the turtle is at `-5.2087461938, -35.3341920571`, measured by a phone. What is honest to write?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "`-5.2087, -35.3342`, com erro de cerca de 10 metros",
+       "en": "`-5.2087, -35.3342`, with an error of about 10 metres"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Quatro casas dão uns 11 metros, do tamanho do erro do celular.",
+       "en": "Four places are about 11 metres, the size of the phone's error."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As dez casas, porque mais números é mais precisão",
+       "en": "All ten places, because more digits is more precision"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A décima casa mede menos que um grão de areia. O celular não enxerga isso.",
+       "en": "The tenth place is smaller than a grain of sand. The phone cannot see that."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`-5, -35`, para não errar",
+       "en": "`-5, -35`, to be safe"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí o erro passa de 30 quilômetros: já é outra vila.",
+       "en": "Then the error is over 30 kilometres: another village altogether."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "De quantos metros é o erro do celular?",
+      "en": "How many metres is the phone's error?"
+     },
+     {
+      "pt": "4 casas ≈ 11 m; 5 casas ≈ 1 m; 1 casa ≈ 11 km.",
+      "en": "4 places ≈ 11 m; 5 places ≈ 1 m; 1 place ≈ 11 km."
+     },
+     {
+      "pt": "Para o centro de uma cidade, 2 casas (cerca de 1 km) já bastam.",
+      "en": "For a city centre, 2 places (about 1 km) are enough."
+     }
+    ],
+    "explicacao": {
+     "pt": "Guarde só as casas que a medida sustenta e diga o erro.",
+     "en": "Keep only the places the measurement supports, and state the error."
+    },
+    "id": "m02-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "A trilha da Turtle tem tremidos: saltos menores que 10 metros não são movimento. Some só os trechos de **10 metros ou mais**.",
+     "en": "Turtle's track has wobbles: jumps under 10 metres are not movement. Add only the legs of **10 metres or more**."
+    },
+    "base": {
+     "pt": "saltos_m = [3.1, 48.0, 5.2, 61.5, 2.4, 4.9, 55.3, 7.7, 1.8, 40.2]\n\nbruto_m = sum(saltos_m)\n\nlimpo_m = 0\nfor salto in saltos_m:\n    if ___:\n        limpo_m = limpo_m + ___\n\nprint(\"somando tudo:\", round(bruto_m, 1), \"m\")\nprint(\"sem os tremidos:\", round(limpo_m, 1), \"m\")",
+     "en": "jumps_m = [3.1, 48.0, 5.2, 61.5, 2.4, 4.9, 55.3, 7.7, 1.8, 40.2]\n\nraw_m = sum(jumps_m)\n\nclean_m = 0\nfor jump in jumps_m:\n    if ___:\n        clean_m = clean_m + ___\n\nprint(\"adding everything:\", round(raw_m, 1), \"m\")\nprint(\"without wobbles:\", round(clean_m, 1), \"m\")"
+    },
+    "solucao": {
+     "pt": "saltos_m = [3.1, 48.0, 5.2, 61.5, 2.4, 4.9, 55.3, 7.7, 1.8, 40.2]\n\nbruto_m = sum(saltos_m)\n\nlimpo_m = 0\nfor salto in saltos_m:\n    if salto >= 10:\n        limpo_m = limpo_m + salto\n\nprint(\"somando tudo:\", round(bruto_m, 1), \"m\")\nprint(\"sem os tremidos:\", round(limpo_m, 1), \"m\")",
+     "en": "jumps_m = [3.1, 48.0, 5.2, 61.5, 2.4, 4.9, 55.3, 7.7, 1.8, 40.2]\n\nraw_m = sum(jumps_m)\n\nclean_m = 0\nfor jump in jumps_m:\n    if jump >= 10:\n        clean_m = clean_m + jump\n\nprint(\"adding everything:\", round(raw_m, 1), \"m\")\nprint(\"without wobbles:\", round(clean_m, 1), \"m\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "not _perto(limpo_m, 25.1)",
+       "fb": "Você somou justamente os tremidos. Inverta a comparação."
+      },
+      {
+       "teste": "limpo_m != 4",
+       "fb": "Você contou os trechos. O pedido é somar os metros de cada um."
+      },
+      {
+       "teste": "_perto(limpo_m, 205, .001)",
+       "fb": "O total sem tremidos deveria dar 205 metros."
+      }
+     ],
+     "en": [
+      {
+       "teste": "not _perto(clean_m, 25.1)",
+       "fb": "You added exactly the wobbles. Flip the comparison."
+      },
+      {
+       "teste": "clean_m != 4",
+       "fb": "You counted the legs. The request is to add up their metres."
+      },
+      {
+       "teste": "_perto(clean_m, 205, .001)",
+       "fb": "The total without wobbles should be 205 metres."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual condição separa passo de tremido?",
+      "en": "What condition separates a step from a wobble?"
+     },
+     {
+      "pt": "`salto >= 10` deixa passar só o que é movimento.",
+      "en": "`jump >= 10` lets only real movement through."
+     },
+     {
+      "pt": "Para somar só notas azuis: `if nota >= 7: total = total + nota`.",
+      "en": "To add only passing marks: `if mark >= 7: total = total + mark`."
+     }
+    ],
+    "certo": {
+     "pt": "O tremor inventava 25 metros em dez pontos. Num dia inteiro, viram quilômetros.",
+     "en": "The wobble made up 25 metres in ten points. Over a whole day that becomes kilometres."
+    },
+    "pecas": {
+     "pt": [
+      "salto >= 10",
+      "salto < 10",
+      "salto",
+      "1"
+     ],
+     "en": [
+      "jump >= 10",
+      "jump < 10",
+      "jump",
+      "1"
+     ]
+    },
+    "semMapa": true,
+    "id": "m02-4.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Uma coordenada foi arredondada para **três casas decimais**. Se quatro casas valem 11 metros, de quantos **metros** é o passo com três?",
+     "en": "A coordinate was rounded to **three decimal places**. If four places are 11 metres, how many **metres** is the step with three?"
+    },
+    "valor": 110,
+    "tol": 2,
+    "erros": [
+     {
+      "valor": 1.1,
+      "fb": {
+       "pt": "Isso seria com cinco casas. Com menos casas o passo cresce.",
+       "en": "That would be five places. With fewer places the step grows."
+      },
+      "tol": 0.1
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Uma casa a menos deixa o passo maior ou menor?",
+      "en": "Does one place fewer make the step bigger or smaller?"
+     },
+     {
+      "pt": "Cada casa multiplica por dez.",
+      "en": "Each place multiplies by ten."
+     },
+     {
+      "pt": "De 5 casas (1,1 m) para 4 casas: 11 m. Dez vezes mais.",
+      "en": "From 5 places (1.1 m) to 4 places: 11 m. Ten times more."
+     }
+    ],
+    "explicacao": {
+     "pt": "Dez vezes 11: cerca de 110 metros, um quarteirão.",
+     "en": "Ten times 11: about 110 metres, a city block."
+    },
+    "unidade": {
+     "pt": "metros",
+     "en": "metres"
+    },
+    "id": "m02-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "GPS de celular erra de **3 a 10 metros**. Quatro casas decimais bastam, e tremido não é caminhada.",
+   "en": "Phone GPS is off by **3 to 10 metres**. Four decimals are enough, and a wobble is not a walk."
+  },
+  "figura": "m02-4"
+ },
+ {
+  "id": "m02-missao",
+  "mundo": "02",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Duas rotas para casa",
+   "en": "Two routes home"
+  },
+  "minutos": 10,
+  "quem": "iara",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Qual caminho a Turtle deve pegar?",
+     "en": "Which way should Turtle go?"
+    },
+    "texto": [
+     {
+      "pt": "Do Farol até Barra Nova existem duas rotas: uma pela costa e outra por fora, no mar aberto. A comunidade quer saber quantos quilômetros a Turtle economiza na mais curta.",
+      "en": "From the Lighthouse to Barra Nova there are two routes: one along the coast and one offshore, in open sea. The community wants to know how many kilometres Turtle saves on the shorter one."
+     },
+     {
+      "pt": "O primeiro cálculo que chegou dizia “0,31 contra 0,48”. Alguém somou graus e esqueceu a unidade. Refaça.",
+      "en": "The first calculation that came in said “0.31 against 0.48”. Someone added degrees and forgot the unit. Do it again."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Some os trechos de cada rota, sempre de um ponto até o **seguinte**. A função do arco já está pronta.",
+     "en": "Add up the legs of each route, always from one point to the **next**. The arc function is ready."
+    },
+    "base": {
+     "pt": "import math\n\ndef distancia_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\ncosta = [(-5.21, -35.33), (-5.17, -35.40), (-5.14, -35.52), (-5.14, -35.63)]\nmar_aberto = [(-5.21, -35.33), (-5.06, -35.36), (-5.03, -35.55), (-5.14, -35.63)]\n\ndef comprimento_km(rota):\n    total = 0\n    for i in range(len(rota) - 1):\n        total = total + distancia_km(rota[i], ___)\n    return total\n\ncosta_km = comprimento_km(costa)\naberto_km = ___\nprint(\"pela costa:\", round(costa_km, 1), \"km\")\nprint(\"por fora:\", round(aberto_km, 1), \"km\")\nimprimir(costa, tinta=\"urucum\", nome=\"Pela costa\", linha=True)\nimprimir(mar_aberto, tinta=\"mata\", nome=\"Por fora\", linha=True)",
+     "en": "import math\n\ndef distance_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\ncoast_route = [(-5.21, -35.33), (-5.17, -35.40), (-5.14, -35.52), (-5.14, -35.63)]\nsea_open = [(-5.21, -35.33), (-5.06, -35.36), (-5.03, -35.55), (-5.14, -35.63)]\n\ndef length_km(route):\n    total = 0\n    for i in range(len(route) - 1):\n        total = total + distance_km(route[i], ___)\n    return total\n\ncoast_route_km = length_km(coast_route)\nopen_km = ___\nprint(\"along the coast:\", round(coast_route_km, 1), \"km\")\nprint(\"offshore:\", round(open_km, 1), \"km\")\nstamp(coast_route, ink=\"annatto\", name=\"Along the coast\", line=True)\nstamp(sea_open, ink=\"forest\", name=\"Offshore\", line=True)"
+    },
+    "solucao": {
+     "pt": "import math\n\ndef distancia_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\ncosta = [(-5.21, -35.33), (-5.17, -35.40), (-5.14, -35.52), (-5.14, -35.63)]\nmar_aberto = [(-5.21, -35.33), (-5.06, -35.36), (-5.03, -35.55), (-5.14, -35.63)]\n\ndef comprimento_km(rota):\n    total = 0\n    for i in range(len(rota) - 1):\n        total = total + distancia_km(rota[i], rota[i + 1])\n    return total\n\ncosta_km = comprimento_km(costa)\naberto_km = comprimento_km(mar_aberto)\nprint(\"pela costa:\", round(costa_km, 1), \"km\")\nprint(\"por fora:\", round(aberto_km, 1), \"km\")\nimprimir(costa, tinta=\"urucum\", nome=\"Pela costa\", linha=True)\nimprimir(mar_aberto, tinta=\"mata\", nome=\"Por fora\", linha=True)",
+     "en": "import math\n\ndef distance_km(a, b):\n    lat1, lon1 = math.radians(a[0]), math.radians(a[1])\n    lat2, lon2 = math.radians(b[0]), math.radians(b[1])\n    x = (math.sin((lat2 - lat1) / 2) ** 2\n         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)\n    return 2 * 6371 * math.asin(math.sqrt(x))\n\ncoast_route = [(-5.21, -35.33), (-5.17, -35.40), (-5.14, -35.52), (-5.14, -35.63)]\nsea_open = [(-5.21, -35.33), (-5.06, -35.36), (-5.03, -35.55), (-5.14, -35.63)]\n\ndef length_km(route):\n    total = 0\n    for i in range(len(route) - 1):\n        total = total + distance_km(route[i], route[i + 1])\n    return total\n\ncoast_route_km = length_km(coast_route)\nopen_km = length_km(sea_open)\nprint(\"along the coast:\", round(coast_route_km, 1), \"km\")\nprint(\"offshore:\", round(open_km, 1), \"km\")\nstamp(coast_route, ink=\"annatto\", name=\"Along the coast\", line=True)\nstamp(sea_open, ink=\"forest\", name=\"Offshore\", line=True)"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "costa_km > 1",
+       "fb": "A rota deu zero: você mediu cada ponto até ele mesmo. O seguinte é `i + 1`."
+      },
+      {
+       "teste": "_perto(costa_km, 34.821, .01)",
+       "fb": "A rota da costa deveria dar perto de 34,8 km. Cada trecho vai do ponto `i` até o ponto `i + 1`."
+      },
+      {
+       "teste": "_perto(aberto_km, 53.418, .01)",
+       "fb": "Falta medir a segunda rota com a mesma função."
+      }
+     ],
+     "en": [
+      {
+       "teste": "coast_route_km > 1",
+       "fb": "The route is zero: you measured each point to itself. The next one is `i + 1`."
+      },
+      {
+       "teste": "_perto(coast_route_km, 34.821, .01)",
+       "fb": "The coastal route should be about 34.8 km. Each leg goes from point `i` to point `i + 1`."
+      },
+      {
+       "teste": "_perto(open_km, 53.418, .01)",
+       "fb": "The second route still has to be measured with the same function."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Um trecho liga quais dois pontos da lista?",
+      "en": "Which two points of the list does a leg join?"
+     },
+     {
+      "pt": "O ponto `i` e o vizinho dele, `rota[i + 1]`.",
+      "en": "Point `i` and its neighbour, `route[i + 1]`."
+     },
+     {
+      "pt": "Para somar degraus de uma escada: `abs(alturas[i + 1] - alturas[i])`.",
+      "en": "To add the steps of a staircase: `abs(heights[i + 1] - heights[i])`."
+     }
+    ],
+    "certo": {
+     "pt": "As duas rotas medidas em quilômetros, trecho por trecho.",
+     "en": "Both routes measured in kilometres, leg by leg."
+    },
+    "pecas": {
+     "pt": [
+      "rota[i + 1]",
+      "rota[i]",
+      "comprimento_km(mar_aberto)",
+      "costa_km"
+     ],
+     "en": [
+      "route[i + 1]",
+      "route[i]",
+      "length_km(sea_open)",
+      "coast_route_km"
+     ]
+    },
+    "painel": {
+     "base": "enseada",
+     "janela": [
+      -35.95,
+      -5.55,
+      -35.05,
+      -4.95
+     ]
+    },
+    "id": "m02-missao.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "A costa tem **34,8 km** e o mar aberto, **53,4 km**. Quantos **quilômetros** a rota da costa economiza?",
+     "en": "The coast is **34.8 km** and the open sea **53.4 km**. How many **kilometres** does the coastal route save?"
+    },
+    "valor": 18.6,
+    "tol": 0.15,
+    "erros": [],
+    "pistas": [
+     {
+      "pt": "Economia é diferença ou soma?",
+      "en": "Is saving a difference or a sum?"
+     },
+     {
+      "pt": "A maior menos a menor.",
+      "en": "The larger minus the smaller."
+     },
+     {
+      "pt": "Entre 50 e 42 km, a economia é 8 km.",
+      "en": "Between 50 and 42 km, the saving is 8 km."
+     }
+    ],
+    "explicacao": {
+     "pt": "É a diferença entre as duas, em quilômetros.",
+     "en": "It is the difference between the two, in kilometres."
+    },
+    "unidade": {
+     "pt": "km",
+     "en": "km"
+    },
+    "id": "m02-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que falta para poder dizer “vá pela costa”?",
+     "en": "What is missing before you can say “take the coast”?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Saber de corrente, redes de pesca e barcos: mais curta não é mais segura",
+       "en": "Knowing about currents, fishing nets and boats: shorter is not safer"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "A distância responde só uma parte da pergunta.",
+       "en": "Distance answers only part of the question."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: a menor distância é sempre a melhor",
+       "en": "Nothing: the shortest is always best"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Medimos comprimento, não perigo nem esforço.",
+       "en": "We measured length, not danger or effort."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Medir de novo com dez casas decimais",
+       "en": "Measuring again with ten decimals"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os pontos têm erro de metros. Mais casas não mudam a decisão.",
+       "en": "The points are off by metres. More places do not change the decision."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que a conta mediu, e o que ela não viu?",
+      "en": "What did the sum measure, and what did it not see?"
+     },
+     {
+      "pt": "Mapa de distância não mostra corrente nem rede de pesca.",
+      "en": "A distance map does not show currents or fishing nets."
+     },
+     {
+      "pt": "No carro, o caminho mais curto pode ter estrada de terra: a conta não conta isso.",
+      "en": "By car, the shortest way may be a dirt road: the sum does not tell you."
+     }
+    ],
+    "explicacao": {
+     "pt": "Entregue o número com a unidade e com o que ele não mostra.",
+     "en": "Hand in the number with its unit and with what it does not show."
+    },
+    "id": "m02-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Rota é a soma dos trechos, em **quilômetros**. E a mais curta nem sempre é a melhor.",
+   "en": "A route is the sum of its legs, in **kilometres**. And the shortest is not always the best."
+  },
+  "entrega": {
+   "pt": "A Turtle escolheu a rota sabendo quantos quilômetros tem cada uma, e a unidade está escrita no mapa.",
+   "en": "Turtle chose the route knowing how many kilometres each one has, and the unit is written on the map."
+  }
+ }
+]

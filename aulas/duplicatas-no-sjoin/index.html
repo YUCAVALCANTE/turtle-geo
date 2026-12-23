@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Duplicatas no sjoin: como não contar duas vezes · Turtle.geo</title>
+<meta name="description" content="Áreas sobrepostas repetem linhas na junção espacial. Compare linhas com códigos únicos antes de somar pessoas.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/duplicatas-no-sjoin/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/duplicatas-no-sjoin/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Duplicatas no sjoin: como não contar duas vezes · Turtle.geo">
+<meta property="og:description" content="Áreas sobrepostas repetem linhas na junção espacial. Compare linhas com códigos únicos antes de somar pessoas.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/duplicatas-no-sjoin/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Duplicatas no sjoin: como não contar duas vezes","description":"Áreas sobrepostas repetem linhas na junção espacial. Compare linhas com códigos únicos antes de somar pessoas.","url":"https://yucavalcante.com/turtle-geo/aulas/duplicatas-no-sjoin/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Duplicata"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Duplicatas no sjoin","item":"https://yucavalcante.com/turtle-geo/aulas/duplicatas-no-sjoin/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m06-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 06</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 06 · O posto de saúde</p>
+      <h1>Duplicatas no sjoin: como não contar duas vezes</h1>
+      <p class="lead">Áreas sobrepostas repetem linhas na junção espacial. Compare linhas com códigos únicos antes de somar pessoas.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m06-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m06-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Duas manchas, uma vila</h3>
+      <p>Com alcance de 12 km, Serrote cai na mancha de <strong>dois</strong> postos. O <code>sjoin</code> devolve uma linha para cada par, então Serrote aparece duas vezes. Somar as pessoas dessa tabela conta os mesmos moradores em dobro.</p>
+      <h3>Uma linha por identificador</h3>
+      <p><code>drop_duplicates(&quot;codigo&quot;)</code> fica com a primeira linha de cada código. Use o <strong>identificador</strong>, não o nome: duas vilas podem ter o mesmo nome.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>unicas = juntos.drop_duplicates(&quot;codigo&quot;)</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Duplicata</dt><dd>A mesma coisa do mundo em mais de uma linha. Infla contagens e somas.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Com alcance de <strong>12 km</strong>, conte as pessoas sem repetir ninguém.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import geopandas as gpd
+
+comunidades = gpd.read_file(&quot;comunidades.geojson&quot;).to_crs(31985)
+postos = gpd.read_file(&quot;postos.geojson&quot;).to_crs(31985)
+
+alcance = postos.copy()
+alcance[&quot;geometry&quot;] = postos.buffer(12000)
+
+juntos = gpd.sjoin(comunidades, alcance, predicate=&quot;within&quot;)
+unicas = juntos.drop_duplicates(&quot;codigo&quot;)
+
+print(&quot;linhas:&quot;, len(juntos), &quot;comunidades:&quot;, len(unicas))
+print(&quot;pessoas com repetição:&quot;, juntos[&quot;pessoas&quot;].sum())
+print(&quot;pessoas de verdade:&quot;, unicas[&quot;pessoas&quot;].sum())
+imprimir(alcance, tinta=&quot;sol&quot;, nome=&quot;Até 12 km&quot;)
+imprimir(unicas, tinta=&quot;mata&quot;, nome=&quot;Dentro&quot;)</code></pre>
+      <p class="conclusao">Eram 4.990 com repetição e 4.585 sem: 405 pessoas contadas em dobro.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Depois do <code>sjoin</code>, compare <strong>linhas</strong> com <strong>códigos únicos</strong>. Para contar gente, uma linha por código.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m06-4">Jogar “Contado duas vezes”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Counted twice</summary>
+      <p>With a 12 km reach, Serrote falls in the patch of <strong>two</strong> posts. <code>sjoin</code> returns one row per pair, so Serrote appears twice. Adding up people in that table counts the same residents double.</p>
+      <p><code>drop_duplicates(&quot;code&quot;)</code> keeps the first row of each code. Use the <strong>identifier</strong>, not the name: two villages may share a name.</p>
+    <p>After <code>sjoin</code>, compare <strong>rows</strong> with <strong>unique codes</strong>. To count people, one row per code.</p>
+    <p><a href="../../?lang=en#/licao/m06-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../sjoin-geopandas/">Spatial join no GeoPandas: como usar o sjoin</a></li><li>Depois: <a href="../contagem-ou-taxa/">Contagem ou taxa? Como fazer um mapa coroplético honesto</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Contains e intersects no Shapely: qual é a diferença · Turtle.geo</title>
+<meta name="description" content="Um ponto na borda está dentro? Entenda contains e intersects e escreva a regra da beira na sua análise.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/contains-e-intersects/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/contains-e-intersects/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Contains e intersects no Shapely: qual é a diferença · Turtle.geo">
+<meta property="og:description" content="Um ponto na borda está dentro? Entenda contains e intersects e escreva a regra da beira na sua análise.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/contains-e-intersects/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Contains e intersects no Shapely: qual é a diferença","description":"Um ponto na borda está dentro? Entenda contains e intersects e escreva a regra da beira na sua análise.","url":"https://yucavalcante.com/turtle-geo/aulas/contains-e-intersects/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Predicado espacial"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Contains e intersects no Shapely","item":"https://yucavalcante.com/turtle-geo/aulas/contains-e-intersects/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m03-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · O contorno do mangue</p>
+      <h1>Contains e intersects no Shapely: qual é a diferença</h1>
+      <p class="lead">Um ponto na borda está dentro? Entenda contains e intersects e escreva a regra da beira na sua análise.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03-4-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m03-4-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Perguntar para a forma</h3>
+      <p>As formas conversam. <code>reserva.contains(ninho)</code> pergunta se a reserva contém o ninho. <code>trilha.intersects(lagoa)</code> pergunta se as duas se tocam em algum lugar.</p>
+      <p>A resposta é <code>True</code> ou <code>False</code>.</p>
+      <h3>A cerca é de quem?</h3>
+      <p>Um ponto exatamente <strong>em cima</strong> do limite não está dentro: <code>contains</code> responde <code>False</code>. Já <code>intersects</code> responde <code>True</code>, porque encostar conta.</p>
+      <p>Quem decide se a beira vale é a regra do problema, não o computador.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Predicado espacial</dt><dd>Uma pergunta de sim ou não entre duas formas: contém, cruza, toca.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Quais ninhos estão dentro da reserva? Separe os protegidos dos que ficaram de fora.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from shapely.geometry import Point, Polygon
+
+reserva = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])
+ninhos = [Point(300, 260), Point(520, 420), Point(900, 200), Point(700, 540), Point(120, 600)]
+
+dentro = [n for n in ninhos if reserva.contains(n)]
+fora = [n for n in ninhos if not reserva.contains(n)]
+
+print(&quot;dentro:&quot;, len(dentro), &quot;fora:&quot;, len(fora))
+imprimir(reserva, tinta=&quot;mata&quot;, nome=&quot;Reserva&quot;)
+imprimir(dentro, tinta=&quot;sol&quot;, nome=&quot;Ninhos protegidos&quot;)
+imprimir(fora, tinta=&quot;urucum&quot;, nome=&quot;Ninhos de fora&quot;)</code></pre>
+      <p class="conclusao">Três protegidos, dois de fora, cinco no total: a conta fecha.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>contains</code> quer o <strong>miolo</strong>; <code>intersects</code> aceita <strong>encostar</strong>. A regra da beira precisa estar escrita.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-4">Jogar “Dentro, fora e na beira”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Inside, outside and on the edge</summary>
+      <p>Shapes talk to each other. <code>reserve.contains(nest)</code> asks whether the reserve contains the nest. <code>trail.intersects(lagoon)</code> asks whether the two touch anywhere.</p>
+      <p>The answer is <code>True</code> or <code>False</code>.</p>
+      <p>A point exactly <strong>on</strong> the boundary is not inside: <code>contains</code> answers <code>False</code>. But <code>intersects</code> answers <code>True</code>, because touching counts.</p>
+      <p>Whether the edge counts is decided by the rule of the problem, not by the computer.</p>
+    <p><code>contains</code> wants the <strong>interior</strong>; <code>intersects</code> accepts <strong>touching</strong>. The edge rule must be written down.</p>
+    <p><a href="../../?lang=en#/licao/m03-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../poligono-invalido-shapely/">Polígono inválido no Shapely: como achar e corrigir</a></li><li>Depois: <a href="../projecao-cartografica/">Projeção cartográfica: por que a Groenlândia parece tão grande</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

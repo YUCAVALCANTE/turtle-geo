@@ -1,0 +1,1385 @@
+[
+ {
+  "id": "m03-1",
+  "mundo": "03",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Três formas bastam",
+   "en": "Three shapes are enough"
+  },
+  "minutos": 4,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Ponto, linha, polígono",
+     "en": "Point, line, polygon"
+    },
+    "texto": [
+     {
+      "pt": "Quase todo mapa é feito de três formas. O **ponto** marca um lugar. A **linha** liga lugares. O **polígono** cerca uma área.",
+      "en": "Almost every map is made of three shapes. A **point** marks a place. A **line** joins places. A **polygon** encloses an area."
+     },
+     {
+      "pt": "A escolha depende da pergunta. Uma cidade é ponto num mapa do Brasil e polígono num mapa do bairro.",
+      "en": "The choice depends on the question. A city is a point on a map of Brazil and a polygon on a neighbourhood map."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Geometria",
+      "en": "Geometry"
+     },
+     "def": {
+      "pt": "A forma de uma coisa no mapa: ponto, linha ou polígono.",
+      "en": "The shape of a thing on the map: point, line or polygon."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O Shapely desenha",
+     "en": "Shapely draws"
+    },
+    "texto": [
+     {
+      "pt": "Shapely é a biblioteca do Python para formas. Ela recebe pares **(x, y)**. Neste mundo os números já estão em **metros**, contados a partir do canto do mangue.",
+      "en": "Shapely is Python's library for shapes. It takes **(x, y)** pairs. In this world the numbers are already in **metres**, counted from the corner of the mangrove."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "from shapely.geometry import Point, LineString, Polygon\nninho = Point(300, 200)",
+     "en": "from shapely.geometry import Point, LineString, Polygon\nnest = Point(300, 200)"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Que forma responde a cada pergunta?",
+     "en": "Which shape answers each question?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "p",
+       "texto": {
+        "pt": "Ponto",
+        "en": "Point"
+       }
+      },
+      {
+       "id": "l",
+       "texto": {
+        "pt": "Linha",
+        "en": "Line"
+       }
+      },
+      {
+       "id": "a",
+       "texto": {
+        "pt": "Polígono",
+        "en": "Polygon"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "Onde estão os ninhos?",
+        "en": "Where are the nests?"
+       },
+       "certa": "p",
+       "fb": {
+        "pt": "Só importa o lugar de cada ninho, não o tamanho dele.",
+        "en": "Only the place of each nest matters, not its size."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Quantos metros tem a trilha?",
+        "en": "How many metres long is the trail?"
+       },
+       "certa": "l",
+       "fb": {
+        "pt": "Comprimento se mede numa linha.",
+        "en": "Length is measured on a line."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Qual é o tamanho da área protegida?",
+        "en": "How big is the protected area?"
+       },
+       "certa": "a",
+       "fb": {
+        "pt": "Área só existe dentro de um contorno fechado.",
+        "en": "Area only exists inside a closed outline."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Por onde passa o riacho?",
+        "en": "Where does the stream run?"
+       },
+       "certa": "l",
+       "fb": {
+        "pt": "O riacho é um caminho: linha. Viraria polígono se a pergunta fosse a largura.",
+        "en": "The stream is a path: a line. It would be a polygon if the question were its width."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A pergunta quer um lugar, um comprimento ou um tamanho?",
+      "en": "Does the question want a place, a length or a size?"
+     },
+     {
+      "pt": "Lugar: ponto. Comprimento: linha. Tamanho: polígono.",
+      "en": "Place: point. Length: line. Size: polygon."
+     },
+     {
+      "pt": "“Quanto mede a cerca?” pede uma linha, mesmo que a cerca feche um terreno.",
+      "en": "“How long is the fence?” wants a line, even if the fence closes a plot."
+     }
+    ],
+    "explicacao": {
+     "pt": "A pergunta vem antes, a forma vem depois.",
+     "en": "The question comes first, the shape comes after."
+    },
+    "id": "m03-1.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Crie as três formas do mangue: um ninho (ponto), a trilha (linha) e a lagoa (polígono).",
+     "en": "Create the three shapes of the mangrove: a nest (point), the trail (line) and the lagoon (polygon)."
+    },
+    "base": {
+     "pt": "from shapely.geometry import Point, LineString, Polygon\n\nninho = ___(300, 260)\ntrilha = ___([(100, 100), (400, 300), (700, 350), (1050, 640)])\nlagoa = ___([(620, 460), (860, 480), (800, 660), (640, 620)])\n\nprint(ninho.geom_type, trilha.geom_type, lagoa.geom_type)\nimprimir(lagoa, tinta=\"mar\", nome=\"Lagoa\")\nimprimir(trilha, tinta=\"urucum\", nome=\"Trilha\")\nimprimir(ninho, tinta=\"sol\", nome=\"Ninho\")",
+     "en": "from shapely.geometry import Point, LineString, Polygon\n\nnest = ___(300, 260)\ntrail = ___([(100, 100), (400, 300), (700, 350), (1050, 640)])\nlagoon = ___([(620, 460), (860, 480), (800, 660), (640, 620)])\n\nprint(nest.geom_type, trail.geom_type, lagoon.geom_type)\nstamp(lagoon, ink=\"sea\", name=\"Lagoon\")\nstamp(trail, ink=\"annatto\", name=\"Trail\")\nstamp(nest, ink=\"sun\", name=\"Nest\")"
+    },
+    "solucao": {
+     "pt": "from shapely.geometry import Point, LineString, Polygon\n\nninho = Point(300, 260)\ntrilha = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nlagoa = Polygon([(620, 460), (860, 480), (800, 660), (640, 620)])\n\nprint(ninho.geom_type, trilha.geom_type, lagoa.geom_type)\nimprimir(lagoa, tinta=\"mar\", nome=\"Lagoa\")\nimprimir(trilha, tinta=\"urucum\", nome=\"Trilha\")\nimprimir(ninho, tinta=\"sol\", nome=\"Ninho\")",
+     "en": "from shapely.geometry import Point, LineString, Polygon\n\nnest = Point(300, 260)\ntrail = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nlagoon = Polygon([(620, 460), (860, 480), (800, 660), (640, 620)])\n\nprint(nest.geom_type, trail.geom_type, lagoon.geom_type)\nstamp(lagoon, ink=\"sea\", name=\"Lagoon\")\nstamp(trail, ink=\"annatto\", name=\"Trail\")\nstamp(nest, ink=\"sun\", name=\"Nest\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "ninho.geom_type == \"Point\"",
+       "fb": "O ninho é um lugar só: `Point`."
+      },
+      {
+       "teste": "trilha.geom_type == \"LineString\"",
+       "fb": "A trilha é um caminho aberto: `LineString`. Com `Polygon` ela se fecharia sozinha."
+      },
+      {
+       "teste": "lagoa.geom_type == \"Polygon\"",
+       "fb": "A lagoa tem dentro e fora: `Polygon`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "nest.geom_type == \"Point\"",
+       "fb": "The nest is a single place: `Point`."
+      },
+      {
+       "teste": "trail.geom_type == \"LineString\"",
+       "fb": "The trail is an open path: `LineString`. With `Polygon` it would close itself."
+      },
+      {
+       "teste": "lagoon.geom_type == \"Polygon\"",
+       "fb": "The lagoon has an inside and an outside: `Polygon`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual das três formas tem começo e fim? Qual se fecha?",
+      "en": "Which shape has a start and an end? Which one closes?"
+     },
+     {
+      "pt": "Os nomes estão na linha do `import`.",
+      "en": "The names are on the `import` line."
+     },
+     {
+      "pt": "Uma estrada seria `LineString([(0, 0), (50, 80)])`.",
+      "en": "A road would be `LineString([(0, 0), (50, 80)])`."
+     }
+    ],
+    "certo": {
+     "pt": "Três formas, três tintas. O mapa já conta uma história.",
+     "en": "Three shapes, three inks. The map already tells a story."
+    },
+    "pecas": {
+     "pt": [
+      "Point",
+      "LineString",
+      "Polygon"
+     ],
+     "en": [
+      "Point",
+      "LineString",
+      "Polygon"
+     ]
+    },
+    "pacotes": [
+     "shapely"
+    ],
+    "painel": {
+     "unidade": "metros",
+     "janela": [
+      0,
+      0,
+      1200,
+      820
+     ]
+    },
+    "id": "m03-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O `Polygon` foi criado com quatro cantos. Quantos lados ele tem?",
+     "en": "The `Polygon` was created with four corners. How many sides does it have?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Quatro: o Shapely liga o último canto ao primeiro",
+       "en": "Four: Shapely joins the last corner to the first"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O contorno se fecha sozinho.",
+       "en": "The outline closes itself."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Três: faltou repetir o primeiro canto",
+       "en": "Three: the first corner was not repeated"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Repetir é opcional. O polígono sempre se fecha.",
+       "en": "Repeating is optional. A polygon always closes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum, é só uma lista de pontos",
+       "en": "None, it is just a list of points"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Uma lista não tem dentro. O polígono tem.",
+       "en": "A list has no inside. A polygon does."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que diferencia um polígono de uma linha?",
+      "en": "What makes a polygon different from a line?"
+     },
+     {
+      "pt": "O polígono volta ao começo.",
+      "en": "A polygon returns to its start."
+     },
+     {
+      "pt": "Com três cantos, `Polygon` dá um triângulo, com três lados.",
+      "en": "With three corners, `Polygon` gives a triangle, with three sides."
+     }
+    ],
+    "explicacao": {
+     "pt": "Todo polígono fecha: o último canto volta ao primeiro.",
+     "en": "Every polygon closes: the last corner returns to the first."
+    },
+    "id": "m03-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "**Ponto** para lugar, **linha** para caminho, **polígono** para área. A pergunta escolhe a forma.",
+   "en": "**Point** for a place, **line** for a path, **polygon** for an area. The question picks the shape."
+  },
+  "figura": "m03-1"
+ },
+ {
+  "id": "m03-2",
+  "mundo": "03",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Medir a forma",
+   "en": "Measuring the shape"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Comprimento e área",
+     "en": "Length and area"
+    },
+    "texto": [
+     {
+      "pt": "Toda linha tem `length` e todo polígono tem `area`. O resultado vem na **unidade das coordenadas**: se elas estão em metros, o comprimento sai em metros e a área em metros quadrados.",
+      "en": "Every line has `length` and every polygon has `area`. The result comes in the **unit of the coordinates**: if they are in metres, length is in metres and area in square metres."
+     },
+     {
+      "pt": "Se as coordenadas estivessem em graus, a área sairia em “graus quadrados”, que não existem no chão.",
+      "en": "If the coordinates were in degrees, the area would be in “square degrees”, which do not exist on the ground."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Hectare",
+      "en": "Hectare"
+     },
+     "def": {
+      "pt": "10.000 metros quadrados, um quadrado de 100 por 100 metros. Pouco mais que um campo de futebol.",
+      "en": "10,000 square metres, a square of 100 by 100 metres. A little more than a football pitch."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Perímetro também é length",
+     "en": "Perimeter is length too"
+    },
+    "texto": [
+     {
+      "pt": "Num polígono, `length` é a volta inteira do contorno. Serve para saber quanta cerca comprar, não o tamanho do terreno.",
+      "en": "On a polygon, `length` is the whole way round the outline. It tells you how much fence to buy, not how big the plot is."
+     }
+    ],
+    "quem": "siri"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Meça a trilha em metros e a reserva em **hectares**.",
+     "en": "Measure the trail in metres and the reserve in **hectares**."
+    },
+    "base": {
+     "pt": "from shapely.geometry import LineString, Polygon\n\ntrilha = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nreserva = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nmetros = trilha.___\nhectares = reserva.___ / ___\n\nprint(\"Trilha:\", round(metros), \"m\")\nprint(\"Reserva:\", round(hectares, 1), \"ha\")\nimprimir(reserva, tinta=\"mata\", nome=\"Reserva\")\nimprimir(trilha, tinta=\"urucum\", nome=\"Trilha\")",
+     "en": "from shapely.geometry import LineString, Polygon\n\ntrail = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nreserve = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nmetres = trail.___\nhectares = reserve.___ / ___\n\nprint(\"Trail:\", round(metres), \"m\")\nprint(\"Reserve:\", round(hectares, 1), \"ha\")\nstamp(reserve, ink=\"forest\", name=\"Reserve\")\nstamp(trail, ink=\"annatto\", name=\"Trail\")"
+    },
+    "solucao": {
+     "pt": "from shapely.geometry import LineString, Polygon\n\ntrilha = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nreserva = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nmetros = trilha.length\nhectares = reserva.area / 10000\n\nprint(\"Trilha:\", round(metros), \"m\")\nprint(\"Reserva:\", round(hectares, 1), \"ha\")\nimprimir(reserva, tinta=\"mata\", nome=\"Reserva\")\nimprimir(trilha, tinta=\"urucum\", nome=\"Trilha\")",
+     "en": "from shapely.geometry import LineString, Polygon\n\ntrail = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nreserve = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nmetres = trail.length\nhectares = reserve.area / 10000\n\nprint(\"Trail:\", round(metres), \"m\")\nprint(\"Reserve:\", round(hectares, 1), \"ha\")\nstamp(reserve, ink=\"forest\", name=\"Reserve\")\nstamp(trail, ink=\"annatto\", name=\"Trail\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "metros > 0",
+       "fb": "A linha não tem área, por isso deu zero. O comprimento é `length`."
+      },
+      {
+       "teste": "_perto(metros, trilha.length, .001)",
+       "fb": "A primeira medida é o comprimento da trilha."
+      },
+      {
+       "teste": "not _perto(hectares, reserva.length / 10000, .01)",
+       "fb": "Você usou a volta do contorno. O tamanho da reserva é `area`."
+      },
+      {
+       "teste": "_perto(hectares, reserva.area / 10000, .001)",
+       "fb": "Um hectare são 10.000 metros quadrados."
+      }
+     ],
+     "en": [
+      {
+       "teste": "metres > 0",
+       "fb": "A line has no area, hence zero. Its length is `length`."
+      },
+      {
+       "teste": "_perto(metres, trail.length, .001)",
+       "fb": "The first measure is the length of the trail."
+      },
+      {
+       "teste": "not _perto(hectares, reserve.length / 10000, .01)",
+       "fb": "You used the outline's perimeter. The size of the reserve is `area`."
+      },
+      {
+       "teste": "_perto(hectares, reserve.area / 10000, .001)",
+       "fb": "A hectare is 10,000 square metres."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Comprimento e área: como o Shapely chama cada um?",
+      "en": "Length and area: what does Shapely call them?"
+     },
+     {
+      "pt": "`length` e `area`, sem parênteses. Depois divida os m² por 10.000.",
+      "en": "`length` and `area`, without brackets. Then divide the m² by 10,000."
+     },
+     {
+      "pt": "Um lote: `lote.area / 10000` com 25.000 m² dá 2,5 ha.",
+      "en": "A plot: `plot.area / 10000` with 25,000 m² gives 2.5 ha."
+     }
+    ],
+    "certo": {
+     "pt": "A trilha passa de um quilômetro e a reserva tem 29,3 hectares.",
+     "en": "The trail is over a kilometre and the reserve is 29.3 hectares."
+    },
+    "pecas": {
+     "pt": [
+      "length",
+      "area",
+      "10000",
+      "1000"
+     ],
+     "en": [
+      "length",
+      "area",
+      "10000",
+      "1000"
+     ]
+    },
+    "pacotes": [
+     "shapely"
+    ],
+    "painel": {
+     "unidade": "metros",
+     "janela": [
+      0,
+      0,
+      1200,
+      820
+     ]
+    },
+    "id": "m03-2.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Um mangue mede **350.000 metros quadrados**. Quantos **hectares** são?",
+     "en": "A mangrove measures **350,000 square metres**. How many **hectares** is that?"
+    },
+    "valor": 35,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 350,
+      "fb": {
+       "pt": "Você dividiu por mil. O hectare tem dez mil metros quadrados.",
+       "en": "You divided by a thousand. A hectare has ten thousand square metres."
+      }
+     },
+     {
+      "valor": 0.35,
+      "fb": {
+       "pt": "Isso é em **quilômetros quadrados**. O pedido é em hectares.",
+       "en": "That is in **square kilometres**. The request is in hectares."
+      },
+      "tol": 0.01
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantos m² cabem num hectare?",
+      "en": "How many m² fit in a hectare?"
+     },
+     {
+      "pt": "Divida por 10.000.",
+      "en": "Divide by 10,000."
+     },
+     {
+      "pt": "80.000 m² ÷ 10.000 = 8 hectares.",
+      "en": "80,000 m² ÷ 10,000 = 8 hectares."
+     }
+    ],
+    "explicacao": {
+     "pt": "350.000 ÷ 10.000 = 35 hectares.",
+     "en": "350,000 ÷ 10,000 = 35 hectares."
+    },
+    "unidade": {
+     "pt": "ha",
+     "en": "ha"
+    },
+    "id": "m03-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Uma área foi calculada com longitude e latitude e deu **0,00231**. O que fazer?",
+     "en": "An area was computed with longitude and latitude and came out **0.00231**. What should you do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Passar as coordenadas para metros e medir de novo",
+       "en": "Convert the coordinates to metres and measure again"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Graus quadrados não viram m² com uma multiplicação só. O próximo mundo mostra como.",
+       "en": "Square degrees do not turn into m² with one multiplication. The next world shows how."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Escrever 0,00231 km²",
+       "en": "Write 0.00231 km²"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A conta não tinha quilômetros em lugar nenhum.",
+       "en": "There were no kilometres anywhere in the sum."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Multiplicar por 111",
+       "en": "Multiply by 111"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "111 km é o tamanho de um grau em linha, e só da latitude. Área tem dois lados.",
+       "en": "111 km is the size of one degree along a line, and only for latitude. Area has two sides."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Em que unidade estavam os números de entrada?",
+      "en": "What unit were the input numbers in?"
+     },
+     {
+      "pt": "A medida sai na unidade da coordenada.",
+      "en": "The measure comes out in the coordinate's unit."
+     },
+     {
+      "pt": "Se a entrada fosse em pés, a área sairia em pés quadrados.",
+      "en": "If the input were in feet, the area would be in square feet."
+     }
+    ],
+    "explicacao": {
+     "pt": "Medida boa começa com coordenada em metros.",
+     "en": "A good measurement starts with coordinates in metres."
+    },
+    "id": "m03-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "`length` e `area` saem na **unidade das coordenadas**. 1 hectare = 10.000 m².",
+   "en": "`length` and `area` come out in the **unit of the coordinates**. 1 hectare = 10,000 m²."
+  },
+  "figura": "m03-2"
+ },
+ {
+  "id": "m03-3",
+  "mundo": "03",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O contorno torto",
+   "en": "The twisted outline"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Quando a cerca se cruza",
+     "en": "When the fence crosses itself"
+    },
+    "texto": [
+     {
+      "pt": "A ordem dos cantos importa. Se alguém anota o segundo canto depois do terceiro, a linha se cruza e o polígono vira uma gravata-borboleta. Ele é **inválido**.",
+      "en": "The order of the corners matters. If someone writes the second corner after the third, the line crosses itself and the polygon becomes a bow tie. It is **invalid**."
+     },
+     {
+      "pt": "O pior: a área continua saindo, só que errada. Nenhum aviso aparece.",
+      "en": "The worst part: the area still comes out, just wrong. No warning appears."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Geometria válida",
+      "en": "Valid geometry"
+     },
+     "def": {
+      "pt": "Um contorno que não se cruza nem se sobrepõe. No Shapely, `is_valid` responde True ou False.",
+      "en": "An outline that does not cross or overlap itself. In Shapely, `is_valid` answers True or False."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Conserto automático tem limite",
+     "en": "Automatic repair has limits"
+    },
+    "texto": [
+     {
+      "pt": "`make_valid` transforma um contorno torto em formas válidas. Só que ele não sabe qual era a sua intenção: da gravata, faz dois triângulos.",
+      "en": "`make_valid` turns a twisted outline into valid shapes. But it does not know what you meant: from the bow tie it makes two triangles."
+     },
+     {
+      "pt": "Quando a ordem dos cantos está errada, o conserto certo é **arrumar a ordem**.",
+      "en": "When the corners are in the wrong order, the right repair is to **fix the order**."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Alguém anotou os cantos fora de ordem. Reordene até o contorno parar de se cruzar.",
+     "en": "Someone wrote the corners out of order. Reorder them until the outline stops crossing itself."
+    },
+    "bancada": {
+     "tipo": "vertices",
+     "mapa": {
+      "unidade": "metros",
+      "janela": [
+       0,
+       0,
+       1200,
+       820
+      ]
+     },
+     "pontos": [
+      [
+       200,
+       150,
+       {
+        "pt": "Pedra",
+        "en": "Rock"
+       }
+      ],
+      [
+       600,
+       650,
+       {
+        "pt": "Ponte",
+        "en": "Bridge"
+       }
+      ],
+      [
+       800,
+       120,
+       {
+        "pt": "Cajueiro",
+        "en": "Cashew tree"
+       }
+      ],
+      [
+       950,
+       480,
+       {
+        "pt": "Barco velho",
+        "en": "Old boat"
+       }
+      ],
+      [
+       250,
+       520,
+       {
+        "pt": "Poço",
+        "en": "Well"
+       }
+      ]
+     ],
+     "ok": {
+      "pt": "O contorno dá a volta no mangue sem pisar nele mesmo.",
+      "en": "The outline goes round the mangrove without stepping on itself."
+     },
+     "fb": {
+      "pt": "Ainda tem um cruzamento. Imagine-se caminhando de canto em canto: em algum trecho você corta caminho pelo meio.",
+      "en": "There is still a crossing. Imagine walking from corner to corner: somewhere you cut through the middle."
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Se você andasse pela beira, qual canto viria depois da Pedra?",
+      "en": "If you walked along the edge, which corner would come after the Rock?"
+     },
+     {
+      "pt": "Dê a volta sempre para o mesmo lado: Pedra, Cajueiro, Barco velho…",
+      "en": "Keep going round the same way: Rock, Cashew tree, Old boat…"
+     },
+     {
+      "pt": "Num quadrado com cantos 1, 3, 2, 4, trocar o 3 com o 2 desfaz o cruzamento.",
+      "en": "In a square with corners 1, 3, 2, 4, swapping 3 and 2 undoes the crossing."
+     }
+    ],
+    "explicacao": {
+     "pt": "Contorno se escreve na ordem de quem caminha pela beira.",
+     "en": "Write an outline in the order of someone walking the edge."
+    },
+    "id": "m03-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Teste a validade dos dois contornos e compare as áreas. Qual número você entregaria?",
+     "en": "Test the validity of both outlines and compare the areas. Which number would you hand in?"
+    },
+    "base": {
+     "pt": "from shapely.geometry import Polygon\nfrom shapely.validation import explain_validity\n\ntorto = Polygon([(200, 150), (600, 650), (800, 120), (950, 480), (250, 520)])\ncerto = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nfor forma in (torto, certo):\n    print(forma.___, round(forma.area), \"m²\", explain_validity(forma))\n\nentregar = ___\nimprimir(entregar, tinta=\"mata\", nome=\"Contorno entregue\")",
+     "en": "from shapely.geometry import Polygon\nfrom shapely.validation import explain_validity\n\ntwisted = Polygon([(200, 150), (600, 650), (800, 120), (950, 480), (250, 520)])\ncorrect = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nfor shape in (twisted, correct):\n    print(shape.___, round(shape.area), \"m²\", explain_validity(shape))\n\nhand_in = ___\nstamp(hand_in, ink=\"forest\", name=\"Outline handed in\")"
+    },
+    "solucao": {
+     "pt": "from shapely.geometry import Polygon\nfrom shapely.validation import explain_validity\n\ntorto = Polygon([(200, 150), (600, 650), (800, 120), (950, 480), (250, 520)])\ncerto = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nfor forma in (torto, certo):\n    print(forma.is_valid, round(forma.area), \"m²\", explain_validity(forma))\n\nentregar = certo\nimprimir(entregar, tinta=\"mata\", nome=\"Contorno entregue\")",
+     "en": "from shapely.geometry import Polygon\nfrom shapely.validation import explain_validity\n\ntwisted = Polygon([(200, 150), (600, 650), (800, 120), (950, 480), (250, 520)])\ncorrect = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\n\nfor shape in (twisted, correct):\n    print(shape.is_valid, round(shape.area), \"m²\", explain_validity(shape))\n\nhand_in = correct\nstamp(hand_in, ink=\"forest\", name=\"Outline handed in\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "\"False\" in _saida and \"True\" in _saida",
+       "fb": "Falta perguntar a cada forma se ela é válida, com `is_valid`."
+      },
+      {
+       "teste": "entregar.is_valid",
+       "fb": "Você entregou o contorno que se cruza. A área dele está errada."
+      },
+      {
+       "teste": "_perto(entregar.area, 293250, .02)",
+       "fb": "Entregue o contorno certo inteiro."
+      }
+     ],
+     "en": [
+      {
+       "teste": "\"False\" in _saida and \"True\" in _saida",
+       "fb": "Each shape still has to be asked whether it is valid, with `is_valid`."
+      },
+      {
+       "teste": "hand_in.is_valid",
+       "fb": "You handed in the outline that crosses itself. Its area is wrong."
+      },
+      {
+       "teste": "_perto(hand_in.area, 293250, .02)",
+       "fb": "Hand in the whole correct outline."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Como o Shapely responde se a forma é válida?",
+      "en": "How does Shapely tell whether a shape is valid?"
+     },
+     {
+      "pt": "`is_valid`, sem parênteses. Depois, entregue a forma que respondeu `True`.",
+      "en": "`is_valid`, without brackets. Then hand in the shape that answered `True`."
+     },
+     {
+      "pt": "Com um lote: `print(lote.is_valid)`; se der False, `explain_validity(lote)` diz onde cruza.",
+      "en": "With a plot: `print(plot.is_valid)`; if False, `explain_validity(plot)` says where it crosses."
+     }
+    ],
+    "certo": {
+     "pt": "O contorno torto perdia mais de dois terços da área, sem reclamar.",
+     "en": "The twisted outline was losing more than two thirds of the area, without complaint."
+    },
+    "pecas": {
+     "pt": [
+      "is_valid",
+      "area",
+      "certo",
+      "torto"
+     ],
+     "en": [
+      "is_valid",
+      "area",
+      "correct",
+      "twisted"
+     ]
+    },
+    "pacotes": [
+     "shapely"
+    ],
+    "painel": {
+     "unidade": "metros",
+     "janela": [
+      0,
+      0,
+      1200,
+      820
+     ]
+    },
+    "id": "m03-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A gravata-borboleta passou por `make_valid` e virou dois triângulos válidos. O trabalho acabou?",
+     "en": "The bow tie went through `make_valid` and became two valid triangles. Is the job done?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: é válido, mas não é o terreno. Falta conferir a ordem dos cantos",
+       "en": "No: it is valid, but it is not the plot. The corner order still has to be checked"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Válido quer dizer que a conta funciona, não que a forma está certa.",
+       "en": "Valid means the sums work, not that the shape is right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: `is_valid` deu True",
+       "en": "Yes: `is_valid` gave True"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O teste vê cruzamento. Ele não sabe como é o terreno.",
+       "en": "The test sees crossings. It does not know what the plot looks like."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, desde que a área seja maior que zero",
+       "en": "Yes, as long as the area is above zero"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A área do torto também era maior que zero.",
+       "en": "The twisted one's area was above zero too."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que `make_valid` sabe sobre o mangue de verdade?",
+      "en": "What does `make_valid` know about the real mangrove?"
+     },
+     {
+      "pt": "Ele só mexe na geometria. A intenção é sua.",
+      "en": "It only changes the geometry. The intention is yours."
+     },
+     {
+      "pt": "Um corretor pode deixar a frase sem erro e ainda assim com outro sentido.",
+      "en": "A spell checker can leave a sentence without errors and still with another meaning."
+     }
+    ],
+    "explicacao": {
+     "pt": "Válido é o mínimo. Certo é o que combina com o chão.",
+     "en": "Valid is the minimum. Right is what matches the ground."
+    },
+    "id": "m03-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "Contorno que se cruza dá **área errada sem avisar**. Teste `is_valid` e arrume a ordem dos cantos.",
+   "en": "An outline that crosses itself gives a **wrong area without warning**. Test `is_valid` and fix the corner order."
+  },
+  "figura": "m03-3"
+ },
+ {
+  "id": "m03-4",
+  "mundo": "03",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Dentro, fora e na beira",
+   "en": "Inside, outside and on the edge"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Perguntar para a forma",
+     "en": "Asking the shape"
+    },
+    "texto": [
+     {
+      "pt": "As formas conversam. `reserva.contains(ninho)` pergunta se a reserva contém o ninho. `trilha.intersects(lagoa)` pergunta se as duas se tocam em algum lugar.",
+      "en": "Shapes talk to each other. `reserve.contains(nest)` asks whether the reserve contains the nest. `trail.intersects(lagoon)` asks whether the two touch anywhere."
+     },
+     {
+      "pt": "A resposta é `True` ou `False`.",
+      "en": "The answer is `True` or `False`."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Predicado espacial",
+      "en": "Spatial predicate"
+     },
+     "def": {
+      "pt": "Uma pergunta de sim ou não entre duas formas: contém, cruza, toca.",
+      "en": "A yes or no question between two shapes: contains, crosses, touches."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "A cerca é de quem?",
+     "en": "Whose is the fence?"
+    },
+    "texto": [
+     {
+      "pt": "Um ponto exatamente **em cima** do limite não está dentro: `contains` responde `False`. Já `intersects` responde `True`, porque encostar conta.",
+      "en": "A point exactly **on** the boundary is not inside: `contains` answers `False`. But `intersects` answers `True`, because touching counts."
+     },
+     {
+      "pt": "Quem decide se a beira vale é a regra do problema, não o computador.",
+      "en": "Whether the edge counts is decided by the rule of the problem, not by the computer."
+     }
+    ],
+    "quem": "siri"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Quais ninhos estão dentro da reserva? Separe os protegidos dos que ficaram de fora.",
+     "en": "Which nests are inside the reserve? Separate the protected ones from those left out."
+    },
+    "base": {
+     "pt": "from shapely.geometry import Point, Polygon\n\nreserva = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\nninhos = [Point(300, 260), Point(520, 420), Point(900, 200), Point(700, 540), Point(120, 600)]\n\ndentro = [n for n in ninhos if reserva.___(n)]\nfora = [n for n in ninhos if not ___]\n\nprint(\"dentro:\", len(dentro), \"fora:\", len(fora))\nimprimir(reserva, tinta=\"mata\", nome=\"Reserva\")\nimprimir(dentro, tinta=\"sol\", nome=\"Ninhos protegidos\")\nimprimir(fora, tinta=\"urucum\", nome=\"Ninhos de fora\")",
+     "en": "from shapely.geometry import Point, Polygon\n\nreserve = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\nnests = [Point(300, 260), Point(520, 420), Point(900, 200), Point(700, 540), Point(120, 600)]\n\ninside = [n for n in nests if reserve.___(n)]\noutside = [n for n in nests if not ___]\n\nprint(\"inside:\", len(inside), \"outside:\", len(outside))\nstamp(reserve, ink=\"forest\", name=\"Reserve\")\nstamp(inside, ink=\"sun\", name=\"Protected nests\")\nstamp(outside, ink=\"annatto\", name=\"Nests outside\")"
+    },
+    "solucao": {
+     "pt": "from shapely.geometry import Point, Polygon\n\nreserva = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\nninhos = [Point(300, 260), Point(520, 420), Point(900, 200), Point(700, 540), Point(120, 600)]\n\ndentro = [n for n in ninhos if reserva.contains(n)]\nfora = [n for n in ninhos if not reserva.contains(n)]\n\nprint(\"dentro:\", len(dentro), \"fora:\", len(fora))\nimprimir(reserva, tinta=\"mata\", nome=\"Reserva\")\nimprimir(dentro, tinta=\"sol\", nome=\"Ninhos protegidos\")\nimprimir(fora, tinta=\"urucum\", nome=\"Ninhos de fora\")",
+     "en": "from shapely.geometry import Point, Polygon\n\nreserve = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])\nnests = [Point(300, 260), Point(520, 420), Point(900, 200), Point(700, 540), Point(120, 600)]\n\ninside = [n for n in nests if reserve.contains(n)]\noutside = [n for n in nests if not reserve.contains(n)]\n\nprint(\"inside:\", len(inside), \"outside:\", len(outside))\nstamp(reserve, ink=\"forest\", name=\"Reserve\")\nstamp(inside, ink=\"sun\", name=\"Protected nests\")\nstamp(outside, ink=\"annatto\", name=\"Nests outside\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "len(dentro) > 0",
+       "fb": "Ninguém ficou dentro. Quem contém quem? A reserva contém o ninho: `contains`."
+      },
+      {
+       "teste": "len(dentro) + len(fora) == len(ninhos)",
+       "fb": "A soma não fecha: todo ninho precisa estar dentro ou fora, uma vez só."
+      },
+      {
+       "teste": "len(dentro) == 3",
+       "fb": "Três ninhos ficam dentro da reserva."
+      }
+     ],
+     "en": [
+      {
+       "teste": "len(inside) > 0",
+       "fb": "Nobody is inside. Who contains whom? The reserve contains the nest: `contains`."
+      },
+      {
+       "teste": "len(inside) + len(outside) == len(nests)",
+       "fb": "The sum does not add up: every nest must be inside or outside, once."
+      },
+      {
+       "teste": "len(inside) == 3",
+       "fb": "Three nests are inside the reserve."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual pergunta a reserva faz a cada ninho?",
+      "en": "What question does the reserve ask each nest?"
+     },
+     {
+      "pt": "`contains`. E o segundo teste é o mesmo, com `not` na frente.",
+      "en": "`contains`. And the second test is the same, with `not` in front."
+     },
+     {
+      "pt": "Para barcos num porto: `[b for b in barcos if porto.contains(b)]`.",
+      "en": "For boats in a harbour: `[b for b in boats if harbour.contains(b)]`."
+     }
+    ],
+    "certo": {
+     "pt": "Três protegidos, dois de fora, cinco no total: a conta fecha.",
+     "en": "Three protected, two outside, five in total: the sum adds up."
+    },
+    "pecas": {
+     "pt": [
+      "contains",
+      "within",
+      "reserva.contains(n)",
+      "n"
+     ],
+     "en": [
+      "contains",
+      "within",
+      "reserve.contains(n)",
+      "n"
+     ]
+    },
+    "pacotes": [
+     "shapely"
+    ],
+    "painel": {
+     "unidade": "metros",
+     "janela": [
+      0,
+      0,
+      1200,
+      820
+     ]
+    },
+    "id": "m03-4.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Um ninho foi marcado exatamente em cima da linha do limite. `reserva.contains(ninho)` devolve o quê?",
+     "en": "A nest was marked exactly on the boundary line. What does `reserve.contains(nest)` return?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "False: na beira não é dentro",
+       "en": "False: on the edge is not inside"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Para aceitar a beira, use `covers` ou `intersects`, e escreva essa regra no relatório.",
+       "en": "To accept the edge, use `covers` or `intersects`, and write that rule in the report."
+      }
+     },
+     {
+      "texto": {
+       "pt": "True: a linha faz parte da reserva",
+       "en": "True: the line is part of the reserve"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o que muita gente espera. `contains` exige estar no miolo.",
+       "en": "That is what many expect. `contains` requires being in the interior."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dá erro",
+       "en": "It raises an error"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não dá erro, e por isso engana: a resposta vem quieta.",
+       "en": "It does not, and that is why it misleads: the answer comes quietly."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "A beira conta como dentro?",
+      "en": "Does the edge count as inside?"
+     },
+     {
+      "pt": "`contains` só aceita o miolo.",
+      "en": "`contains` only accepts the interior."
+     },
+     {
+      "pt": "Pisar na linha da quadra: em alguns jogos vale, em outros não. A regra precisa ser dita.",
+      "en": "Stepping on the court line: in some games it counts, in others not. The rule must be stated."
+     }
+    ],
+    "explicacao": {
+     "pt": "Limite é decisão. Escreva qual regra você usou.",
+     "en": "The boundary is a decision. Write down which rule you used."
+    },
+    "id": "m03-4.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "De 12 ninhos, `contains` deu `True` para 7. Dois outros estão bem em cima do limite. Quantos `intersects` acharia?",
+     "en": "Of 12 nests, `contains` was `True` for 7. Two others are right on the boundary. How many would `intersects` find?"
+    },
+    "valor": 9,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 7,
+      "fb": {
+       "pt": "Esse é o resultado de `contains`. O `intersects` também aceita a beira.",
+       "en": "That is the `contains` result. `intersects` also accepts the edge."
+      }
+     },
+     {
+      "valor": 12,
+      "fb": {
+       "pt": "Três ninhos nem encostam na reserva.",
+       "en": "Three nests do not even touch the reserve."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "`intersects` aceita quem encosta?",
+      "en": "Does `intersects` accept those that touch?"
+     },
+     {
+      "pt": "Os de dentro mais os da beira.",
+      "en": "Those inside plus those on the edge."
+     },
+     {
+      "pt": "Com 4 dentro e 1 na beira, `intersects` acharia 5.",
+      "en": "With 4 inside and 1 on the edge, `intersects` would find 5."
+     }
+    ],
+    "explicacao": {
+     "pt": "7 de dentro + 2 da beira = 9.",
+     "en": "7 inside + 2 on the edge = 9."
+    },
+    "id": "m03-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "`contains` quer o **miolo**; `intersects` aceita **encostar**. A regra da beira precisa estar escrita.",
+   "en": "`contains` wants the **interior**; `intersects` accepts **touching**. The edge rule must be written down."
+  },
+  "figura": "m03-4"
+ },
+ {
+  "id": "m03-missao",
+  "mundo": "03",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "A trilha na área protegida",
+   "en": "The trail in the protected area"
+  },
+  "minutos": 10,
+  "quem": "iara",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Placas de aviso",
+     "en": "Warning signs"
+    },
+    "texto": [
+     {
+      "pt": "A comunidade vai pôr uma placa a cada 100 metros de trilha **dentro** da área protegida. Quantos metros são? O arquivo que chegou tem o contorno torto.",
+      "en": "The community will put a sign every 100 metres of trail **inside** the protected area. How many metres is that? The file that came in has a twisted outline."
+     },
+     {
+      "pt": "`a.intersection(b)` devolve o pedaço que as duas formas têm em comum.",
+      "en": "`a.intersection(b)` returns the piece that both shapes share."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva os cantos da reserva na ordem certa, confira a validade e recorte a trilha.",
+     "en": "Write the reserve's corners in the right order, check validity and cut the trail."
+    },
+    "base": {
+     "pt": "from shapely.geometry import LineString, Polygon\n\ntrilha = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\npedra, ponte, cajueiro = (200, 150), (600, 650), (800, 120)\nbarco, poco = (950, 480), (250, 520)\n\n# chegou assim, torto: pedra, ponte, cajueiro, barco, poco\nreserva = Polygon([pedra, ___, ___, ___, poco])\nprint(\"válida:\", reserva.is_valid)\n\ntrecho = trilha.___(reserva)\nprint(\"trilha dentro da reserva:\", round(trecho.length), \"m\")\n\nimprimir(reserva, tinta=\"mata\", nome=\"Área protegida\")\nimprimir(trilha, tinta=\"mar\", nome=\"Trilha inteira\")\nimprimir(trecho, tinta=\"urucum\", nome=\"Trecho protegido\")",
+     "en": "from shapely.geometry import LineString, Polygon\n\ntrail = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nrock, bridge, cashew = (200, 150), (600, 650), (800, 120)\nboat, well = (950, 480), (250, 520)\n\n# it came like this, twisted: rock, bridge, cashew, boat, well\nreserve = Polygon([rock, ___, ___, ___, well])\nprint(\"valid:\", reserve.is_valid)\n\nstretch = trail.___(reserve)\nprint(\"trail inside the reserve:\", round(stretch.length), \"m\")\n\nstamp(reserve, ink=\"forest\", name=\"Protected area\")\nstamp(trail, ink=\"sea\", name=\"Whole trail\")\nstamp(stretch, ink=\"annatto\", name=\"Protected stretch\")"
+    },
+    "solucao": {
+     "pt": "from shapely.geometry import LineString, Polygon\n\ntrilha = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\npedra, ponte, cajueiro = (200, 150), (600, 650), (800, 120)\nbarco, poco = (950, 480), (250, 520)\n\n# chegou assim, torto: pedra, ponte, cajueiro, barco, poco\nreserva = Polygon([pedra, cajueiro, barco, ponte, poco])\nprint(\"válida:\", reserva.is_valid)\n\ntrecho = trilha.intersection(reserva)\nprint(\"trilha dentro da reserva:\", round(trecho.length), \"m\")\n\nimprimir(reserva, tinta=\"mata\", nome=\"Área protegida\")\nimprimir(trilha, tinta=\"mar\", nome=\"Trilha inteira\")\nimprimir(trecho, tinta=\"urucum\", nome=\"Trecho protegido\")",
+     "en": "from shapely.geometry import LineString, Polygon\n\ntrail = LineString([(100, 100), (400, 300), (700, 350), (1050, 640)])\nrock, bridge, cashew = (200, 150), (600, 650), (800, 120)\nboat, well = (950, 480), (250, 520)\n\n# it came like this, twisted: rock, bridge, cashew, boat, well\nreserve = Polygon([rock, cashew, boat, bridge, well])\nprint(\"valid:\", reserve.is_valid)\n\nstretch = trail.intersection(reserve)\nprint(\"trail inside the reserve:\", round(stretch.length), \"m\")\n\nstamp(reserve, ink=\"forest\", name=\"Protected area\")\nstamp(trail, ink=\"sea\", name=\"Whole trail\")\nstamp(stretch, ink=\"annatto\", name=\"Protected stretch\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "reserva.is_valid",
+       "fb": "O contorno ainda se cruza. Caminhe pela beira: pedra, cajueiro, barco…"
+      },
+      {
+       "teste": "_perto(reserva.area, 293250, .01)",
+       "fb": "O contorno é válido, mas não é a reserva inteira. Use os cinco cantos."
+      },
+      {
+       "teste": "hasattr(trecho, \"geom_type\") and trecho.geom_type == \"LineString\"",
+       "fb": "O trecho precisa ser um pedaço da linha: `intersection`. O `intersects` só responde sim ou não."
+      },
+      {
+       "teste": "trecho.length < trilha.length and _perto(trecho.length, trilha.intersection(reserva).length, .001)",
+       "fb": "O trecho é só a parte da trilha dentro da reserva."
+      }
+     ],
+     "en": [
+      {
+       "teste": "reserve.is_valid",
+       "fb": "The outline still crosses itself. Walk the edge: rock, cashew, boat…"
+      },
+      {
+       "teste": "_perto(reserve.area, 293250, .01)",
+       "fb": "The outline is valid, but not the whole reserve. Use all five corners."
+      },
+      {
+       "teste": "hasattr(stretch, \"geom_type\") and stretch.geom_type == \"LineString\"",
+       "fb": "The stretch must be a piece of line: `intersection`. `intersects` only answers yes or no."
+      },
+      {
+       "teste": "stretch.length < trail.length and _perto(stretch.length, trail.intersection(reserve).length, .001)",
+       "fb": "The stretch is only the part of the trail inside the reserve."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Por onde você andaria saindo da Pedra, sem cortar pelo meio?",
+      "en": "Which way would you walk from the rock, without cutting through?"
+     },
+     {
+      "pt": "Pedra, cajueiro, barco, ponte, poço. E o recorte é `intersection`.",
+      "en": "rock, cashew, boat, bridge, well. And the cut is `intersection`."
+     },
+     {
+      "pt": "Um rio dentro de um município: `rio.intersection(municipio).length`.",
+      "en": "A river inside a municipality: `river.intersection(municipality).length`."
+     }
+    ],
+    "certo": {
+     "pt": "O pedaço vermelho é a trilha que precisa das placas.",
+     "en": "The red piece is the trail that needs the signs."
+    },
+    "pecas": {
+     "pt": [
+      "cajueiro",
+      "barco",
+      "ponte",
+      "intersection",
+      "intersects"
+     ],
+     "en": [
+      "cashew",
+      "boat",
+      "bridge",
+      "intersection",
+      "intersects"
+     ]
+    },
+    "pacotes": [
+     "shapely"
+    ],
+    "painel": {
+     "unidade": "metros",
+     "janela": [
+      0,
+      0,
+      1200,
+      820
+     ]
+    },
+    "id": "m03-missao.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "O trecho deu uns **790 metros**. Com uma placa no começo e outra a cada 100 metros, quantas placas inteiras cabem?",
+     "en": "The stretch is about **790 metres**. With one sign at the start and another every 100 metres, how many signs are needed?"
+    },
+    "valor": 8,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 7,
+      "fb": {
+       "pt": "Faltou contar a placa do começo da trilha.",
+       "en": "You missed the sign at the start of the trail."
+      }
+     },
+     {
+      "valor": 7.9,
+      "fb": {
+       "pt": "Placa não se corta. Conte as que cabem inteiras, com a do começo.",
+       "en": "You cannot cut a sign. Count whole ones, including the first."
+      },
+      "tol": 0.05
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantos intervalos de 100 m cabem em 790?",
+      "en": "How many 100 m gaps fit in 790?"
+     },
+     {
+      "pt": "Cabem 7 intervalos. E a placa do começo?",
+      "en": "7 gaps fit. What about the sign at the start?"
+     },
+     {
+      "pt": "Em 250 metros: 0, 100 e 200. São 3 placas.",
+      "en": "In 250 metres: 0, 100 and 200. That is 3 signs."
+     }
+    ],
+    "explicacao": {
+     "pt": "7 intervalos mais a placa do começo: 8.",
+     "en": "7 gaps plus the first sign: 8."
+    },
+    "id": "m03-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Como registrar o conserto do contorno?",
+     "en": "How should the outline repair be recorded?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“O contorno original se cruzava. Reordenamos os cantos seguindo a beira; a área passou a 29,3 ha.”",
+       "en": "“The original outline crossed itself. We reordered the corners along the edge; the area is now 29.3 ha.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz o defeito, o conserto e o efeito no número.",
+       "en": "It states the flaw, the repair and the effect on the number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Usamos make_valid e funcionou.”",
+       "en": "“We used make_valid and it worked.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Você não usou, e ele teria mudado a forma da reserva.",
+       "en": "You did not, and it would have changed the reserve's shape."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não precisa: agora está certo",
+       "en": "No need: it is right now"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem abrir o arquivo antigo vai achar outra área e não vai saber por quê.",
+       "en": "Whoever opens the old file will find another area and will not know why."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quem pegar o arquivo antigo vai entender a diferença?",
+      "en": "Will someone with the old file understand the difference?"
+     },
+     {
+      "pt": "Bom registro: defeito, conserto, efeito.",
+      "en": "A good record: flaw, repair, effect."
+     },
+     {
+      "pt": "“A linha 12 tinha vírgula no lugar do ponto; corrigimos e o total subiu 3%.”",
+      "en": "“Row 12 had a comma instead of a point; we fixed it and the total rose 3%.”"
+     }
+    ],
+    "explicacao": {
+     "pt": "Dado consertado viaja com a história do conserto.",
+     "en": "Repaired data travels with the story of its repair."
+    },
+    "id": "m03-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Conserte o contorno, confira `is_valid` e recorte com `intersection`. **Registre o conserto.**",
+   "en": "Repair the outline, check `is_valid` and cut with `intersection`. **Record the repair.**"
+  },
+  "entrega": {
+   "pt": "A reserva tem um contorno que fecha, e a comunidade sabe quantas placas pintar.",
+   "en": "The reserve has an outline that closes, and the community knows how many signs to paint."
+  }
+ }
+]

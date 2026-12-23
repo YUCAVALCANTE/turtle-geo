@@ -1,0 +1,577 @@
+{
+ "slug": "turtle-geo",
+ "nome": "Turtle.geo",
+ "base": "Turtle",
+ "sufixo": ".geo",
+ "slogan": "Read the map. Code the world.",
+ "num": 36,
+ "linha": "Code Fauna Core",
+ "versao_css": 2,
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f3ead6"
+ },
+ "fontes": {
+  "google": "family=Alfa+Slab+One&family=Source+Sans+3:wght@400;700&family=JetBrains+Mono:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Ementa do curso de geoprocessamento com Python · Turtle.geo",
+   "en": "Geospatial Python course syllabus · Turtle.geo"
+  },
+  "desc": {
+   "pt": "Ementa do curso grátis de análise geoespacial com Python: 10 mundos de coordenadas, distâncias, geometrias, projeções, GeoPandas, junção espacial, mapas temáticos, rotas e imagens de satélite.",
+   "en": "Syllabus of the free geospatial analysis with Python course: 10 worlds of coordinates, distances, geometries, projections, GeoPandas, spatial joins, thematic maps, routes and satellite imagery."
+  },
+  "ensina": [
+   "geoprocessamento",
+   "Python",
+   "GeoPandas",
+   "Shapely",
+   "sistemas de referência (CRS)",
+   "mapas temáticos",
+   "análise espacial",
+   "imagens de satélite"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Análise geoespacial com Python",
+   "en": "Geospatial analysis with Python"
+  },
+  "lead": {
+   "pt": "O atlas das comunidades brasileiras está incompleto. Com a tartaruga-cartógrafa Turtle, você percorre costa, cidades, serras e rios e transforma coordenadas e dados públicos em mapas que sustentam uma decisão.",
+   "en": "The atlas of Brazilian communities is incomplete. With Turtle the cartographer sea turtle, you travel coasts, cities, hills and rivers, turning coordinates and public data into maps that back up a decision."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Expedição: posto de saúde · simulada",
+   "en": "Expedition: health post · simulated"
+  },
+  "linhas": [
+   {
+    "t": "crs",
+    "rotulo": "ALERTA",
+    "nivel": "alerta",
+    "pt": "distância em graus chamada de km",
+    "en": "distance in degrees called km"
+   },
+   {
+    "t": "join",
+    "rotulo": "ALERTA",
+    "nivel": "alerta",
+    "pt": "mesmo posto contado 3 vezes",
+    "en": "same post counted 3 times"
+   },
+   {
+    "t": "fix",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "reprojetado para metros",
+    "en": "reprojected to metres"
+   },
+   {
+    "t": "fix",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "duplicatas removidas · 41 → 38",
+    "en": "duplicates removed · 41 → 38"
+   },
+   {
+    "t": "map",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "legenda com unidade e fonte",
+    "en": "legend with unit and source"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Turtle.geo continua o Coral.py: você já sabe o básico de Python e agora aprende a pensar no espaço, com coordenadas, projeções, camadas e cruzamentos, sem confundir um mapa bonito com uma conclusão válida.",
+   "en": "Turtle.geo follows Coral.py: you already know basic Python and now learn to think spatially, with coordinates, projections, layers and joins, without mistaking a pretty map for a valid conclusion."
+  },
+  "publico": {
+   "pt": "Quem tem noções de Python (variáveis, listas, funções, condições e leitura de dados), profissionais de dados, estudantes e curiosos por geografia aplicada. Um diagnóstico curto indica o Coral.py se precisar.",
+   "en": "People with basic Python (variables, lists, functions, conditions and reading data), data professionals, students and anyone curious about applied geography. A short diagnostic points to Coral.py if needed."
+  },
+  "lugar": {
+   "pt": "Code Fauna Core, continuação do Coral.py. Combina com Mole.sql, Finch.stat e Owl.bi.",
+   "en": "Code Fauna Core, a follow-up to Coral.py. Pairs with Mole.sql, Finch.stat and Owl.bi."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, da bússola ao atlas",
+   "en": "Four acts, from the compass to the atlas"
+  },
+  "texto": {
+   "pt": "Cada expedição revela uma página do atlas: camada certa imprime cor nova, decisão questionável deixa marca de alerta. Dá para rever qualquer missão.",
+   "en": "Each expedition reveals a page of the atlas: the right layer prints a new colour, a questionable decision leaves a warning mark. You can revisit any mission."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Orientar",
+    "en": "Orient"
+   },
+   "desc": {
+    "pt": "Coordenadas, distâncias na Terra curva e geometrias válidas.",
+    "en": "Coordinates, distances on a curved Earth and valid geometries."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Projetar",
+    "en": "Project"
+   },
+   "desc": {
+    "pt": "Sistemas de referência e camadas de dados com GeoPandas.",
+    "en": "Reference systems and data layers with GeoPandas."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Cruzar",
+    "en": "Combine"
+   },
+   "desc": {
+    "pt": "Junções espaciais, buffers, mapas temáticos e rotas.",
+    "en": "Spatial joins, buffers, thematic maps and routes."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Imprimir",
+    "en": "Print"
+   },
+   "desc": {
+    "pt": "Imagens de satélite e o atlas final da expedição.",
+    "en": "Satellite imagery and the expedition's final atlas."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Compass",
+   "ato": 1,
+   "icone": "mapa",
+   "comp": {
+    "pt": "Coordenadas, latitude, longitude e ordem dos eixos",
+    "en": "Coordinates, latitude, longitude and axis order"
+   },
+   "missao": {
+    "pt": "Localizar pontos de coleta no mapa e corrigir coordenadas trocadas.",
+    "en": "Place collection points on the map and fix swapped coordinates."
+   },
+   "sabe": {
+    "pt": "Pôr pontos no lugar certo e explicar a convenção de latitude e longitude.",
+    "en": "Put points in the right place and explain the latitude/longitude convention."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Distance",
+   "ato": 1,
+   "icone": "regua",
+   "comp": {
+    "pt": "Distância na Terra curva, GPS e unidades",
+    "en": "Distance on a curved Earth, GPS and units"
+   },
+   "missao": {
+    "pt": "Comparar duas rotas de uma tartaruga sem medir graus como se fossem metros.",
+    "en": "Compare two turtle routes without measuring degrees as if they were metres."
+   },
+   "sabe": {
+    "pt": "Calcular distâncias coerentes com a unidade declarada e a tolerância.",
+    "en": "Compute distances consistent with the stated unit and tolerance."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Shapes",
+   "ato": 1,
+   "icone": "estrela-esquema",
+   "comp": {
+    "pt": "Pontos, linhas e polígonos; Shapely e geometria válida",
+    "en": "Points, lines and polygons; Shapely and valid geometry"
+   },
+   "missao": {
+    "pt": "Representar uma trilha e uma área protegida e consertar uma geometria inválida.",
+    "en": "Represent a trail and a protected area and fix an invalid geometry."
+   },
+   "sabe": {
+    "pt": "Escolher o tipo de geometria certo e garantir que ela é válida.",
+    "en": "Choose the right geometry type and make sure it's valid."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Projections",
+   "ato": 2,
+   "icone": "camadas",
+   "comp": {
+    "pt": "CRS, reprojeção e distorção",
+    "en": "CRS, reprojection and distortion"
+   },
+   "missao": {
+    "pt": "Escolher uma projeção boa para medir a área de uma cidade.",
+    "en": "Choose a good projection to measure a city's area."
+   },
+   "sabe": {
+    "pt": "Não misturar sistemas de referência e explicar o erro que a escolha evita.",
+    "en": "Never mix reference systems and explain the error your choice avoids."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Layers",
+   "ato": 2,
+   "icone": "tabela",
+   "comp": {
+    "pt": "GeoPandas: leitura, atributos, filtros e dados ausentes",
+    "en": "GeoPandas: reading, attributes, filters and missing data"
+   },
+   "missao": {
+    "pt": "Carregar limites e pontos de serviço e filtrar por região.",
+    "en": "Load boundaries and service points and filter by region."
+   },
+   "sabe": {
+    "pt": "Filtrar camadas com contagem conferida e fonte identificada.",
+    "en": "Filter layers with a reconciled count and an identified source."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Crossing",
+   "ato": 3,
+   "icone": "agrupa",
+   "comp": {
+    "pt": "Junção espacial, predicados, buffers e interseção",
+    "en": "Spatial joins, predicates, buffers and intersection"
+   },
+   "missao": {
+    "pt": "Achar as áreas que um serviço fictício pode atender.",
+    "en": "Find the areas a fictional service could cover."
+   },
+   "sabe": {
+    "pt": "Usar o predicado certo, tratar duplicatas e dizer o limite da análise.",
+    "en": "Use the right predicate, handle duplicates and state the analysis' limits."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Colors",
+   "ato": 3,
+   "icone": "pincel",
+   "comp": {
+    "pt": "Mapas temáticos, classes, normalização e legenda",
+    "en": "Thematic maps, classes, normalisation and legends"
+   },
+   "missao": {
+    "pt": "Comparar contagens e taxas de indicadores entre municípios.",
+    "en": "Compare counts and rates of indicators across municipalities."
+   },
+   "sabe": {
+    "pt": "Fazer mapa com legenda e unidade certas, sem enganar quem lê.",
+    "en": "Make a map with the right legend and unit, without misleading readers."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Routes",
+   "ato": 3,
+   "icone": "grafo",
+   "comp": {
+    "pt": "Redes, caminhos, pesos e restrições",
+    "en": "Networks, paths, weights and constraints"
+   },
+   "missao": {
+    "pt": "Achar uma rota viável e comparar menor distância com tempo simulado.",
+    "en": "Find a feasible route and compare shortest distance with simulated time."
+   },
+   "sabe": {
+    "pt": "Defender o critério de otimização de uma rota válida.",
+    "en": "Defend the optimisation criterion of a valid route."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Satellite",
+   "ato": 4,
+   "icone": "olho",
+   "comp": {
+    "pt": "Raster, resolução, bandas, vegetação e água",
+    "en": "Rasters, resolution, bands, vegetation and water"
+   },
+   "missao": {
+    "pt": "Interpretar recortes de imagem e um índice didático sem exagerar a precisão.",
+    "en": "Interpret image tiles and a teaching index without overstating precision."
+   },
+   "sabe": {
+    "pt": "Separar o que a imagem mostra do que é inferência, citando a resolução.",
+    "en": "Separate what the image shows from inference, citing the resolution."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Expedition",
+   "ato": 4,
+   "icone": "foguete",
+   "comp": {
+    "pt": "Projeto integrador com dados públicos brasileiros",
+    "en": "Capstone with Brazilian public data"
+   },
+   "missao": {
+    "pt": "Propor e documentar uma análise de acessibilidade ou uso do território.",
+    "en": "Propose and document an accessibility or land-use analysis."
+   },
+   "sabe": {
+    "pt": "Entregar um atlas com código, origem dos dados, mapa, validações e limites.",
+    "en": "Deliver an atlas with code, data provenance, map, validations and limits."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Perguntar",
+    "en": "Ask"
+   },
+   "desc": {
+    "pt": "Entender o pedido e a evidência necessária.",
+    "en": "Understand the request and the evidence needed."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Conferir",
+    "en": "Check"
+   },
+   "desc": {
+    "pt": "Ver cobertura, fonte, unidades e coordenadas.",
+    "en": "Check coverage, source, units and coordinates."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Imprimir",
+    "en": "Print"
+   },
+   "desc": {
+    "pt": "Escrever o código e imprimir a camada no mapa.",
+    "en": "Write the code and print the layer on the map."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Validar",
+    "en": "Validate"
+   },
+   "desc": {
+    "pt": "Inspecionar, testar e corrigir inconsistências.",
+    "en": "Inspect, test and fix inconsistencies."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Concluir",
+    "en": "Conclude"
+   },
+   "desc": {
+    "pt": "Entregar a conclusão com ressalvas e abrir nova região.",
+    "en": "Deliver the conclusion with caveats and open a new region."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "O posto de saúde",
+   "en": "The health post"
+  },
+  "cena": {
+   "pt": "Uma comunidade quer saber quais áreas ficam longe de um posto. A primeira versão mediu em graus e chamou de quilômetros; outra contou o mesmo posto várias vezes. O mapa convence, mas a conclusão está errada.",
+   "en": "A community wants to know which areas are far from a health post. The first version measured in degrees and called it kilometres; another counted the same post several times. The map is convincing, but the conclusion is wrong."
+  },
+  "acao": {
+   "pt": "Você confere campos, coordenadas e unidades, reprojeta para uma referência adequada, calcula a área de influência, controla as duplicatas e põe na legenda a unidade, a fonte e o limite do critério.",
+   "en": "You check fields, coordinates and units, reproject to a suitable reference, compute the catchment area, control duplicates and put the unit, source and the criterion's limit in the legend."
+  },
+  "criterio": {
+   "pt": "A análise passa nos testes de tipos, CRS, unidades, contagem e cobertura, e o relatório não chama distância em linha reta de tempo de viagem.",
+   "en": "The analysis passes the type, CRS, unit, count and coverage tests, and the report never calls straight-line distance travel time."
+  },
+  "transferencia": {
+   "pt": "E se o posto ficar do outro lado de um rio sem ponte? O que a sua análise deixa de ver?",
+   "en": "What if the post sits across a river with no bridge? What does your analysis miss?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você na expedição",
+  "en": "Who is with you on the expedition"
+ },
+ "personagens": [
+  {
+   "nome": "Turtle",
+   "arte": "p-turtle",
+   "cor": "#3e7c6a",
+   "papel": {
+    "pt": "Guia · tartaruga-verde, cartógrafa",
+    "en": "Guide · green sea turtle, cartographer"
+   },
+   "desc": {
+    "pt": "Já cruzou o Atlântico de memória e mesmo assim confere a bússola. Mostra o mapa, pergunta pela fonte e deixa a conclusão com você.",
+    "en": "Has crossed the Atlantic from memory and still checks the compass. Shows you the map, asks about the source and leaves the conclusion to you."
+   }
+  },
+  {
+   "nome": "Siri",
+   "arte": "p-aprendiz",
+   "cor": "#b4672e",
+   "papel": {
+    "pt": "Aprendiz · maria-farinha, ajudante da expedição",
+    "en": "Apprentice · ghost crab, expedition helper"
+   },
+   "desc": {
+    "pt": "Corre de lado pela praia marcando pontos com pressa e às vezes troca latitude com longitude. Os mapas tortos dele são o ponto de partida das missões.",
+    "en": "Scuttles sideways along the beach marking points in a hurry and sometimes swaps latitude and longitude. His crooked maps are where missions start."
+   }
+  },
+  {
+   "nome": "Dona Iara",
+   "arte": "p-mentor",
+   "cor": "#5a6a78",
+   "papel": {
+    "pt": "Mentora de campo · peixe-boi-marinho, guardiã do estuário",
+    "en": "Field mentor · West Indian manatee, keeper of the estuary"
+   },
+   "desc": {
+    "pt": "Conhece cada curva do rio devagar, do jeito certo. Questiona cada mapa: em que unidade? De quando é o dado? E quem ficou de fora da camada?",
+    "en": "Knows every bend of the river, slowly and properly. She questions every map: in what unit? How old is the data? Who got left out of the layer?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "Atlas de uma expedição",
+   "en": "An expedition atlas"
+  },
+  "texto": {
+   "pt": "Escolher um município ou região, formular uma pergunta espacial e entregar roteiro exportável, mapa temático, tabela de verificação, README com metodologia e um texto curto sobre incerteza.",
+   "en": "Pick a municipality or region, ask a spatial question and deliver an exportable script, a thematic map, a verification table, a README with methodology and a short note on uncertainty."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Dados",
+    "en": "Data"
+   },
+   "ev": {
+    "pt": "Pergunta, fonte e qualidade dos dados.",
+    "en": "Question, source and data quality."
+   },
+   "peso": 20
+  },
+  {
+   "nome": {
+    "pt": "Referência",
+    "en": "Reference"
+   },
+   "ev": {
+    "pt": "Validação de CRS, unidades e geometrias.",
+    "en": "Validation of CRS, units and geometries."
+   },
+   "peso": 25
+  },
+  {
+   "nome": {
+    "pt": "Procedimento",
+    "en": "Procedure"
+   },
+   "ev": {
+    "pt": "Procedimento espacial e testes.",
+    "en": "Spatial procedure and tests."
+   },
+   "peso": 30
+  },
+  {
+   "nome": {
+    "pt": "Mapa",
+    "en": "Map"
+   },
+   "ev": {
+    "pt": "Mapa, legibilidade e interpretação.",
+    "en": "Map, legibility and interpretation."
+   },
+   "peso": 25
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Para o certificado: missões essenciais dos dez mundos e projeto final com pelo menos 75% na rubrica, sem falha crítica. É um certificado de conclusão de curso livre.",
+  "en": "For the certificate: the essential missions of all ten worlds and the final project with at least 75% on the rubric, with no critical failure. It's a free-course completion certificate."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O jogo completo está no ar: 10 mundos, 40 lições e 10 missões, com Python de verdade rodando no navegador. Não precisa instalar nada nem criar conta. Quem conclui recebe certificado com código de validação.",
+   "en": "The full game is live: 10 worlds, 40 lessons and 10 missions, with real Python running in the browser. No install and no account needed. Finishing earns a certificate with a verification code."
+  },
+  "mundos": [
+   "Compass",
+   "Distance",
+   "Shapes",
+   "Projections",
+   "Layers"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Um mapa bonito não basta",
+  "en": "A pretty map isn't enough"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Unidade sempre à vista",
+    "en": "Units always visible"
+   },
+   "d": {
+    "pt": "Toda distância, área e legenda diz a unidade e a referência usada.",
+    "en": "Every distance, area and legend states its unit and reference."
+   }
+  },
+  {
+   "t": {
+    "pt": "Nenhum dado pessoal",
+    "en": "No personal data"
+   },
+   "d": {
+    "pt": "Só dados públicos licenciados ou cenários sintéticos; nada que identifique pessoas.",
+    "en": "Only licensed public data or synthetic scenarios; nothing that identifies people."
+   }
+  },
+  {
+   "t": {
+    "pt": "Errar faz parte",
+    "en": "Mistakes are part of it"
+   },
+   "d": {
+    "pt": "Sem vidas, sem prazo, sem bloqueio permanente. A dica começa com uma pergunta e você tenta de novo.",
+    "en": "No lives, no deadlines, no permanent lockout. Hints start with a question and you try again."
+   }
+  },
+  {
+   "t": {
+    "pt": "Mapa para todo mundo",
+    "en": "Maps for everyone"
+   },
+   "d": {
+    "pt": "Cores com contraste e padrão além da cor, descrição em texto de cada camada e uso pelo teclado.",
+    "en": "Contrasting colours plus patterns beyond colour, a text description of each layer and full keyboard use."
+   }
+  }
+ ]
+}

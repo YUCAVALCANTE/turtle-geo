@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Polígono inválido no Shapely: como achar e corrigir · Turtle.geo</title>
+<meta name="description" content="Um contorno que se cruza dá área errada sem avisar. Use is_valid e explain_validity e arrume a ordem dos cantos.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/poligono-invalido-shapely/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/poligono-invalido-shapely/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Polígono inválido no Shapely: como achar e corrigir · Turtle.geo">
+<meta property="og:description" content="Um contorno que se cruza dá área errada sem avisar. Use is_valid e explain_validity e arrume a ordem dos cantos.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/poligono-invalido-shapely/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Polígono inválido no Shapely: como achar e corrigir","description":"Um contorno que se cruza dá área errada sem avisar. Use is_valid e explain_validity e arrume a ordem dos cantos.","url":"https://yucavalcante.com/turtle-geo/aulas/poligono-invalido-shapely/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Geometria válida"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Polígono inválido no Shapely","item":"https://yucavalcante.com/turtle-geo/aulas/poligono-invalido-shapely/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m03-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · O contorno do mangue</p>
+      <h1>Polígono inválido no Shapely: como achar e corrigir</h1>
+      <p class="lead">Um contorno que se cruza dá área errada sem avisar. Use is_valid e explain_validity e arrume a ordem dos cantos.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m03-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Quando a cerca se cruza</h3>
+      <p>A ordem dos cantos importa. Se alguém anota o segundo canto depois do terceiro, a linha se cruza e o polígono vira uma gravata-borboleta. Ele é <strong>inválido</strong>.</p>
+      <p>O pior: a área continua saindo, só que errada. Nenhum aviso aparece.</p>
+      <h3>Conserto automático tem limite</h3>
+      <p><code>make_valid</code> transforma um contorno torto em formas válidas. Só que ele não sabe qual era a sua intenção: da gravata, faz dois triângulos.</p>
+      <p>Quando a ordem dos cantos está errada, o conserto certo é <strong>arrumar a ordem</strong>.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Geometria válida</dt><dd>Um contorno que não se cruza nem se sobrepõe. No Shapely, <code>is_valid</code> responde True ou False.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Teste a validade dos dois contornos e compare as áreas. Qual número você entregaria?</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>from shapely.geometry import Polygon
+from shapely.validation import explain_validity
+
+torto = Polygon([(200, 150), (600, 650), (800, 120), (950, 480), (250, 520)])
+certo = Polygon([(200, 150), (800, 120), (950, 480), (600, 650), (250, 520)])
+
+for forma in (torto, certo):
+    print(forma.is_valid, round(forma.area), &quot;m²&quot;, explain_validity(forma))
+
+entregar = certo
+imprimir(entregar, tinta=&quot;mata&quot;, nome=&quot;Contorno entregue&quot;)</code></pre>
+      <p class="conclusao">O contorno torto perdia mais de dois terços da área, sem reclamar.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Contorno que se cruza dá <strong>área errada sem avisar</strong>. Teste <code>is_valid</code> e arrume a ordem dos cantos.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-3">Jogar “O contorno torto”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The twisted outline</summary>
+      <p>The order of the corners matters. If someone writes the second corner after the third, the line crosses itself and the polygon becomes a bow tie. It is <strong>invalid</strong>.</p>
+      <p>The worst part: the area still comes out, just wrong. No warning appears.</p>
+      <p><code>make_valid</code> turns a twisted outline into valid shapes. But it does not know what you meant: from the bow tie it makes two triangles.</p>
+      <p>When the corners are in the wrong order, the right repair is to <strong>fix the order</strong>.</p>
+    <p>An outline that crosses itself gives a <strong>wrong area without warning</strong>. Test <code>is_valid</code> and fix the corner order.</p>
+    <p><a href="../../?lang=en#/licao/m03-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../area-e-comprimento-shapely/">Área e comprimento com Shapely em Python</a></li><li>Depois: <a href="../contains-e-intersects/">Contains e intersects no Shapely: qual é a diferença</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

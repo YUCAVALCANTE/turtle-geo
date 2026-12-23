@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Haversine em Python: distância entre duas coordenadas · Turtle.geo</title>
+<meta name="description" content="Calcule a distância entre dois pontos na Terra curva com a fórmula de haversine em Python e saiba por que Pitágoras em graus falha.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/haversine-python/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/haversine-python/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Haversine em Python: distância entre duas coordenadas · Turtle.geo">
+<meta property="og:description" content="Calcule a distância entre dois pontos na Terra curva com a fórmula de haversine em Python e saiba por que Pitágoras em graus falha.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/haversine-python/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Haversine em Python: distância entre duas coordenadas","description":"Calcule a distância entre dois pontos na Terra curva com a fórmula de haversine em Python e saiba por que Pitágoras em graus falha.","url":"https://yucavalcante.com/turtle-geo/aulas/haversine-python/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Haversine"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Haversine em Python","item":"https://yucavalcante.com/turtle-geo/aulas/haversine-python/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m02-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 02</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 02 · A jangada e o quilômetro</p>
+      <h1>Haversine em Python: distância entre duas coordenadas</h1>
+      <p class="lead">Calcule a distância entre dois pontos na Terra curva com a fórmula de haversine em Python e saiba por que Pitágoras em graus falha.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m02-2-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m02-2-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Medir por cima da esfera</h3>
+      <p>Num papel, a menor distância é uma linha reta. Na Terra, é um arco. Para medir esse arco usa-se a fórmula de <strong>haversine</strong>.</p>
+      <p>Ninguém precisa decorar. O que importa é saber o que entra (dois pontos em graus) e o que sai (quilômetros).</p>
+      <h3>O erro de quem usa Pitágoras em graus</h3>
+      <p>Fazer a raiz de <code>(diferença de lat)² + (diferença de lon)²</code> devolve um número em <strong>graus</strong>. Ele não é quilômetro nem metro, e nem dá para comparar dois deles com justiça.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Haversine</dt><dd>Fórmula que calcula a distância entre dois pontos por cima de uma esfera do tamanho da Terra.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A função já está pronta. Use-a para medir Natal até Recife e Natal até Salvador.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import math
+
+def distancia_km(a, b):
+    lat1, lon1 = math.radians(a[0]), math.radians(a[1])
+    lat2, lon2 = math.radians(b[0]), math.radians(b[1])
+    x = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return 2 * 6371 * math.asin(math.sqrt(x))
+
+natal = (-5.8, -35.2)
+recife = (-8.1, -34.9)
+salvador = (-13.0, -38.5)
+
+km_recife = distancia_km(natal, recife)
+km_salvador = distancia_km(natal, salvador)
+print(&quot;Recife:&quot;, round(km_recife), &quot;km&quot;)
+print(&quot;Salvador:&quot;, round(km_salvador), &quot;km&quot;)
+imprimir([natal, recife, salvador], tinta=&quot;urucum&quot;, linha=True)</code></pre>
+      <p class="conclusao">São 258 km até Recife e 879 km até Salvador, por cima da curva da Terra.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Entre dois pontos em graus, meça com <strong>haversine</strong>. Pitágoras em graus dá um número sem sentido.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m02-2">Jogar “A linha mais curta é curva”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The shortest line is a curve</summary>
+      <p>On paper, the shortest distance is a straight line. On Earth it is an arc. To measure that arc we use the <strong>haversine</strong> formula.</p>
+      <p>Nobody has to memorise it. What matters is what goes in (two points in degrees) and what comes out (kilometres).</p>
+      <p>Taking the root of <code>(lat difference)² + (lon difference)²</code> returns a number in <strong>degrees</strong>. It is not kilometres or metres, and you cannot even compare two of them fairly.</p>
+    <p>Between two points in degrees, measure with <strong>haversine</strong>. Pythagoras in degrees gives a meaningless number.</p>
+    <p><a href="../../?lang=en#/licao/m02-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../quantos-km-tem-um-grau/">Quantos quilômetros tem um grau de latitude e de longitude?</a></li><li>Depois: <a href="../unidades-de-distancia/">Metros, quilômetros e milhas náuticas: unidades em mapas</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

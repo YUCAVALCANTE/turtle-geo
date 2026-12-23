@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Rota mais curta ou mais rápida? O peso muda o caminho · Turtle.geo</title>
+<meta name="description" content="Compare a mesma viagem por distância e por tempo e deixe claro que o tempo calculado é simulado.">
+<meta name="theme-color" content="#f3ead6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/turtle-geo/aulas/rota-mais-curta-ou-mais-rapida/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/turtle-geo/aulas/rota-mais-curta-ou-mais-rapida/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Rota mais curta ou mais rápida? O peso muda o caminho · Turtle.geo">
+<meta property="og:description" content="Compare a mesma viagem por distância e por tempo e deixe claro que o tempo calculado é simulado.">
+<meta property="og:url" content="https://yucavalcante.com/turtle-geo/aulas/rota-mais-curta-ou-mais-rapida/">
+<meta property="og:image" content="https://yucavalcante.com/turtle-geo/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Rota mais curta ou mais rápida? O peso muda o caminho","description":"Compare a mesma viagem por distância e por tempo e deixe claro que o tempo calculado é simulado.","url":"https://yucavalcante.com/turtle-geo/aulas/rota-mais-curta-ou-mais-rapida/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Tempo simulado"],"image":"https://yucavalcante.com/turtle-geo/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de geoprocessamento com Python grátis · Turtle.geo","url":"https://yucavalcante.com/turtle-geo/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Turtle.geo","item":"https://yucavalcante.com/turtle-geo/"},{"@type":"ListItem","position":3,"name":"Rota mais curta ou mais rápida? O peso muda o caminho","item":"https://yucavalcante.com/turtle-geo/aulas/rota-mais-curta-ou-mais-rapida/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="btn" href="../../#/licao/m08-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Turtle.geo</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · O rio é a estrada</p>
+      <h1>Rota mais curta ou mais rápida? O peso muda o caminho</h1>
+      <p class="lead">Compare a mesma viagem por distância e por tempo e deixe claro que o tempo calculado é simulado.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08-3-cor.svg" alt="" width="560" height="420"><img class="matriz" src="../../img/cenas/m08-3-matriz.svg" alt="" width="560" height="420"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A corredeira</h3>
+      <p>Entre Samaúma e Barra do Boto há uma corredeira: 47 km que levam mais de duas horas. O caminho mais curto passa bem ali.</p>
+      <p>Trocar o peso de <code>km</code> para <code>minutos</code> pode mudar a rota inteira.</p>
+      <h3>Simulado não é medido</h3>
+      <p>Os minutos daqui vêm de uma conta: distância dividida pela velocidade média do barco. Na vida real mudam com a carga, a chuva e o piloto. Diga sempre de onde veio o tempo.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Tempo simulado</dt><dd>Tempo calculado com uma velocidade suposta, não cronometrado.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Compare as duas rotas até Barra do Boto: a de menos quilômetros e a de menos minutos.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Solução em Python"><code>import networkx as nx
+
+# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)
+rede = nx.Graph()
+for de, para, km, minutos in vias:
+    rede.add_edge(de, para, km=km, minutos=minutos)
+
+ida = (&quot;Boca do Igarapé&quot;, &quot;Barra do Boto&quot;)
+curto = nx.shortest_path(rede, *ida, weight=&quot;km&quot;)
+rapido = nx.shortest_path(rede, *ida, weight=&quot;minutos&quot;)
+
+for nome, caminho in [(&quot;curto&quot;, curto), (&quot;rápido&quot;, rapido)]:
+    km = nx.path_weight(rede, caminho, &quot;km&quot;)
+    minutos = nx.path_weight(rede, caminho, &quot;minutos&quot;)
+    print(nome, km, &quot;km&quot;, minutos, &quot;min&quot;, &quot;por&quot;, &quot; &gt; &quot;.join(caminho[1:-1]))
+
+desenhar(curto, tinta=&quot;sol&quot;, nome=&quot;Mais curto&quot;)
+desenhar(rapido, tinta=&quot;urucum&quot;, nome=&quot;Mais rápido&quot;)</code></pre>
+      <p class="conclusao">Duas respostas certas para duas perguntas diferentes.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O melhor caminho depende do <strong>peso</strong>. E minuto calculado é <strong>simulado</strong>: diga a velocidade que você supôs.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, no mapa</h2>
+    <p>No jogo, esta lição vira prática: você mexe no mapa, escreve Python de verdade no navegador e vê a camada ser impressa. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-3">Jogar “Curto ou rápido?”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Short or fast?</summary>
+      <p>Between Samaúma and Barra do Boto there are rapids: 47 km taking over two hours. The shortest path goes right through them.</p>
+      <p>Changing the weight from <code>km</code> to <code>minutes</code> can change the whole route.</p>
+      <p>The minutes here come from a sum: distance divided by the boat&#x27;s average speed. In real life they change with load, rain and pilot. Always say where the time came from.</p>
+    <p>The best path depends on the <strong>weight</strong>. And computed minutes are <strong>simulated</strong>: state the speed you assumed.</p>
+    <p><a href="../../?lang=en#/licao/m08-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../caminho-mais-curto-python/">Caminho mais curto em Python com NetworkX</a></li><li>Depois: <a href="../rota-interditada-networkx/">Rota interditada: o que fazer quando um trecho fecha</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Turtle.geo faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/turtle-geo">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2155 @@
+[
+ {
+  "id": "m08-1",
+  "mundo": "08",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Portos e caminhos",
+   "en": "Ports and ways"
+  },
+  "minutos": 5,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O mapa vira uma rede",
+     "en": "The map becomes a network"
+    },
+    "texto": [
+     {
+      "pt": "Para achar caminhos, o computador não precisa das curvas do rio. Precisa saber **quem liga com quem**. Cada porto é um **nó**; cada trecho navegável, uma **aresta**.",
+      "en": "To find paths, the computer does not need the river's curves. It needs to know **who connects to whom**. Each port is a **node**; each navigable stretch, an **edge**."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Rede (grafo)",
+      "en": "Network (graph)"
+     },
+     "def": {
+      "pt": "Conjunto de nós ligados por arestas. Serve para rio, rua, ônibus e cabo.",
+      "en": "A set of nodes joined by edges. It works for rivers, streets, buses and cables."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O NetworkX",
+     "en": "NetworkX"
+    },
+    "texto": [
+     {
+      "pt": "Com `add_edge` você liga dois portos e guarda informações no trecho: quilômetros, minutos, o que precisar.",
+      "en": "With `add_edge` you join two ports and store information on the stretch: kilometres, minutes, whatever you need."
+     }
+    ],
+    "quem": "siri",
+    "trecho": {
+     "pt": "rede = nx.Graph()\nrede.add_edge(\"Vila Tucumã\", \"Porto Samaúma\", km=51)",
+     "en": "network = nx.Graph()\nnetwork.add_edge(\"Vila Tucumã\", \"Porto Samaúma\", km=51)"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Monte a rede com os 12 trechos e descubra **com quem** Paraná do Meio se liga.",
+     "en": "Build the network with the 12 stretches and find out **who** Paraná do Meio connects to."
+    },
+    "base": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.___()\nfor de, para, km, minutos in vias:\n    rede.___(de, para, km=km, minutos=minutos)\n\nprint(\"portos:\", rede.number_of_nodes(), \"trechos:\", rede.number_of_edges())\nprint(\"vizinhos:\", list(rede.neighbors(___)))\ndesenhar(list(rede.edges), tinta=\"mar\", nome=\"Trechos\")\nimprimir(list(portos.values()), tinta=\"sol\", nome=\"Portos\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.___()\nfor origin, target, km, minutes in ways:\n    network.___(origin, target, km=km, minutes=minutes)\n\nprint(\"ports:\", network.number_of_nodes(), \"stretches:\", network.number_of_edges())\nprint(\"neighbours:\", list(network.neighbors(___)))\ndraw(list(network.edges), ink=\"sea\", name=\"Stretches\")\nstamp(list(ports.values()), ink=\"sun\", name=\"Ports\")"
+    },
+    "solucao": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\nprint(\"portos:\", rede.number_of_nodes(), \"trechos:\", rede.number_of_edges())\nprint(\"vizinhos:\", list(rede.neighbors(\"Paraná do Meio\")))\ndesenhar(list(rede.edges), tinta=\"mar\", nome=\"Trechos\")\nimprimir(list(portos.values()), tinta=\"sol\", nome=\"Portos\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\nprint(\"ports:\", network.number_of_nodes(), \"stretches:\", network.number_of_edges())\nprint(\"neighbours:\", list(network.neighbors(\"Paraná do Meio\")))\ndraw(list(network.edges), ink=\"sea\", name=\"Stretches\")\nstamp(list(ports.values()), ink=\"sun\", name=\"Ports\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "rede.number_of_edges() == 12",
+       "fb": "A rede deve ter os 12 trechos. Quem liga dois portos é `add_edge`."
+      },
+      {
+       "teste": "not rede.is_directed()",
+       "fb": "Por enquanto se vai e se volta por todo trecho: `Graph`."
+      },
+      {
+       "teste": "\"Vila Tucumã\" in _saida and \"Lago Verde\" in _saida",
+       "fb": "Os vizinhos pedidos são os de Paraná do Meio."
+      }
+     ],
+     "en": [
+      {
+       "teste": "network.number_of_edges() == 12",
+       "fb": "The network should have all 12 stretches. `add_edge` joins two ports."
+      },
+      {
+       "teste": "not network.is_directed()",
+       "fb": "For now you can go both ways on every stretch: `Graph`."
+      },
+      {
+       "teste": "\"Vila Tucumã\" in _saida and \"Lago Verde\" in _saida",
+       "fb": "The neighbours asked for are those of Paraná do Meio."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que liga dois nós?",
+      "en": "What joins two nodes?"
+     },
+     {
+      "pt": "`Graph` para criar, `add_edge` para ligar, e o nome do porto entre aspas.",
+      "en": "`Graph` to create, `add_edge` to join, and the port's name in quotes."
+     },
+     {
+      "pt": "Metrô: `rede.add_edge(\"Sé\", \"Luz\", minutos=4)`.",
+      "en": "Underground: `network.add_edge(\"Sé\", \"Luz\", minutes=4)`."
+     }
+    ],
+    "certo": {
+     "pt": "Oito portos, doze trechos. Paraná do Meio tem quatro vizinhos: é um entroncamento.",
+     "en": "Eight ports, twelve stretches. Paraná do Meio has four neighbours: it is a junction."
+    },
+    "pecas": {
+     "pt": [
+      "Graph",
+      "add_edge",
+      "\"Paraná do Meio\"",
+      "DiGraph"
+     ],
+     "en": [
+      "Graph",
+      "add_edge",
+      "\"Paraná do Meio\"",
+      "DiGraph"
+     ]
+    },
+    "pacotes": [
+     "networkx",
+     "shapely"
+    ],
+    "arquivos": {
+     "pt": {
+      "caminhos.csv": "de,para,km,minutos\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     },
+     "en": {
+      "paths.csv": "origin,target,km,minutes\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     }
+    },
+    "painel": {
+     "janela": [
+      -60.85,
+      -3.7,
+      -59.1,
+      -2.7
+     ],
+     "fundo": "papel"
+    },
+    "antes": {
+     "pt": "import json as _json\nvias = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nportos = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef desenhar(_c, tinta=\"urucum\", nome=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    imprimir([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], tinta=tinta, nome=nome)\n",
+     "en": "import json as _json\nways = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nports = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef draw(_c, ink=\"annatto\", name=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    stamp([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], ink=ink, name=name)\n"
+    },
+    "fonte": {
+     "pt": "rios, portos e tempos inventados, rio cheio, CC BY-NC-SA.",
+     "en": "invented rivers, ports and times, high water, CC BY-NC-SA."
+    },
+    "id": "m08-1.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Cinco vilas são ligadas em fila: A, B, C, D, E, só com a vizinha. Quantas **arestas** tem essa rede?",
+     "en": "Five villages are linked in a row: A, B, C, D, E, each only to the next. How many **edges** does this network have?"
+    },
+    "valor": 4,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 5,
+      "fb": {
+       "pt": "Cinco são os nós.",
+       "en": "Five is the number of nodes."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Desenhe cinco pontos e ligue em fila.",
+      "en": "Draw five dots and join them in a row."
+     },
+     {
+      "pt": "Entre cada par seguido há um trecho.",
+      "en": "There is one stretch between each pair."
+     },
+     {
+      "pt": "Três vilas em fila: 2 arestas.",
+      "en": "Three villages in a row: 2 edges."
+     }
+    ],
+    "explicacao": {
+     "pt": "A–B, B–C, C–D e D–E: quatro.",
+     "en": "A–B, B–C, C–D and D–E: four."
+    },
+    "id": "m08-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Dois rios passam um por cima do outro no desenho, mas não se encontram: um é canal suspenso. Na rede, eles se ligam?",
+     "en": "Two rivers cross in the drawing but never meet: one is a raised canal. In the network, are they connected?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: sem encontro de verdade, não há nó ali",
+       "en": "No: without a real meeting, there is no node there"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Rede é sobre conexão, não sobre desenho.",
+       "en": "A network is about connection, not drawing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, as linhas se cruzam no mapa",
+       "en": "Yes, the lines cross on the map"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É assim que o GPS manda alguém saltar de um viaduto.",
+       "en": "That is how a GPS tells someone to jump off a flyover."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só se tiverem o mesmo nome",
+       "en": "Only if they share a name"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nome não faz ninguém trocar de canal.",
+       "en": "A name does not let anyone change canals."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Um barco consegue passar de um para o outro?",
+      "en": "Can a boat get from one to the other?"
+     },
+     {
+      "pt": "Se não consegue, não há ligação.",
+      "en": "If it cannot, there is no link."
+     },
+     {
+      "pt": "Viaduto e avenida por baixo: cruzam no mapa, não na rede.",
+      "en": "A flyover and the road beneath: they cross on the map, not in the network."
+     }
+    ],
+    "explicacao": {
+     "pt": "Cruzar no papel não é o mesmo que se conectar.",
+     "en": "Crossing on paper is not the same as connecting."
+    },
+    "id": "m08-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "Rede = **nós** (portos) + **arestas** (trechos), cada aresta com suas informações.",
+   "en": "Network = **nodes** (ports) + **edges** (stretches), each edge with its information."
+  },
+  "figura": "m08-1"
+ },
+ {
+  "id": "m08-2",
+  "mundo": "08",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O caminho mais curto",
+   "en": "The shortest path"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Curto em quê?",
+     "en": "Short in what?"
+    },
+    "texto": [
+     {
+      "pt": "O `shortest_path` acha o melhor caminho. Sem mais nada, ele conta **paradas**. Com `weight=\"km\"`, soma quilômetros. O **peso** é o que você quer gastar menos.",
+      "en": "`shortest_path` finds the best path. On its own it counts **stops**. With `weight=\"km\"` it adds up kilometres. The **weight** is what you want to spend least of."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Peso",
+      "en": "Weight"
+     },
+     "def": {
+      "pt": "O custo de passar por uma aresta: quilômetros, minutos, combustível.",
+      "en": "The cost of using an edge: kilometres, minutes, fuel."
+     }
+    },
+    "trecho": {
+     "pt": "nx.shortest_path(rede, \"A\", \"F\", weight=\"km\")",
+     "en": "nx.shortest_path(network, \"A\", \"F\", weight=\"km\")"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Dijkstra, em uma frase",
+     "en": "Dijkstra in one sentence"
+    },
+    "texto": [
+     {
+      "pt": "O computador sai da origem e vai sempre pelo porto **mais barato ainda não visitado**, até chegar. Se nenhum peso é negativo, o resultado é garantido.",
+      "en": "The computer leaves the start and always moves on from the **cheapest port not yet visited**, until it arrives. If no weight is negative, the result is guaranteed."
+     }
+    ],
+    "quem": "siri"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Leve o barco da **Boca do Igarapé** à **Barra do Boto** gastando o mínimo de **quilômetros**.",
+     "en": "Take the boat from **Boca do Igarapé** to **Barra do Boto** using the fewest **kilometres**."
+    },
+    "bancada": {
+     "tipo": "rota",
+     "mapa": {
+      "janela": [
+       -60.85,
+       -3.7,
+       -59.1,
+       -2.7
+      ],
+      "fundo": "papel"
+     },
+     "nos": [
+      {
+       "id": "A",
+       "nome": {
+        "pt": "Boca do Igarapé",
+        "en": "Boca do Igarapé"
+       },
+       "lat": -3.42,
+       "lon": -60.62
+      },
+      {
+       "id": "B",
+       "nome": {
+        "pt": "Vila Tucumã",
+        "en": "Vila Tucumã"
+       },
+       "lat": -3.12,
+       "lon": -60.38
+      },
+      {
+       "id": "C",
+       "nome": {
+        "pt": "Paraná do Meio",
+        "en": "Paraná do Meio"
+       },
+       "lat": -3.38,
+       "lon": -60.12
+      },
+      {
+       "id": "D",
+       "nome": {
+        "pt": "Porto Samaúma",
+        "en": "Porto Samaúma"
+       },
+       "lat": -3.02,
+       "lon": -60.0
+      },
+      {
+       "id": "E",
+       "nome": {
+        "pt": "Lago Verde",
+        "en": "Lago Verde"
+       },
+       "lat": -3.5,
+       "lon": -59.72
+      },
+      {
+       "id": "F",
+       "nome": {
+        "pt": "Barra do Boto",
+        "en": "Barra do Boto"
+       },
+       "lat": -3.14,
+       "lon": -59.62
+      },
+      {
+       "id": "G",
+       "nome": {
+        "pt": "Vila Muiraquitã",
+        "en": "Vila Muiraquitã"
+       },
+       "lat": -3.34,
+       "lon": -59.3
+      },
+      {
+       "id": "H",
+       "nome": {
+        "pt": "Alto da Pedra",
+        "en": "Alto da Pedra"
+       },
+       "lat": -2.86,
+       "lon": -59.44
+      }
+     ],
+     "vias": [
+      {
+       "a": "A",
+       "b": "B",
+       "km": 46,
+       "min": 84,
+       "meio": [
+        [
+         -60.56,
+         -3.26
+        ],
+        [
+         -60.46,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "A",
+       "b": "C",
+       "km": 61,
+       "min": 105,
+       "meio": [
+        [
+         -60.46,
+         -3.5
+        ],
+        [
+         -60.28,
+         -3.4
+        ]
+       ]
+      },
+      {
+       "a": "B",
+       "b": "D",
+       "km": 51,
+       "min": 90,
+       "meio": [
+        [
+         -60.26,
+         -3.02
+        ],
+        [
+         -60.12,
+         -3.1
+        ]
+       ]
+      },
+      {
+       "a": "B",
+       "b": "C",
+       "km": 46,
+       "min": 100,
+       "meio": [
+        [
+         -60.3,
+         -3.24
+        ],
+        [
+         -60.18,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "C",
+       "b": "D",
+       "km": 45,
+       "min": 82,
+       "meio": [
+        [
+         -60.1,
+         -3.22
+        ],
+        [
+         -60.02,
+         -3.16
+        ]
+       ]
+      },
+      {
+       "a": "C",
+       "b": "E",
+       "km": 53,
+       "min": 72,
+       "meio": [
+        [
+         -60.0,
+         -3.5
+        ],
+        [
+         -59.86,
+         -3.44
+        ]
+       ]
+      },
+      {
+       "a": "D",
+       "b": "F",
+       "km": 47,
+       "min": 129,
+       "meio": [
+        [
+         -59.88,
+         -3.0
+        ],
+        [
+         -59.74,
+         -3.12
+        ]
+       ]
+      },
+      {
+       "a": "E",
+       "b": "F",
+       "km": 43,
+       "min": 70,
+       "meio": [
+        [
+         -59.7,
+         -3.36
+        ],
+        [
+         -59.62,
+         -3.26
+        ]
+       ]
+      },
+      {
+       "a": "E",
+       "b": "G",
+       "km": 55,
+       "min": 76,
+       "meio": [
+        [
+         -59.58,
+         -3.54
+        ],
+        [
+         -59.42,
+         -3.4
+        ]
+       ]
+      },
+      {
+       "a": "F",
+       "b": "G",
+       "km": 47,
+       "min": 80,
+       "meio": [
+        [
+         -59.52,
+         -3.26
+        ],
+        [
+         -59.4,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "D",
+       "b": "H",
+       "km": 69,
+       "min": 120,
+       "meio": [
+        [
+         -59.84,
+         -2.9
+        ],
+        [
+         -59.62,
+         -2.94
+        ]
+       ]
+      },
+      {
+       "a": "F",
+       "b": "H",
+       "km": 40,
+       "min": 74,
+       "meio": [
+        [
+         -59.58,
+         -3.02
+        ],
+        [
+         -59.48,
+         -2.98
+        ]
+       ]
+      }
+     ],
+     "de": "A",
+     "para": "F",
+     "criterio": "km",
+     "ok": {
+      "pt": "144 km por Tucumã e Samaúma. Repare no relógio: 5 horas e 3 minutos.",
+      "en": "144 km via Tucumã and Samaúma. Look at the clock: 5 hours and 3 minutes."
+     },
+     "dica": {
+      "pt": "Some os quilômetros de cada caminho antes de escolher.",
+      "en": "Add up the kilometres of each path before choosing."
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Quantos caminhos diferentes chegam lá?",
+      "en": "How many different paths get there?"
+     },
+     {
+      "pt": "Pelo norte, passando por Vila Tucumã, são 46 + 51 + 47.",
+      "en": "By the north, via Vila Tucumã, it is 46 + 51 + 47."
+     },
+     {
+      "pt": "De duas estradas, 30 + 25 e 20 + 40, a primeira é mais curta: 55 contra 60.",
+      "en": "Of two roads, 30 + 25 and 20 + 40, the first is shorter: 55 against 60."
+     }
+    ],
+    "explicacao": {
+     "pt": "O mais curto passa pelo norte.",
+     "en": "The shortest goes by the north."
+    },
+    "id": "m08-2.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Peça o caminho mais curto em quilômetros, da Boca do Igarapé à Vila Muiraquitã.",
+     "en": "Ask for the shortest path in kilometres, from Boca do Igarapé to Vila Muiraquitã."
+    },
+    "base": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\ncaminho = nx.shortest_path(rede, \"Boca do Igarapé\", ___, weight=___)\ntotal = nx.path_weight(rede, caminho, \"km\")\n\nprint(\" > \".join(caminho))\nprint(total, \"km\")\ndesenhar(list(rede.edges), tinta=\"mar\", nome=\"Trechos\")\ndesenhar(caminho, tinta=\"urucum\", nome=\"Mais curto\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\npath = nx.shortest_path(network, \"Boca do Igarapé\", ___, weight=___)\ntotal = nx.path_weight(network, path, \"km\")\n\nprint(\" > \".join(path))\nprint(total, \"km\")\ndraw(list(network.edges), ink=\"sea\", name=\"Stretches\")\ndraw(path, ink=\"annatto\", name=\"Shortest\")"
+    },
+    "solucao": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\ncaminho = nx.shortest_path(rede, \"Boca do Igarapé\", \"Vila Muiraquitã\", weight=\"km\")\ntotal = nx.path_weight(rede, caminho, \"km\")\n\nprint(\" > \".join(caminho))\nprint(total, \"km\")\ndesenhar(list(rede.edges), tinta=\"mar\", nome=\"Trechos\")\ndesenhar(caminho, tinta=\"urucum\", nome=\"Mais curto\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\npath = nx.shortest_path(network, \"Boca do Igarapé\", \"Vila Muiraquitã\", weight=\"km\")\ntotal = nx.path_weight(network, path, \"km\")\n\nprint(\" > \".join(path))\nprint(total, \"km\")\ndraw(list(network.edges), ink=\"sea\", name=\"Stretches\")\ndraw(path, ink=\"annatto\", name=\"Shortest\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "caminho[-1] == \"Vila Muiraquitã\"",
+       "fb": "O destino é a Vila Muiraquitã."
+      },
+      {
+       "teste": "_usa(_codigo, \"weight\") and \"weight=None\" not in _codigo and total == 169 and re.search(r\"shortest_path\\([^)]*weight\\s*=\\s*.km.\", _codigo)",
+       "fb": "O peso pedido é o de quilômetros: `weight=\"km\"`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "path[-1] == \"Vila Muiraquitã\"",
+       "fb": "The destination is Vila Muiraquitã."
+      },
+      {
+       "teste": "_usa(_codigo, \"weight\") and \"weight=None\" not in _codigo and total == 169 and re.search(r\"shortest_path\\([^)]*weight\\s*=\\s*.km.\", _codigo)",
+       "fb": "The requested weight is kilometres: `weight=\"km\"`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que você quer gastar menos?",
+      "en": "What do you want to spend least of?"
+     },
+     {
+      "pt": "O destino entre aspas e `weight=\"km\"`.",
+      "en": "The destination in quotes and `weight=\"km\"`."
+     },
+     {
+      "pt": "Menos pedágio: `nx.shortest_path(ruas, a, b, weight=\"pedagio\")`.",
+      "en": "Least toll: `nx.shortest_path(roads, a, b, weight=\"toll\")`."
+     }
+    ],
+    "certo": {
+     "pt": "169 km por Paraná do Meio e Lago Verde.",
+     "en": "169 km via Paraná do Meio and Lago Verde."
+    },
+    "pecas": {
+     "pt": [
+      "\"Vila Muiraquitã\"",
+      "\"km\"",
+      "\"minutos\""
+     ],
+     "en": [
+      "\"Vila Muiraquitã\"",
+      "\"km\"",
+      "\"minutes\""
+     ]
+    },
+    "pacotes": [
+     "networkx",
+     "shapely"
+    ],
+    "arquivos": {
+     "pt": {
+      "caminhos.csv": "de,para,km,minutos\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     },
+     "en": {
+      "paths.csv": "origin,target,km,minutes\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     }
+    },
+    "painel": {
+     "janela": [
+      -60.85,
+      -3.7,
+      -59.1,
+      -2.7
+     ],
+     "fundo": "papel"
+    },
+    "antes": {
+     "pt": "import json as _json\nvias = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nportos = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef desenhar(_c, tinta=\"urucum\", nome=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    imprimir([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], tinta=tinta, nome=nome)\n",
+     "en": "import json as _json\nways = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nports = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef draw(_c, ink=\"annatto\", name=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    stamp([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], ink=ink, name=name)\n"
+    },
+    "fonte": {
+     "pt": "rios, portos e tempos inventados, rio cheio, CC BY-NC-SA.",
+     "en": "invented rivers, ports and times, high water, CC BY-NC-SA."
+    },
+    "id": "m08-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Sem o `weight`, o que o `shortest_path` procura?",
+     "en": "Without `weight`, what does `shortest_path` look for?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O caminho com menos trechos",
+       "en": "The path with the fewest stretches"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Cada trecho vale 1, seja de 2 km ou de 200.",
+       "en": "Each stretch counts as 1, whether 2 km or 200."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O caminho com menos quilômetros",
+       "en": "The path with the fewest kilometres"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele não adivinha qual informação usar.",
+       "en": "It does not guess which information to use."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada, dá erro",
+       "en": "Nothing, it fails"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele roda sem reclamar. Por isso engana.",
+       "en": "It runs without complaint. That is why it misleads."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que sobra para contar se ninguém disse o peso?",
+      "en": "What is left to count if nobody gave a weight?"
+     },
+     {
+      "pt": "O número de arestas.",
+      "en": "The number of edges."
+     },
+     {
+      "pt": "No metrô: menos estações nem sempre é menos tempo.",
+      "en": "On the underground: fewer stations is not always less time."
+     }
+    ],
+    "explicacao": {
+     "pt": "Sem peso, “curto” quer dizer “com menos paradas”.",
+     "en": "Without a weight, “short” means “fewest stops”."
+    },
+    "id": "m08-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "`shortest_path(rede, origem, destino, weight=\"km\")`. **O peso é a pergunta.**",
+   "en": "`shortest_path(network, start, end, weight=\"km\")`. **The weight is the question.**"
+  },
+  "figura": "m08-2"
+ },
+ {
+  "id": "m08-3",
+  "mundo": "08",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Curto ou rápido?",
+   "en": "Short or fast?"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A corredeira",
+     "en": "The rapids"
+    },
+    "texto": [
+     {
+      "pt": "Entre Samaúma e Barra do Boto há uma corredeira: 47 km que levam mais de duas horas. O caminho mais curto passa bem ali.",
+      "en": "Between Samaúma and Barra do Boto there are rapids: 47 km taking over two hours. The shortest path goes right through them."
+     },
+     {
+      "pt": "Trocar o peso de `km` para `minutos` pode mudar a rota inteira.",
+      "en": "Changing the weight from `km` to `minutes` can change the whole route."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "pt": "Simulado não é medido",
+     "en": "Simulated is not measured"
+    },
+    "texto": [
+     {
+      "pt": "Os minutos daqui vêm de uma conta: distância dividida pela velocidade média do barco. Na vida real mudam com a carga, a chuva e o piloto. Diga sempre de onde veio o tempo.",
+      "en": "The minutes here come from a sum: distance divided by the boat's average speed. In real life they change with load, rain and pilot. Always say where the time came from."
+     }
+    ],
+    "quem": "iara",
+    "termo": {
+     "termo": {
+      "pt": "Tempo simulado",
+      "en": "Simulated time"
+     },
+     "def": {
+      "pt": "Tempo calculado com uma velocidade suposta, não cronometrado.",
+      "en": "Time computed from an assumed speed, not timed with a clock."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Mesma viagem, agora com pressa: Boca do Igarapé até Barra do Boto em **menos minutos**.",
+     "en": "Same trip, now in a hurry: Boca do Igarapé to Barra do Boto in the **fewest minutes**."
+    },
+    "bancada": {
+     "tipo": "rota",
+     "mapa": {
+      "janela": [
+       -60.85,
+       -3.7,
+       -59.1,
+       -2.7
+      ],
+      "fundo": "papel"
+     },
+     "nos": [
+      {
+       "id": "A",
+       "nome": {
+        "pt": "Boca do Igarapé",
+        "en": "Boca do Igarapé"
+       },
+       "lat": -3.42,
+       "lon": -60.62
+      },
+      {
+       "id": "B",
+       "nome": {
+        "pt": "Vila Tucumã",
+        "en": "Vila Tucumã"
+       },
+       "lat": -3.12,
+       "lon": -60.38
+      },
+      {
+       "id": "C",
+       "nome": {
+        "pt": "Paraná do Meio",
+        "en": "Paraná do Meio"
+       },
+       "lat": -3.38,
+       "lon": -60.12
+      },
+      {
+       "id": "D",
+       "nome": {
+        "pt": "Porto Samaúma",
+        "en": "Porto Samaúma"
+       },
+       "lat": -3.02,
+       "lon": -60.0
+      },
+      {
+       "id": "E",
+       "nome": {
+        "pt": "Lago Verde",
+        "en": "Lago Verde"
+       },
+       "lat": -3.5,
+       "lon": -59.72
+      },
+      {
+       "id": "F",
+       "nome": {
+        "pt": "Barra do Boto",
+        "en": "Barra do Boto"
+       },
+       "lat": -3.14,
+       "lon": -59.62
+      },
+      {
+       "id": "G",
+       "nome": {
+        "pt": "Vila Muiraquitã",
+        "en": "Vila Muiraquitã"
+       },
+       "lat": -3.34,
+       "lon": -59.3
+      },
+      {
+       "id": "H",
+       "nome": {
+        "pt": "Alto da Pedra",
+        "en": "Alto da Pedra"
+       },
+       "lat": -2.86,
+       "lon": -59.44
+      }
+     ],
+     "vias": [
+      {
+       "a": "A",
+       "b": "B",
+       "km": 46,
+       "min": 84,
+       "meio": [
+        [
+         -60.56,
+         -3.26
+        ],
+        [
+         -60.46,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "A",
+       "b": "C",
+       "km": 61,
+       "min": 105,
+       "meio": [
+        [
+         -60.46,
+         -3.5
+        ],
+        [
+         -60.28,
+         -3.4
+        ]
+       ]
+      },
+      {
+       "a": "B",
+       "b": "D",
+       "km": 51,
+       "min": 90,
+       "meio": [
+        [
+         -60.26,
+         -3.02
+        ],
+        [
+         -60.12,
+         -3.1
+        ]
+       ]
+      },
+      {
+       "a": "B",
+       "b": "C",
+       "km": 46,
+       "min": 100,
+       "meio": [
+        [
+         -60.3,
+         -3.24
+        ],
+        [
+         -60.18,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "C",
+       "b": "D",
+       "km": 45,
+       "min": 82,
+       "meio": [
+        [
+         -60.1,
+         -3.22
+        ],
+        [
+         -60.02,
+         -3.16
+        ]
+       ]
+      },
+      {
+       "a": "C",
+       "b": "E",
+       "km": 53,
+       "min": 72,
+       "meio": [
+        [
+         -60.0,
+         -3.5
+        ],
+        [
+         -59.86,
+         -3.44
+        ]
+       ]
+      },
+      {
+       "a": "D",
+       "b": "F",
+       "km": 47,
+       "min": 129,
+       "meio": [
+        [
+         -59.88,
+         -3.0
+        ],
+        [
+         -59.74,
+         -3.12
+        ]
+       ]
+      },
+      {
+       "a": "E",
+       "b": "F",
+       "km": 43,
+       "min": 70,
+       "meio": [
+        [
+         -59.7,
+         -3.36
+        ],
+        [
+         -59.62,
+         -3.26
+        ]
+       ]
+      },
+      {
+       "a": "E",
+       "b": "G",
+       "km": 55,
+       "min": 76,
+       "meio": [
+        [
+         -59.58,
+         -3.54
+        ],
+        [
+         -59.42,
+         -3.4
+        ]
+       ]
+      },
+      {
+       "a": "F",
+       "b": "G",
+       "km": 47,
+       "min": 80,
+       "meio": [
+        [
+         -59.52,
+         -3.26
+        ],
+        [
+         -59.4,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "D",
+       "b": "H",
+       "km": 69,
+       "min": 120,
+       "meio": [
+        [
+         -59.84,
+         -2.9
+        ],
+        [
+         -59.62,
+         -2.94
+        ]
+       ]
+      },
+      {
+       "a": "F",
+       "b": "H",
+       "km": 40,
+       "min": 74,
+       "meio": [
+        [
+         -59.58,
+         -3.02
+        ],
+        [
+         -59.48,
+         -2.98
+        ]
+       ]
+      }
+     ],
+     "de": "A",
+     "para": "F",
+     "criterio": "min",
+     "ok": {
+      "pt": "157 km em 247 minutos. São 13 km a mais e 56 minutos a menos.",
+      "en": "157 km in 247 minutes. That is 13 km more and 56 minutes less."
+     },
+     "dica": {
+      "pt": "Fuja da corredeira entre Samaúma e Barra do Boto.",
+      "en": "Avoid the rapids between Samaúma and Barra do Boto."
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Que trecho é lento para o tamanho dele?",
+      "en": "Which stretch is slow for its length?"
+     },
+     {
+      "pt": "O caminho do sul, por Lago Verde, evita a corredeira.",
+      "en": "The southern way, via Lago Verde, avoids the rapids."
+     },
+     {
+      "pt": "Avenida de 8 km a 60 km/h ganha de rua de 5 km a 20 km/h.",
+      "en": "An 8 km avenue at 60 km/h beats a 5 km street at 20 km/h."
+     }
+    ],
+    "explicacao": {
+     "pt": "O mais rápido passa pelo sul.",
+     "en": "The fastest goes by the south."
+    },
+    "previsao": {
+     "pergunta": {
+      "pt": "O mais rápido será o mesmo caminho do mais curto?",
+      "en": "Will the fastest be the same path as the shortest?"
+     },
+     "opcoes": [
+      {
+       "pt": "Sim, distância e tempo andam juntos",
+       "en": "Yes, distance and time go together"
+      },
+      {
+       "pt": "Não, a corredeira muda tudo",
+       "en": "No, the rapids change everything"
+      }
+     ],
+     "certa": 1,
+     "explica": {
+      "pt": "Um trecho lento basta para virar o resultado.",
+      "en": "One slow stretch is enough to flip the result."
+     }
+    },
+    "id": "m08-3.1"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "Um trecho tem **36 km** e o barco anda a **24 km/h**. Quantos **minutos** leva?",
+     "en": "A stretch is **36 km** and the boat does **24 km/h**. How many **minutes** does it take?"
+    },
+    "valor": 90,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 1.5,
+      "fb": {
+       "pt": "Está em horas. A pergunta quer minutos.",
+       "en": "That is in hours. The question wants minutes."
+      }
+     },
+     {
+      "valor": 40,
+      "fb": {
+       "pt": "Você dividiu ao contrário.",
+       "en": "You divided the wrong way round."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas horas são 36 ÷ 24?",
+      "en": "How many hours is 36 ÷ 24?"
+     },
+     {
+      "pt": "1,5 hora. Passe para minutos.",
+      "en": "1.5 hours. Turn it into minutes."
+     },
+     {
+      "pt": "20 km a 40 km/h: 0,5 hora, ou 30 minutos.",
+      "en": "20 km at 40 km/h: 0.5 hour, or 30 minutes."
+     }
+    ],
+    "explicacao": {
+     "pt": "36 ÷ 24 = 1,5 hora = 90 minutos.",
+     "en": "36 ÷ 24 = 1.5 hours = 90 minutes."
+    },
+    "unidade": {
+     "pt": "min",
+     "en": "min"
+    },
+    "id": "m08-3.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Compare as duas rotas até Barra do Boto: a de menos quilômetros e a de menos minutos.",
+     "en": "Compare the two routes to Barra do Boto: fewest kilometres and fewest minutes."
+    },
+    "base": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\nida = (\"Boca do Igarapé\", \"Barra do Boto\")\ncurto = nx.shortest_path(rede, *ida, weight=___)\nrapido = nx.shortest_path(rede, *ida, weight=___)\n\nfor nome, caminho in [(\"curto\", curto), (\"rápido\", rapido)]:\n    km = nx.path_weight(rede, caminho, \"km\")\n    minutos = nx.path_weight(rede, caminho, \"minutos\")\n    print(nome, km, \"km\", minutos, \"min\", \"por\", \" > \".join(caminho[1:-1]))\n\ndesenhar(curto, tinta=\"sol\", nome=\"Mais curto\")\ndesenhar(rapido, tinta=\"urucum\", nome=\"Mais rápido\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\ntrip = (\"Boca do Igarapé\", \"Barra do Boto\")\nshortest = nx.shortest_path(network, *trip, weight=___)\nfastest = nx.shortest_path(network, *trip, weight=___)\n\nfor name, path in [(\"short\", shortest), (\"fast\", fastest)]:\n    km = nx.path_weight(network, path, \"km\")\n    minutes = nx.path_weight(network, path, \"minutes\")\n    print(name, km, \"km\", minutes, \"min\", \"via\", \" > \".join(path[1:-1]))\n\ndraw(shortest, ink=\"sun\", name=\"Shortest\")\ndraw(fastest, ink=\"annatto\", name=\"Fastest\")"
+    },
+    "solucao": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\nida = (\"Boca do Igarapé\", \"Barra do Boto\")\ncurto = nx.shortest_path(rede, *ida, weight=\"km\")\nrapido = nx.shortest_path(rede, *ida, weight=\"minutos\")\n\nfor nome, caminho in [(\"curto\", curto), (\"rápido\", rapido)]:\n    km = nx.path_weight(rede, caminho, \"km\")\n    minutos = nx.path_weight(rede, caminho, \"minutos\")\n    print(nome, km, \"km\", minutos, \"min\", \"por\", \" > \".join(caminho[1:-1]))\n\ndesenhar(curto, tinta=\"sol\", nome=\"Mais curto\")\ndesenhar(rapido, tinta=\"urucum\", nome=\"Mais rápido\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\ntrip = (\"Boca do Igarapé\", \"Barra do Boto\")\nshortest = nx.shortest_path(network, *trip, weight=\"km\")\nfastest = nx.shortest_path(network, *trip, weight=\"minutes\")\n\nfor name, path in [(\"short\", shortest), (\"fast\", fastest)]:\n    km = nx.path_weight(network, path, \"km\")\n    minutes = nx.path_weight(network, path, \"minutes\")\n    print(name, km, \"km\", minutes, \"min\", \"via\", \" > \".join(path[1:-1]))\n\ndraw(shortest, ink=\"sun\", name=\"Shortest\")\ndraw(fastest, ink=\"annatto\", name=\"Fastest\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "nx.path_weight(rede, curto, \"km\") == 144",
+       "fb": "O mais curto tem 144 km: o peso dele é `\"km\"`."
+      },
+      {
+       "teste": "nx.path_weight(rede, rapido, \"minutos\") == 247",
+       "fb": "O mais rápido leva 247 minutos: o peso dele é `\"minutos\"`."
+      }
+     ],
+     "en": [
+      {
+       "teste": "nx.path_weight(network, shortest, \"km\") == 144",
+       "fb": "The shortest is 144 km: its weight is `\"km\"`."
+      },
+      {
+       "teste": "nx.path_weight(network, fastest, \"minutes\") == 247",
+       "fb": "The fastest takes 247 minutes: its weight is `\"minutes\"`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Qual informação do trecho cada rota quer economizar?",
+      "en": "Which piece of information does each route want to save?"
+     },
+     {
+      "pt": "Uma usa `\"km\"`, a outra `\"minutos\"`.",
+      "en": "One uses `\"km\"`, the other `\"minutes\"`."
+     },
+     {
+      "pt": "Mais barato e mais confortável: `weight=\"preco\"` e `weight=\"baldeacoes\"`.",
+      "en": "Cheapest and most comfortable: `weight=\"price\"` and `weight=\"changes\"`."
+     }
+    ],
+    "certo": {
+     "pt": "Duas respostas certas para duas perguntas diferentes.",
+     "en": "Two right answers to two different questions."
+    },
+    "pecas": {
+     "pt": [
+      "\"km\"",
+      "\"minutos\""
+     ],
+     "en": [
+      "\"km\"",
+      "\"minutes\""
+     ]
+    },
+    "pacotes": [
+     "networkx",
+     "shapely"
+    ],
+    "arquivos": {
+     "pt": {
+      "caminhos.csv": "de,para,km,minutos\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     },
+     "en": {
+      "paths.csv": "origin,target,km,minutes\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     }
+    },
+    "painel": {
+     "janela": [
+      -60.85,
+      -3.7,
+      -59.1,
+      -2.7
+     ],
+     "fundo": "papel"
+    },
+    "antes": {
+     "pt": "import json as _json\nvias = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nportos = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef desenhar(_c, tinta=\"urucum\", nome=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    imprimir([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], tinta=tinta, nome=nome)\n",
+     "en": "import json as _json\nways = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nports = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef draw(_c, ink=\"annatto\", name=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    stamp([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], ink=ink, name=name)\n"
+    },
+    "fonte": {
+     "pt": "rios, portos e tempos inventados, rio cheio, CC BY-NC-SA.",
+     "en": "invented rivers, ports and times, high water, CC BY-NC-SA."
+    },
+    "id": "m08-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "O melhor caminho depende do **peso**. E minuto calculado é **simulado**: diga a velocidade que você supôs.",
+   "en": "The best path depends on the **weight**. And computed minutes are **simulated**: state the speed you assumed."
+  },
+  "figura": "m08-3"
+ },
+ {
+  "id": "m08-4",
+  "mundo": "08",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Quando o rio fecha",
+   "en": "When the river closes"
+  },
+  "minutos": 6,
+  "quem": "turtle",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Restrição tira a aresta",
+     "en": "A restriction removes the edge"
+    },
+    "texto": [
+     {
+      "pt": "Na seca, alguns trechos ficam rasos demais. Na rede, trecho fechado é aresta que sai: `remove_edge`. O computador recalcula com o que sobrou.",
+      "en": "In the dry season some stretches get too shallow. In the network, a closed stretch is an edge removed: `remove_edge`. The computer recalculates with what is left."
+     }
+    ],
+    "trecho": {
+     "pt": "rede.remove_edge(\"Paraná do Meio\", \"Lago Verde\")",
+     "en": "network.remove_edge(\"Paraná do Meio\", \"Lago Verde\")"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Subir não é descer",
+     "en": "Upstream is not downstream"
+    },
+    "texto": [
+     {
+      "pt": "Contra a corrente o barco demora mais. Quando ida e volta têm pesos diferentes, use `DiGraph`: nele cada sentido é uma aresta.",
+      "en": "Against the current the boat takes longer. When going and coming have different weights, use `DiGraph`: there, each direction is an edge."
+     }
+    ],
+    "quem": "siri",
+    "termo": {
+     "termo": {
+      "pt": "Rede direcionada",
+      "en": "Directed network"
+     },
+     "def": {
+      "pt": "Rede em que cada aresta tem sentido. Ida e volta podem ter pesos diferentes, ou só existir um lado.",
+      "en": "A network where each edge has a direction. Going and returning may have different weights, or only one may exist."
+     }
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "A seca fechou o trecho **Paraná do Meio – Lago Verde**. Refaça a rota mais **rápida** até Barra do Boto.",
+     "en": "Low water closed the stretch **Paraná do Meio – Lago Verde**. Redo the **fastest** route to Barra do Boto."
+    },
+    "bancada": {
+     "tipo": "rota",
+     "mapa": {
+      "janela": [
+       -60.85,
+       -3.7,
+       -59.1,
+       -2.7
+      ],
+      "fundo": "papel"
+     },
+     "nos": [
+      {
+       "id": "A",
+       "nome": {
+        "pt": "Boca do Igarapé",
+        "en": "Boca do Igarapé"
+       },
+       "lat": -3.42,
+       "lon": -60.62
+      },
+      {
+       "id": "B",
+       "nome": {
+        "pt": "Vila Tucumã",
+        "en": "Vila Tucumã"
+       },
+       "lat": -3.12,
+       "lon": -60.38
+      },
+      {
+       "id": "C",
+       "nome": {
+        "pt": "Paraná do Meio",
+        "en": "Paraná do Meio"
+       },
+       "lat": -3.38,
+       "lon": -60.12
+      },
+      {
+       "id": "D",
+       "nome": {
+        "pt": "Porto Samaúma",
+        "en": "Porto Samaúma"
+       },
+       "lat": -3.02,
+       "lon": -60.0
+      },
+      {
+       "id": "E",
+       "nome": {
+        "pt": "Lago Verde",
+        "en": "Lago Verde"
+       },
+       "lat": -3.5,
+       "lon": -59.72
+      },
+      {
+       "id": "F",
+       "nome": {
+        "pt": "Barra do Boto",
+        "en": "Barra do Boto"
+       },
+       "lat": -3.14,
+       "lon": -59.62
+      },
+      {
+       "id": "G",
+       "nome": {
+        "pt": "Vila Muiraquitã",
+        "en": "Vila Muiraquitã"
+       },
+       "lat": -3.34,
+       "lon": -59.3
+      },
+      {
+       "id": "H",
+       "nome": {
+        "pt": "Alto da Pedra",
+        "en": "Alto da Pedra"
+       },
+       "lat": -2.86,
+       "lon": -59.44
+      }
+     ],
+     "vias": [
+      {
+       "a": "A",
+       "b": "B",
+       "km": 46,
+       "min": 84,
+       "meio": [
+        [
+         -60.56,
+         -3.26
+        ],
+        [
+         -60.46,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "A",
+       "b": "C",
+       "km": 61,
+       "min": 105,
+       "meio": [
+        [
+         -60.46,
+         -3.5
+        ],
+        [
+         -60.28,
+         -3.4
+        ]
+       ]
+      },
+      {
+       "a": "B",
+       "b": "D",
+       "km": 51,
+       "min": 90,
+       "meio": [
+        [
+         -60.26,
+         -3.02
+        ],
+        [
+         -60.12,
+         -3.1
+        ]
+       ]
+      },
+      {
+       "a": "B",
+       "b": "C",
+       "km": 46,
+       "min": 100,
+       "meio": [
+        [
+         -60.3,
+         -3.24
+        ],
+        [
+         -60.18,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "C",
+       "b": "D",
+       "km": 45,
+       "min": 82,
+       "meio": [
+        [
+         -60.1,
+         -3.22
+        ],
+        [
+         -60.02,
+         -3.16
+        ]
+       ]
+      },
+      {
+       "a": "C",
+       "b": "E",
+       "km": 53,
+       "min": 72,
+       "meio": [
+        [
+         -60.0,
+         -3.5
+        ],
+        [
+         -59.86,
+         -3.44
+        ]
+       ],
+       "fechada": true
+      },
+      {
+       "a": "D",
+       "b": "F",
+       "km": 47,
+       "min": 129,
+       "meio": [
+        [
+         -59.88,
+         -3.0
+        ],
+        [
+         -59.74,
+         -3.12
+        ]
+       ]
+      },
+      {
+       "a": "E",
+       "b": "F",
+       "km": 43,
+       "min": 70,
+       "meio": [
+        [
+         -59.7,
+         -3.36
+        ],
+        [
+         -59.62,
+         -3.26
+        ]
+       ]
+      },
+      {
+       "a": "E",
+       "b": "G",
+       "km": 55,
+       "min": 76,
+       "meio": [
+        [
+         -59.58,
+         -3.54
+        ],
+        [
+         -59.42,
+         -3.4
+        ]
+       ]
+      },
+      {
+       "a": "F",
+       "b": "G",
+       "km": 47,
+       "min": 80,
+       "meio": [
+        [
+         -59.52,
+         -3.26
+        ],
+        [
+         -59.4,
+         -3.24
+        ]
+       ]
+      },
+      {
+       "a": "D",
+       "b": "H",
+       "km": 69,
+       "min": 120,
+       "meio": [
+        [
+         -59.84,
+         -2.9
+        ],
+        [
+         -59.62,
+         -2.94
+        ]
+       ]
+      },
+      {
+       "a": "F",
+       "b": "H",
+       "km": 40,
+       "min": 74,
+       "meio": [
+        [
+         -59.58,
+         -3.02
+        ],
+        [
+         -59.48,
+         -2.98
+        ]
+       ]
+      }
+     ],
+     "de": "A",
+     "para": "F",
+     "criterio": "min",
+     "ok": {
+      "pt": "Voltamos ao norte: 303 minutos, corredeira incluída. O barco leva 56 minutos a mais que na cheia.",
+      "en": "Back to the north: 303 minutes, rapids included. The boat takes 56 minutes longer than at high water."
+     },
+     "dica": {
+      "pt": "Sem o sul, sobra passar por Porto Samaúma. Compare como chegar até lá.",
+      "en": "Without the south, you must go through Porto Samaúma. Compare the ways to get there."
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Que portos ainda chegam à Barra do Boto?",
+      "en": "Which ports still reach Barra do Boto?"
+     },
+     {
+      "pt": "Tudo passa por Samaúma. Por Tucumã são 174 minutos até lá; por Paraná do Meio, 187.",
+      "en": "Everything goes through Samaúma. Via Tucumã it is 174 minutes to get there; via Paraná do Meio, 187."
+     },
+     {
+      "pt": "Ponte caída: a pergunta vira “qual é o melhor desvio?”.",
+      "en": "Bridge down: the question becomes “what is the best detour?”."
+     }
+    ],
+    "explicacao": {
+     "pt": "Uma aresta a menos, uma hora a mais.",
+     "en": "One edge fewer, one hour more."
+    },
+    "id": "m08-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Feche o trecho no código, confira se **ainda existe caminho** e recalcule os minutos.",
+     "en": "Close the stretch in code, check whether **a path still exists** and recompute the minutes."
+    },
+    "base": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\nida = (\"Boca do Igarapé\", \"Barra do Boto\")\nantes = nx.shortest_path_length(rede, *ida, weight=\"minutos\")\n\nrede.___(\"Paraná do Meio\", \"Lago Verde\")\nprint(\"ainda chega?\", nx.___(rede, *ida))\n\ncaminho = nx.shortest_path(rede, *ida, weight=\"minutos\")\ndepois = nx.path_weight(rede, caminho, \"minutos\")\nprint(\"antes:\", antes, \"min  depois:\", depois, \"min\")\ndesenhar([(\"Paraná do Meio\", \"Lago Verde\")], tinta=\"tinta\", nome=\"Fechado\")\ndesenhar(caminho, tinta=\"urucum\", nome=\"Nova rota\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\ntrip = (\"Boca do Igarapé\", \"Barra do Boto\")\nbefore = nx.shortest_path_length(network, *trip, weight=\"minutes\")\n\nnetwork.___(\"Paraná do Meio\", \"Lago Verde\")\nprint(\"still reachable?\", nx.___(network, *trip))\n\npath = nx.shortest_path(network, *trip, weight=\"minutes\")\nafter = nx.path_weight(network, path, \"minutes\")\nprint(\"before:\", before, \"min  after:\", after, \"min\")\ndraw([(\"Paraná do Meio\", \"Lago Verde\")], ink=\"ink\", name=\"Closed\")\ndraw(path, ink=\"annatto\", name=\"New route\")"
+    },
+    "solucao": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\nida = (\"Boca do Igarapé\", \"Barra do Boto\")\nantes = nx.shortest_path_length(rede, *ida, weight=\"minutos\")\n\nrede.remove_edge(\"Paraná do Meio\", \"Lago Verde\")\nprint(\"ainda chega?\", nx.has_path(rede, *ida))\n\ncaminho = nx.shortest_path(rede, *ida, weight=\"minutos\")\ndepois = nx.path_weight(rede, caminho, \"minutos\")\nprint(\"antes:\", antes, \"min  depois:\", depois, \"min\")\ndesenhar([(\"Paraná do Meio\", \"Lago Verde\")], tinta=\"tinta\", nome=\"Fechado\")\ndesenhar(caminho, tinta=\"urucum\", nome=\"Nova rota\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\ntrip = (\"Boca do Igarapé\", \"Barra do Boto\")\nbefore = nx.shortest_path_length(network, *trip, weight=\"minutes\")\n\nnetwork.remove_edge(\"Paraná do Meio\", \"Lago Verde\")\nprint(\"still reachable?\", nx.has_path(network, *trip))\n\npath = nx.shortest_path(network, *trip, weight=\"minutes\")\nafter = nx.path_weight(network, path, \"minutes\")\nprint(\"before:\", before, \"min  after:\", after, \"min\")\ndraw([(\"Paraná do Meio\", \"Lago Verde\")], ink=\"ink\", name=\"Closed\")\ndraw(path, ink=\"annatto\", name=\"New route\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "rede.number_of_nodes() == 8",
+       "fb": "Você tirou um porto inteiro. Só o trecho fechou: `remove_edge`."
+      },
+      {
+       "teste": "not rede.has_edge(\"Paraná do Meio\", \"Lago Verde\")",
+       "fb": "O trecho ainda está na rede."
+      },
+      {
+       "teste": "\"True\" in _saida",
+       "fb": "Falta perguntar se existe caminho, com `has_path`."
+      },
+      {
+       "teste": "antes == 247 and depois == 303",
+       "fb": "Eram 247 minutos e passaram a 303."
+      }
+     ],
+     "en": [
+      {
+       "teste": "network.number_of_nodes() == 8",
+       "fb": "You removed a whole port. Only the stretch closed: `remove_edge`."
+      },
+      {
+       "teste": "not network.has_edge(\"Paraná do Meio\", \"Lago Verde\")",
+       "fb": "The stretch is still in the network."
+      },
+      {
+       "teste": "\"True\" in _saida",
+       "fb": "You still have to ask whether a path exists, with `has_path`."
+      },
+      {
+       "teste": "before == 247 and after == 303",
+       "fb": "It was 247 minutes and became 303."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Fechou o porto ou o trecho?",
+      "en": "Did the port close, or the stretch?"
+     },
+     {
+      "pt": "`remove_edge` tira o trecho; `has_path` pergunta se ainda dá para chegar.",
+      "en": "`remove_edge` removes the stretch; `has_path` asks whether you can still get there."
+     },
+     {
+      "pt": "Rua em obra: `ruas.remove_edge(\"Praça\", \"Mercado\")`.",
+      "en": "Street works: `streets.remove_edge(\"Square\", \"Market\")`."
+     }
+    ],
+    "certo": {
+     "pt": "Ainda dá para chegar, com 56 minutos a mais.",
+     "en": "You can still get there, 56 minutes later."
+    },
+    "pecas": {
+     "pt": [
+      "remove_edge",
+      "has_path",
+      "remove_node"
+     ],
+     "en": [
+      "remove_edge",
+      "has_path",
+      "remove_node"
+     ]
+    },
+    "pacotes": [
+     "networkx",
+     "shapely"
+    ],
+    "arquivos": {
+     "pt": {
+      "caminhos.csv": "de,para,km,minutos\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     },
+     "en": {
+      "paths.csv": "origin,target,km,minutes\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     }
+    },
+    "painel": {
+     "janela": [
+      -60.85,
+      -3.7,
+      -59.1,
+      -2.7
+     ],
+     "fundo": "papel"
+    },
+    "antes": {
+     "pt": "import json as _json\nvias = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nportos = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef desenhar(_c, tinta=\"urucum\", nome=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    imprimir([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], tinta=tinta, nome=nome)\n",
+     "en": "import json as _json\nways = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nports = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef draw(_c, ink=\"annatto\", name=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    stamp([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], ink=ink, name=name)\n"
+    },
+    "fonte": {
+     "pt": "rios, portos e tempos inventados, rio cheio, CC BY-NC-SA.",
+     "en": "invented rivers, ports and times, high water, CC BY-NC-SA."
+    },
+    "id": "m08-4.2"
+   },
+   {
+    "tipo": "numero",
+    "pergunta": {
+     "pt": "O barco faz **20 km/h** em água parada e a corrente corre a **5 km/h**. Quantas **horas** leva para **subir** 45 km?",
+     "en": "The boat does **20 km/h** in still water and the current runs at **5 km/h**. How many **hours** does it take to go **up** 45 km?"
+    },
+    "valor": 3,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 1.8,
+      "fb": {
+       "pt": "Esse é o tempo da descida, com a corrente a favor.",
+       "en": "That is the downstream time, with the current helping."
+      }
+     },
+     {
+      "valor": 2.25,
+      "fb": {
+       "pt": "Faltou descontar a corrente.",
+       "en": "You forgot to subtract the current."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Subindo, a corrente ajuda ou atrapalha?",
+      "en": "Going up, does the current help or hinder?"
+     },
+     {
+      "pt": "20 − 5 = 15 km/h.",
+      "en": "20 − 5 = 15 km/h."
+     },
+     {
+      "pt": "Descendo 50 km: 50 ÷ 25 = 2 horas.",
+      "en": "Going down 50 km: 50 ÷ 25 = 2 hours."
+     }
+    ],
+    "explicacao": {
+     "pt": "45 ÷ 15 = 3 horas. Descendo seriam 1,8.",
+     "en": "45 ÷ 15 = 3 hours. Going down it would be 1.8."
+    },
+    "unidade": {
+     "pt": "h",
+     "en": "h"
+    },
+    "id": "m08-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "Fechou? `remove_edge`. Pergunte `has_path` antes de prometer. Ida e volta diferentes pedem `DiGraph`.",
+   "en": "Closed? `remove_edge`. Ask `has_path` before promising. Different ways out and back need `DiGraph`."
+  },
+  "figura": "m08-4"
+ },
+ {
+  "id": "m08-missao",
+  "mundo": "08",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "As vacinas chegam geladas?",
+   "en": "Will the vaccines arrive cold?"
+  },
+  "minutos": 12,
+  "quem": "iara",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Cinco horas de gelo",
+     "en": "Five hours of ice"
+    },
+    "texto": [
+     {
+      "pt": "A caixa térmica segura o frio por **5 horas**. As vacinas saem da Boca do Igarapé para a Barra do Boto. O piloto sempre fez o caminho mais curto.",
+      "en": "The cool box keeps cold for **5 hours**. The vaccines leave Boca do Igarapé for Barra do Boto. The pilot has always taken the shortest way."
+     },
+     {
+      "pt": "Escolha a rota, diga por qual critério e o que acontece se o trecho do sul fechar.",
+      "en": "Choose the route, say by which criterion and what happens if the southern stretch closes."
+     }
+    ],
+    "quem": "iara"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Compare as duas rotas com o limite de **300 minutos** e escolha a que cumpre. Depois teste com o trecho do sul fechado.",
+     "en": "Compare both routes with the **300 minute** limit and choose the one that meets it. Then test with the southern stretch closed."
+    },
+    "base": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\nida = (\"Boca do Igarapé\", \"Barra do Boto\")\nlimite = ___ * 60\n\ncurto = nx.shortest_path(rede, *ida, weight=\"km\")\nrapido = nx.shortest_path(rede, *ida, weight=\"minutos\")\nfor caminho in (curto, rapido):\n    minutos = nx.path_weight(rede, caminho, \"minutos\")\n    print(\" > \".join(caminho), \"|\", minutos, \"min |\", \"chega gelada\" if minutos <= limite else \"passa do limite\")\n\nescolhido = ___\n\n# e se o sul fechar?\nseca = rede.copy()\nseca.___(\"Paraná do Meio\", \"Lago Verde\")\nmelhor_min = nx.shortest_path_length(seca, *ida, weight=\"minutos\")\nprint(\"na seca:\", melhor_min, \"min\", melhor_min <= limite)\n\ndesenhar(curto, tinta=\"sol\", nome=\"Mais curto\")\ndesenhar(escolhido, tinta=\"urucum\", nome=\"Escolhido\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\ntrip = (\"Boca do Igarapé\", \"Barra do Boto\")\nlimit = ___ * 60\n\nshortest = nx.shortest_path(network, *trip, weight=\"km\")\nfastest = nx.shortest_path(network, *trip, weight=\"minutes\")\nfor path in (shortest, fastest):\n    minutes = nx.path_weight(network, path, \"minutes\")\n    print(\" > \".join(path), \"|\", minutes, \"min |\", \"arrives cold\" if minutes <= limit else \"over the limit\")\n\nchosen = ___\n\n# what if the south closes?\ndry = network.copy()\ndry.___(\"Paraná do Meio\", \"Lago Verde\")\nbest_min = nx.shortest_path_length(dry, *trip, weight=\"minutes\")\nprint(\"low water:\", best_min, \"min\", best_min <= limit)\n\ndraw(shortest, ink=\"sun\", name=\"Shortest\")\ndraw(chosen, ink=\"annatto\", name=\"Chosen\")"
+    },
+    "solucao": {
+     "pt": "import networkx as nx\n\n# vias já vem do arquivo caminhos.csv: (de, para, km, minutos)\nrede = nx.Graph()\nfor de, para, km, minutos in vias:\n    rede.add_edge(de, para, km=km, minutos=minutos)\n\nida = (\"Boca do Igarapé\", \"Barra do Boto\")\nlimite = 5 * 60\n\ncurto = nx.shortest_path(rede, *ida, weight=\"km\")\nrapido = nx.shortest_path(rede, *ida, weight=\"minutos\")\nfor caminho in (curto, rapido):\n    minutos = nx.path_weight(rede, caminho, \"minutos\")\n    print(\" > \".join(caminho), \"|\", minutos, \"min |\", \"chega gelada\" if minutos <= limite else \"passa do limite\")\n\nescolhido = rapido\n\n# e se o sul fechar?\nseca = rede.copy()\nseca.remove_edge(\"Paraná do Meio\", \"Lago Verde\")\nmelhor_min = nx.shortest_path_length(seca, *ida, weight=\"minutos\")\nprint(\"na seca:\", melhor_min, \"min\", melhor_min <= limite)\n\ndesenhar(curto, tinta=\"sol\", nome=\"Mais curto\")\ndesenhar(escolhido, tinta=\"urucum\", nome=\"Escolhido\")",
+     "en": "import networkx as nx\n\n# ways already comes from paths.csv: (origin, target, km, minutes)\nnetwork = nx.Graph()\nfor origin, target, km, minutes in ways:\n    network.add_edge(origin, target, km=km, minutes=minutes)\n\ntrip = (\"Boca do Igarapé\", \"Barra do Boto\")\nlimit = 5 * 60\n\nshortest = nx.shortest_path(network, *trip, weight=\"km\")\nfastest = nx.shortest_path(network, *trip, weight=\"minutes\")\nfor path in (shortest, fastest):\n    minutes = nx.path_weight(network, path, \"minutes\")\n    print(\" > \".join(path), \"|\", minutes, \"min |\", \"arrives cold\" if minutes <= limit else \"over the limit\")\n\nchosen = fastest\n\n# what if the south closes?\ndry = network.copy()\ndry.remove_edge(\"Paraná do Meio\", \"Lago Verde\")\nbest_min = nx.shortest_path_length(dry, *trip, weight=\"minutes\")\nprint(\"low water:\", best_min, \"min\", best_min <= limit)\n\ndraw(shortest, ink=\"sun\", name=\"Shortest\")\ndraw(chosen, ink=\"annatto\", name=\"Chosen\")"
+    },
+    "verifica": {
+     "pt": [
+      {
+       "teste": "limite == 300",
+       "fb": "O gelo dura 5 horas, e os trechos estão em minutos."
+      },
+      {
+       "teste": "nx.path_weight(rede, escolhido, \"minutos\") <= limite",
+       "fb": "O caminho escolhido passa das 5 horas. A vacina chega quente."
+      },
+      {
+       "teste": "rede.number_of_edges() == 12 and seca.number_of_edges() == 11",
+       "fb": "Feche o trecho só na cópia `seca`, sem mexer na rede da cheia."
+      },
+      {
+       "teste": "melhor_min == 303",
+       "fb": "Na seca o melhor tempo é de 303 minutos."
+      }
+     ],
+     "en": [
+      {
+       "teste": "limit == 300",
+       "fb": "The ice lasts 5 hours, and the stretches are in minutes."
+      },
+      {
+       "teste": "nx.path_weight(network, chosen, \"minutes\") <= limit",
+       "fb": "The chosen path takes over 5 hours. The vaccine arrives warm."
+      },
+      {
+       "teste": "network.number_of_edges() == 12 and dry.number_of_edges() == 11",
+       "fb": "Close the stretch only in the `dry` copy, leaving the high-water network alone."
+      },
+      {
+       "teste": "best_min == 303",
+       "fb": "At low water the best time is 303 minutes."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O limite é de tempo. Qual das duas rotas olha para o tempo?",
+      "en": "The limit is about time. Which of the two routes looks at time?"
+     },
+     {
+      "pt": "`5 * 60`, `rapido`, e `remove_edge` na cópia.",
+      "en": "`5 * 60`, `fastest`, and `remove_edge` on the copy."
+     },
+     {
+      "pt": "Ônibus com limite de 40 minutos: compare `minutos <= 40` para cada linha.",
+      "en": "A bus with a 40 minute limit: compare `minutes <= 40` for each line."
+     }
+    ],
+    "certo": {
+     "pt": "Pela cheia chega gelada, com 53 minutos de folga. Na seca passa 3 minutos do limite.",
+     "en": "At high water it arrives cold, with 53 minutes to spare. At low water it goes 3 minutes over."
+    },
+    "pecas": {
+     "pt": [
+      "5",
+      "rapido",
+      "curto",
+      "remove_edge"
+     ],
+     "en": [
+      "5",
+      "fastest",
+      "shortest",
+      "remove_edge"
+     ]
+    },
+    "pacotes": [
+     "networkx",
+     "shapely"
+    ],
+    "arquivos": {
+     "pt": {
+      "caminhos.csv": "de,para,km,minutos\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     },
+     "en": {
+      "paths.csv": "origin,target,km,minutes\nBoca do Igarapé,Vila Tucumã,46,84\nBoca do Igarapé,Paraná do Meio,61,105\nVila Tucumã,Porto Samaúma,51,90\nVila Tucumã,Paraná do Meio,46,100\nParaná do Meio,Porto Samaúma,45,82\nParaná do Meio,Lago Verde,53,72\nPorto Samaúma,Barra do Boto,47,129\nLago Verde,Barra do Boto,43,70\nLago Verde,Vila Muiraquitã,55,76\nBarra do Boto,Vila Muiraquitã,47,80\nPorto Samaúma,Alto da Pedra,69,120\nBarra do Boto,Alto da Pedra,40,74\n"
+     }
+    },
+    "painel": {
+     "janela": [
+      -60.85,
+      -3.7,
+      -59.1,
+      -2.7
+     ],
+     "fundo": "papel"
+    },
+    "antes": {
+     "pt": "import json as _json\nvias = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nportos = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef desenhar(_c, tinta=\"urucum\", nome=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    imprimir([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], tinta=tinta, nome=nome)\n",
+     "en": "import json as _json\nways = [('Boca do Igarapé', 'Vila Tucumã', 46, 84), ('Boca do Igarapé', 'Paraná do Meio', 61, 105), ('Vila Tucumã', 'Porto Samaúma', 51, 90), ('Vila Tucumã', 'Paraná do Meio', 46, 100), ('Paraná do Meio', 'Porto Samaúma', 45, 82), ('Paraná do Meio', 'Lago Verde', 53, 72), ('Porto Samaúma', 'Barra do Boto', 47, 129), ('Lago Verde', 'Barra do Boto', 43, 70), ('Lago Verde', 'Vila Muiraquitã', 55, 76), ('Barra do Boto', 'Vila Muiraquitã', 47, 80), ('Porto Samaúma', 'Alto da Pedra', 69, 120), ('Barra do Boto', 'Alto da Pedra', 40, 74)]\nports = {'Boca do Igarapé': (-3.42, -60.62), 'Vila Tucumã': (-3.12, -60.38), 'Paraná do Meio': (-3.38, -60.12), 'Porto Samaúma': (-3.02, -60.0), 'Lago Verde': (-3.5, -59.72), 'Barra do Boto': (-3.14, -59.62), 'Vila Muiraquitã': (-3.34, -59.3), 'Alto da Pedra': (-2.86, -59.44)}\n_linhas = _json.loads(\"{\\\"Boca do Igarapé|Vila Tucumã\\\": [[-60.62, -3.42], [-60.56, -3.26], [-60.46, -3.24], [-60.38, -3.12]], \\\"Boca do Igarapé|Paraná do Meio\\\": [[-60.62, -3.42], [-60.46, -3.5], [-60.28, -3.4], [-60.12, -3.38]], \\\"Vila Tucumã|Porto Samaúma\\\": [[-60.38, -3.12], [-60.26, -3.02], [-60.12, -3.1], [-60.0, -3.02]], \\\"Vila Tucumã|Paraná do Meio\\\": [[-60.38, -3.12], [-60.3, -3.24], [-60.18, -3.24], [-60.12, -3.38]], \\\"Paraná do Meio|Porto Samaúma\\\": [[-60.12, -3.38], [-60.1, -3.22], [-60.02, -3.16], [-60.0, -3.02]], \\\"Paraná do Meio|Lago Verde\\\": [[-60.12, -3.38], [-60.0, -3.5], [-59.86, -3.44], [-59.72, -3.5]], \\\"Porto Samaúma|Barra do Boto\\\": [[-60.0, -3.02], [-59.88, -3.0], [-59.74, -3.12], [-59.62, -3.14]], \\\"Lago Verde|Barra do Boto\\\": [[-59.72, -3.5], [-59.7, -3.36], [-59.62, -3.26], [-59.62, -3.14]], \\\"Lago Verde|Vila Muiraquitã\\\": [[-59.72, -3.5], [-59.58, -3.54], [-59.42, -3.4], [-59.3, -3.34]], \\\"Barra do Boto|Vila Muiraquitã\\\": [[-59.62, -3.14], [-59.52, -3.26], [-59.4, -3.24], [-59.3, -3.34]], \\\"Porto Samaúma|Alto da Pedra\\\": [[-60.0, -3.02], [-59.84, -2.9], [-59.62, -2.94], [-59.44, -2.86]], \\\"Barra do Boto|Alto da Pedra\\\": [[-59.62, -3.14], [-59.58, -3.02], [-59.48, -2.98], [-59.44, -2.86]]}\")\ndef draw(_c, ink=\"annatto\", name=None):\n    \"\"\"Imprime no mapa os trechos de rio de uma lista de portos ou de pares de portos.\"\"\"\n    from shapely.geometry import LineString as _L\n    _p = [(_a[0], _a[1]) for _a in _c] if _c and isinstance(_c[0], tuple) else list(zip(_c, _c[1:]))\n    stamp([_L(_linhas.get(_a + \"|\" + _b) or _linhas[_b + \"|\" + _a]) for _a, _b in _p], ink=ink, name=name)\n"
+    },
+    "fonte": {
+     "pt": "rios, portos e tempos inventados, rio cheio, CC BY-NC-SA.",
+     "en": "invented rivers, ports and times, high water, CC BY-NC-SA."
+    },
+    "id": "m08-missao.1"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Na seca, a rota leva 303 minutos e o gelo dura 300. Qual plano é responsável?",
+     "en": "At low water the route takes 303 minutes and the ice lasts 300. Which plan is responsible?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Trocar o gelo em Porto Samaúma, a 174 minutos da saída",
+       "en": "Change the ice at Porto Samaúma, 174 minutes from the start"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Dois trechos dentro do limite, com folga.",
+       "en": "Two legs within the limit, with room to spare."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ir assim mesmo: são só 3 minutos",
+       "en": "Go anyway: it is only 3 minutes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tempo é simulado. Uma chuva come mais que 3 minutos.",
+       "en": "The time is simulated. A shower eats more than 3 minutes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Escrever 299 no relatório",
+       "en": "Write 299 in the report"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A vacina não lê relatório.",
+       "en": "Vaccines do not read reports."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O tempo simulado acerta no minuto?",
+      "en": "Is the simulated time accurate to the minute?"
+     },
+     {
+      "pt": "Procure o plano que ainda funciona se atrasar um pouco.",
+      "en": "Look for the plan that still works with a small delay."
+     },
+     {
+      "pt": "Voo com conexão de 5 minutos: no papel dá certo.",
+      "en": "A flight with a 5 minute connection: on paper it works."
+     }
+    ],
+    "explicacao": {
+     "pt": "Plano bom tem folga para o que o modelo não sabe.",
+     "en": "A good plan leaves room for what the model does not know."
+    },
+    "id": "m08-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Como explicar ao piloto a troca de rota?",
+     "en": "How should the change of route be explained to the pilot?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“O caminho do sul tem 13 km a mais e uns 56 minutos a menos, pela velocidade média do barco com o rio cheio.”",
+       "en": "“The southern way is 13 km longer and about 56 minutes quicker, at the boat's average speed with the river high.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Diz o que se ganha, o que se perde e em que condição.",
+       "en": "It says what is gained, what is lost and under which condition."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“O computador mandou.”",
+       "en": "“The computer says so.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O computador seguiu o peso que você escolheu.",
+       "en": "The computer followed the weight you chose."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“O sul é sempre melhor.”",
+       "en": "“The south is always better.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Na seca ele fecha.",
+       "en": "At low water it closes."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O piloto conhece o rio. O que ele precisa saber da sua conta?",
+      "en": "The pilot knows the river. What do they need to know about your sum?"
+     },
+     {
+      "pt": "Critério, ganho, custo e condição.",
+      "en": "Criterion, gain, cost and condition."
+     },
+     {
+      "pt": "“Pelo anel viário são 6 km a mais e 10 minutos a menos fora do horário de pico.”",
+      "en": "“By the ring road it is 6 km more and 10 minutes less outside rush hour.”"
+     }
+    ],
+    "explicacao": {
+     "pt": "Defenda a rota pelo critério, com a condição junto.",
+     "en": "Defend the route by its criterion, with the condition attached."
+    },
+    "id": "m08-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "A rota defendida tem **critério, custo e condição**. Se o rio mudar, a resposta muda.",
+   "en": "A defended route has a **criterion, a cost and a condition**. If the river changes, so does the answer."
+  },
+  "entrega": {
+   "pt": "As vacinas chegam geladas pela rota do sul, e há um plano para a seca.",
+   "en": "The vaccines arrive cold by the southern route, and there is a plan for the dry season."
+  }
+ }
+]
