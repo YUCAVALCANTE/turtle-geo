@@ -39,7 +39,7 @@ def chapas(pasta, nome, g, w, h, rota=None, dx=4, dy=3, tira=False):
     else:
         cor = g.cor_svg(dx, dy)
     if tira:
-        grava(f"{pasta}/{nome}-terra.svg", svg(f"0 0 {w} {h}", f'<path fill="{PAPEL}" d="{caminho(unary_union(g.cru))}"/>' if getattr(g, "cru", None) else "", ex))
+        grava(f"{pasta}/{nome}-terra.svg", svg(f"0 0 {w} {h}", "".join(f'<path fill="{t}" d="{caminho(q)}"/>' for t, q in getattr(g, "cru", [])), ex))
     return grava(f"{pasta}/{nome}-matriz.svg", svg(f"0 0 {w} {h}", m, ex)) + grava(f"{pasta}/{nome}-cor.svg", svg(f"0 0 {w} {h}", cor, ex))
 
 

@@ -100,8 +100,8 @@ def m01_1():
             g.cores.append((tom, Gravura(3).pincel([tuple(map(float, p.split())) for p in d[1:].split("L")], 10)))
     x, y, _ = pr(-38, -6)
     pino(g, x, y, .95)
-    base_mar(g, 394, 20, 130)
-    base_mar(g, 394, 410, 530)
+    base_mar(g, 374, 20, 130)
+    base_mar(g, 374, 410, 530)
     return g
 
 
@@ -216,8 +216,8 @@ def m02_1():
     x0, y = p(-16, 60)
     seta(g, x0 - 62, y + 26, x0 - 6, y + 26, 7)
     seta(g, p(16, 60)[0] + 62, y + 26, p(16, 60)[0] + 6, y + 26, 7)
-    base_mar(g, 396, 20, 150)
-    base_mar(g, 396, 410, 540)
+    base_mar(g, 374, 20, 150)
+    base_mar(g, 374, 410, 540)
     return g
 
 
@@ -246,8 +246,8 @@ def m02_2():
         pino(g, x, y, .72)
     ave(g, 74, 96, .9)
     ave(g, 500, 130, .7)
-    base_mar(g, 396, 20, 150)
-    base_mar(g, 396, 410, 540)
+    base_mar(g, 374, 20, 150)
+    base_mar(g, 374, 410, 540)
     return g
 
 

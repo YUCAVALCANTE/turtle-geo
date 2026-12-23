@@ -47,7 +47,7 @@ function padroes(id) {
     s('filter', { id: `${id}-goiva`, x: '-5%', y: '-5%', width: '110%', height: '110%' }, s('feTurbulence', { type: 'fractalNoise', baseFrequency: .045, numOctaves: 2, seed: 4, result: 'n' }), s('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: 7, xChannelSelector: 'R', yChannelSelector: 'G' })),
     p('mar', 14, l('M1 8q3-4 6 0', 1.5)), p('sol', 10, s('circle', { cx: 5, cy: 5, r: 1.3, fill: COR.tinta })),
     p('urucum', 9, l('M-2 11L11-2')), p('mata', 12, l('M3 9l3-5l3 5', 1.5)), p('tinta', 8, l('M0 4h8', 1.6)), p('areia', 12, s('circle', { cx: 3, cy: 3, r: 1, fill: COR.tinta }), s('circle', { cx: 9, cy: 9, r: 1, fill: COR.tinta })),
-    ...RAMPA_V.map((c, k) => s('pattern', { id: `${id}-v${k}`, width: 12, height: 12, patternUnits: 'userSpaceOnUse' }, s('rect', { width: 12, height: 12, fill: c }))),
+    ...RAMPA_V.map((c, k) => s('pattern', { id: `${id}-v${k}`, width: 12, height: 12, patternUnits: 'userSpaceOnUse' }, s('rect', { width: 12, height: 12, fill: c }), [l('M1 7q3-4 6 0', 1.1), s('circle', { cx: 6, cy: 6, r: 1, fill: COR.tinta, 'fill-opacity': .6 }), l('M6 9V4', 1), l('M4 8l2-4l2 4', 1), null][k])),
     ...RAMPA.map((c, k) => s('pattern', { id: `${id}-r${k}`, width: 12, height: 12, patternUnits: 'userSpaceOnUse' }, s('rect', { width: 12, height: 12, fill: c }),
       k ? s('path', { d: [null, 'M0 12L12 0', 'M0 6h12M0 12h12', 'M0 12L12 0M0 0L12 12', 'M0 4h12M0 8h12M4 0v12M8 0v12'][k], stroke: k > 2 ? '#fbf5e8' : COR.tinta, 'stroke-opacity': .55, 'stroke-width': 1.1, fill: 'none' }) : null)));
 }
@@ -133,9 +133,12 @@ export function mapaDados(def = {}) {
         const jeitos = area ? [larg(txt) > area - 14 && duas ? duas : [txt]] : [[txt], ...(duas ? [duas] : [])];
         const lados = jeitos.flatMap(linhas => {
           const w = Math.max(...linhas.map(larg)), a = corpo * linhas.length, sobe = a / 2 + 9;
-          return (area ? [0, corpo * .8, -corpo * .8].map(d => [x, y + d, 'middle', x - w / 2]) : [[x + 13, y, 'start', x + 13], [x - 13, y, 'end', x - 13 - w], [x, y - sobe, 'middle', x - w / 2], [x, y + sobe, 'middle', x - w / 2]]).map(v => [...v, w, a, linhas]);
+          return (area ? [0, corpo * .8, -corpo * .8].map(d => [x, y + d, 'middle', x - w / 2]) : [[x + 13, y, 'start', x + 13], [x - 13, y, 'end', x - 13 - w], [x, y - sobe, 'middle', x - w / 2], ...(jeitos.length === 1 || linhas.length === 2 ? [[x, y + sobe, 'middle', x - w / 2]] : [])]).map(v => [...v, w, a, linhas]);
         });
-        const v = lados.find(([, vy,, ini, w, a]) => livre([ini, vy - a / 2 + 1, ini + w, vy + a / 2 - 1])) || (area ? lados[0] : null);
+        // nome longe do ponto dos outros, para não parecer que é de lá
+        const perto = q => !area && porPor.some(o => (o[1] !== x || o[2] !== y) && q[0] < o[1] + 30 && q[2] > o[1] - 30 && q[1] < o[2] + 14 && q[3] > o[2] - 14);
+        const caixa = ([, vy,, ini, w, a]) => [ini, vy - a / 2 + 1, ini + w, vy + a / 2 - 1];
+        const v = lados.find(l => livre(caixa(l)) && !perto(caixa(l))) || lados.find(l => livre(caixa(l))) || (area ? lados[0] : null);
         if (!v) continue; // sem lugar: o nome continua na tabela do mapa
         const [,,, ini, w, a, linhas] = v;
         ocupados.push([ini, v[1] - a / 2, ini + w, v[1] + a / 2]);
@@ -154,7 +157,7 @@ export function mapaDados(def = {}) {
         if (cs.length && !cs.some(dentro)) { n++; continue; }
         for (const p of partes(f.g)) {
           if (/Point/.test(p.type)) (p.type === 'Point' ? [p.coordinates] : p.coordinates).forEach(([x, y]) => {
-            gc.append(simbolo(c.tinta, X(x), Y(y), c.feicoes.length > 60 ? 4 : 8));
+            gc.append(simbolo(c.tinta, X(x), Y(y), f.r || (c.feicoes.length > 60 ? 4 : 8)));
             if (f.n && c.feicoes.length <= 14 && c.rotulos !== false) rotulo(tx(f.n), X(x), Y(y));
           });
           else if (/Line/.test(p.type)) gc.append(s('path', { d: d(p), class: 'm-linha-fundo' }), s('path', { d: d(p), class: `m-linha t-${c.tinta}`, stroke: COR[c.tinta] }));

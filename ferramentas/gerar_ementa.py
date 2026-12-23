@@ -57,7 +57,7 @@ for k, at in enumerate(S["atos"], 1):
         <article class="mundo" id="mundo-{m["n"]:02d}" aria-labelledby="mt-{m["n"]}">
           {chapas("cenas/" + j["lugar"])}
           <div class="mundo-tx">
-            <h4 id="mt-{m["n"]}"><small>{T(L(f"Mundo {m['n']:02d}", f"World {m['n']:02d}"))} · <span lang="en">{e(m["nome"])}</span></small>{T(j["titulo"])}</h4>
+            <h4 id="mt-{m["n"]}"><small>{T(L(f"Mundo {m['n']:02d}", f"World {m['n']:02d} · {m['nome']}"))}</small>{T(j["titulo"])}</h4>
             {T(m["comp"], "p", "comp")}
             <dl>
               <div><dt>{T(L("Missão", "Mission"))}</dt>{T(m["missao"], "dd")}</div>

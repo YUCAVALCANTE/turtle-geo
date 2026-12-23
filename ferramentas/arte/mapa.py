@@ -32,8 +32,9 @@ def terra(g, borda, fecha, dentro):
     forma = curva(borda) + " " + fecha
     miolo = curva([(x + dentro[0], y + dentro[1]) for x, y in borda]) + " " + fecha
     g.cor(forma, AREIA)
-    g.cru = getattr(g, 'cru', []) + [g.cores[-1][1]]  # a terra em papel cru: aparece mesmo antes de o mundo ganhar cor
+    g.cru = getattr(g, 'cru', []) + [g.cores[-1]]
     g.cor(miolo, PAPEL)
+    g.cru.append(g.cores[-1])  # praia e papel aparecem em todo o mapa; a cena é que só ganha cor quando o mundo abre
     g.traco(curva(borda), 6)
     # respingo: linha d'água acompanhando a praia
     g.traco(curva([(x - dentro[0] * .62, y - dentro[1] * .62) for x, y in borda]), 2.6, .3)
@@ -152,7 +153,7 @@ def faixa_m(k, fechada=False):
     if fechada:
         ps = canal + [(371, h), (369, h + 30)]
     else:
-        ps = (canal + [(352, 424)] if k else []) + pinos + ([(210, 772), (340, 768), (369, h + 30)] if k < 9 else [])
+        ps = (canal + [(352, 424)] if k else []) + pinos + ([(210, 768), (330, 762), (366, 786), (369, h + 30)] if k < 9 else [])
     if k == 9 and fechada:
         ps = canal[:4]
     rota = tracejado(g, ps, 5)
@@ -177,7 +178,7 @@ def abertura(cel=False):
         coqueiro(g, 44, 246, 130, 18, .82)
         coqueiro(g, 102, 246, 96, 16, .66)
         ave(g, 250, 226, .6)
-        ondas_livres(g, lambda x, y: y > 282 - (x > 200) * 20, [(20, 280, 380, 470)], 400, h, (66, 34), .8)
+        ondas_livres(g, lambda x, y: y > 282 - (x > 200) * 20, [(20, 280, 380, 580)], 400, h, (66, 34), .8)
         rota = []
     else:
         g.cor("M-20 286 L0 286 C120 268 250 296 380 326 C470 342 560 334 620 326 C760 312 860 290 980 270 C1080 254 1140 262 1200 252 H1220 V575 H-20Z", MAR)
@@ -188,6 +189,6 @@ def abertura(cel=False):
         coqueiro(g, 176, 292, 118, 26, .84)
         ave(g, 830, 60, .9)
         ave(g, 842, 150, .7)
-        ondas_livres(g, lambda x, y: y > 356 - max(0, x - 600) * .13, [(150, 360, 600, 560), (640, 270, 1130, 500)], 1200, h)
+        ondas_livres(g, lambda x, y: y > 356 - max(0, x - 600) * .13, [(0, 330, 150, 432), (150, 360, 600, 560), (640, 270, 1130, 500)], 1200, h)
         rota = []
     return g, rota, w, h

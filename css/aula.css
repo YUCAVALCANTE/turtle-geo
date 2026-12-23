@@ -23,7 +23,7 @@ h1 { font-size: clamp(1.8rem, 4.6vw, 2.9rem); margin: .1em 0 .4em; } h2 { font-s
 .kicker { color: var(--urucum); font-weight: 700; margin: .8rem 0 .2rem; } .lead { font-size: 1.25rem; }
 .abre { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.6rem; align-items: center; } .cena { position: relative; aspect-ratio: 560 / 420; } .cena img { position: absolute; inset: 0; width: 100%; height: 100%; } .cena .matriz { mix-blend-mode: multiply; }
 code { font: 400 .9em var(--mono); background: #efe3c6; padding: 0 .25em; }
-.codigo { background: #29251f padding-box; color: #f6ead0; border: 13px solid transparent; border-image: url(../img/ui/bloco-tinta.svg) 24 fill / 17px round; padding: .2rem .5rem; overflow-x: auto; line-height: 1.5; } .codigo code { background: none; padding: 0; font-size: .92rem; }
+.codigo { background: #29251f padding-box; color: #f6ead0; border: 13px solid transparent; border-image: url(../img/ui/bloco-tinta.svg) 24 fill / 17px round; padding: .2rem .5rem; overflow-x: auto; line-height: 1.5; } .codigo code { white-space: pre-wrap; overflow-wrap: anywhere; background: none; padding: 0; font-size: .92rem; }
 .conclusao { border-left: 6px solid #5d8f7a; padding-left: .9rem; }
 dl { margin: 0; } dt { font: 400 1.1rem var(--titulo); color: var(--urucum); } dd { margin: 0 0 .6rem; max-width: 68ch; }
 .caderno p { border: 12px solid transparent; border-image: url(../img/ui/bloco-areia.svg) 24 fill / 15px round; padding: .4rem .8rem; font-size: 1.18rem; } .caderno code { background: #fbf5e8; }

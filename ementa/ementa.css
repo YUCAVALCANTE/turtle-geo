@@ -26,8 +26,7 @@
 
 /* o ciclo da missão é uma rota com cinco paradas */
 .rota { list-style: none; margin: 1.4rem 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; max-width: none !important; position: relative; }
-.rota::before { content: ''; position: absolute; left: 14px; right: calc(20% - 28px); top: 12px; height: 6px; background: repeating-linear-gradient(90deg, #a23a26 0 16px, transparent 16px 27px); }
-.rota li { position: relative; padding-top: 44px; line-height: 1.4; } .rota li::before { content: ''; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; rotate: 45deg; background: #d2943a; border: 4px solid var(--tinta); outline: 6px solid var(--claro); } .rota li:last-child::before { background: #a23a26; } .rota b { display: block; font: 400 1.15rem var(--titulo); }
+.rota li { position: relative; padding-top: 44px; line-height: 1.4; } .rota li::before { content: ''; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; rotate: 45deg; background: #d2943a; border: 4px solid var(--tinta); } .rota li:not(:last-child)::after { content: ''; position: absolute; left: 40px; right: -.5rem; top: 13px; height: 6px; background: repeating-linear-gradient(90deg, #a23a26 0 16px, transparent 16px 27px); } .rota li:last-child::before { background: #a23a26; } .rota b { display: block; font: 400 1.15rem var(--titulo); }
 
 .pers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; max-width: none !important; } .pers h3 { margin: .7rem 0 0; font-size: 1.5rem; } .papel { font-weight: 700; color: var(--urucum); margin: 0 0 .4rem; } .pers p { line-height: 1.5; }
 .pers-bicho { height: 210px; display: grid; place-items: end center; background: url(../img/ui/poca.svg) 50% 100% / 100% auto no-repeat; padding-bottom: 26px; } .pers-bicho .bicho { max-width: 92%; height: 178px; object-fit: contain; object-position: 50% 100%; }
@@ -40,14 +39,14 @@
 .rodape-mar { position: relative; margin-top: 4rem; background: var(--tinta); color: var(--claro); padding: 1.6rem 1rem 2rem; } .rodape-mar::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 7px); height: 44px; background: url(../img/ui/beira-tinta.svg) 50% 0 repeat-x; } .rodape-mar p { max-width: 1080px; margin: .5rem auto; } .rodape-mar a { color: var(--claro); display: inline-block; min-height: 30px; margin-right: 1.1rem; }
 
 @media (max-width: 760px) {
-  .abre-mar { aspect-ratio: auto; background: linear-gradient(var(--papel) 50cqw, #7fb0c6 70cqw); } .ceu { inset: 0 0 auto; height: 143.6cqw; } .ceu .so-d { display: none; } .ceu .so-m { display: block; }
+  .abre-mar { aspect-ratio: auto; background: linear-gradient(var(--papel) 100cqw, #7fb0c6 100cqw); } .ceu { inset: 0 0 auto; height: 143.6cqw; } .ceu .so-d { display: none; } .ceu .so-m { display: block; }
   .ceu .bicho { left: 20cqw; top: 63cqw; width: 78cqw; }
   .abre-mar h1 { position: relative; left: 5cqw; top: 6cqw; width: 90cqw; } .h1-nome { font-size: 12cqw; } .h1-sub { margin: 9cqw 0 0 41cqw; font-size: 1.05rem; line-height: 1.25; height: 0; }
   .cartela { position: relative; left: auto; bottom: auto; width: auto; margin: 105cqw 4cqw 0; padding: .5rem .8rem; }
-  .duas, .princ, .pers { grid-template-columns: 1fr; } .quatro { grid-template-columns: 1fr 1fr; }
+  .duas, .princ, .pers { grid-template-columns: 1fr; } .quatro { grid-template-columns: 1fr; }
   .ementa .mundo, .mundo:nth-of-type(even) { grid-template-columns: 1fr; gap: .8rem; } .mundo:nth-of-type(even) .cena { order: 0; } .ementa .mundo .cena { width: min(100%, 320px); margin: 0 auto; }
   .aulas { columns: 1; } .aulas a { min-height: 34px; }
-  .rota { grid-template-columns: 1fr; gap: 1.1rem; } .rota::before { left: 12px; right: auto; top: 10px; bottom: 40px; height: auto; width: 6px; background: repeating-linear-gradient(#a23a26 0 16px, transparent 16px 27px); } .rota li { padding: 0 0 0 42px; } .rota li::before { left: 3px; }
+  .rota { grid-template-columns: 1fr; gap: 1.1rem; } .rota li { padding: 0 0 0 42px; } .rota li::before { left: 3px; } .rota li:not(:last-child)::after { left: 12px; right: auto; top: 38px; bottom: -.8rem; width: 6px; height: auto; background: repeating-linear-gradient(#a23a26 0 12px, transparent 12px 20px); }
   .pers-bicho { height: auto; padding-top: .6rem; } .pers-bicho .bicho { height: auto; max-height: 190px; width: min(78%, 270px); }
   .lido { margin: .8rem 0 0; display: block; }
 }
