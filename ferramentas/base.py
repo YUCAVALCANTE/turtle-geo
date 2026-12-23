@@ -37,6 +37,7 @@ GLOSSARIO = {
     "saltos": "jumps", "bruto": "raw", "limpo": "clean", "barcos": "boats", "comprimento": "length", "costa": "coast_route", "aberto": "open", "cidades": "cities", "grau": "degree",
     "ninho": "nest", "ninhos": "nests", "forma": "shape", "certo": "correct", "entregar": "hand_in", "pedra": "rock", "ponte": "bridge", "cajueiro": "cashew", "barco": "boat", "poco": "well",
     "reprojetar": "reproject", "destino": "target_crs", "exagero": "excess", "web": "web", "utm": "utm", "juiz": "judge", "erros": "errors", "escolhido": "chosen", "hectares": "hectares",
+    "filtro": "filter_", "por_dia": "per_day", "com_dado": "with_data", "sem_regiao": "no_region", "limites": "boundaries",
     "sem_dado": "no_data", "por_mil": "per_thousand", "vaos": "gaps", "vao": "gap", "salto": "jump", "voltas": "turns", "passo": "step", "passos": "steps",
 }
 
@@ -60,6 +61,8 @@ def _nome(w):
         return w
     if w in GLOSSARIO:
         return GLOSSARIO[w]
+    if w.endswith("_") or w in GLOSSARIO.values():
+        return w
     if "_" in w:  # nomes compostos: total_km, km_rota
         return "_".join(GLOSSARIO.get(x, x) for x in w.split("_"))
     return w
