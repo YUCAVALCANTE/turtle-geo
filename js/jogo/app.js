@@ -73,7 +73,7 @@ function montarTopo() {
   } }, ICONE_SOM(somLigado()));
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-    h('a', { class: 'marca', href: '#/', 'aria-label': 'Turtle.geo' }, h('img', { src: 'img/icone.svg', alt: '', width: 36, height: 36, class: 'marca-icone' }), h('span', { class: 'marca-txt', 'aria-hidden': 'true' }, 'Turtle', h('b', {}, '.geo'))),
+    h('a', { class: 'marca', href: '#/', 'aria-label': 'Turtle.geo' }, h('img', { src: 'img/marca.svg', alt: '', width: 36, height: 36, class: 'marca-icone' }), h('span', { class: 'marca-txt', 'aria-hidden': 'true' }, 'Turtle', h('b', {}, '.geo'))),
     h('div', { class: 'controles' },
       h('span', { class: 'pilula xp-pil', title: 'XP' }, h('b', {}, String(st.xp || 0)), ' XP'),
       h('span', { class: 'pilula seq-pil', title: L('Dias seguidos', 'Day streak') }, icone('chama'),

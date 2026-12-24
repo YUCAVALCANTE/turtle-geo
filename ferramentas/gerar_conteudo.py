@@ -104,7 +104,8 @@ def conferir_conteudo(licoes):
 def bases():
     br = json.loads((AQUI / "fontes" / "brasil-contorno.json").read_text())
     pol = lambda anel, papel="terra": [{"papel": papel, "feicoes": [{"g": {"type": "Polygon", "coordinates": [[*anel, anel[0]]]}}]}]
-    return {"brasil": pol(br), "enseada": pol(TERRA)}
+    viz = json.loads((AQUI / "fontes" / "vizinhos-contorno.json").read_text())
+    return {"brasil": [*(c for anel in viz for c in pol(anel, "vizinho")), *pol(br)], "enseada": pol(TERRA)}
 
 
 def main():

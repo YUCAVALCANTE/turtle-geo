@@ -78,7 +78,7 @@ def topo(raiz, jogar, texto):
     return f"""<a class="pular" href="#aula">Pular para o conteúdo</a>
 <header class="topo"><div class="topo-in">
   <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
-  <a class="marca" href="{raiz}"><img src="{raiz}img/icone.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
+  <a class="marca" href="{raiz}"><img src="{raiz}img/marca.svg" alt="" width="36" height="36"><span>Turtle<b>.geo</b></span></a>
   <a class="btn" href="{jogar}">{texto}</a>
 </div></header>"""
 

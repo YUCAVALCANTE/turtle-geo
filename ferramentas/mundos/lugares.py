@@ -9,7 +9,8 @@ CAPITAIS = {  # nome: (lat, lon)
 # A costa da enseada: terra ao sul e a oeste, mar ao norte e a leste
 COSTA = [(-35.98, -5.06), (-35.90, -5.08), (-35.80, -5.07), (-35.70, -5.10), (-35.62, -5.16), (-35.56, -5.24), (-35.50, -5.27), (-35.42, -5.25),
          (-35.36, -5.20), (-35.30, -5.19), (-35.25, -5.23), (-35.22, -5.31), (-35.19, -5.40), (-35.15, -5.50), (-35.12, -5.60), (-35.10, -5.72)]
-TERRA = [*COSTA, (-36.4, -5.72), (-36.4, -5.02), (-35.98, -5.06)]
+# a terra segue para o sul além de qualquer folha, para a beira do desenho nunca parecer uma praia
+TERRA = [*COSTA, (-34.98, -6.2), (-34.9, -7.2), (-36.4, -7.2), (-36.4, -5.02), (-35.98, -5.06)]
 JANELA = [-35.95, -5.55, -35.05, -4.95]
 VILAS = {  # nome: (lat, lon)
     "Pedra Funda": (-5.10, -35.82), "Barra Nova": (-5.18, -35.63), "Enseada": (-5.29, -35.48), "Ponta do Farol": (-5.21, -35.33),
