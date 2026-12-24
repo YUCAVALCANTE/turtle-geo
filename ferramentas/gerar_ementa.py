@@ -134,7 +134,7 @@ pagina = f'''<!doctype html>
 <a class="pular" href="#principal">{T(L("Pular para o conteúdo", "Skip to content"))}</a>
 <header class="topo"><div class="topo-in">
   <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
-  <a class="marca" href="../"><img src="../img/icone.svg" alt="" width="36" height="36"><span>{e(base)}<b>{e(suf)}</b></span></a>
+  <a class="marca" href="../"><img src="../img/marca.svg" alt="" width="36" height="36"><span>{e(base)}<b>{e(suf)}</b></span></a>
   <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
 </div></header>
 

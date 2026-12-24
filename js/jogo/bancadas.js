@@ -73,13 +73,11 @@ function raio(def, ctx) {
   const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' }), conta = h('p', { class: 'conta-viva', role: 'status' }), lista = h('ul', { class: 'raio-lista' });
   const circ = (c, r) => ({ type: 'Polygon', coordinates: [Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * 2 * Math.PI; return [c.lon + (r / 111.32 / Math.cos(c.lat * Math.PI / 180)) * Math.cos(a), c.lat + (r / 110.6) * Math.sin(a)]; })] });
   const dentro = p => def.centros.some(c => haversine(c, p) <= km);
-  // posto e comunidade no mesmo lugar: o triângulo cresce e o X cabe dentro, para os dois aparecerem
-  const noPosto = p => def.centros.some(c => haversine(c, p) < 2);
   const camadas = () => [
     { tinta: 'sol', nome: { pt: `Até ${f(km, 1)} km do posto`, en: `Within ${f(km, 1)} km of the post` }, feicoes: def.centros.map(c => ({ g: circ(c, km), n: null })), rotulos: false },
-    { tinta: 'mata', nome: { pt: 'Dentro', en: 'Inside' }, feicoes: def.pontos.filter(dentro).map(p => ({ ...ponto(p.lon, p.lat, p.nome), r: noPosto(p) ? 11 : 8 })) },
+    { tinta: 'mata', nome: { pt: 'Dentro', en: 'Inside' }, feicoes: def.pontos.filter(dentro).map(p => ponto(p.lon, p.lat, p.nome)) },
     { tinta: 'urucum', nome: { pt: 'Fora', en: 'Outside' }, feicoes: def.pontos.filter(p => !dentro(p)).map(p => ponto(p.lon, p.lat, p.nome)) },
-    { tinta: 'tinta', nome: { pt: 'Posto', en: 'Post' }, feicoes: def.centros.map(c => ({ ...ponto(c.lon, c.lat), r: def.pontos.some(noPosto) ? 5 : 8 })) }].filter(c => c.feicoes.length);
+    { tinta: 'tinta', nome: { pt: 'Posto', en: 'Post' }, feicoes: def.centros.map(c => ponto(c.lon, c.lat)) }].filter(c => c.feicoes.length);
   const mapa = mapaDados({ ...def.mapa, camadas: camadas() });
   const desl = h('input', { id, type: 'range', min: def.min, max: def.max, step: def.passo, value: km });
   const val = h('output', { for: id });

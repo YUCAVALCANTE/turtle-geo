@@ -85,7 +85,7 @@ imprimir(dentro, tinta="urucum", nome="«Dentro da Lagoa Seca|Inside Lagoa Seca�
     ], [
         banca(("O posto da Enseada quer alcançar **Riacho Fundo**, mas a equipe só dá conta de **duas** comunidades. Ache o raio.", "The Enseada post wants to reach **Riacho Fundo**, but the team can only cover **two** communities. Find the radius."),
               {"tipo": "raio", "mapa": ENS, "centros": [{"lat": -5.300, "lon": -35.495}], "pontos": [{"lat": la, "lon": lo, "nome": n} for _, n, _, la, lo in COMUNIDADES],
-               "min": 1, "max": 24, "passo": .5, "inicial": 3, "certo": [8.5, 17.5],
+               "min": 1, "max": 24, "passo": .5, "inicial": 5, "certo": [8.5, 17.5],
                "ok": P("Enseada e Riacho Fundo dentro, o resto fora. De 8,5 a 17,5 km a resposta é a mesma.", "Enseada and Riacho Fundo inside, the rest outside. From 8.5 to 17.5 km the answer is the same."),
                "pouco": P("Riacho Fundo ainda ficou de fora. Aumente o raio.", "Riacho Fundo is still outside. Increase the radius."), "muito": P("Entrou comunidade demais para a equipe. Diminua.", "Too many communities for the team. Reduce it.")},
               [("Quem é o segundo mais próximo do posto?", "Who is second closest to the post?"), ("Riacho Fundo está a uns 8,5 km.", "Riacho Fundo is about 8.5 km away."), ("Se a segunda casa está a 40 m e a terceira a 90 m, qualquer raio entre os dois pega duas.", "If the second house is 40 m away and the third 90 m, any radius in between catches two.")],
@@ -257,6 +257,7 @@ longe = comunidades[~comunidades["codigo"].isin(juntos["codigo"])]
 print("«longe|far»:", longe["nome"].tolist())
 print("«pessoas longe|people far away»:", longe["pessoas"].sum(), "«de|of»", comunidades["pessoas"].sum())
 imprimir(alcance, tinta="sol", nome="«Até 6 km, linha reta|Within 6 km, straight line»")
+imprimir(postos.geometry, tinta="tinta", nome="«Postos|Posts»")
 imprimir(juntos, tinta="mata", nome="«Perto|Near»")
 imprimir(longe, tinta="urucum", nome="«Longe|Far»")''',
            '''import geopandas as gpd
@@ -277,6 +278,7 @@ longe = comunidades[~comunidades["codigo"].isin(juntos["codigo"])]
 print("«longe|far»:", longe["nome"].tolist())
 print("«pessoas longe|people far away»:", longe["pessoas"].sum(), "«de|of»", comunidades["pessoas"].sum())
 imprimir(alcance, tinta="sol", nome="«Até 6 km, linha reta|Within 6 km, straight line»")
+imprimir(postos.geometry, tinta="tinta", nome="«Postos|Posts»")
 imprimir(juntos, tinta="mata", nome="«Perto|Near»")
 imprimir(longe, tinta="urucum", nome="«Longe|Far»")''',
            [('len(comunidades) == 12', "O cadastro ainda tem linhas repetidas. São 12 comunidades diferentes.", "The register still has repeated rows. There are 12 different communities."),

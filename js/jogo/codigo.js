@@ -26,6 +26,8 @@ function traduzErro(e) {
   return (T[e.tipo] || (() => L('O Python parou com um erro.', 'Python stopped with an error.')))();
 }
 
+// saída em colunas (tabela do pandas) não quebra linha: as colunas precisam continuar uma embaixo da outra
+const emTabela = t => t.split('\n').filter(l => /\S {2,}\S/.test(l)).length > 1;
 export function exercicioCodigo(c) {
   const { ex, corpo, lado, botao, principal } = c;
   const sol = tx(ex.solucao);
@@ -54,7 +56,7 @@ export function exercicioCodigo(c) {
   ed.area.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!principal.disabled) principal.click(); } });
 
   function mostrarSaida(r) {
-    limpar(saida).append(r.saida ? h('pre', {}, r.saida.replace(/\n$/, '')) : r.erro ? null : h('p', { class: 'saida-vazia' }, L('O código rodou e não escreveu nada.', 'The code ran and printed nothing.')),
+    limpar(saida).append(r.saida ? h('pre', { class: emTabela(r.saida) ? 'saida-tabela' : null }, r.saida.replace(/\n$/, '')) : r.erro ? null : h('p', { class: 'saida-vazia' }, L('O código rodou e não escreveu nada.', 'The code ran and printed nothing.')),
       r.erro ? h('div', { class: 'saida-erro' }, rico(traduzErro(r.erro)), r.erro.msg ? h('pre', {}, `${r.erro.linha ? `${L('linha', 'line')} ${r.erro.linha} · ` : ''}${r.erro.tipo}: ${r.erro.msg}`) : null) : null);
     if (mapa && r.camadas) mapa.desenhar(r.camadas, { prensa: true });
     ed.area.scrollLeft = 0;
