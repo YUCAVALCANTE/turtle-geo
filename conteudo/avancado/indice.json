@@ -1,0 +1,242 @@
+{
+ "versao": 1,
+ "aguas": [
+  {
+   "nome": {
+    "pt": "Águas da Medida",
+    "en": "Waters of Measure"
+   },
+   "missoes": [
+    "a01",
+    "a02",
+    "a03"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Águas do Encontro",
+    "en": "Waters of Crossing"
+   },
+   "missoes": [
+    "a04",
+    "a05",
+    "a06"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Águas da Dúvida",
+    "en": "Waters of Doubt"
+   },
+   "missoes": [
+    "a07",
+    "a08",
+    "a09"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Águas do Caminho e do Céu",
+    "en": "Waters of Paths and Sky"
+   },
+   "missoes": [
+    "a10",
+    "a11"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Porto de Chegada",
+    "en": "Home Port"
+   },
+   "missoes": [
+    "a12",
+    "a13"
+   ]
+  }
+ ],
+ "missoes": [
+  {
+   "id": "a01",
+   "titulo": {
+    "pt": "O arquivo sem etiqueta",
+    "en": "The file with no label"
+   },
+   "resumo": {
+    "pt": "Descobrir o CRS de um arquivo que veio sem ele, ou com o errado, e provar a resposta.",
+    "en": "Work out the CRS of a file that came without one, or with the wrong one, and prove the answer."
+   },
+   "mundo": "04",
+   "minutos": 45,
+   "exercicios": 6
+  },
+  {
+   "id": "a02",
+   "titulo": {
+    "pt": "Quanto a projeção mente",
+    "en": "How much the projection lies"
+   },
+   "resumo": {
+    "pt": "Medir a deformação de qualquer projeção em qualquer lugar e construir uma sob medida.",
+    "en": "Measure the distortion of any projection anywhere and build a tailored one."
+   },
+   "mundo": "04",
+   "minutos": 50,
+   "exercicios": 6
+  },
+  {
+   "id": "a03",
+   "titulo": {
+    "pt": "A cerca que se cruza",
+    "en": "The fence that crosses itself"
+   },
+   "resumo": {
+    "pt": "Achar, explicar e consertar geometria inválida, e unir lotes sem contar área duas vezes.",
+    "en": "Find, explain and repair invalid geometry, and merge plots without counting area twice."
+   },
+   "mundo": "03",
+   "minutos": 50,
+   "exercicios": 6
+  },
+  {
+   "id": "a04",
+   "titulo": {
+    "pt": "A tabela que não casa com o mapa",
+    "en": "The table that will not match the map"
+   },
+   "resumo": {
+    "pt": "Ligar uma tabela suja a um mapa sem perder linha, sem duplicar gente e sem misturar homônimos.",
+    "en": "Tie a messy table to a map without losing rows, doubling people or mixing up namesakes."
+   },
+   "mundo": "05",
+   "minutos": 50,
+   "exercicios": 6
+  },
+  {
+   "id": "a05",
+   "titulo": {
+    "pt": "Metade do bairro está na várzea",
+    "en": "Half the district is on the floodplain"
+   },
+   "resumo": {
+    "pt": "Estimar quanta gente mora numa área que não respeita os limites do censo, e para onde ela vai.",
+    "en": "Estimate how many people live in an area that ignores census boundaries, and where they will go."
+   },
+   "mundo": "06",
+   "minutos": 50,
+   "exercicios": 6
+  },
+  {
+   "id": "a06",
+   "titulo": {
+    "pt": "O índice que poupa conta",
+    "en": "The index that saves work"
+   },
+   "resumo": {
+    "pt": "Construir uma grade de busca e usar a árvore do Shapely para cortar milhões de comparações.",
+    "en": "Build a search grid and use Shapely's tree to cut out millions of comparisons."
+   },
+   "mundo": "06",
+   "minutos": 50,
+   "exercicios": 6
+  },
+  {
+   "id": "a07",
+   "titulo": {
+    "pt": "O mapa que engana",
+    "en": "The map that misleads"
+   },
+   "resumo": {
+    "pt": "Desconfiar da cor mais forte: lugar pequeno, grade escolhida a dedo e taxa que precisa de apoio.",
+    "en": "Doubt the strongest colour: small places, a hand-picked grid and rates that need support."
+   },
+   "mundo": "07",
+   "minutos": 50,
+   "exercicios": 5
+  },
+  {
+   "id": "a08",
+   "titulo": {
+    "pt": "Mancha ou acaso?",
+    "en": "Patch or chance?"
+   },
+   "resumo": {
+    "pt": "Medir se valores parecidos moram perto e comparar o resultado com a pura sorte.",
+    "en": "Measure whether similar values live close together and compare the result with pure luck."
+   },
+   "mundo": "07",
+   "minutos": 55,
+   "exercicios": 6
+  },
+  {
+   "id": "a09",
+   "titulo": {
+    "pt": "Adivinhar entre os pluviômetros",
+    "en": "Guessing between rain gauges"
+   },
+   "resumo": {
+    "pt": "Estimar a chuva onde ninguém mediu, medir o próprio erro sem trapaça e calar onde não dá para saber.",
+    "en": "Estimate rain where nobody measured it, measure your own error without cheating and stay silent where you cannot know."
+   },
+   "mundo": "09",
+   "minutos": 60,
+   "exercicios": 6
+  },
+  {
+   "id": "a10",
+   "titulo": {
+    "pt": "Subir custa mais que descer",
+    "en": "Upstream costs more than downstream"
+   },
+   "resumo": {
+    "pt": "Montar um rio em que cada sentido tem seu tempo e escolher onde ficam os postos de saúde.",
+    "en": "Build a river where each direction has its own time and choose where the health posts go."
+   },
+   "mundo": "08",
+   "minutos": 50,
+   "exercicios": 6
+  },
+  {
+   "id": "a11",
+   "titulo": {
+    "pt": "O pixel ganha endereço",
+    "en": "The pixel gets an address"
+   },
+   "resumo": {
+    "pt": "Ligar cada pixel a um lugar do chão, medir vegetação sem cair na nuvem e conferir o mapa em campo.",
+    "en": "Tie each pixel to a place on the ground, measure vegetation without falling into the cloud and check the map in the field."
+   },
+   "mundo": "09",
+   "minutos": 60,
+   "exercicios": 6
+  },
+  {
+   "id": "a12",
+   "titulo": {
+    "pt": "Outra pessoa chega ao mesmo número?",
+    "en": "Would someone else get the same number?"
+   },
+   "resumo": {
+    "pt": "Dar impressão digital aos dados, fixar o sorteio, barrar arquivo estranho e deixar o rastro de cada passo.",
+    "en": "Fingerprint the data, fix the draw, stop strange files and leave a trail of every step."
+   },
+   "mundo": "10",
+   "minutos": 45,
+   "exercicios": 6
+  },
+  {
+   "id": "a13",
+   "titulo": {
+    "pt": "Carta do Mar Alto",
+    "en": "High Seas chart"
+   },
+   "resumo": {
+    "pt": "Projeto aberto: a sua pergunta, a sua análise, a sua conferência e um leia-me que não mente.",
+    "en": "An open project: your question, your analysis, your checks and a readme that does not lie."
+   },
+   "mundo": "10",
+   "minutos": 90,
+   "exercicios": 4
+  }
+ ]
+}

@@ -209,6 +209,10 @@ def _rodar(pedido):
     r = {"ok": True, "erro": None, "verifica": None}
     with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(io.StringIO()):
         try:
+            if p.get("junta"):  # projeto avançado: o código das etapas anteriores roda calado e sem sujar o mapa
+                with contextlib.redirect_stdout(io.StringIO()):
+                    exec(compile(p["junta"], "<junta>", "exec"), ns)
+                _CAMADAS.clear()
             if p.get("antes"):
                 exec(compile(p["antes"], "<antes>", "exec"), ns)
             arv = ast.parse(p["codigo"], "<codigo>")

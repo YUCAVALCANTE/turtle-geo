@@ -1,0 +1,534 @@
+{
+ "id": "a10",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Subir custa mais que descer",
+  "en": "Upstream costs more than downstream"
+ },
+ "minutos": 50,
+ "mundo": "08",
+ "resumo": {
+  "pt": "Montar um rio em que cada sentido tem seu tempo e escolher onde ficam os postos de saúde.",
+  "en": "Build a river where each direction has its own time and choose where the health posts go."
+ },
+ "quem": "siri",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "O mesmo trecho, dois tempos",
+    "en": "The same stretch, two times"
+   },
+   "texto": [
+    {
+     "pt": "No Mundo 08 a rede era de mão dupla: ir e voltar custava igual. No rio, a corrente soma na descida e desconta na subida. Uma emergência não pergunta \"qual a distância?\", pergunta \"em quantos minutos?\".",
+     "en": "In World 08 the network ran both ways: there and back cost the same. On the river, the current adds going down and takes away going up. An emergency does not ask \"how far?\", it asks \"in how many minutes?\"."
+    },
+    {
+     "pt": "O barco faz 18 km/h em água parada e a corrente, 4. Descendo são 22 km/h, subindo são 14.",
+     "en": "The boat does 18 km/h in still water and the current runs at 4. Going down it is 22 km/h, going up 14."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "Grafo com sentido",
+    "en": "A graph with direction"
+   },
+   "texto": [
+    {
+     "pt": "O `DiGraph` do NetworkX guarda uma seta para cada sentido, cada uma com o seu peso. Se a corrente é mais forte que o barco, a seta de subida **não existe**.",
+     "en": "NetworkX's `DiGraph` stores one arrow per direction, each with its own weight. If the current is stronger than the boat, the upstream arrow **does not exist**."
+    }
+   ],
+   "quem": "siri",
+   "termo": {
+    "termo": {
+     "pt": "Grafo dirigido",
+     "en": "Directed graph"
+    },
+    "def": {
+     "pt": "Rede em que cada ligação tem sentido. Ir de A para B pode custar diferente de voltar, ou nem ser possível.",
+     "en": "A network in which each link has a direction. Going from A to B may cost something different from coming back, or not be possible."
+    }
+   },
+   "trecho": {
+    "pt": "import networkx as nx\n\nrio = nx.DiGraph()\nrio.add_edge(\"Ilha\", \"Foz\", minutos=30)\nrio.add_edge(\"Foz\", \"Ilha\", minutos=55)\nprint(nx.shortest_path_length(rio, \"Ilha\", \"Foz\", weight=\"minutos\"))   # 30\nprint(nx.shortest_path_length(rio, \"Foz\", \"Ilha\", weight=\"minutos\"))   # 55",
+    "en": "import networkx as nx\n\nriver = nx.DiGraph()\nriver.add_edge(\"Ilha\", \"Foz\", minutes=30)\nriver.add_edge(\"Foz\", \"Ilha\", minutes=55)\nprint(nx.shortest_path_length(river, \"Ilha\", \"Foz\", weight=\"minutes\"))   # 30\nprint(nx.shortest_path_length(river, \"Foz\", \"Ilha\", weight=\"minutes\"))   # 55"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Do posto ou até o posto?",
+    "en": "From the post or to the post?"
+   },
+   "texto": [
+    {
+     "pt": "A ambulância sai do posto. A paciente vem **até** o posto. São áreas diferentes na mesma rede. Rodar a busca a partir do posto responde a primeira pergunta, e muita gente publica como se fosse a segunda.",
+     "en": "The ambulance leaves the post. The patient comes **to** the post. These are different areas on the same network. Running the search from the post answers the first question, and many people publish it as if it were the second."
+    },
+    {
+     "pt": "O truque: vire todas as setas com `grafo.reverse()` e busque a partir do posto. Uma busca só, em vez de uma por comunidade.",
+     "en": "The trick: turn all the arrows round with `graph.reverse()` and search from the post. A single search, instead of one per community."
+    }
+   ],
+   "quem": "iara"
+  },
+  {
+   "titulo": {
+    "pt": "Os dois melhores não são o par melhor",
+    "en": "The two best are not the best pair"
+   },
+   "texto": [
+    {
+     "pt": "Para um posto, teste cada lugar e fique com o de menor nota. Para dois, a vontade é pegar o primeiro e o segundo colocados. Só que os dois costumam atender **a mesma gente**.",
+     "en": "For one post, test each place and keep the best score. For two, it is tempting to take first and second place. But those two often serve **the same people**."
+    },
+    {
+     "pt": "O que conta é a união das áreas. Com poucos candidatos, teste todos os pares: 10 lugares dão 45 pares. Com centenas, isso explode, e aí se usam métodos aproximados.",
+     "en": "What counts is the union of the areas. With few candidates, test every pair: 10 places give 45 pairs. With hundreds, that explodes, and approximate methods come in."
+    }
+   ],
+   "quem": "iara",
+   "trecho": {
+    "pt": "from itertools import combinations\nlist(combinations(\"ABC\", 2))   # AB, AC, BC",
+    "en": "from itertools import combinations\nlist(combinations(\"ABC\", 2))   # AB, AC, BC"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "São **44 km** da vila até o hospital, **rio acima**. O barco faz 18 km/h em água parada e a corrente é de 4 km/h. Quantos **minutos** leva? Arredonde.",
+    "en": "It is **44 km** from the village to the hospital, **upstream**. The boat does 18 km/h in still water and the current is 4 km/h. How many **minutes** does it take? Round it."
+   },
+   "valor": 189,
+   "tol": 1,
+   "erros": [
+    {
+     "valor": 120,
+     "fb": {
+      "pt": "120 é a descida. O hospital fica rio acima.",
+      "en": "120 is downstream. The hospital is upstream."
+     }
+    },
+    {
+     "valor": 147,
+     "fb": {
+      "pt": "147 é em água parada. A corrente está contra.",
+      "en": "147 is in still water. The current is against you."
+     },
+     "tol": 1
+    },
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "Isso são as horas. A pergunta pede minutos.",
+      "en": "Those are hours. The question asks for minutes."
+     },
+     "tol": 0.2
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A que velocidade o barco avança contra a corrente?",
+     "en": "How fast does the boat move against the current?"
+    },
+    {
+     "pt": "18 − 4 = 14 km/h. Horas = km ÷ velocidade, e depois × 60.",
+     "en": "18 − 4 = 14 km/h. Hours = km ÷ speed, then × 60."
+    },
+    {
+     "pt": "Descendo, seriam 44 ÷ 22 × 60 = 120 minutos.",
+     "en": "Downstream it would be 44 ÷ 22 × 60 = 120 minutes."
+    }
+   ],
+   "explicacao": {
+    "pt": "44 ÷ 14 × 60 = 188,6: três horas e nove minutos. A volta leva duas horas.",
+    "en": "44 ÷ 14 × 60 = 188.6: three hours and nine minutes. The return takes two hours."
+   },
+   "unidade": {
+    "pt": "minutos",
+    "en": "minutes"
+   },
+   "id": "a10.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `montar_rio(trechos, barco)`: um `DiGraph` com `minutos` em cada seta. Cada trecho é `(de, para, km, corrente)`, rio abaixo. A subida só existe se o barco for mais rápido que a corrente.",
+    "en": "Write `build_river(stretches, boat)`: a `DiGraph` with `minutes` on each arrow. Each stretch is `(from, to, km, current)`, downstream. The upstream arrow only exists if the boat is faster than the current."
+   },
+   "base": {
+    "pt": "import networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / barco * 60)\n        grafo.add_edge(para, de, minutos=km / barco * 60)\n    return grafo\n\n# (de, para, km, corrente em km/h), sempre rio abaixo\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\nfor ida in ((\"Forquilha\", \"Vila\"), (\"Vila\", \"Forquilha\")):\n    print(ida, round(nx.shortest_path_length(rio, *ida, weight=\"minutos\")))",
+    "en": "import networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / boat * 60)\n        graph.add_edge(target, origin, minutes=km / boat * 60)\n    return graph\n\n# (from, to, km, current in km/h), always downstream\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\nfor trip in ((\"Forquilha\", \"Vila\"), (\"Vila\", \"Forquilha\")):\n    print(trip, round(nx.shortest_path_length(river, *trip, weight=\"minutes\")))"
+   },
+   "solucao": {
+    "pt": "import networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / (barco + corrente) * 60)\n        if barco > corrente:\n            grafo.add_edge(para, de, minutos=km / (barco - corrente) * 60)\n    return grafo\n\n# (de, para, km, corrente em km/h), sempre rio abaixo\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\nfor ida in ((\"Forquilha\", \"Vila\"), (\"Vila\", \"Forquilha\")):\n    print(ida, round(nx.shortest_path_length(rio, *ida, weight=\"minutos\")))",
+    "en": "import networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / (boat + current) * 60)\n        if boat > current:\n            graph.add_edge(target, origin, minutes=km / (boat - current) * 60)\n    return graph\n\n# (from, to, km, current in km/h), always downstream\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\nfor trip in ((\"Forquilha\", \"Vila\"), (\"Vila\", \"Forquilha\")):\n    print(trip, round(nx.shortest_path_length(river, *trip, weight=\"minutes\")))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"montar_rio\"))",
+      "fb": "Falta a função `montar_rio`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_perto(montar_rio([(\"a\", \"b\", 22, 4)], 18)[\"a\"][\"b\"][\"minutos\"], 60, 1e-6) and _perto(montar_rio([(\"a\", \"b\", 14, 4)], 18)[\"b\"][\"a\"][\"minutos\"], 60, 1e-6)",
+      "fb": "Descendo, a velocidade é barco + corrente. Subindo, barco − corrente."
+     },
+     {
+      "teste": "not montar_rio([(\"a\", \"b\", 10, 9)], 9).has_edge(\"b\", \"a\") and not montar_rio([(\"a\", \"b\", 10, 20)], 9).has_edge(\"b\", \"a\")",
+      "fb": "Com corrente igual ou mais forte que o barco, não se sobe. Essa seta não pode existir, nem com tempo negativo."
+     },
+     {
+      "teste": "_igual(_a(montar_rio(_t, 11)), _a(_ref(_t, 11)))",
+      "fb": "Falhou num rio com 12 trechos. Confira o nome do atributo, `minutos`, e a conversão de horas."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"build_river\"))",
+      "fb": "The function `build_river` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_perto(build_river([(\"a\", \"b\", 22, 4)], 18)[\"a\"][\"b\"][\"minutes\"], 60, 1e-6) and _perto(build_river([(\"a\", \"b\", 14, 4)], 18)[\"b\"][\"a\"][\"minutes\"], 60, 1e-6)",
+      "fb": "Going down, the speed is boat + current. Going up, boat − current."
+     },
+     {
+      "teste": "not build_river([(\"a\", \"b\", 10, 9)], 9).has_edge(\"b\", \"a\") and not build_river([(\"a\", \"b\", 10, 20)], 9).has_edge(\"b\", \"a\")",
+      "fb": "With a current equal to or stronger than the boat, you cannot go up. That arrow must not exist, not even with a negative time."
+     },
+     {
+      "teste": "_igual(_a(build_river(_t, 11)), _a(_ref(_t, 11)))",
+      "fb": "It failed on a river with 12 stretches. Check the attribute name, `minutes`, and the conversion from hours."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que conta muda entre a seta de ida e a de volta?",
+     "en": "What changes between the arrow out and the arrow back?"
+    },
+    {
+     "pt": "`barco + corrente` numa, `barco - corrente` na outra, e um `if` antes da subida.",
+     "en": "`boat + current` in one, `boat - current` in the other, and an `if` before going up."
+    },
+    {
+     "pt": "Escada rolante que desce: a favor, some as velocidades. Contra, desconte. Se você anda mais devagar que ela, não chega em cima.",
+     "en": "A down escalator: with it, add the speeds. Against it, subtract. If you walk slower than it moves, you never reach the top."
+    }
+   ],
+   "certo": {
+    "pt": "79 minutos descendo, 140 subindo. A mesma água.",
+    "en": "79 minutes down, 140 up. The same water."
+   },
+   "pacotes": [
+    "networkx"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r, networkx as _nx\n_z = _r.Random(3)\n_t = [(f\"p{i}\", f\"p{i + 1}\", _z.randint(3, 30), _z.choice([1, 3, 6, 11, 15])) for i in range(12)]\ndef _ref(t, b):\n    g = _nx.DiGraph()\n    for u, v, k, c in t:\n        g.add_edge(u, v, minutos=60 * k / (b + c))\n        if b > c:\n            g.add_edge(v, u, minutos=60 * k / (b - c))\n    return g\n_a = lambda g: {(u, v): d.get(\"minutos\", -1) for u, v, d in g.edges(data=True)}",
+    "en": "import random as _r, networkx as _nx\n_z = _r.Random(3)\n_t = [(f\"p{i}\", f\"p{i + 1}\", _z.randint(3, 30), _z.choice([1, 3, 6, 11, 15])) for i in range(12)]\ndef _ref(t, b):\n    g = _nx.DiGraph()\n    for u, v, k, c in t:\n        g.add_edge(u, v, minutes=60 * k / (b + c))\n        if b > c:\n            g.add_edge(v, u, minutes=60 * k / (b - c))\n    return g\n_a = lambda g: {(u, v): d.get(\"minutes\", -1) for u, v, d in g.edges(data=True)}"
+   },
+   "id": "a10.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `quem_chega(grafo, posto, limite)`: a lista, em ordem alfabética, das comunidades que chegam **ao** posto em até `limite` minutos. O próprio lugar do posto entra.",
+    "en": "Write `who_arrives(graph, post, limit)`: the list, in alphabetical order, of the communities that get **to** the post within `limit` minutes. The post's own place is included."
+   },
+   "base": {
+    "pt": "import networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / (barco + corrente) * 60)\n        if barco > corrente:\n            grafo.add_edge(para, de, minutos=km / (barco - corrente) * 60)\n    return grafo\n\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\n\ndef quem_chega(grafo, posto, limite):\n    tempos = nx.single_source_dijkstra_path_length(grafo, posto, cutoff=limite, weight=\"minutos\")\n    return sorted(tempos)\n\nprint(quem_chega(rio, \"Vila\", 90))",
+    "en": "import networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / (boat + current) * 60)\n        if boat > current:\n            graph.add_edge(target, origin, minutes=km / (boat - current) * 60)\n    return graph\n\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\n\ndef who_arrives(graph, post, limit):\n    times_to = nx.single_source_dijkstra_path_length(graph, post, cutoff=limit, weight=\"minutes\")\n    return sorted(times_to)\n\nprint(who_arrives(river, \"Vila\", 90))"
+   },
+   "solucao": {
+    "pt": "import networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / (barco + corrente) * 60)\n        if barco > corrente:\n            grafo.add_edge(para, de, minutos=km / (barco - corrente) * 60)\n    return grafo\n\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\n\ndef quem_chega(grafo, posto, limite):\n    tempos = nx.single_source_dijkstra_path_length(grafo.reverse(), posto, cutoff=limite, weight=\"minutos\")\n    return sorted(tempos)\n\nprint(quem_chega(rio, \"Vila\", 90))",
+    "en": "import networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / (boat + current) * 60)\n        if boat > current:\n            graph.add_edge(target, origin, minutes=km / (boat - current) * 60)\n    return graph\n\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\n\ndef who_arrives(graph, post, limit):\n    times_to = nx.single_source_dijkstra_path_length(graph.reverse(), post, cutoff=limit, weight=\"minutes\")\n    return sorted(times_to)\n\nprint(who_arrives(river, \"Vila\", 90))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"quem_chega\"))",
+      "fb": "Falta a função `quem_chega`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "list(quem_chega(_g, \"p\", 30)) == [\"a\", \"p\"]",
+      "fb": "Do posto se chega ao `b` em 10 minutos, mas do `b` até o posto são 50. A pergunta é quem chega **ao** posto. Vire as setas."
+     },
+     {
+      "teste": "all(list(quem_chega(_h, p, l)) == _ref(p, l) for p in (\"p0\", \"p5\", \"p9\") for l in (0, 40, 120))",
+      "fb": "Falhou numa rede maior. O limite vale para o caminho inteiro, e quem gasta exatamente o limite entra."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"who_arrives\"))",
+      "fb": "The function `who_arrives` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "list(who_arrives(_g, \"p\", 30)) == [\"a\", \"p\"]",
+      "fb": "From the post you reach `b` in 10 minutes, but from `b` to the post it is 50. The question is who gets **to** the post. Turn the arrows round."
+     },
+     {
+      "teste": "all(list(who_arrives(_h, p, l)) == _ref(p, l) for p in (\"p0\", \"p5\", \"p9\") for l in (0, 40, 120))",
+      "fb": "It failed on a larger network. The limit applies to the whole path, and whoever takes exactly the limit is in."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "De que lado da viagem está o posto?",
+     "en": "Which end of the trip is the post at?"
+    },
+    {
+     "pt": "`grafo.reverse()` vira todas as setas. O resto da função pode ficar.",
+     "en": "`graph.reverse()` turns all the arrows round. The rest of the function can stay."
+    },
+    {
+     "pt": "Para saber de onde vem o cheiro de pão, siga o vento ao contrário a partir do seu nariz.",
+     "en": "To find where the smell of bread comes from, follow the wind backwards from your nose."
+    }
+   ],
+   "certo": {
+    "pt": "Uma palavra no código, e outro mapa de cobertura.",
+    "en": "One word in the code, and a different coverage map."
+   },
+   "pacotes": [
+    "networkx"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r, networkx as _nx\n_g = _nx.DiGraph()\nfor _u, _w, _k in ((\"p\", \"b\", 10), (\"b\", \"p\", 50), (\"a\", \"p\", 30), (\"p\", \"a\", 80), (\"p\", \"c\", 5)):\n    _g.add_edge(_u, _w, minutos=_k)\n_z = _r.Random(5)\n_h = _nx.DiGraph()\n_h.add_nodes_from(f\"p{i}\" for i in range(12))\nfor _i in range(12):\n    for _j in _z.sample(range(12), 3):\n        if _i != _j:\n            _h.add_edge(f\"p{_i}\", f\"p{_j}\", minutos=_z.randint(10, 60))\ndef _ref(p, l):\n    r = []\n    for n in _h:\n        try:\n            if _nx.shortest_path_length(_h, n, p, weight=\"minutos\") <= l:\n                r.append(n)\n        except _nx.NetworkXNoPath:\n            pass\n    return sorted(r)",
+    "en": "import random as _r, networkx as _nx\n_g = _nx.DiGraph()\nfor _u, _w, _k in ((\"p\", \"b\", 10), (\"b\", \"p\", 50), (\"a\", \"p\", 30), (\"p\", \"a\", 80), (\"p\", \"c\", 5)):\n    _g.add_edge(_u, _w, minutes=_k)\n_z = _r.Random(5)\n_h = _nx.DiGraph()\n_h.add_nodes_from(f\"p{i}\" for i in range(12))\nfor _i in range(12):\n    for _j in _z.sample(range(12), 3):\n        if _i != _j:\n            _h.add_edge(f\"p{_i}\", f\"p{_j}\", minutes=_z.randint(10, 60))\ndef _ref(p, l):\n    r = []\n    for n in _h:\n        try:\n            if _nx.shortest_path_length(_h, n, p, weight=\"minutes\") <= l:\n                r.append(n)\n        except _nx.NetworkXNoPath:\n            pass\n    return sorted(r)"
+   },
+   "id": "a10.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `melhor_lugar(grafo, candidatos, pessoas)`: devolva `(lugar, minutos)`, o candidato com o menor tempo médio **por pessoa** até ele. `pessoas` diz quantas moram em cada comunidade. Candidato a que alguma comunidade não chega está fora. Se não sobrar nenhum, `None`.",
+    "en": "Write `best_place(graph, candidates, people)`: return `(place, minutes)`, the candidate with the lowest average time **per person** to reach it. `people` says how many live in each community. A candidate that some community cannot reach is out. If none is left, `None`."
+   },
+   "base": {
+    "pt": "import networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / (barco + corrente) * 60)\n        if barco > corrente:\n            grafo.add_edge(para, de, minutos=km / (barco - corrente) * 60)\n    return grafo\n\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\npessoas = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef melhor_lugar(grafo, candidatos, pessoas):\n    return None\n\nprint(melhor_lugar(rio, [\"Forquilha\", \"Ilha\", \"Vila\", \"Foz\"], pessoas))",
+    "en": "import networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / (boat + current) * 60)\n        if boat > current:\n            graph.add_edge(target, origin, minutes=km / (boat - current) * 60)\n    return graph\n\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\npeople = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef best_place(graph, candidates, people):\n    return None\n\nprint(best_place(river, [\"Forquilha\", \"Ilha\", \"Vila\", \"Foz\"], people))"
+   },
+   "solucao": {
+    "pt": "import networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / (barco + corrente) * 60)\n        if barco > corrente:\n            grafo.add_edge(para, de, minutos=km / (barco - corrente) * 60)\n    return grafo\n\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\npessoas = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef melhor_lugar(grafo, candidatos, pessoas):\n    notas = []\n    for c in candidatos:\n        tempos = nx.single_source_dijkstra_path_length(grafo.reverse(), c, weight=\"minutos\")\n        if all(v in tempos for v in pessoas):\n            media = sum(tempos[v] * n for v, n in pessoas.items()) / sum(pessoas.values())\n            notas.append((media, c))\n    if not notas:\n        return None\n    media, c = min(notas)\n    return c, media\n\nprint(melhor_lugar(rio, [\"Forquilha\", \"Ilha\", \"Vila\", \"Foz\"], pessoas))",
+    "en": "import networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / (boat + current) * 60)\n        if boat > current:\n            graph.add_edge(target, origin, minutes=km / (boat - current) * 60)\n    return graph\n\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\npeople = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef best_place(graph, candidates, people):\n    scores = []\n    for c in candidates:\n        times_to = nx.single_source_dijkstra_path_length(graph.reverse(), c, weight=\"minutes\")\n        if all(v in times_to for v in people):\n            mean = sum(times_to[v] * n for v, n in people.items()) / sum(people.values())\n            scores.append((mean, c))\n    if not scores:\n        return None\n    mean, c = min(scores)\n    return c, mean\n\nprint(best_place(river, [\"Forquilha\", \"Ilha\", \"Vila\", \"Foz\"], people))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"melhor_lugar\"))",
+      "fb": "Falta a função `melhor_lugar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(_t(melhor_lugar(_g, [\"a\", \"b\"], {\"a\": 10, \"b\": 90})), (\"b\", 4))",
+      "fb": "Dez pessoas a 40 minutos e noventa a zero dão média 4, em `b`. Pese pelo número de pessoas, e use o tempo **até** o candidato."
+     },
+     {
+      "teste": "_igual(_t(melhor_lugar(_g, [\"c\", \"a\"], {\"a\": 10, \"b\": 90, \"c\": 1})), (\"a\", (90 * 20 + 25) / 101)) and melhor_lugar(_g, [\"c\"], {\"a\": 1, \"c\": 5}) is None",
+      "fb": "Ninguém consegue chegar ao `c`. Candidato que deixa gente de fora não concorre, e sem candidato a resposta é `None`."
+     },
+     {
+      "teste": "all(_igual(_t(melhor_lugar(_h, sorted(_h), q)), _ref(q), 1e-6) for q in _ps)",
+      "fb": "Falhou numa rede de 10 comunidades."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"best_place\"))",
+      "fb": "The function `best_place` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(_t(best_place(_g, [\"a\", \"b\"], {\"a\": 10, \"b\": 90})), (\"b\", 4))",
+      "fb": "Ten people at 40 minutes and ninety at zero give an average of 4, at `b`. Weight by the number of people, and use the time **to** the candidate."
+     },
+     {
+      "teste": "_igual(_t(best_place(_g, [\"c\", \"a\"], {\"a\": 10, \"b\": 90, \"c\": 1})), (\"a\", (90 * 20 + 25) / 101)) and best_place(_g, [\"c\"], {\"a\": 1, \"c\": 5}) is None",
+      "fb": "Nobody can reach `c`. A candidate that leaves people out does not compete, and with no candidate the answer is `None`."
+     },
+     {
+      "teste": "all(_igual(_t(best_place(_h, sorted(_h), q)), _ref(q), 1e-6) for q in _ps)",
+      "fb": "It failed on a network of 10 communities."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para um candidato fixo, que conta dá a nota dele?",
+     "en": "For a fixed candidate, which sum gives its score?"
+    },
+    {
+     "pt": "Uma busca no grafo virado dá todos os tempos. Some `tempo * pessoas` e divida pelo total de pessoas.",
+     "en": "One search on the reversed graph gives every time. Add `time * people` and divide by the total people."
+    },
+    {
+     "pt": "`min([(12.5, \"Ilha\"), (9, \"Vila\")])` devolve `(9, \"Vila\")`: tuplas se comparam pelo primeiro valor.",
+     "en": "`min([(12.5, \"Isle\"), (9, \"Town\")])` returns `(9, \"Town\")`: tuples compare by the first value."
+    }
+   ],
+   "certo": {
+    "pt": "A Vila ganha com folga, porque quase metade das pessoas já está lá.",
+    "en": "Vila wins easily, because nearly half the people are already there."
+   },
+   "pacotes": [
+    "networkx"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r, networkx as _nx\n_g = _nx.DiGraph()\nfor _u, _w, _k in ((\"a\", \"b\", 40), (\"b\", \"a\", 20), (\"c\", \"a\", 25)):\n    _g.add_edge(_u, _w, minutos=_k)\n_t = lambda r: r if r is None else (r[0], float(r[1]))\n_z = _r.Random(7)\n_h = _nx.DiGraph()\nfor _i in range(10):\n    for _j in {(_i + 1) % 10, _z.randrange(10), _z.randrange(10)} - {_i}:\n        _h.add_edge(f\"p{_i}\", f\"p{_j}\", minutos=_z.randint(5, 90))\n_ps = [{f\"p{i}\": _z.randint(1, 900) for i in range(10)} for _ in range(4)]\ndef _ref(q):\n    d = dict(_nx.all_pairs_dijkstra_path_length(_h, weight=\"minutos\"))\n    m = {c: sum(d[v][c] * n for v, n in q.items()) / sum(q.values()) for c in _h}\n    c = min(sorted(m), key=m.get)\n    return c, m[c]",
+    "en": "import random as _r, networkx as _nx\n_g = _nx.DiGraph()\nfor _u, _w, _k in ((\"a\", \"b\", 40), (\"b\", \"a\", 20), (\"c\", \"a\", 25)):\n    _g.add_edge(_u, _w, minutes=_k)\n_t = lambda r: r if r is None else (r[0], float(r[1]))\n_z = _r.Random(7)\n_h = _nx.DiGraph()\nfor _i in range(10):\n    for _j in {(_i + 1) % 10, _z.randrange(10), _z.randrange(10)} - {_i}:\n        _h.add_edge(f\"p{_i}\", f\"p{_j}\", minutes=_z.randint(5, 90))\n_ps = [{f\"p{i}\": _z.randint(1, 900) for i in range(10)} for _ in range(4)]\ndef _ref(q):\n    d = dict(_nx.all_pairs_dijkstra_path_length(_h, weight=\"minutes\"))\n    m = {c: sum(d[v][c] * n for v, n in q.items()) / sum(q.values()) for c in _h}\n    c = min(sorted(m), key=m.get)\n    return c, m[c]"
+   },
+   "id": "a10.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O posto na Vila dá a menor média, 57 minutos. Só que quem mora na Foz leva 2 horas e 18 minutos. O que levar à reunião?",
+    "en": "A post at Vila gives the lowest average, 57 minutes. But people in Foz take 2 hours and 18 minutes. What do you take to the meeting?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A média e o pior caso de cada opção, para que o acordo seja feito sabendo dos dois",
+      "en": "The average and the worst case of each option, so the agreement is made knowing both"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Eficiência e justiça são critérios diferentes. Quem decide precisa ver a troca.",
+      "en": "Efficiency and fairness are different criteria. Whoever decides needs to see the trade-off."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O resultado do código, que já pesou cada pessoa e por isso é a escolha mais justa",
+      "en": "The result of the code, which already weighted each person and so is the fairest choice"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pesar por pessoa favorece quem mora onde há mais gente. Isso é uma escolha, e não justiça automática.",
+      "en": "Weighting by person favours those who live where more people are. That is a choice, not automatic fairness."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um lugar no meio do rio, que deixa todos com uma distância mais ou menos parecida",
+      "en": "A place halfway along the river, which leaves everyone at a more or less similar distance"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode ser, mas sem medir você não sabe quanto a média piora, nem se o pior caso melhora.",
+      "en": "It may be, but without measuring you do not know how much worse the average gets, or whether the worst case improves."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Que pergunta a média não responde?",
+     "en": "Which question does the average not answer?"
+    },
+    {
+     "pt": "Procure quem ficou longe e não aparece no número.",
+     "en": "Look for who ended up far away and does not show in the number."
+    },
+    {
+     "pt": "Uma turma com média 7 pode ter alguém com 1.",
+     "en": "A class with an average of 7 may have someone on 1."
+    }
+   ],
+   "explicacao": {
+    "pt": "O código compara opções. Quem escolhe o critério são pessoas.",
+    "en": "The code compares options. People choose the criterion."
+   },
+   "id": "a10.5"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Há verba para **dois** postos. Escreva `dois_postos(grafo, candidatos, pessoas, limite)`: devolva `((a, b), total)`, o par em ordem alfabética que atende mais gente. Atendido é quem chega a **algum** dos dois em até `limite` minutos. No empate, fica o primeiro par em ordem alfabética.",
+    "en": "There is money for **two** posts. Write `two_posts(graph, candidates, people, limit)`: return `((a, b), total)`, the pair in alphabetical order that serves the most people. Served means reaching **either** of the two within `limit` minutes. On a tie, the first pair in alphabetical order wins."
+   },
+   "base": {
+    "pt": "from itertools import combinations\nimport networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / (barco + corrente) * 60)\n        if barco > corrente:\n            grafo.add_edge(para, de, minutos=km / (barco - corrente) * 60)\n    return grafo\n\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\npessoas = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef dois_postos(grafo, candidatos, pessoas, limite):\n    return (candidatos[0], candidatos[1]), 0\n\nprint(dois_postos(rio, sorted(pessoas), pessoas, 60))",
+    "en": "from itertools import combinations\nimport networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / (boat + current) * 60)\n        if boat > current:\n            graph.add_edge(target, origin, minutes=km / (boat - current) * 60)\n    return graph\n\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\npeople = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef two_posts(graph, candidates, people, limit):\n    return (candidates[0], candidates[1]), 0\n\nprint(two_posts(river, sorted(people), people, 60))"
+   },
+   "solucao": {
+    "pt": "from itertools import combinations\nimport networkx as nx\n\ndef montar_rio(trechos, barco):\n    grafo = nx.DiGraph()\n    for de, para, km, corrente in trechos:\n        grafo.add_edge(de, para, minutos=km / (barco + corrente) * 60)\n        if barco > corrente:\n            grafo.add_edge(para, de, minutos=km / (barco - corrente) * 60)\n    return grafo\n\ntrechos = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nrio = montar_rio(trechos, 16)\npessoas = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef dois_postos(grafo, candidatos, pessoas, limite):\n    alcance = {c: set(nx.single_source_dijkstra_path_length(grafo.reverse(), c, cutoff=limite, weight=\"minutos\")) for c in candidatos}\n    melhor = None\n    for a, b in combinations(sorted(candidatos), 2):\n        total = sum(n for v, n in pessoas.items() if v in alcance[a] | alcance[b])\n        if melhor is None or total > melhor[1]:\n            melhor = ((a, b), total)\n    return melhor\n\nprint(dois_postos(rio, sorted(pessoas), pessoas, 60))",
+    "en": "from itertools import combinations\nimport networkx as nx\n\ndef build_river(stretches, boat):\n    graph = nx.DiGraph()\n    for origin, target, km, current in stretches:\n        graph.add_edge(origin, target, minutes=km / (boat + current) * 60)\n        if boat > current:\n            graph.add_edge(target, origin, minutes=km / (boat - current) * 60)\n    return graph\n\nstretches = [(\"Nascente\", \"Forquilha\", 18, 9), (\"Forquilha\", \"Ilha\", 12, 5), (\"Igarapé\", \"Ilha\", 20, 2), (\"Ilha\", \"Vila\", 15, 4), (\"Vila\", \"Foz\", 30, 3)]\nriver = build_river(stretches, 16)\npeople = {\"Nascente\": 120, \"Forquilha\": 300, \"Igarapé\": 80, \"Ilha\": 60, \"Vila\": 900, \"Foz\": 400}\n\ndef two_posts(graph, candidates, people, limit):\n    reach = {c: set(nx.single_source_dijkstra_path_length(graph.reverse(), c, cutoff=limit, weight=\"minutes\")) for c in candidates}\n    best = None\n    for a, b in combinations(sorted(candidates), 2):\n        total = sum(n for v, n in people.items() if v in reach[a] | reach[b])\n        if best is None or total > best[1]:\n            best = ((a, b), total)\n    return best\n\nprint(two_posts(river, sorted(people), people, 60))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"dois_postos\"))",
+      "fb": "Falta a função `dois_postos`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(_t(dois_postos(_g, [\"a\", \"b\", \"c\"], _q, 30)), ((\"b\", \"c\"), 180))",
+      "fb": "Os dois melhores sozinhos, `a` e `b`, atendem a mesma gente. O par `b` e `c` atende 180. Some a **união**, sem contar ninguém duas vezes."
+     },
+     {
+      "teste": "_igual(_t(dois_postos(_h, sorted(_h), _u1, 60)), _ref(_u1, 60))",
+      "fb": "Falhou numa rede de 10 comunidades. Use quem chega **ao** posto, teste todos os pares e, no empate, fique com o primeiro."
+     },
+     {
+      "teste": "all(_igual(_t(dois_postos(_h, sorted(_h, reverse=True), q, l)), _ref(q, l)) for q in _ps for l in (20, 45, 400))",
+      "fb": "Falhou no empate, ou quando os candidatos chegam fora de ordem. Ordene-os antes e troque de par só se o total for **maior**."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"two_posts\"))",
+      "fb": "The function `two_posts` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(_t(two_posts(_g, [\"a\", \"b\", \"c\"], _q, 30)), ((\"b\", \"c\"), 180))",
+      "fb": "The two best on their own, `a` and `b`, serve the same people. The pair `b` and `c` serves 180. Add up the **union**, counting nobody twice."
+     },
+     {
+      "teste": "_igual(_t(two_posts(_h, sorted(_h), _u1, 60)), _ref(_u1, 60))",
+      "fb": "It failed on a network of 10 communities. Use who gets **to** the post, test every pair and, on a tie, keep the first."
+     },
+     {
+      "teste": "all(_igual(_t(two_posts(_h, sorted(_h, reverse=True), q, l)), _ref(q, l)) for q in _ps for l in (20, 45, 400))",
+      "fb": "It failed on a tie, or when the candidates arrive out of order. Sort them first and change pair only if the total is **larger**."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quantos pares existem, e o que medir em cada um?",
+     "en": "How many pairs are there, and what do you measure in each?"
+    },
+    {
+     "pt": "Guarde o conjunto de quem chega a cada candidato. Para o par, `alcance[a] | alcance[b]`.",
+     "en": "Store the set of who reaches each candidate. For the pair, `reach[a] | reach[b]`."
+    },
+    {
+     "pt": "Duas goleiras excelentes não fazem o melhor time de dois. Conte o que a dupla cobre.",
+     "en": "Two excellent goalkeepers do not make the best team of two. Count what the pair covers."
+    }
+   ],
+   "certo": {
+    "pt": "Você resolveu um problema de localização com cobertura máxima, testando todos os pares.",
+    "en": "You solved a maximum coverage location problem by testing every pair."
+   },
+   "pacotes": [
+    "networkx"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r, networkx as _nx\nfrom itertools import combinations as _cb\n_g = _nx.DiGraph()\nfor _u, _w, _k in ((\"x\", \"a\", 10), (\"x\", \"b\", 10), (\"y\", \"a\", 20), (\"z\", \"b\", 20), (\"y\", \"b\", 25), (\"w\", \"c\", 5), (\"a\", \"w\", 5), (\"c\", \"y\", 90)):\n    _g.add_edge(_u, _w, minutos=_k)\n_q = {\"x\": 80, \"y\": 30, \"z\": 10, \"w\": 60}\n_t = lambda r: (tuple(r[0]), int(r[1]))\n_z = _r.Random(11)\n_h = _nx.DiGraph()\nfor _i in range(10):\n    for _j in {(_i + 1) % 10, _z.randrange(10), _z.randrange(10)} - {_i}:\n        _h.add_edge(f\"p{_i}\", f\"p{_j}\", minutos=_z.randint(10, 90))\n_u1 = {f\"p{i}\": 100 + 7 * i ** 2 for i in range(10)}\n_ps = [{f\"p{i}\": _z.choice([100, 200, 300]) for i in range(10)} for _ in range(5)]\ndef _ref(q, l):\n    d = dict(_nx.all_pairs_dijkstra_path_length(_h, weight=\"minutos\"))\n    m = [((a, b), sum(n for v, n in q.items() if min(d[v][a], d[v][b]) <= l)) for a, b in _cb(sorted(_h), 2)]\n    return max(m, key=lambda p: p[1])",
+    "en": "import random as _r, networkx as _nx\nfrom itertools import combinations as _cb\n_g = _nx.DiGraph()\nfor _u, _w, _k in ((\"x\", \"a\", 10), (\"x\", \"b\", 10), (\"y\", \"a\", 20), (\"z\", \"b\", 20), (\"y\", \"b\", 25), (\"w\", \"c\", 5), (\"a\", \"w\", 5), (\"c\", \"y\", 90)):\n    _g.add_edge(_u, _w, minutes=_k)\n_q = {\"x\": 80, \"y\": 30, \"z\": 10, \"w\": 60}\n_t = lambda r: (tuple(r[0]), int(r[1]))\n_z = _r.Random(11)\n_h = _nx.DiGraph()\nfor _i in range(10):\n    for _j in {(_i + 1) % 10, _z.randrange(10), _z.randrange(10)} - {_i}:\n        _h.add_edge(f\"p{_i}\", f\"p{_j}\", minutes=_z.randint(10, 90))\n_u1 = {f\"p{i}\": 100 + 7 * i ** 2 for i in range(10)}\n_ps = [{f\"p{i}\": _z.choice([100, 200, 300]) for i in range(10)} for _ in range(5)]\ndef _ref(q, l):\n    d = dict(_nx.all_pairs_dijkstra_path_length(_h, weight=\"minutes\"))\n    m = [((a, b), sum(n for v, n in q.items() if min(d[v][a], d[v][b]) <= l)) for a, b in _cb(sorted(_h), 2)]\n    return max(m, key=lambda p: p[1])"
+   },
+   "id": "a10.6"
+  }
+ ],
+ "diario": {
+  "pt": "Rede com sentido usa `DiGraph`, e cada seta tem o seu tempo. Para saber quem chega **ao** posto, vire as setas. O melhor par vem da **união** do que cada um atende.",
+  "en": "A network with direction uses `DiGraph`, and each arrow has its own time. To know who gets **to** the post, turn the arrows round. The best pair comes from the **union** of what each one serves."
+ }
+}

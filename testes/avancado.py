@@ -20,7 +20,7 @@ sys.path[:0] = [str(RAIZ / "ferramentas"), str(RAIZ / "js" / "python")]
 
 
 def pedido(ex, k, codigo, antes=""):
-    return json.dumps({"pacotes": ex.get("pacotes", []), "arquivos": ex.get("arquivos", {}).get(k, {}), "antes": antes + ex.get("antes", {}).get(k, ""), "codigo": codigo,
+    return json.dumps({"pacotes": ex.get("pacotes", []), "arquivos": ex.get("arquivos", {}).get(k, {}), "junta": antes, "antes": ex.get("antes", {}).get(k, ""), "codigo": codigo,
                        "provas": ex.get("provas", {}).get(k, ""), "verifica": [v["teste"] for v in ex["verifica"][k]]})
 
 
@@ -37,7 +37,7 @@ def uma(mid):
         for k in ("pt", "en"):
             antes = "".join(sol[i]["solucao"][k] + "\n\n" for i in ex.get("junta", []))
 
-            def rodar(c):
+            def rodar(c, antes=antes):
                 nonlocal n, pior
                 n += 1
                 with tempfile.TemporaryDirectory() as d:
@@ -47,8 +47,8 @@ def uma(mid):
                     pior = max(pior, time.time() - t)
                     os.chdir(RAIZ)
                 return r
-            for nome, c in [("a solução", ex["solucao"][k]), *((f"a alternativa {i}", c[k]) for i, c in enumerate(ex.get("_outras", []), 1))]:
-                r = rodar(c)
+            for nome, c, a in [("a solução", ex["solucao"][k], antes), *((f"a alternativa {i}", c[k], c["antes"][k] + "\n\n" if "antes" in c else antes) for i, c in enumerate(ex.get("_outras", []), 1))]:
+                r = rodar(c, a)
                 if not r["ok"] or r["verifica"] != -1:
                     ruins.append(f"{ex['id']} {k}: {nome} não passa: {r['erro'] or ex['verifica'][k][r['verifica']]['fb']} {r.get('falha', '')} {r.get('nota', '')}\n{r['saida']}")
                 elif "-v" in sys.argv and nome == "a solução":

@@ -1,0 +1,523 @@
+{
+ "id": "a09",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Adivinhar entre os pluviômetros",
+  "en": "Guessing between rain gauges"
+ },
+ "minutos": 60,
+ "mundo": "09",
+ "resumo": {
+  "pt": "Estimar a chuva onde ninguém mediu, medir o próprio erro sem trapaça e calar onde não dá para saber.",
+  "en": "Estimate rain where nobody measured it, measure your own error without cheating and stay silent where you cannot know."
+ },
+ "quem": "siri",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Dez baldes, um vale inteiro",
+    "en": "Ten buckets, a whole valley"
+   },
+   "texto": [
+    {
+     "pt": "O vale tem dez pluviômetros. A Defesa Civil quer a chuva em **todo** o vale, inclusive na encosta em que ninguém pôs um. Estimar entre pontos medidos se chama **interpolar**.",
+     "en": "The valley has ten rain gauges. Civil Defence wants the rainfall across the **whole** valley, including the hillside where nobody put one. Estimating between measured points is called **interpolating**."
+    },
+    {
+     "pt": "O mapa colorido sai sempre, com dado bom ou ruim. O difícil é saber **quanto** ele erra e onde deveria ficar em branco.",
+     "en": "The coloured map always comes out, with good data or bad. The hard part is knowing **how far off** it is and where it should stay blank."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "Perto pesa mais",
+    "en": "Near weighs more"
+   },
+   "texto": [
+    {
+     "pt": "O método do **inverso da distância** (IDW) faz uma média em que cada estação pesa `1 / d²`. A que está a 1 km pesa 4 vezes mais que a que está a 2 km.",
+     "en": "The **inverse distance** method (IDW) takes an average in which each station weighs `1 / d²`. The one 1 km away weighs 4 times as much as the one 2 km away."
+    },
+    {
+     "pt": "O expoente é uma escolha. Com 1, as distantes ainda opinam bastante. Com 4, quase só a mais próxima decide.",
+     "en": "The exponent is a choice. With 1, the distant ones still have a good say. With 4, almost only the nearest decides."
+    }
+   ],
+   "quem": "iara",
+   "termo": {
+    "termo": {
+     "pt": "IDW",
+     "en": "IDW"
+    },
+    "def": {
+     "pt": "Interpolação pelo inverso da distância: média das estações, em que cada uma pesa menos quanto mais longe está.",
+     "en": "Inverse distance weighting: an average of the stations in which each weighs less the further away it is."
+    }
+   },
+   "trecho": {
+    "pt": "# 20 mm a 1 km, 50 mm a 2 km\npesos = [1 / 1 ** 2, 1 / 2 ** 2]\nsoma = 20 * pesos[0] + 50 * pesos[1]\nprint(soma / sum(pesos))   # 26.0",
+    "en": "# 20 mm at 1 km, 50 mm at 2 km\nlinks = [1 / 1 ** 2, 1 / 2 ** 2]\ntotals = 20 * links[0] + 50 * links[1]\nprint(totals / sum(links))   # 26.0"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Prova sem cola",
+    "en": "An exam with no cheat sheet"
+   },
+   "texto": [
+    {
+     "pt": "Se você perguntar ao IDW quanto choveu **na** estação, ele acerta sempre: a resposta estava na entrada. Para medir o erro, esconda uma estação, estime com as outras e compare. Repita com todas.",
+     "en": "If you ask IDW how much it rained **at** a station, it is always right: the answer was in the input. To measure the error, hide one station, estimate with the others and compare. Repeat with all of them."
+    },
+    {
+     "pt": "O resumo é a raiz da média dos erros ao quadrado, a RMSE. Ela sai em milímetros, na unidade da chuva.",
+     "en": "The summary is the root of the mean of the squared errors, the RMSE. It comes out in millimetres, the unit of the rain."
+    }
+   ],
+   "quem": "siri"
+  },
+  {
+   "titulo": {
+    "pt": "A cola que mora ao lado",
+    "en": "The cheat sheet next door"
+   },
+   "texto": [
+    {
+     "pt": "Três baldes no mesmo quintal medem quase igual. Esconder um deles não testa nada: os outros dois entregam a resposta. O erro sai baixo, e no outro lado do vale o mapa falha.",
+     "en": "Three buckets in the same yard measure almost the same. Hiding one tests nothing: the other two give the answer away. The error comes out low, and across the valley the map fails."
+    },
+    {
+     "pt": "Quando os pontos vêm em grupos, esconda o **grupo inteiro**: corte o mapa em blocos e tire um bloco por vez. O erro sobe, e fica honesto. Vale também para modelos de aprendizado de máquina com dado espacial.",
+     "en": "When points come in clusters, hide the **whole cluster**: cut the map into blocks and remove one block at a time. The error goes up, and becomes honest. The same goes for machine learning models with spatial data."
+    }
+   ],
+   "quem": "iara"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma estação a **1 km** mediu **10 mm**. Outra, a **2 km**, mediu **40 mm**. Quanto o IDW com expoente 2 estima no meu quintal?",
+    "en": "One station **1 km** away measured **10 mm**. Another, **2 km** away, measured **40 mm**. How much does IDW with exponent 2 estimate for my yard?"
+   },
+   "valor": 16,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 25,
+     "fb": {
+      "pt": "25 é a média simples. A mais próxima pesa 4 vezes mais.",
+      "en": "25 is the plain average. The nearest weighs 4 times as much."
+     }
+    },
+    {
+     "valor": 20,
+     "fb": {
+      "pt": "20 usa peso 1/d, ou esqueceu de dividir pela soma dos pesos, 1,25.",
+      "en": "20 uses a weight of 1/d, or forgets to divide by the sum of the weights, 1.25."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual é o peso de cada estação?",
+     "en": "What is each station's weight?"
+    },
+    {
+     "pt": "Pesos 1 e 1/4. Some peso × chuva e divida pela soma dos pesos.",
+     "en": "Weights 1 and 1/4. Add weight × rain and divide by the sum of the weights."
+    },
+    {
+     "pt": "No cartão: (20 × 1 + 50 × 0,25) ÷ 1,25 = 26.",
+     "en": "On the card: (20 × 1 + 50 × 0.25) ÷ 1.25 = 26."
+    }
+   ],
+   "explicacao": {
+    "pt": "(10 + 10) ÷ 1,25 = 16 mm. A estação de perto puxa para o lado dela.",
+    "en": "(10 + 10) ÷ 1.25 = 16 mm. The near station pulls the answer its way."
+   },
+   "unidade": {
+    "pt": "mm",
+    "en": "mm"
+   },
+   "id": "a09.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `idw(estacoes, x, y, potencia)`. Cada estação é `(x, y, chuva)`. Bem em cima de uma estação, devolva o valor medido nela.",
+    "en": "Write `idw(stations, x, y, power)`. Each station is `(x, y, rain)`. Right on top of a station, return the value measured there."
+   },
+   "base": {
+    "pt": "def idw(estacoes, x, y, potencia):\n    return 0\n\nestacoes = [(0, 0, 10), (3, 0, 40)]\nprint(idw(estacoes, 1, 0, 2))\nprint(idw(estacoes, 3, 0, 2))",
+    "en": "def idw(stations, x, y, power):\n    return 0\n\nstations = [(0, 0, 10), (3, 0, 40)]\nprint(idw(stations, 1, 0, 2))\nprint(idw(stations, 3, 0, 2))"
+   },
+   "solucao": {
+    "pt": "def idw(estacoes, x, y, potencia):\n    soma, pesos = 0, 0\n    for ex, ey, chuva in estacoes:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return chuva\n        w = 1 / d ** potencia\n        soma += w * chuva\n        pesos += w\n    return soma / pesos\n\nestacoes = [(0, 0, 10), (3, 0, 40)]\nprint(idw(estacoes, 1, 0, 2))\nprint(idw(estacoes, 3, 0, 2))",
+    "en": "def idw(stations, x, y, power):\n    totals, links = 0, 0\n    for ex, ey, rain in stations:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return rain\n        w = 1 / d ** power\n        totals += w * rain\n        links += w\n    return totals / links\n\nstations = [(0, 0, 10), (3, 0, 40)]\nprint(idw(stations, 1, 0, 2))\nprint(idw(stations, 3, 0, 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"idw\"))",
+      "fb": "Falta a função `idw`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(idw, [([(0, 0, 10), (3, 0, 40)], 1, 0, 2), ([(0, 0, 5), (0, 8, 25), (6, 0, 12)], 3, 4, 2)], _ref)",
+      "fb": "No exemplo, o esperado é 16. Peso `1 / d ** potencia`, e no fim divida pela soma dos pesos."
+     },
+     {
+      "teste": "_confere(idw, [(_e, 5, 5, 1), (_e, 40, 2, 3), (_e, -3, 9, 0.5)], _ref)",
+      "fb": "Falhou com outro expoente. Use o parâmetro `potencia`."
+     },
+     {
+      "teste": "_confere(idw, [([(0, 0, 10), (3, 0, 40)], 3, 0, 2), ([(2, 2, 0), (3, 0, 40)], 2, 2, 1)], _ref)",
+      "fb": "Em cima da estação a distância é zero, e não dá para dividir. Devolva o valor dela, mesmo que seja 0 mm."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"idw\"))",
+      "fb": "The function `idw` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(idw, [([(0, 0, 10), (3, 0, 40)], 1, 0, 2), ([(0, 0, 5), (0, 8, 25), (6, 0, 12)], 3, 4, 2)], _ref)",
+      "fb": "In the example, the expected value is 16. Weight `1 / d ** power`, and divide by the sum of the weights at the end."
+     },
+     {
+      "teste": "_confere(idw, [(_e, 5, 5, 1), (_e, 40, 2, 3), (_e, -3, 9, 0.5)], _ref)",
+      "fb": "It failed with another exponent. Use the `power` parameter."
+     },
+     {
+      "teste": "_confere(idw, [([(0, 0, 10), (3, 0, 40)], 3, 0, 2), ([(2, 2, 0), (3, 0, 40)], 2, 2, 1)], _ref)",
+      "fb": "On top of the station the distance is zero, and you cannot divide. Return its value, even if it is 0 mm."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que duas somas a conta precisa guardar?",
+     "en": "Which two sums does the calculation need to keep?"
+    },
+    {
+     "pt": "Um laço que acumula `w * chuva` e `w`. Trate `d == 0` antes de dividir.",
+     "en": "A loop that accumulates `w * rain` and `w`. Handle `d == 0` before dividing."
+    },
+    {
+     "pt": "Média de notas com pesos 3 e 1, para 8 e 4: (24 + 4) ÷ 4 = 7.",
+     "en": "Average of marks with weights 3 and 1, for 8 and 4: (24 + 4) ÷ 4 = 7."
+    }
+   ],
+   "certo": {
+    "pt": "Um interpolador inteiro em dez linhas.",
+    "en": "A whole interpolator in ten lines."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\n_z = _r.Random(1)\n_e = [(_z.uniform(0, 40), _z.uniform(0, 40), _z.uniform(0, 90)) for _ in range(9)]\ndef _ref(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)",
+    "en": "import random as _r\n_z = _r.Random(1)\n_e = [(_z.uniform(0, 40), _z.uniform(0, 40), _z.uniform(0, 90)) for _ in range(9)]\ndef _ref(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)"
+   },
+   "id": "a09.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `erro_deixando_um(estacoes, potencia)`: esconda uma estação por vez, estime com as outras e devolva a raiz da média dos erros ao quadrado, em mm.",
+    "en": "Write `leave_one_error(stations, power)`: hide one station at a time, estimate with the others and return the root of the mean of the squared errors, in mm."
+   },
+   "base": {
+    "pt": "def idw(estacoes, x, y, potencia):\n    soma, pesos = 0, 0\n    for ex, ey, chuva in estacoes:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return chuva\n        w = 1 / d ** potencia\n        soma += w * chuva\n        pesos += w\n    return soma / pesos\n\ndef erro_deixando_um(estacoes, potencia):\n    quadrados = [(idw(estacoes, x, y, potencia) - chuva) ** 2 for x, y, chuva in estacoes]\n    return (sum(quadrados) / len(quadrados)) ** 0.5\n\nestacoes = [(0, 0, 10), (4, 0, 18), (8, 0, 30), (4, 5, 22)]\nfor potencia in (1, 2, 4):\n    print(potencia, round(erro_deixando_um(estacoes, potencia), 2))",
+    "en": "def idw(stations, x, y, power):\n    totals, links = 0, 0\n    for ex, ey, rain in stations:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return rain\n        w = 1 / d ** power\n        totals += w * rain\n        links += w\n    return totals / links\n\ndef leave_one_error(stations, power):\n    squares = [(idw(stations, x, y, power) - rain) ** 2 for x, y, rain in stations]\n    return (sum(squares) / len(squares)) ** 0.5\n\nstations = [(0, 0, 10), (4, 0, 18), (8, 0, 30), (4, 5, 22)]\nfor power in (1, 2, 4):\n    print(power, round(leave_one_error(stations, power), 2))"
+   },
+   "solucao": {
+    "pt": "def idw(estacoes, x, y, potencia):\n    soma, pesos = 0, 0\n    for ex, ey, chuva in estacoes:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return chuva\n        w = 1 / d ** potencia\n        soma += w * chuva\n        pesos += w\n    return soma / pesos\n\ndef erro_deixando_um(estacoes, potencia):\n    quadrados = []\n    for i, (x, y, chuva) in enumerate(estacoes):\n        outras = estacoes[:i] + estacoes[i + 1:]\n        quadrados.append((idw(outras, x, y, potencia) - chuva) ** 2)\n    return (sum(quadrados) / len(quadrados)) ** 0.5\n\nestacoes = [(0, 0, 10), (4, 0, 18), (8, 0, 30), (4, 5, 22)]\nfor potencia in (1, 2, 4):\n    print(potencia, round(erro_deixando_um(estacoes, potencia), 2))",
+    "en": "def idw(stations, x, y, power):\n    totals, links = 0, 0\n    for ex, ey, rain in stations:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return rain\n        w = 1 / d ** power\n        totals += w * rain\n        links += w\n    return totals / links\n\ndef leave_one_error(stations, power):\n    squares = []\n    for i, (x, y, rain) in enumerate(stations):\n        others = stations[:i] + stations[i + 1:]\n        squares.append((idw(others, x, y, power) - rain) ** 2)\n    return (sum(squares) / len(squares)) ** 0.5\n\nstations = [(0, 0, 10), (4, 0, 18), (8, 0, 30), (4, 5, 22)]\nfor power in (1, 2, 4):\n    print(power, round(leave_one_error(stations, power), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"erro_deixando_um\"))",
+      "fb": "Falta a função `erro_deixando_um`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "erro_deixando_um([(0, 0, 10), (4, 0, 18), (8, 0, 30)], 2) > 1",
+      "fb": "Erro zero é sinal de cola: a estação testada ainda está na lista. Tire-a antes de estimar."
+     },
+     {
+      "teste": "_confere(erro_deixando_um, [([(0, 0, 10), (4, 0, 18), (8, 0, 30), (4, 5, 22)], 2), (_e, 1), (_e, 3)], _ref, 1e-6)",
+      "fb": "O valor não bate. Eleve cada erro ao quadrado, tire a média e **depois** a raiz."
+     },
+     {
+      "teste": "_confere(erro_deixando_um, [([(0, 0, 10), (0, 0, 10), (5, 5, 30)], 2)], _ref, 1e-6)",
+      "fb": "Duas estações com os mesmos números são duas estações. Tire só uma, pela posição na lista."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"leave_one_error\"))",
+      "fb": "The function `leave_one_error` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "leave_one_error([(0, 0, 10), (4, 0, 18), (8, 0, 30)], 2) > 1",
+      "fb": "Zero error means cheating: the tested station is still in the list. Remove it before estimating."
+     },
+     {
+      "teste": "_confere(leave_one_error, [([(0, 0, 10), (4, 0, 18), (8, 0, 30), (4, 5, 22)], 2), (_e, 1), (_e, 3)], _ref, 1e-6)",
+      "fb": "The value does not match. Square each error, take the mean and **then** the root."
+     },
+     {
+      "teste": "_confere(leave_one_error, [([(0, 0, 10), (0, 0, 10), (5, 5, 30)], 2)], _ref, 1e-6)",
+      "fb": "Two stations with the same numbers are two stations. Remove only one, by its position in the list."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Por que o código de agora dá sempre zero?",
+     "en": "Why does the current code always give zero?"
+    },
+    {
+     "pt": "`estacoes[:i] + estacoes[i + 1:]` é a lista sem a de posição `i`.",
+     "en": "`stations[:i] + stations[i + 1:]` is the list without position `i`."
+    },
+    {
+     "pt": "Para testar se um amigo sabe a receita, esconda o caderno. Com ele aberto, todo mundo acerta.",
+     "en": "To test whether a friend knows the recipe, hide the notebook. With it open, everyone gets it right."
+    }
+   ],
+   "certo": {
+    "pt": "Agora o número mede o método, e não a memória dele.",
+    "en": "Now the number measures the method, not its memory."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\n_z = _r.Random(2)\n_e = [(_z.uniform(0, 40), _z.uniform(0, 40), _z.uniform(0, 90)) for _ in range(11)]\ndef _i(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)\ndef _ref(es, p):\n    return math.sqrt(sum((_i(es[:i] + es[i + 1:], e[0], e[1], p) - e[2]) ** 2 for i, e in enumerate(es)) / len(es))",
+    "en": "import random as _r\n_z = _r.Random(2)\n_e = [(_z.uniform(0, 40), _z.uniform(0, 40), _z.uniform(0, 90)) for _ in range(11)]\ndef _i(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)\ndef _ref(es, p):\n    return math.sqrt(sum((_i(es[:i] + es[i + 1:], e[0], e[1], p) - e[2]) ** 2 for i, e in enumerate(es)) / len(es))"
+   },
+   "id": "a09.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `erro_por_bloco(estacoes, potencia, lado)`: a mesma medida, mas ao testar uma estação esconda **todas as do bloco dela**. Bloco é o quadrado `(x // lado, y // lado)`. Se não sobrar nenhuma para treinar, pule.",
+    "en": "Write `block_error(stations, power, side)`: the same measure, but when testing a station hide **all those in its block**. A block is the square `(x // side, y // side)`. If none are left to train with, skip it."
+   },
+   "base": {
+    "pt": "def idw(estacoes, x, y, potencia):\n    soma, pesos = 0, 0\n    for ex, ey, chuva in estacoes:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return chuva\n        w = 1 / d ** potencia\n        soma += w * chuva\n        pesos += w\n    return soma / pesos\n\ndef erro_por_bloco(estacoes, potencia, lado):\n    return 0\n\nestacoes = [(1, 1, 10), (2, 1, 11), (1, 2, 10), (31, 2, 40), (32, 1, 42), (15, 33, 25), (16, 34, 26)]\nprint(round(erro_por_bloco(estacoes, 2, 20), 2))",
+    "en": "def idw(stations, x, y, power):\n    totals, links = 0, 0\n    for ex, ey, rain in stations:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return rain\n        w = 1 / d ** power\n        totals += w * rain\n        links += w\n    return totals / links\n\ndef block_error(stations, power, side):\n    return 0\n\nstations = [(1, 1, 10), (2, 1, 11), (1, 2, 10), (31, 2, 40), (32, 1, 42), (15, 33, 25), (16, 34, 26)]\nprint(round(block_error(stations, 2, 20), 2))"
+   },
+   "solucao": {
+    "pt": "def idw(estacoes, x, y, potencia):\n    soma, pesos = 0, 0\n    for ex, ey, chuva in estacoes:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return chuva\n        w = 1 / d ** potencia\n        soma += w * chuva\n        pesos += w\n    return soma / pesos\n\ndef erro_por_bloco(estacoes, potencia, lado):\n    quadrados = []\n    bloco = lambda e: (e[0] // lado, e[1] // lado)\n    for e in estacoes:\n        treino = [o for o in estacoes if bloco(o) != bloco(e)]\n        if treino:\n            quadrados.append((idw(treino, e[0], e[1], potencia) - e[2]) ** 2)\n    return (sum(quadrados) / len(quadrados)) ** 0.5\n\nestacoes = [(1, 1, 10), (2, 1, 11), (1, 2, 10), (31, 2, 40), (32, 1, 42), (15, 33, 25), (16, 34, 26)]\nprint(round(erro_por_bloco(estacoes, 2, 20), 2))",
+    "en": "def idw(stations, x, y, power):\n    totals, links = 0, 0\n    for ex, ey, rain in stations:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return rain\n        w = 1 / d ** power\n        totals += w * rain\n        links += w\n    return totals / links\n\ndef block_error(stations, power, side):\n    squares = []\n    block = lambda e: (e[0] // side, e[1] // side)\n    for e in stations:\n        training = [o for o in stations if block(o) != block(e)]\n        if training:\n            squares.append((idw(training, e[0], e[1], power) - e[2]) ** 2)\n    return (sum(squares) / len(squares)) ** 0.5\n\nstations = [(1, 1, 10), (2, 1, 11), (1, 2, 10), (31, 2, 40), (32, 1, 42), (15, 33, 25), (16, 34, 26)]\nprint(round(block_error(stations, 2, 20), 2))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"erro_por_bloco\"))",
+      "fb": "Falta a função `erro_por_bloco`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(erro_por_bloco, [(_t, 2, 20)], _ref, 1e-6)",
+      "fb": "No exemplo o esperado é 21,01. Deixar só uma de fora daria 1,27: os vizinhos do mesmo quintal entregam a resposta."
+     },
+     {
+      "teste": "_confere(erro_por_bloco, [(_e, 1, 15), (_e, 3, 9)], _ref, 1e-6)",
+      "fb": "Falhou com outro lado ou outro expoente. O bloco usa as duas coordenadas."
+     },
+     {
+      "teste": "_confere(erro_por_bloco, [([(1, 1, 5), (2, 2, 9), (30, 1, 7), (31, 1, 7)], 2, 20), ([(1, 1, 5), (30, 1, 7)], 2, 20)], _ref, 1e-6)",
+      "fb": "Falhou num caso com só dois blocos. A média é sobre as estações testadas."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"block_error\"))",
+      "fb": "The function `block_error` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(block_error, [(_t, 2, 20)], _ref, 1e-6)",
+      "fb": "In the example the expected value is 21.01. Leaving out just one would give 1.27: the neighbours in the same yard give the answer away."
+     },
+     {
+      "teste": "_confere(block_error, [(_e, 1, 15), (_e, 3, 9)], _ref, 1e-6)",
+      "fb": "It failed with another side or exponent. The block uses both coordinates."
+     },
+     {
+      "teste": "_confere(block_error, [([(1, 1, 5), (2, 2, 9), (30, 1, 7), (31, 1, 7)], 2, 20), ([(1, 1, 5), (30, 1, 7)], 2, 20)], _ref, 1e-6)",
+      "fb": "It failed on a case with only two blocks. The mean is over the stations tested."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que muda na lista de treino em relação ao exercício anterior?",
+     "en": "What changes in the training list compared with the previous exercise?"
+    },
+    {
+     "pt": "Uma função pequena que dá o bloco, e uma lista com as estações de bloco **diferente**.",
+     "en": "A small function that gives the block, and a list with the stations of a **different** block."
+    },
+    {
+     "pt": "Para saber se a turma aprendeu, não basta trocar a ordem da prova: precisa de outra prova.",
+     "en": "To know whether the class has learned, changing the order of the test is not enough: you need another test."
+    }
+   ],
+   "certo": {
+    "pt": "O erro saltou de 1,3 para 21 mm. O método é o mesmo. A prova é que ficou séria.",
+    "en": "The error jumped from 1.3 to 21 mm. The method is the same. The exam got serious."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\n_z = _r.Random(3)\n_t = [(1, 1, 10), (2, 1, 11), (1, 2, 10), (31, 2, 40), (32, 1, 42), (15, 33, 25), (16, 34, 26)]\n_e = [(_z.uniform(0, 40), _z.uniform(0, 40), _z.uniform(0, 90)) for _ in range(14)]\ndef _i(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)\ndef _ref(es, p, l):\n    k = lambda e: (math.floor(e[0] / l), math.floor(e[1] / l))\n    q = [(_i([o for o in es if k(o) != k(e)], e[0], e[1], p) - e[2]) ** 2 for e in es]\n    return math.sqrt(sum(q) / len(q))",
+    "en": "import random as _r\n_z = _r.Random(3)\n_t = [(1, 1, 10), (2, 1, 11), (1, 2, 10), (31, 2, 40), (32, 1, 42), (15, 33, 25), (16, 34, 26)]\n_e = [(_z.uniform(0, 40), _z.uniform(0, 40), _z.uniform(0, 90)) for _ in range(14)]\ndef _i(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)\ndef _ref(es, p, l):\n    k = lambda e: (math.floor(e[0] / l), math.floor(e[1] / l))\n    q = [(_i([o for o in es if k(o) != k(e)], e[0], e[1], p) - e[2]) ** 2 for e in es]\n    return math.sqrt(sum(q) / len(q))"
+   },
+   "id": "a09.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Deixando uma de fora, o erro foi 3 mm. Por bloco, 19 mm. As estações estão em três grupos, e o mapa vai cobrir o vale inteiro. Que erro vai na legenda?",
+    "en": "Leaving one out, the error was 3 mm. By block, 19 mm. The stations are in three clusters, and the map will cover the whole valley. Which error goes in the caption?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "3 mm, porque usa quase todas as estações e por isso é a estimativa mais precisa",
+      "en": "3 mm, because it uses nearly every station and so is the most precise estimate"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Usa quase todas, inclusive as que entregam a resposta. Vale só dentro do grupo.",
+      "en": "It uses nearly all, including those that give the answer away. It holds only inside a cluster."
+     }
+    },
+    {
+     "texto": {
+      "pt": "11 mm, a média dos dois, já que a verdade deve ficar em algum lugar entre eles",
+      "en": "11 mm, the average of the two, since the truth must lie somewhere between them"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os dois respondem perguntas diferentes. A média não responde nenhuma.",
+      "en": "The two answer different questions. The average answers neither."
+     }
+    },
+    {
+     "texto": {
+      "pt": "19 mm, porque o mapa será usado longe dos grupos, como na prova por bloco",
+      "en": "19 mm, because the map will be used far from the clusters, as in the block test"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A prova tem de imitar o uso. Entre os grupos não há balde ao lado.",
+      "en": "The exam has to mimic the use. Between clusters there is no bucket next door."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde o mapa vai ser lido: ao lado das estações ou longe delas?",
+     "en": "Where will the map be read: beside the stations or far from them?"
+    },
+    {
+     "pt": "Escolha a prova que se parece com esse uso.",
+     "en": "Choose the exam that resembles that use."
+    },
+    {
+     "pt": "Quem treinou só na piscina não anuncia o tempo dela para uma travessia no mar.",
+     "en": "Someone who has only trained in a pool does not quote pool times for a sea crossing."
+    }
+   ],
+   "explicacao": {
+    "pt": "O erro que se publica é o da situação em que o mapa será usado.",
+    "en": "The error you publish is the one for the situation in which the map will be used."
+   },
+   "id": "a09.5"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Faça o mapa. Escreva `superficie(estacoes, tamanho, passo, alcance)` e devolva `(potencia, grade)`. A potência é 1, 2 ou 3, a de menor `erro_por_bloco` com blocos de lado `tamanho / 2`. A grade é um array do NumPy com o valor no **centro** de cada quadro de lado `passo`. O mapa vai de 0 a `tamanho`, e a **linha 0 fica no norte** (y maior). Quadro sem estação a até `alcance` fica com `nan`.",
+    "en": "Make the map. Write `surface(stations, size, step, reach)` and return `(power, grid)`. The power is 1, 2 or 3, whichever has the lowest `block_error` with blocks of side `size / 2`. The grid is a NumPy array with the value at the **centre** of each square of side `step`. The map runs from 0 to `size`, and **row 0 is in the north** (largest y). A square with no station within `reach` gets `nan`."
+   },
+   "base": {
+    "pt": "import numpy as np\n\ndef idw(estacoes, x, y, potencia):\n    soma, pesos = 0, 0\n    for ex, ey, chuva in estacoes:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return chuva\n        w = 1 / d ** potencia\n        soma += w * chuva\n        pesos += w\n    return soma / pesos\n\ndef erro_por_bloco(estacoes, potencia, lado):\n    quadrados = []\n    bloco = lambda e: (e[0] // lado, e[1] // lado)\n    for e in estacoes:\n        treino = [o for o in estacoes if bloco(o) != bloco(e)]\n        if treino:\n            quadrados.append((idw(treino, e[0], e[1], potencia) - e[2]) ** 2)\n    return (sum(quadrados) / len(quadrados)) ** 0.5\n\nestacoes = [(12, 15, 38), (18, 22, 41), (25, 12, 35), (55, 60, 92), (62, 52, 85), (48, 66, 97), (70, 18, 55), (82, 25, 60), (15, 72, 66), (22, 80, 71)]\n\ndef superficie(estacoes, tamanho, passo, alcance):\n    n = tamanho // passo\n    return 2, np.zeros((n, n))\n\npotencia, chuva = superficie(estacoes, 100, 5, 30)\nprint(potencia, np.isnan(chuva).sum())\nimprimir(chuva, tinta=\"mar\", nome=\"Chuva estimada (mm)\")",
+    "en": "import numpy as np\n\ndef idw(stations, x, y, power):\n    totals, links = 0, 0\n    for ex, ey, rain in stations:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return rain\n        w = 1 / d ** power\n        totals += w * rain\n        links += w\n    return totals / links\n\ndef block_error(stations, power, side):\n    squares = []\n    block = lambda e: (e[0] // side, e[1] // side)\n    for e in stations:\n        training = [o for o in stations if block(o) != block(e)]\n        if training:\n            squares.append((idw(training, e[0], e[1], power) - e[2]) ** 2)\n    return (sum(squares) / len(squares)) ** 0.5\n\nstations = [(12, 15, 38), (18, 22, 41), (25, 12, 35), (55, 60, 92), (62, 52, 85), (48, 66, 97), (70, 18, 55), (82, 25, 60), (15, 72, 66), (22, 80, 71)]\n\ndef surface(stations, size, step, reach):\n    n = size // step\n    return 2, np.zeros((n, n))\n\npower, rain = surface(stations, 100, 5, 30)\nprint(power, np.isnan(rain).sum())\nstamp(rain, ink=\"sea\", name=\"Estimated rain (mm)\")"
+   },
+   "solucao": {
+    "pt": "import numpy as np\n\ndef idw(estacoes, x, y, potencia):\n    soma, pesos = 0, 0\n    for ex, ey, chuva in estacoes:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return chuva\n        w = 1 / d ** potencia\n        soma += w * chuva\n        pesos += w\n    return soma / pesos\n\ndef erro_por_bloco(estacoes, potencia, lado):\n    quadrados = []\n    bloco = lambda e: (e[0] // lado, e[1] // lado)\n    for e in estacoes:\n        treino = [o for o in estacoes if bloco(o) != bloco(e)]\n        if treino:\n            quadrados.append((idw(treino, e[0], e[1], potencia) - e[2]) ** 2)\n    return (sum(quadrados) / len(quadrados)) ** 0.5\n\nestacoes = [(12, 15, 38), (18, 22, 41), (25, 12, 35), (55, 60, 92), (62, 52, 85), (48, 66, 97), (70, 18, 55), (82, 25, 60), (15, 72, 66), (22, 80, 71)]\n\ndef superficie(estacoes, tamanho, passo, alcance):\n    melhor = min((1, 2, 3), key=lambda p: erro_por_bloco(estacoes, p, tamanho / 2))\n    n = tamanho // passo\n    r = np.full((n, n), np.nan)\n    for linha in range(n):\n        for coluna in range(n):\n            x = (coluna + 0.5) * passo\n            y = tamanho - (linha + 0.5) * passo\n            if min((e[0] - x) ** 2 + (e[1] - y) ** 2 for e in estacoes) <= alcance ** 2:\n                r[linha, coluna] = idw(estacoes, x, y, melhor)\n    return melhor, r\n\npotencia, chuva = superficie(estacoes, 100, 5, 30)\nprint(potencia, np.isnan(chuva).sum())\nimprimir(chuva, tinta=\"mar\", nome=\"Chuva estimada (mm)\")",
+    "en": "import numpy as np\n\ndef idw(stations, x, y, power):\n    totals, links = 0, 0\n    for ex, ey, rain in stations:\n        d = ((ex - x) ** 2 + (ey - y) ** 2) ** 0.5\n        if d == 0:\n            return rain\n        w = 1 / d ** power\n        totals += w * rain\n        links += w\n    return totals / links\n\ndef block_error(stations, power, side):\n    squares = []\n    block = lambda e: (e[0] // side, e[1] // side)\n    for e in stations:\n        training = [o for o in stations if block(o) != block(e)]\n        if training:\n            squares.append((idw(training, e[0], e[1], power) - e[2]) ** 2)\n    return (sum(squares) / len(squares)) ** 0.5\n\nstations = [(12, 15, 38), (18, 22, 41), (25, 12, 35), (55, 60, 92), (62, 52, 85), (48, 66, 97), (70, 18, 55), (82, 25, 60), (15, 72, 66), (22, 80, 71)]\n\ndef surface(stations, size, step, reach):\n    best = min((1, 2, 3), key=lambda p: block_error(stations, p, size / 2))\n    n = size // step\n    r = np.full((n, n), np.nan)\n    for line in range(n):\n        for column in range(n):\n            x = (column + 0.5) * step\n            y = size - (line + 0.5) * step\n            if min((e[0] - x) ** 2 + (e[1] - y) ** 2 for e in stations) <= reach ** 2:\n                r[line, column] = idw(stations, x, y, best)\n    return best, r\n\npower, rain = surface(stations, 100, 5, 30)\nprint(power, np.isnan(rain).sum())\nstamp(rain, ink=\"sea\", name=\"Estimated rain (mm)\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"superficie\"))",
+      "fb": "Falta a função `superficie`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "getattr(_a[1], \"shape\", None) == (20, 20) and [int(superficie(*c)[0]) for c in _cs] == [_p(*c[:2]) for c in _cs]",
+      "fb": "A potência não é a de menor erro por bloco, ou a grade não tem `tamanho / passo` linhas e colunas."
+     },
+     {
+      "teste": "all((_n.isnan(superficie(*c)[1]) == _n.isnan(_ref(*c))).all() for c in _cs)",
+      "fb": "Os quadros em branco não estão no lugar. Meça a partir do centro, `(coluna + 0.5) * passo`, e lembre que a linha 0 é o norte."
+     },
+     {
+      "teste": "all(_n.allclose(superficie(*c)[1], _ref(*c), equal_nan=True) for c in _cs)",
+      "fb": "O contorno está certo, mas os valores não. Estime no centro do quadro, com a potência escolhida."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"surface\"))",
+      "fb": "The function `surface` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "getattr(_a[1], \"shape\", None) == (20, 20) and [int(surface(*c)[0]) for c in _cs] == [_p(*c[:2]) for c in _cs]",
+      "fb": "The power is not the one with the lowest block error, or the grid does not have `size / step` rows and columns."
+     },
+     {
+      "teste": "all((_n.isnan(surface(*c)[1]) == _n.isnan(_ref(*c))).all() for c in _cs)",
+      "fb": "The blank squares are not in the right place. Measure from the centre, `(column + 0.5) * step`, and remember that row 0 is the north."
+     },
+     {
+      "teste": "all(_n.allclose(surface(*c)[1], _ref(*c), equal_nan=True) for c in _cs)",
+      "fb": "The outline is right, but the values are not. Estimate at the centre of the square, with the chosen power."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que lugar do vale é a linha 0, coluna 0 da grade?",
+     "en": "Which place in the valley is row 0, column 0 of the grid?"
+    },
+    {
+     "pt": "`x = (coluna + 0.5) * passo` e `y = tamanho - (linha + 0.5) * passo`. Comece com `np.full((n, n), np.nan)` e preencha só o que está ao alcance.",
+     "en": "`x = (column + 0.5) * step` and `y = size - (row + 0.5) * step`. Start with `np.full((n, n), np.nan)` and fill only what is within reach."
+    },
+    {
+     "pt": "`min((1, 2, 3), key=f)` devolve o número em que `f` dá o menor valor. Com `f = lambda p: abs(p - 2.2)`, devolve 2.",
+     "en": "`min((1, 2, 3), key=f)` returns the number where `f` gives the lowest value. With `f = lambda p: abs(p - 2.2)`, it returns 2."
+    }
+   ],
+   "certo": {
+    "pt": "O branco do mapa também é resultado: ali você não sabe, e disse isso.",
+    "en": "The blank on the map is a result too: there you do not know, and you said so."
+   },
+   "pacotes": [
+    "numpy"
+   ],
+   "provas": {
+    "pt": "import random as _r, numpy as _n\n_es = [(12, 15, 38), (18, 22, 41), (25, 12, 35), (55, 60, 92), (62, 52, 85), (48, 66, 97), (70, 18, 55), (82, 25, 60), (15, 72, 66), (22, 80, 71)]\n_z = _r.Random(9)\n_cs = [(_es, 100, 5, 30)] + [([(_z.uniform(0, 60), _z.uniform(0, 60), _z.uniform(0, 9) ** k) for _ in range(12)], 60, 6, 11) for k in (1, 2, 3)]\ndef _i(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)\ndef _p(es, t):\n    k = lambda e: (math.floor(e[0] * 2 / t), math.floor(e[1] * 2 / t))\n    return min((1, 2, 3), key=lambda p: sum((_i([o for o in es if k(o) != k(e)], e[0], e[1], p) - e[2]) ** 2 for e in es))\ndef _ref(es, t, s, a):\n    p, m = _p(es, t), t // s\n    c = [[((j + .5) * s, t - (i + .5) * s) for j in range(m)] for i in range(m)]\n    return _n.array([[_i(es, *q, p) if min(math.dist(q, e[:2]) for e in es) <= a else float(\"nan\") for q in l] for l in c])\n_a = superficie(*_cs[0])",
+    "en": "import random as _r, numpy as _n\n_es = [(12, 15, 38), (18, 22, 41), (25, 12, 35), (55, 60, 92), (62, 52, 85), (48, 66, 97), (70, 18, 55), (82, 25, 60), (15, 72, 66), (22, 80, 71)]\n_z = _r.Random(9)\n_cs = [(_es, 100, 5, 30)] + [([(_z.uniform(0, 60), _z.uniform(0, 60), _z.uniform(0, 9) ** k) for _ in range(12)], 60, 6, 11) for k in (1, 2, 3)]\ndef _i(es, x, y, p):\n    d = [math.dist((a, b), (x, y)) for a, b, _ in es]\n    if 0 in d:\n        return es[d.index(0)][2]\n    return sum(c / k ** p for k, (_, _, c) in zip(d, es)) / sum(k ** -p for k in d)\ndef _p(es, t):\n    k = lambda e: (math.floor(e[0] * 2 / t), math.floor(e[1] * 2 / t))\n    return min((1, 2, 3), key=lambda p: sum((_i([o for o in es if k(o) != k(e)], e[0], e[1], p) - e[2]) ** 2 for e in es))\ndef _ref(es, t, s, a):\n    p, m = _p(es, t), t // s\n    c = [[((j + .5) * s, t - (i + .5) * s) for j in range(m)] for i in range(m)]\n    return _n.array([[_i(es, *q, p) if min(math.dist(q, e[:2]) for e in es) <= a else float(\"nan\") for q in l] for l in c])\n_a = surface(*_cs[0])"
+   },
+   "id": "a09.6"
+  }
+ ],
+ "diario": {
+  "pt": "IDW é média com peso `1 / d^p`. Meça o erro **escondendo** estações. Se elas vêm em grupos, esconda o bloco inteiro. Longe de toda estação, deixe **em branco**.",
+  "en": "IDW is an average with weights `1 / d^p`. Measure the error by **hiding** stations. If they come in clusters, hide the whole block. Far from every station, leave it **blank**."
+ }
+}

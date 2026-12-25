@@ -1,0 +1,543 @@
+{
+ "id": "a06",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "O índice que poupa conta",
+  "en": "The index that saves work"
+ },
+ "minutos": 50,
+ "mundo": "06",
+ "resumo": {
+  "pt": "Construir uma grade de busca e usar a árvore do Shapely para cortar milhões de comparações.",
+  "en": "Build a search grid and use Shapely's tree to cut out millions of comparisons."
+ },
+ "quem": "siri",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Dois milhões de perguntas",
+    "en": "Two million questions"
+   },
+   "texto": [
+    {
+     "pt": "Vinte mil casas, cem setores: para saber em qual setor cada casa cai, o jeito direto pergunta tudo a todos. São 2 milhões de testes de \"está dentro?\", e cada um percorre a borda inteira do polígono.",
+     "en": "Twenty thousand homes, a hundred sectors: to know which sector each home falls in, the direct way asks everyone about everything. That is 2 million \"is it inside?\" tests, and each one walks the polygon's whole edge."
+    },
+    {
+     "pt": "Quase todas as respostas são não, e dá para ver de longe. O `sjoin` do Mundo 06 já evita isso por dentro. Aqui você constrói o mecanismo.",
+     "en": "Nearly all the answers are no, and you can tell from afar. The `sjoin` from World 06 already avoids this inside. Here you build the mechanism."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "Primeiro a caixa, depois a forma",
+    "en": "First the box, then the shape"
+   },
+   "texto": [
+    {
+     "pt": "Todo polígono cabe numa caixa: menor x, menor y, maior x, maior y. Comparar duas caixas são quatro contas, não importa se a forma tem 4 ou 40 mil cantos.",
+     "en": "Every polygon fits in a box: smallest x, smallest y, largest x, largest y. Comparing two boxes takes four sums, whether the shape has 4 corners or 40 thousand."
+    },
+    {
+     "pt": "Se as caixas não se tocam, as formas também não se tocam. O contrário **não** vale: caixas podem se tocar com as formas longe uma da outra. Por isso o trabalho tem duas etapas: a caixa descarta, a forma decide.",
+     "en": "If the boxes do not touch, neither do the shapes. The reverse does **not** hold: boxes can touch while the shapes are far apart. So the job has two stages: the box rules out, the shape decides."
+    }
+   ],
+   "quem": "iara",
+   "termo": {
+    "termo": {
+     "pt": "Caixa envolvente",
+     "en": "Bounding box"
+    },
+    "def": {
+     "pt": "O menor retângulo de lados retos, alinhado aos eixos, em que a forma cabe. No Shapely, `forma.bounds`.",
+     "en": "The smallest straight rectangle, aligned to the axes, that holds the shape. In Shapely, `shape.bounds`."
+    }
+   }
+  },
+  {
+   "titulo": {
+    "pt": "A grade: um armário de gavetas",
+    "en": "The grid: a chest of drawers"
+   },
+   "texto": [
+    {
+     "pt": "Corte o plano em quadrados e guarde cada ponto na gaveta do quadrado dele. Para achar o que está perto, abra só as gavetas que o raio alcança.",
+     "en": "Cut the plane into squares and store each point in its square's drawer. To find what is near, open only the drawers the radius reaches."
+    },
+    {
+     "pt": "A gaveta é a divisão inteira **para baixo**, `//`. Cuidado com `int(x / lado)`: em coordenadas negativas ele arredonda para o zero e mistura duas gavetas.",
+     "en": "The drawer is the division rounded **down**, `//`. Beware of `int(x / side)`: with negative coordinates it rounds towards zero and mixes two drawers."
+    }
+   ],
+   "quem": "siri",
+   "trecho": {
+    "pt": "lado = 100\nprint(250 // lado, 40 // lado)   # 2 0\nprint(-30 // lado)               # -1\nprint(int(-30 / lado))           # 0\nprint({(2, 0): [7], (-1, 0): [3]})",
+    "en": "side = 100\nprint(250 // side, 40 // side)   # 2 0\nprint(-30 // side)               # -1\nprint(int(-30 / side))           # 0\nprint({(2, 0): [7], (-1, 0): [3]})"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "A árvore já vem pronta",
+    "en": "The tree comes ready made"
+   },
+   "texto": [
+    {
+     "pt": "A grade sofre quando tudo se amontoa numa gaveta. A `STRtree` do Shapely agrupa caixas vizinhas em caixas maiores, e estas em outras maiores. A busca desce só pelos ramos que tocam a pergunta.",
+     "en": "A grid suffers when everything piles up in one drawer. Shapely's `STRtree` groups neighbouring boxes into larger boxes, and those into larger ones still. The search goes down only the branches that touch the question."
+    },
+    {
+     "pt": "`arvore.query(forma)` devolve **candidatos** pela caixa, como números de posição. Falta a segunda etapa: testar a forma de verdade.",
+     "en": "`tree.query(shape)` returns **candidates** by box, as position numbers. The second stage is still missing: testing the real shape."
+    }
+   ],
+   "quem": "iara",
+   "trecho": {
+    "pt": "arvore = STRtree(bairros)\narvore.query(ponto)   # array([4, 7])",
+    "en": "tree = STRtree(districts)\ntree.query(point)   # array([4, 7])"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "São 6.000 pontos e 400 polígonos. Sem índice, cada ponto é testado contra todos. Com o índice, cada ponto é testado, em média, contra 4 candidatos. Quantas vezes menos testes?",
+    "en": "There are 6,000 points and 400 polygons. With no index, each point is tested against all of them. With the index, each point is tested, on average, against 4 candidates. How many times fewer tests?"
+   },
+   "valor": 100,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 24000,
+     "fb": {
+      "pt": "24.000 é quantos testes sobram. A pergunta é quantas vezes menos.",
+      "en": "24,000 is how many tests remain. The question is how many times fewer."
+     }
+    },
+    {
+     "valor": 2400000,
+     "fb": {
+      "pt": "2.400.000 são os testes sem índice. Divida pelos que sobram com ele.",
+      "en": "2,400,000 is the tests with no index. Divide by those that remain with it."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Conte os testes nos dois casos.",
+     "en": "Count the tests in both cases."
+    },
+    {
+     "pt": "6.000 × 400 contra 6.000 × 4.",
+     "en": "6,000 × 400 against 6,000 × 4."
+    },
+    {
+     "pt": "Se fossem 10 pontos e 30 polígonos, com 3 candidatos: 300 testes contra 30, dez vezes menos.",
+     "en": "With 10 points and 30 polygons, and 3 candidates: 300 tests against 30, ten times fewer."
+    }
+   ],
+   "explicacao": {
+    "pt": "2.400.000 ÷ 24.000 = 100. O número de pontos nem entra na razão: o ganho vem de descartar polígonos.",
+    "en": "2,400,000 ÷ 24,000 = 100. The number of points does not even enter the ratio: the gain comes from ruling out polygons."
+   },
+   "id": "a06.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `caixas_tocam(a, b)`. Cada caixa é `(xmin, ymin, xmax, ymax)`. Devolva `True` se elas dividem algum ponto. Encostar vale.",
+    "en": "Write `boxes_touch(a, b)`. Each box is `(xmin, ymin, xmax, ymax)`. Return `True` if they share any point. Touching counts."
+   },
+   "base": {
+    "pt": "def caixas_tocam(a, b):\n    return a[0] <= b[0] <= a[2] and a[1] <= b[1] <= a[3]\n\nprint(caixas_tocam((0, 0, 4, 4), (3, 3, 9, 9)))\nprint(caixas_tocam((0, 0, 4, 4), (6, 0, 9, 9)))",
+    "en": "def boxes_touch(a, b):\n    return a[0] <= b[0] <= a[2] and a[1] <= b[1] <= a[3]\n\nprint(boxes_touch((0, 0, 4, 4), (3, 3, 9, 9)))\nprint(boxes_touch((0, 0, 4, 4), (6, 0, 9, 9)))"
+   },
+   "solucao": {
+    "pt": "def caixas_tocam(a, b):\n    return a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]\n\nprint(caixas_tocam((0, 0, 4, 4), (3, 3, 9, 9)))\nprint(caixas_tocam((0, 0, 4, 4), (6, 0, 9, 9)))",
+    "en": "def boxes_touch(a, b):\n    return a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]\n\nprint(boxes_touch((0, 0, 4, 4), (3, 3, 9, 9)))\nprint(boxes_touch((0, 0, 4, 4), (6, 0, 9, 9)))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"caixas_tocam\"))",
+      "fb": "Falta a função `caixas_tocam`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(caixas_tocam, [((0, 0, 4, 4), (3, 3, 9, 9)), ((3, 3, 9, 9), (0, 0, 4, 4)), ((0, 0, 4, 4), (6, 0, 9, 9))], _ref)",
+      "fb": "Troque a ordem das caixas e o resultado muda. A resposta não pode depender de quem vem primeiro."
+     },
+     {
+      "teste": "_confere(caixas_tocam, [((0, 4, 10, 6), (4, 0, 6, 10)), ((0, 0, 9, 9), (3, 3, 4, 4)), ((3, 3, 4, 4), (0, 0, 9, 9))], _ref)",
+      "fb": "Há cruzamento em que nenhum canto de uma caixa cai dentro da outra: pense numa cruz."
+     },
+     {
+      "teste": "_confere(caixas_tocam, _casos, _ref)",
+      "fb": "Quase. Encostar pela borda ou pelo canto também conta: use `<=`."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"boxes_touch\"))",
+      "fb": "The function `boxes_touch` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(boxes_touch, [((0, 0, 4, 4), (3, 3, 9, 9)), ((3, 3, 9, 9), (0, 0, 4, 4)), ((0, 0, 4, 4), (6, 0, 9, 9))], _ref)",
+      "fb": "Swap the order of the boxes and the result changes. The answer must not depend on which comes first."
+     },
+     {
+      "teste": "_confere(boxes_touch, [((0, 4, 10, 6), (4, 0, 6, 10)), ((0, 0, 9, 9), (3, 3, 4, 4)), ((3, 3, 4, 4), (0, 0, 9, 9))], _ref)",
+      "fb": "There are crossings where no corner of one box falls inside the other: think of a plus sign."
+     },
+     {
+      "teste": "_confere(boxes_touch, _casos, _ref)",
+      "fb": "Nearly. Touching at the edge or corner counts too: use `<=`."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "É mais fácil dizer quando elas **não** se tocam. Quais são os quatro casos?",
+     "en": "It is easier to say when they do **not** touch. What are the four cases?"
+    },
+    {
+     "pt": "Em cada eixo: o começo de uma vem antes do fim da outra, nos dois sentidos.",
+     "en": "On each axis: one starts before the other ends, both ways round."
+    },
+    {
+     "pt": "Duas reuniões se chocam se a primeira começa antes de a segunda acabar **e** a segunda começa antes de a primeira acabar.",
+     "en": "Two meetings clash if the first starts before the second ends **and** the second starts before the first ends."
+    }
+   ],
+   "certo": {
+    "pt": "Quatro comparações, para qualquer forma.",
+    "en": "Four comparisons, for any shape."
+   },
+   "pacotes": [
+    "shapely"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\ndef _ref(a, b):\n    return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])\n_z = _r.Random(6)\ndef _cx():\n    x, y = _z.randint(0, 8), _z.randint(0, 8)\n    return (x, y, x + _z.randint(1, 5), y + _z.randint(1, 5))\n_casos = [(_cx(), _cx()) for _ in range(300)] + [((0, 0, 2, 2), (2, 2, 3, 3))]",
+    "en": "import random as _r\ndef _ref(a, b):\n    return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])\n_z = _r.Random(6)\ndef _cx():\n    x, y = _z.randint(0, 8), _z.randint(0, 8)\n    return (x, y, x + _z.randint(1, 5), y + _z.randint(1, 5))\n_casos = [(_cx(), _cx()) for _ in range(300)] + [((0, 0, 2, 2), (2, 2, 3, 3))]"
+   },
+   "id": "a06.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `montar_grade(pontos, lado)`: um dicionário em que a chave é a gaveta `(coluna, linha)` e o valor é a lista dos **números** dos pontos que caem nela. Os pontos podem ter coordenada negativa.",
+    "en": "Write `build_grid(points, side)`: a dictionary where the key is the drawer `(column, row)` and the value is the list of the **numbers** of the points that fall in it. Points may have negative coordinates."
+   },
+   "base": {
+    "pt": "def montar_grade(pontos, lado):\n    return {}\n\npontos = [(12, 7), (18, 3), (25, 7), (-3, 4)]\nprint(montar_grade(pontos, 10))",
+    "en": "def build_grid(points, side):\n    return {}\n\npoints = [(12, 7), (18, 3), (25, 7), (-3, 4)]\nprint(build_grid(points, 10))"
+   },
+   "solucao": {
+    "pt": "def montar_grade(pontos, lado):\n    grade = {}\n    for i, (x, y) in enumerate(pontos):\n        grade.setdefault((int(x // lado), int(y // lado)), []).append(i)\n    return grade\n\npontos = [(12, 7), (18, 3), (25, 7), (-3, 4)]\nprint(montar_grade(pontos, 10))",
+    "en": "def build_grid(points, side):\n    grid = {}\n    for i, (x, y) in enumerate(points):\n        grid.setdefault((int(x // side), int(y // side)), []).append(i)\n    return grid\n\npoints = [(12, 7), (18, 3), (25, 7), (-3, 4)]\nprint(build_grid(points, 10))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"montar_grade\"))",
+      "fb": "Falta a função `montar_grade`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(_g(montar_grade([(12, 7), (18, 3), (25, 7)], 10)), {(1, 0): [0, 1], (2, 0): [2]})",
+      "fb": "No exemplo, os pontos 0 e 1 caem na gaveta `(1, 0)` e o ponto 2 na `(2, 0)`."
+     },
+     {
+      "teste": "_igual(_g(montar_grade(_ps, 10)), _ref(_ps, 10))",
+      "fb": "Falhou com coordenada negativa: −3 pertence à gaveta −1, e não à 0. Use `//`."
+     },
+     {
+      "teste": "_igual(_g(montar_grade(_ps, 2.5)), _ref(_ps, 2.5))",
+      "fb": "Falhou com outro `lado`."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"build_grid\"))",
+      "fb": "The function `build_grid` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(_g(build_grid([(12, 7), (18, 3), (25, 7)], 10)), {(1, 0): [0, 1], (2, 0): [2]})",
+      "fb": "In the example, points 0 and 1 fall in drawer `(1, 0)` and point 2 in `(2, 0)`."
+     },
+     {
+      "teste": "_igual(_g(build_grid(_ps, 10)), _ref(_ps, 10))",
+      "fb": "It failed with a negative coordinate: −3 belongs to drawer −1, not 0. Use `//`."
+     },
+     {
+      "teste": "_igual(_g(build_grid(_ps, 2.5)), _ref(_ps, 2.5))",
+      "fb": "It failed with another `side`."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Dado um ponto, que conta diz a coluna dele?",
+     "en": "Given a point, which sum tells its column?"
+    },
+    {
+     "pt": "`enumerate(pontos)` dá número e ponto. `grade.setdefault(chave, []).append(i)` cria a gaveta se faltar.",
+     "en": "`enumerate(points)` gives number and point. `grid.setdefault(key, []).append(i)` creates the drawer if missing."
+    },
+    {
+     "pt": "Guardar palavras pela primeira letra: `d.setdefault(\"m\", []).append(\"mar\")`, e o dicionário vira `{\"m\": [\"mar\"]}`.",
+     "en": "Storing words by first letter: `d.setdefault(\"s\", []).append(\"sea\")`, and the dictionary becomes `{\"s\": [\"sea\"]}`."
+    }
+   ],
+   "certo": {
+    "pt": "Armário montado, numa passada só pelos pontos.",
+    "en": "Drawers filled, in a single pass over the points."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\n_z = _r.Random(3)\n_ps = [(_z.uniform(-40, 40), _z.uniform(-40, 40)) for _ in range(80)] + [(-10, 10), (0, 0)]\n_g = lambda d: {(int(k[0]), int(k[1])): sorted(v) for k, v in d.items() if v}\ndef _ref(ps, l):\n    r = {}\n    for i, (x, y) in enumerate(ps):\n        r.setdefault((math.floor(x / l), math.floor(y / l)), []).append(i)\n    return r",
+    "en": "import random as _r\n_z = _r.Random(3)\n_ps = [(_z.uniform(-40, 40), _z.uniform(-40, 40)) for _ in range(80)] + [(-10, 10), (0, 0)]\n_g = lambda d: {(int(k[0]), int(k[1])): sorted(v) for k, v in d.items() if v}\ndef _ref(ps, l):\n    r = {}\n    for i, (x, y) in enumerate(ps):\n        r.setdefault((math.floor(x / l), math.floor(y / l)), []).append(i)\n    return r"
+   },
+   "id": "a06.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Use a grade. Escreva `perto_de(pontos, grade, lado, x, y, raio)`: os números dos pontos a até `raio` de `(x, y)`, em ordem. Abra **só as gavetas que o raio alcança**: o teste conta quantos pontos você olhou. O raio pode ser maior que o lado.",
+    "en": "Use the grid. Write `near_to(points, grid, side, x, y, radius)`: the numbers of the points within `radius` of `(x, y)`, sorted. Open **only the drawers the radius reaches**: the test counts how many points you looked at. The radius may be larger than the side."
+   },
+   "base": {
+    "pt": "def montar_grade(pontos, lado):\n    grade = {}\n    for i, (x, y) in enumerate(pontos):\n        grade.setdefault((int(x // lado), int(y // lado)), []).append(i)\n    return grade\n\ndef perto_de(pontos, grade, lado, x, y, raio):\n    achados = []\n    for i, (px, py) in enumerate(pontos):\n        if (px - x) ** 2 + (py - y) ** 2 <= raio ** 2:\n            achados.append(i)\n    return achados\n\npontos = [(12, 7), (18, 3), (25, 7), (-3, 4), (90, 90)]\ngrade = montar_grade(pontos, 10)\nprint(perto_de(pontos, grade, 10, 15, 5, 11))",
+    "en": "def build_grid(points, side):\n    grid = {}\n    for i, (x, y) in enumerate(points):\n        grid.setdefault((int(x // side), int(y // side)), []).append(i)\n    return grid\n\ndef near_to(points, grid, side, x, y, radius):\n    found_ones = []\n    for i, (px, py) in enumerate(points):\n        if (px - x) ** 2 + (py - y) ** 2 <= radius ** 2:\n            found_ones.append(i)\n    return found_ones\n\npoints = [(12, 7), (18, 3), (25, 7), (-3, 4), (90, 90)]\ngrid = build_grid(points, 10)\nprint(near_to(points, grid, 10, 15, 5, 11))"
+   },
+   "solucao": {
+    "pt": "def montar_grade(pontos, lado):\n    grade = {}\n    for i, (x, y) in enumerate(pontos):\n        grade.setdefault((int(x // lado), int(y // lado)), []).append(i)\n    return grade\n\ndef perto_de(pontos, grade, lado, x, y, raio):\n    achados = []\n    for cx in range(int((x - raio) // lado), int((x + raio) // lado) + 1):\n        for cy in range(int((y - raio) // lado), int((y + raio) // lado) + 1):\n            for i in grade.get((cx, cy), []):\n                px, py = pontos[i]\n                if (px - x) ** 2 + (py - y) ** 2 <= raio ** 2:\n                    achados.append(i)\n    return sorted(achados)\n\npontos = [(12, 7), (18, 3), (25, 7), (-3, 4), (90, 90)]\ngrade = montar_grade(pontos, 10)\nprint(perto_de(pontos, grade, 10, 15, 5, 11))",
+    "en": "def build_grid(points, side):\n    grid = {}\n    for i, (x, y) in enumerate(points):\n        grid.setdefault((int(x // side), int(y // side)), []).append(i)\n    return grid\n\ndef near_to(points, grid, side, x, y, radius):\n    found_ones = []\n    for cx in range(int((x - radius) // side), int((x + radius) // side) + 1):\n        for cy in range(int((y - radius) // side), int((y + radius) // side) + 1):\n            for i in grid.get((cx, cy), []):\n                px, py = points[i]\n                if (px - x) ** 2 + (py - y) ** 2 <= radius ** 2:\n                    found_ones.append(i)\n    return sorted(found_ones)\n\npoints = [(12, 7), (18, 3), (25, 7), (-3, 4), (90, 90)]\ngrid = build_grid(points, 10)\nprint(near_to(points, grid, 10, 15, 5, 11))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"perto_de\"))",
+      "fb": "Falta a função `perto_de`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "all(sorted(_busca(*c)) == _bruta(*c) for c in _casos[:20])",
+      "fb": "Faltou ou sobrou ponto numa busca de raio menor que o lado. A distância ainda precisa ser testada, e o ponto da gaveta vizinha pode estar perto."
+     },
+     {
+      "teste": "all(sorted(_busca(*c)) == _bruta(*c) for c in _casos)",
+      "fb": "Faltou ponto quando o raio é maior que o lado. Calcule quantas gavetas ele alcança, em vez de abrir sempre 9."
+     },
+     {
+      "teste": "all(_busca(*c) == _bruta(*c) for c in _casos)",
+      "fb": "Os pontos estão certos, mas fora de ordem. Devolva a lista em ordem."
+     },
+     {
+      "teste": "_olhados() < 200",
+      "fb": "Está certo, mas você olhou pontos demais. Percorra as gavetas da grade, e não a lista inteira."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"near_to\"))",
+      "fb": "The function `near_to` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "all(sorted(_busca(*c)) == _bruta(*c) for c in _casos[:20])",
+      "fb": "A point was missing or extra in a search with a radius smaller than the side. The distance still has to be tested, and a point in the next drawer may be near."
+     },
+     {
+      "teste": "all(sorted(_busca(*c)) == _bruta(*c) for c in _casos)",
+      "fb": "A point was missing when the radius is larger than the side. Work out how many drawers it reaches, instead of always opening 9."
+     },
+     {
+      "teste": "all(_busca(*c) == _bruta(*c) for c in _casos)",
+      "fb": "The points are right, but out of order. Return the list sorted."
+     },
+     {
+      "teste": "_olhados() < 200",
+      "fb": "It is right, but you looked at too many points. Go through the grid's drawers, not the whole list."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que colunas da grade o intervalo de `x - raio` a `x + raio` toca?",
+     "en": "Which grid columns does the interval from `x - radius` to `x + radius` touch?"
+    },
+    {
+     "pt": "`range(int((x - raio) // lado), int((x + raio) // lado) + 1)`, e o mesmo em y. `grade.get(gaveta, [])` evita erro na gaveta vazia.",
+     "en": "`range(int((x - radius) // side), int((x + radius) // side) + 1)`, and the same in y. `grid.get(drawer, [])` avoids an error on an empty drawer."
+    },
+    {
+     "pt": "Lojas entre os números 180 e 420, com quarteirões de 100: quarteirões 1, 2, 3 e 4. Só esses quatro.",
+     "en": "Shops between numbers 180 and 420, with blocks of 100: blocks 1, 2, 3 and 4. Only those four."
+    }
+   ],
+   "certo": {
+    "pt": "Dos 3.000 pontos, você olhou menos de 200 por busca. Isso é um índice espacial.",
+    "en": "Out of 3,000 points, you looked at fewer than 200 per search. That is a spatial index."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\nclass _Conta(list):\n    n = 0\n    def __getitem__(self, i):\n        _Conta.n += 1\n        return super().__getitem__(i)\n    def __iter__(self):\n        for v in super().__iter__():\n            _Conta.n += 1\n            yield v\n_z = _r.Random(12)\n_cru = [(_z.uniform(-500, 500), _z.uniform(-500, 500)) for _ in range(3000)]\n_gr = {}\nfor _i, (_x, _y) in enumerate(_cru):\n    _gr.setdefault((math.floor(_x / 50), math.floor(_y / 50)), []).append(_i)\n_ps = _Conta(_cru)\n_busca = lambda x, y, raio: perto_de(_ps, _gr, 50, x, y, raio)\n_bruta = lambda x, y, raio: [i for i, p in enumerate(_cru) if (p[0] - x) ** 2 + (p[1] - y) ** 2 <= raio ** 2]\n_casos = [(_z.uniform(-450, 450), _z.uniform(-450, 450), 30) for _ in range(20)] + [(_z.uniform(-450, 450), _z.uniform(-450, 450), 140) for _ in range(10)]\ndef _olhados():\n    _Conta.n = 0\n    for c in _casos[:20]:\n        _busca(*c)\n    return _Conta.n / 20",
+    "en": "import random as _r\nclass _Conta(list):\n    n = 0\n    def __getitem__(self, i):\n        _Conta.n += 1\n        return super().__getitem__(i)\n    def __iter__(self):\n        for v in super().__iter__():\n            _Conta.n += 1\n            yield v\n_z = _r.Random(12)\n_cru = [(_z.uniform(-500, 500), _z.uniform(-500, 500)) for _ in range(3000)]\n_gr = {}\nfor _i, (_x, _y) in enumerate(_cru):\n    _gr.setdefault((math.floor(_x / 50), math.floor(_y / 50)), []).append(_i)\n_ps = _Conta(_cru)\n_busca = lambda x, y, radius: near_to(_ps, _gr, 50, x, y, radius)\n_bruta = lambda x, y, radius: [i for i, p in enumerate(_cru) if (p[0] - x) ** 2 + (p[1] - y) ** 2 <= radius ** 2]\n_casos = [(_z.uniform(-450, 450), _z.uniform(-450, 450), 30) for _ in range(20)] + [(_z.uniform(-450, 450), _z.uniform(-450, 450), 140) for _ in range(10)]\ndef _olhados():\n    _Conta.n = 0\n    for c in _casos[:20]:\n        _busca(*c)\n    return _Conta.n / 20"
+   },
+   "id": "a06.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Um município tem 80 mil pontos e um único polígono de restinga, com 60 mil cantos, que ocupa a costa inteira. O índice quase não ajudou. O que resolve?",
+    "en": "A municipality has 80 thousand points and a single coastal woodland polygon, with 60 thousand corners, that spans the whole coast. The index barely helped. What fixes it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Cortar o polígono em pedaços menores e indexar os pedaços",
+      "en": "Cut the polygon into smaller pieces and index the pieces"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada pedaço tem caixa pequena e poucos cantos. O índice volta a descartar.",
+      "en": "Each piece has a small box and few corners. The index can rule things out again."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Usar uma árvore mais funda, com menos caixas em cada ramo",
+      "en": "Use a deeper tree, with fewer boxes on each branch"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Há uma forma só. Com uma caixa que cobre tudo, não há o que descartar.",
+      "en": "There is only one shape. With a box that covers everything, there is nothing to rule out."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Indexar os pontos em vez do polígono, que assim é visitado uma vez",
+      "en": "Index the points instead of the polygon, so it is visited just once"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quase todos os pontos caem na caixa dele, e cada um ainda percorre 60 mil cantos.",
+      "en": "Nearly every point falls in its box, and each one still walks 60 thousand corners."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "De onde vem o ganho do índice: de descartar o quê?",
+     "en": "Where does the index's gain come from: ruling out what?"
+    },
+    {
+     "pt": "Compare o tamanho da caixa com o tamanho da costa.",
+     "en": "Compare the size of the box with the size of the coast."
+    },
+    {
+     "pt": "Uma lista telefônica com um sobrenome só não fica mais rápida com índice por sobrenome.",
+     "en": "A phone book with a single surname gets no faster with an index by surname."
+    }
+   ],
+   "explicacao": {
+    "pt": "Índice bom precisa de caixas pequenas. No PostGIS, o nome desse corte é `ST_Subdivide`.",
+    "en": "A good index needs small boxes. In PostGIS, this cut is called `ST_Subdivide`."
+   },
+   "id": "a06.5"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `em_qual(pontos, bairros)` com `STRtree`: para cada ponto, o número do bairro em que ele cai, ou `None`. Ponto na divisa conta, e se couber em mais de um, vale o **menor** número.",
+    "en": "Write `in_which(points, districts)` with `STRtree`: for each point, the number of the district it falls in, or `None`. A point on the border counts, and if it fits in more than one, the **lowest** number wins."
+   },
+   "base": {
+    "pt": "from shapely import STRtree\nfrom shapely.geometry import Point, box\n\nbairros = [box(0, 0, 10, 10), box(10, 0, 20, 10), Point(30, 5).buffer(5)]\npontos = [Point(3, 3), Point(10, 5), Point(34, 9), Point(30, 5)]\n\ndef em_qual(pontos, bairros):\n    return [None for p in pontos]\n\nprint(em_qual(pontos, bairros))",
+    "en": "from shapely import STRtree\nfrom shapely.geometry import Point, box\n\ndistricts = [box(0, 0, 10, 10), box(10, 0, 20, 10), Point(30, 5).buffer(5)]\npoints = [Point(3, 3), Point(10, 5), Point(34, 9), Point(30, 5)]\n\ndef in_which(points, districts):\n    return [None for p in points]\n\nprint(in_which(points, districts))"
+   },
+   "solucao": {
+    "pt": "from shapely import STRtree\nfrom shapely.geometry import Point, box\n\nbairros = [box(0, 0, 10, 10), box(10, 0, 20, 10), Point(30, 5).buffer(5)]\npontos = [Point(3, 3), Point(10, 5), Point(34, 9), Point(30, 5)]\n\ndef em_qual(pontos, bairros):\n    arvore = STRtree(bairros)\n    r = []\n    for p in pontos:\n        candidatos = arvore.query(p)\n        certos = [int(i) for i in candidatos if bairros[i].covers(p)]\n        r.append(min(certos) if certos else None)\n    return r\n\nprint(em_qual(pontos, bairros))",
+    "en": "from shapely import STRtree\nfrom shapely.geometry import Point, box\n\ndistricts = [box(0, 0, 10, 10), box(10, 0, 20, 10), Point(30, 5).buffer(5)]\npoints = [Point(3, 3), Point(10, 5), Point(34, 9), Point(30, 5)]\n\ndef in_which(points, districts):\n    tree = STRtree(districts)\n    r = []\n    for p in points:\n        candidates = tree.query(p)\n        right = [int(i) for i in candidates if districts[i].covers(p)]\n        r.append(min(right) if right else None)\n    return r\n\nprint(in_which(points, districts))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"em_qual\"))",
+      "fb": "Falta a função `em_qual`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(_l(em_qual(_p1, _b1)), [0, None, 2])",
+      "fb": "O segundo ponto cai no canto da caixa do círculo, mas fora do círculo. `query` só dá candidatos: teste a forma."
+     },
+     {
+      "teste": "_igual(_l(em_qual(_p2, _b1)), [0, 0])",
+      "fb": "Ponto na divisa ficou sem bairro ou foi para o maior número. `covers` aceita a borda, e `min` escolhe o menor."
+     },
+     {
+      "teste": "_igual(_l(em_qual(_p3, _b3)), _r3)",
+      "fb": "Falhou num conjunto sorteado de 400 pontos e 60 formas que se sobrepõem."
+     },
+     {
+      "teste": "_usa(_codigo, \"STRtree\", \"sindex\", \"sjoin\")",
+      "fb": "O resultado está certo. Falta usar o índice: monte uma `STRtree(bairros)` e pergunte a ela."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"in_which\"))",
+      "fb": "The function `in_which` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(_l(in_which(_p1, _b1)), [0, None, 2])",
+      "fb": "The second point falls in the corner of the circle's box, but outside the circle. `query` only gives candidates: test the shape."
+     },
+     {
+      "teste": "_igual(_l(in_which(_p2, _b1)), [0, 0])",
+      "fb": "A point on the border got no district or went to the highest number. `covers` accepts the edge, and `min` picks the lowest."
+     },
+     {
+      "teste": "_igual(_l(in_which(_p3, _b3)), _r3)",
+      "fb": "It failed on a random set of 400 points and 60 overlapping shapes."
+     },
+     {
+      "teste": "_usa(_codigo, \"STRtree\", \"sindex\", \"sjoin\")",
+      "fb": "The result is right. What is missing is the index: build an `STRtree(districts)` and ask it."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quais são as duas etapas da busca?",
+     "en": "What are the two stages of the search?"
+    },
+    {
+     "pt": "`arvore.query(p)` traz posições pela caixa. Filtre com `bairros[i].covers(p)`.",
+     "en": "`tree.query(p)` brings positions by box. Filter with `districts[i].covers(p)`."
+    },
+    {
+     "pt": "Achar a casa de um amigo: primeiro as ruas do bairro certo, depois a porta com o número dele.",
+     "en": "Finding a friend's home: first the streets in the right district, then the door with their number."
+    }
+   ],
+   "certo": {
+    "pt": "A caixa descarta, a forma decide. É o que o `sjoin` faz por dentro.",
+    "en": "The box rules out, the shape decides. That is what `sjoin` does inside."
+   },
+   "pacotes": [
+    "shapely"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\nfrom shapely.geometry import Point as _P, box as _x\n_b1 = [_x(0, 0, 10, 10), _x(10, 0, 20, 10), _P(30, 5).buffer(5)]\n_p1, _p2 = [_P(3, 3), _P(34.5, 9.5), _P(30, 5)], [_P(10, 5), _P(0, 0)]\n_z = _r.Random(2)\n_b3 = [_P(_z.uniform(0, 100), _z.uniform(0, 100)).buffer(_z.uniform(4, 14), 4) for _ in range(60)]\n_p3 = [_P(_z.uniform(0, 110), _z.uniform(0, 110)) for _ in range(400)]\n_r3 = [next((i for i, b in enumerate(_b3) if b.covers(p)), None) for p in _p3]\n_l = lambda r: [None if v is None or v != v else int(v) for v in r]",
+    "en": "import random as _r\nfrom shapely.geometry import Point as _P, box as _x\n_b1 = [_x(0, 0, 10, 10), _x(10, 0, 20, 10), _P(30, 5).buffer(5)]\n_p1, _p2 = [_P(3, 3), _P(34.5, 9.5), _P(30, 5)], [_P(10, 5), _P(0, 0)]\n_z = _r.Random(2)\n_b3 = [_P(_z.uniform(0, 100), _z.uniform(0, 100)).buffer(_z.uniform(4, 14), 4) for _ in range(60)]\n_p3 = [_P(_z.uniform(0, 110), _z.uniform(0, 110)) for _ in range(400)]\n_r3 = [next((i for i, b in enumerate(_b3) if b.covers(p)), None) for p in _p3]\n_l = lambda r: [None if v is None or v != v else int(v) for v in r]"
+   },
+   "id": "a06.6"
+  }
+ ],
+ "diario": {
+  "pt": "Índice espacial em duas etapas: a **caixa descarta**, a **forma decide**. `query` devolve candidatos, e não respostas. Forma gigante derrota o índice: corte em pedaços.",
+  "en": "A spatial index in two stages: the **box rules out**, the **shape decides**. `query` returns candidates, not answers. A giant shape defeats the index: cut it into pieces."
+ }
+}

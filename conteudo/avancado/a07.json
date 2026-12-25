@@ -1,0 +1,458 @@
+{
+ "id": "a07",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "O mapa que engana",
+  "en": "The map that misleads"
+ },
+ "minutos": 50,
+ "mundo": "07",
+ "resumo": {
+  "pt": "Desconfiar da cor mais forte: lugar pequeno, grade escolhida a dedo e taxa que precisa de apoio.",
+  "en": "Doubt the strongest colour: small places, a hand-picked grid and rates that need support."
+ },
+ "quem": "siri",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "Os dois extremos são pequenos",
+    "en": "Both extremes are small"
+   },
+   "texto": [
+    {
+     "pt": "No Mundo 07 você trocou contagem por taxa, e fez bem. Agora olhe o mapa de taxas de uma doença rara: os municípios mais escuros são minúsculos. Os mais claros **também**.",
+     "en": "In World 07 you swapped counts for rates, and rightly so. Now look at a rate map of a rare disease: the darkest municipalities are tiny. The palest ones are tiny **too**."
+    },
+    {
+     "pt": "Não há mistério no ar do lugar. Em 500 habitantes, um caso a mais leva a taxa de 0 a 20 por 10 mil. Em 500 mil, um caso a mais não mexe em nada. É o problema dos **números pequenos**.",
+     "en": "There is no mystery in the local air. Among 500 people, one more case takes the rate from 0 to 20 per 10,000. Among 500,000, one more case changes nothing. This is the **small numbers** problem."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "Um caso, dois tamanhos",
+    "en": "One case, two sizes"
+   },
+   "texto": [
+    {
+     "pt": "Antes de pintar, pergunte: se houvesse **um caso a mais ou a menos**, a cor mudaria? Se sim, a cor está mostrando sorte.",
+     "en": "Before painting, ask: with **one case more or fewer**, would the colour change? If so, the colour is showing luck."
+    }
+   ],
+   "quem": "siri",
+   "trecho": {
+    "pt": "for pessoas in (500, 5000, 500000):\n    print(pessoas, [round(c / pessoas * 10000, 2) for c in (0, 1, 2)])\n# 500 [0.0, 20.0, 40.0]\n# 5000 [0.0, 2.0, 4.0]\n# 500000 [0.0, 0.02, 0.04]",
+    "en": "for people in (500, 5000, 500000):\n    print(people, [round(c / people * 10000, 2) for c in (0, 1, 2)])\n# 500 [0.0, 20.0, 40.0]\n# 5000 [0.0, 2.0, 4.0]\n# 500000 [0.0, 0.02, 0.04]"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Quem desenha a grade desenha o resultado",
+    "en": "Whoever draws the grid draws the result"
+   },
+   "texto": [
+    {
+     "pt": "Os mesmos casos, somados em quadros de 5 km ou de 10 km, dão mapas diferentes. Mude o ponto de partida da grade e muda de novo. Nenhum dado foi alterado: só a fronteira.",
+     "en": "The same cases, summed in 5 km or 10 km squares, give different maps. Shift the grid's starting point and it changes again. No data was altered: only the boundary."
+    },
+    {
+     "pt": "Esse efeito tem nome, **problema da unidade de área modificável**, ou MAUP. Não tem cura. Tem remédio: repetir a conta em mais de uma grade e só confiar no que sobrevive.",
+     "en": "This effect has a name, the **modifiable areal unit problem**, or MAUP. There is no cure. There is a remedy: repeat the sum on more than one grid and trust only what survives."
+    }
+   ],
+   "quem": "iara",
+   "termo": {
+    "termo": {
+     "pt": "MAUP",
+     "en": "MAUP"
+    },
+    "def": {
+     "pt": "O resultado de uma soma por áreas depende de como as áreas foram desenhadas: do tamanho e da posição das fronteiras.",
+     "en": "The result of adding up by areas depends on how the areas were drawn: on their size and on where the boundaries fall."
+    }
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Pedir apoio ao conjunto",
+    "en": "Leaning on the whole"
+   },
+   "texto": [
+    {
+     "pt": "A **suavização bayesiana empírica** mistura a taxa do lugar com a taxa geral. O peso da taxa própria cresce com a população: lugar grande fala por si, lugar pequeno é puxado para a média.",
+     "en": "**Empirical Bayes smoothing** blends the place's rate with the overall rate. The weight of its own rate grows with population: a large place speaks for itself, a small one is pulled towards the average."
+    },
+    {
+     "pt": "`peso = V / (V + m / pessoas)`, em que `m` é a taxa geral e `V` é a variação entre os lugares que o acaso **não** explica: `V = soma(pessoas * (taxa - m)²) / total - m / (total / n)`. Se der negativo, use 0.",
+     "en": "`weight = V / (V + m / people)`, where `m` is the overall rate and `V` is the variation between places that chance does **not** explain: `V = sum(people * (rate - m)²) / total - m / (total / n)`. If it comes out negative, use 0."
+    },
+    {
+     "pt": "Exemplo: `m` = 0,002 e `V` = 0,000001. Com 500 pessoas, m/500 = 0,000004 e o peso é 1/5. Com 50.000, o peso é 0,96.",
+     "en": "Example: `m` = 0.002 and `V` = 0.000001. With 500 people, m/500 = 0.000004 and the weight is 1/5. With 50,000, the weight is 0.96."
+    }
+   ],
+   "quem": "iara"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Num povoado de **800** habitantes houve 2 casos. Se houvesse **um caso a mais**, de quanto subiria a taxa **por 10 mil habitantes**?",
+    "en": "In a hamlet of **800** people there were 2 cases. With **one more case**, how much would the rate **per 10,000 people** rise?"
+   },
+   "valor": 12.5,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 37.5,
+     "fb": {
+      "pt": "37,5 é a taxa nova. A pergunta é quanto ela subiu.",
+      "en": "37.5 is the new rate. The question is how much it rose."
+     }
+    },
+    {
+     "valor": 25,
+     "fb": {
+      "pt": "25 é a taxa de agora, com 2 casos.",
+      "en": "25 is the current rate, with 2 cases."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quanto vale um caso sozinho naquele povoado?",
+     "en": "What is a single case worth in that hamlet?"
+    },
+    {
+     "pt": "1 ÷ 800 × 10.000.",
+     "en": "1 ÷ 800 × 10,000."
+    },
+    {
+     "pt": "Em 5.000 habitantes, um caso vale 1 ÷ 5.000 × 10.000 = 2 por 10 mil.",
+     "en": "Among 5,000 people, one case is worth 1 ÷ 5,000 × 10,000 = 2 per 10,000."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um caso vale 12,5 por 10 mil: a taxa pula de 25 para 37,5. Uma pessoa muda a cor do mapa.",
+    "en": "One case is worth 12.5 per 10,000: the rate jumps from 25 to 37.5. One person changes the map's colour."
+   },
+   "id": "a07.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `taxa_por_grade(lugares, lado)`. Cada lugar é `(x, y, casos, pessoas)`. Devolva, para cada quadro `(coluna, linha)`, a taxa **por mil**. Some casos e pessoas **antes** de dividir, e deixe de fora o quadro sem ninguém.",
+    "en": "Write `rate_by_grid(places, side)`. Each place is `(x, y, cases, people)`. Return, for each square `(column, row)`, the rate **per thousand**. Add up cases and people **before** dividing, and leave out squares with nobody."
+   },
+   "base": {
+    "pt": "def taxa_por_grade(lugares, lado):\n    return {}\n\nlugares = [(1, 1, 9, 100), (2, 3, 1, 900), (6, 1, 5, 1000), (7, 8, 0, 0)]\nfor lado in (5, 10):\n    print(lado, taxa_por_grade(lugares, lado))",
+    "en": "def rate_by_grid(places, side):\n    return {}\n\nplaces = [(1, 1, 9, 100), (2, 3, 1, 900), (6, 1, 5, 1000), (7, 8, 0, 0)]\nfor side in (5, 10):\n    print(side, rate_by_grid(places, side))"
+   },
+   "solucao": {
+    "pt": "def taxa_por_grade(lugares, lado):\n    casos, gente = {}, {}\n    for x, y, c, p in lugares:\n        quadro = (int(x // lado), int(y // lado))\n        casos[quadro] = casos.get(quadro, 0) + c\n        gente[quadro] = gente.get(quadro, 0) + p\n    return {q: casos[q] / gente[q] * 1000 for q in casos if gente[q] > 0}\n\nlugares = [(1, 1, 9, 100), (2, 3, 1, 900), (6, 1, 5, 1000), (7, 8, 0, 0)]\nfor lado in (5, 10):\n    print(lado, taxa_por_grade(lugares, lado))",
+    "en": "def rate_by_grid(places, side):\n    cases, folk = {}, {}\n    for x, y, c, p in places:\n        square = (int(x // side), int(y // side))\n        cases[square] = cases.get(square, 0) + c\n        folk[square] = folk.get(square, 0) + p\n    return {q: cases[q] / folk[q] * 1000 for q in cases if folk[q] > 0}\n\nplaces = [(1, 1, 9, 100), (2, 3, 1, 900), (6, 1, 5, 1000), (7, 8, 0, 0)]\nfor side in (5, 10):\n    print(side, rate_by_grid(places, side))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"taxa_por_grade\"))",
+      "fb": "Falta a função `taxa_por_grade`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(taxa_por_grade([(1, 1, 9, 100), (2, 3, 1, 900), (6, 1, 5, 1000)], 5), {(0, 0): 10, (1, 0): 5})",
+      "fb": "No quadro `(0, 0)` são 10 casos em 1.000 pessoas: 10 por mil. A média das duas taxas daria 45,6 e contaria o lugar pequeno como se fosse grande."
+     },
+     {
+      "teste": "_igual(taxa_por_grade([(1, 1, 2, 100), (7, 8, 0, 0)], 5), {(0, 0): 20})",
+      "fb": "Um quadro sem ninguém não tem taxa. Deixe-o de fora em vez de dividir por zero."
+     },
+     {
+      "teste": "all(_igual(taxa_por_grade(_l, s), _ref(_l, s)) for s in (3, 10, 25))",
+      "fb": "Falhou com 200 lugares sorteados. Confira a coordenada negativa, que pede `//`, e o fator 1.000."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"rate_by_grid\"))",
+      "fb": "The function `rate_by_grid` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(rate_by_grid([(1, 1, 9, 100), (2, 3, 1, 900), (6, 1, 5, 1000)], 5), {(0, 0): 10, (1, 0): 5})",
+      "fb": "In square `(0, 0)` there are 10 cases among 1,000 people: 10 per thousand. The average of the two rates would give 45.6 and count the small place as if it were large."
+     },
+     {
+      "teste": "_igual(rate_by_grid([(1, 1, 2, 100), (7, 8, 0, 0)], 5), {(0, 0): 20})",
+      "fb": "A square with nobody has no rate. Leave it out instead of dividing by zero."
+     },
+     {
+      "teste": "all(_igual(rate_by_grid(_l, s), _ref(_l, s)) for s in (3, 10, 25))",
+      "fb": "It failed with 200 random places. Check negative coordinates, which call for `//`, and the factor of 1,000."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que você precisa acumular em cada quadro?",
+     "en": "What do you need to accumulate in each square?"
+    },
+    {
+     "pt": "Dois dicionários, um de casos e um de pessoas, com `d.get(quadro, 0) + valor`.",
+     "en": "Two dictionaries, one for cases and one for people, with `d.get(square, 0) + value`."
+    },
+    {
+     "pt": "A média da turma de duas salas, 7 (10 alunos) e 9 (30 alunos), é 8,5 e não 8: soma-se tudo antes.",
+     "en": "The average of two classes, 7 (10 pupils) and 9 (30 pupils), is 8.5, not 8: you add everything first."
+    }
+   ],
+   "certo": {
+    "pt": "Rode de novo e compare 5 com 10: os mesmos dados, e o ponto quente mudou.",
+    "en": "Run it again and compare 5 with 10: same data, and the hot spot changed."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\n_z = _r.Random(5)\n_l = [(_z.uniform(-40, 40), _z.uniform(-40, 40), _z.randint(0, 9), _z.choice([0, 50, 400, 9000])) for _ in range(200)]\n_l = [(x, y, c if p else 0, p) for x, y, c, p in _l]\ndef _ref(l, s):\n    a = {}\n    for x, y, c, p in l:\n        v = a.setdefault((math.floor(x / s), math.floor(y / s)), [0, 0])\n        v[0] += c\n        v[1] += p\n    return {k: c / p * 1000 for k, (c, p) in a.items() if p}",
+    "en": "import random as _r\n_z = _r.Random(5)\n_l = [(_z.uniform(-40, 40), _z.uniform(-40, 40), _z.randint(0, 9), _z.choice([0, 50, 400, 9000])) for _ in range(200)]\n_l = [(x, y, c if p else 0, p) for x, y, c, p in _l]\ndef _ref(l, s):\n    a = {}\n    for x, y, c, p in l:\n        v = a.setdefault((math.floor(x / s), math.floor(y / s)), [0, 0])\n        v[0] += c\n        v[1] += p\n    return {k: c / p * 1000 for k, (c, p) in a.items() if p}"
+   },
+   "id": "a07.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `suavizar(casos, pessoas)`: a lista das taxas suavizadas (por habitante, sem multiplicar), com a fórmula do último cartão. Todo lugar tem pelo menos um habitante.",
+    "en": "Write `smooth(cases, people)`: the list of smoothed rates (per person, no multiplying), using the formula from the last card. Every place has at least one person."
+   },
+   "base": {
+    "pt": "def suavizar(casos, pessoas):\n    return [c / p for c, p in zip(casos, pessoas)]\n\ncasos = [0, 3, 60, 150, 4]\npessoas = [400, 500, 20000, 90000, 3000]\nfor c, p, t in zip(casos, pessoas, suavizar(casos, pessoas)):\n    print(p, round(c / p * 10000, 1), \"->\", round(t * 10000, 1))",
+    "en": "def smooth(cases, people):\n    return [c / p for c, p in zip(cases, people)]\n\ncases = [0, 3, 60, 150, 4]\npeople = [400, 500, 20000, 90000, 3000]\nfor c, p, t in zip(cases, people, smooth(cases, people)):\n    print(p, round(c / p * 10000, 1), \"->\", round(t * 10000, 1))"
+   },
+   "solucao": {
+    "pt": "def suavizar(casos, pessoas):\n    media = sum(casos) / sum(pessoas)\n    taxas = [c / p for c, p in zip(casos, pessoas)]\n    total, n = sum(pessoas), len(pessoas)\n    variancia = sum(p * (t - media) ** 2 for t, p in zip(taxas, pessoas)) / total - media / (total / n)\n    variancia = max(variancia, 0)\n    r = []\n    for t, p in zip(taxas, pessoas):\n        peso = variancia / (variancia + media / p) if media else 0\n        r.append(peso * t + (1 - peso) * media)\n    return r\n\ncasos = [0, 3, 60, 150, 4]\npessoas = [400, 500, 20000, 90000, 3000]\nfor c, p, t in zip(casos, pessoas, suavizar(casos, pessoas)):\n    print(p, round(c / p * 10000, 1), \"->\", round(t * 10000, 1))",
+    "en": "def smooth(cases, people):\n    mean = sum(cases) / sum(people)\n    rates = [c / p for c, p in zip(cases, people)]\n    total, n = sum(people), len(people)\n    variance = sum(p * (t - mean) ** 2 for t, p in zip(rates, people)) / total - mean / (total / n)\n    variance = max(variance, 0)\n    r = []\n    for t, p in zip(rates, people):\n        weight = variance / (variance + mean / p) if mean else 0\n        r.append(weight * t + (1 - weight) * mean)\n    return r\n\ncases = [0, 3, 60, 150, 4]\npeople = [400, 500, 20000, 90000, 3000]\nfor c, p, t in zip(cases, people, smooth(cases, people)):\n    print(p, round(c / p * 10000, 1), \"->\", round(t * 10000, 1))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"suavizar\"))",
+      "fb": "Falta a função `suavizar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(suavizar, [([0, 3, 60, 150, 4], [400, 500, 20000, 90000, 3000]), ([5, 90, 2], [1000, 2000, 5000])], _ref, 1e-6)",
+      "fb": "Os números não batem com a fórmula. `m` é o total de casos sobre o total de pessoas, e não a média das taxas."
+     },
+     {
+      "teste": "_confere(suavizar, [([2, 2, 2], [1000, 1000, 1000]), ([1, 10, 21], [100, 1000, 2000])], _ref, 1e-6)",
+      "fb": "Quando o acaso explica toda a variação, `V` dá negativo. Use 0, e todos ficam com a taxa geral."
+     },
+     {
+      "teste": "_confere(suavizar, [([0, 0], [10, 900])], _ref, 1e-6)",
+      "fb": "Sem nenhum caso, `m` e `V` são 0 e a divisão quebra. A resposta é 0 para todos."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"smooth\"))",
+      "fb": "The function `smooth` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(smooth, [([0, 3, 60, 150, 4], [400, 500, 20000, 90000, 3000]), ([5, 90, 2], [1000, 2000, 5000])], _ref, 1e-6)",
+      "fb": "The numbers do not match the formula. `m` is total cases over total people, not the average of the rates."
+     },
+     {
+      "teste": "_confere(smooth, [([2, 2, 2], [1000, 1000, 1000]), ([1, 10, 21], [100, 1000, 2000])], _ref, 1e-6)",
+      "fb": "When chance explains all the variation, `V` comes out negative. Use 0, and every place gets the overall rate."
+     },
+     {
+      "teste": "_confere(smooth, [([0, 0], [10, 900])], _ref, 1e-6)",
+      "fb": "With no cases at all, `m` and `V` are 0 and the division breaks. The answer is 0 for everyone."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que três números valem para o conjunto todo, e quais mudam de lugar para lugar?",
+     "en": "Which three numbers hold for the whole set, and which change from place to place?"
+    },
+    {
+     "pt": "Calcule `m`, a lista de taxas e `V` primeiro. Depois um laço com o peso e `peso * taxa + (1 - peso) * m`.",
+     "en": "Work out `m`, the list of rates and `V` first. Then a loop with the weight and `weight * rate + (1 - weight) * m`."
+    },
+    {
+     "pt": "Nota de um filme novo: com 2 votos, o site mostra algo perto da média geral. Com 20 mil, mostra a nota do próprio filme.",
+     "en": "Rating a new film: with 2 votes, the site shows something near the overall average. With 20 thousand, it shows the film's own rating."
+    }
+   ],
+   "certo": {
+    "pt": "O povoado de 500 desceu de 60 para perto da média. O de 90 mil quase não se mexeu.",
+    "en": "The hamlet of 500 came down from 60 to near the average. The place with 90 thousand barely moved."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "def _ref(c, p):\n    m, tt = sum(c) / sum(p), sum(p)\n    v = max(0, sum(b * (a / b - m) ** 2 for a, b in zip(c, p)) / tt - m / (tt / len(p)))\n    r = []\n    for a, b in zip(c, p):\n        w = v / (v + m / b) if m else 0\n        r.append(w * a / b + (1 - w) * m)\n    return r",
+    "en": "def _ref(c, p):\n    m, tt = sum(c) / sum(p), sum(p)\n    v = max(0, sum(b * (a / b - m) ** 2 for a, b in zip(c, p)) / tt - m / (tt / len(p)))\n    r = []\n    for a, b in zip(c, p):\n        w = v / (v + m / b) if m else 0\n        r.append(w * a / b + (1 - w) * m)\n    return r"
+   },
+   "id": "a07.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Um relatório traz um único mapa em grade de 7,5 km, com um ponto quente ao lado de uma fábrica. Qual pedido testa melhor essa conclusão?",
+    "en": "A report shows a single map on a 7.5 km grid, with a hot spot beside a factory. Which request best tests that conclusion?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Refazer com outros lados e outros pontos de partida, e ver se o foco fica",
+      "en": "Redo it with other sizes and starting points, and see whether the spot stays"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Se o foco só existe com 7,5 km, quem o fez foi a grade.",
+      "en": "If the spot only exists at 7.5 km, the grid made it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Refazer com quadros bem menores, porque mais detalhe mostra a verdade",
+      "en": "Redo it with much smaller squares, because more detail shows the truth"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quadro menor tem menos gente, e a sorte pesa mais. É outra grade, e não a certa.",
+      "en": "Smaller squares hold fewer people, so luck weighs more. It is another grid, not the right one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Perguntar por que 7,5 km e aceitar se a razão técnica for boa",
+      "en": "Ask why 7.5 km and accept it if the technical reason is sound"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma boa razão não mostra se o resultado depende da escolha. Só refazer mostra.",
+      "en": "A good reason does not show whether the result depends on the choice. Only redoing it does."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que mudaria se o foco fosse obra da grade?",
+     "en": "What would change if the spot were the grid's doing?"
+    },
+    {
+     "pt": "Procure o pedido que varia a escolha que foi feita.",
+     "en": "Look for the request that varies the choice that was made."
+    },
+    {
+     "pt": "Para saber se a foto mente, tire outra de outro ângulo.",
+     "en": "To know whether a photo misleads, take another from a different angle."
+    }
+   ],
+   "explicacao": {
+    "pt": "Conclusão boa sobrevive a uma troca de grade.",
+    "en": "A sound conclusion survives a change of grid."
+   },
+   "id": "a07.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Conserte o mapa da serra. Escreva `consertar_mapa(camada)`: uma cópia, com as mesmas linhas, e duas colunas novas. `taxa` é a taxa suavizada **por 10 mil** (`suavizar` já está no código), vazia onde falta caso ou não há população. `classe` é 0 para sem dado e, para os outros, 1 mais a quantidade de quartis (25%, 50%, 75%) **abaixo** da taxa.",
+    "en": "Repair the hills map. Write `repair_map(layer)`: a copy, with the same rows and two new columns. `rate` is the smoothed rate **per 10,000** (`smooth` is already in the code), blank where cases are missing or there is no population. `class` is 0 for no data and, for the rest, 1 plus the number of quartiles (25%, 50%, 75%) **below** the rate."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\n\nmunicipios = gpd.read_file(\"municipios.geojson\")\n\ndef suavizar(casos, pessoas):\n    media = sum(casos) / sum(pessoas)\n    taxas = [c / p for c, p in zip(casos, pessoas)]\n    total, n = sum(pessoas), len(pessoas)\n    variancia = sum(p * (t - media) ** 2 for t, p in zip(taxas, pessoas)) / total - media / (total / n)\n    variancia = max(variancia, 0)\n    r = []\n    for t, p in zip(taxas, pessoas):\n        peso = variancia / (variancia + media / p) if media else 0\n        r.append(peso * t + (1 - peso) * media)\n    return r\n\ndef consertar_mapa(camada):\n    r = camada.copy()\n    r[\"taxa\"] = r[\"casos\"] / r[\"populacao\"]\n    r[\"classe\"] = 1\n    return r\n\nnovo = consertar_mapa(municipios)\nprint(novo[[\"nome\", \"taxa\", \"classe\"]])\nimprimir(novo, tinta=\"urucum\", nome=\"Casos por 10 mil, suavizado\", coluna=\"taxa\")",
+    "en": "import geopandas as gpd\n\nmunicipalities = gpd.read_file(\"municipalities.geojson\")\n\ndef smooth(cases, people):\n    mean = sum(cases) / sum(people)\n    rates = [c / p for c, p in zip(cases, people)]\n    total, n = sum(people), len(people)\n    variance = sum(p * (t - mean) ** 2 for t, p in zip(rates, people)) / total - mean / (total / n)\n    variance = max(variance, 0)\n    r = []\n    for t, p in zip(rates, people):\n        weight = variance / (variance + mean / p) if mean else 0\n        r.append(weight * t + (1 - weight) * mean)\n    return r\n\ndef repair_map(layer):\n    r = layer.copy()\n    r[\"rate\"] = r[\"cases\"] / r[\"population\"]\n    r[\"class\"] = 1\n    return r\n\nnew = repair_map(municipalities)\nprint(new[[\"name\", \"rate\", \"class\"]])\nstamp(new, ink=\"annatto\", name=\"Cases per 10,000, smoothed\", column=\"rate\")"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\n\nmunicipios = gpd.read_file(\"municipios.geojson\")\n\ndef suavizar(casos, pessoas):\n    media = sum(casos) / sum(pessoas)\n    taxas = [c / p for c, p in zip(casos, pessoas)]\n    total, n = sum(pessoas), len(pessoas)\n    variancia = sum(p * (t - media) ** 2 for t, p in zip(taxas, pessoas)) / total - media / (total / n)\n    variancia = max(variancia, 0)\n    r = []\n    for t, p in zip(taxas, pessoas):\n        peso = variancia / (variancia + media / p) if media else 0\n        r.append(peso * t + (1 - peso) * media)\n    return r\n\ndef consertar_mapa(camada):\n    r = camada.copy()\n    bons = r[\"casos\"].notna() & (r[\"populacao\"] > 0)\n    r[\"taxa\"] = float(\"nan\")\n    r.loc[bons, \"taxa\"] = [t * 10000 for t in suavizar(list(r[\"casos\"][bons]), list(r[\"populacao\"][bons]))]\n    cortes = r[\"taxa\"].quantile([0.25, 0.5, 0.75])\n    r[\"classe\"] = [1 + sum(t > c for c in cortes) if b else 0 for t, b in zip(r[\"taxa\"], bons)]\n    return r\n\nnovo = consertar_mapa(municipios)\nprint(novo[[\"nome\", \"taxa\", \"classe\"]])\nimprimir(novo, tinta=\"urucum\", nome=\"Casos por 10 mil, suavizado\", coluna=\"taxa\")",
+    "en": "import geopandas as gpd\n\nmunicipalities = gpd.read_file(\"municipalities.geojson\")\n\ndef smooth(cases, people):\n    mean = sum(cases) / sum(people)\n    rates = [c / p for c, p in zip(cases, people)]\n    total, n = sum(people), len(people)\n    variance = sum(p * (t - mean) ** 2 for t, p in zip(rates, people)) / total - mean / (total / n)\n    variance = max(variance, 0)\n    r = []\n    for t, p in zip(rates, people):\n        weight = variance / (variance + mean / p) if mean else 0\n        r.append(weight * t + (1 - weight) * mean)\n    return r\n\ndef repair_map(layer):\n    r = layer.copy()\n    good_ones = r[\"cases\"].notna() & (r[\"population\"] > 0)\n    r[\"rate\"] = float(\"nan\")\n    r.loc[good_ones, \"rate\"] = [t * 10000 for t in smooth(list(r[\"cases\"][good_ones]), list(r[\"population\"][good_ones]))]\n    breaks = r[\"rate\"].quantile([0.25, 0.5, 0.75])\n    r[\"class\"] = [1 + sum(t > c for c in breaks) if b else 0 for t, b in zip(r[\"rate\"], good_ones)]\n    return r\n\nnew = repair_map(municipalities)\nprint(new[[\"name\", \"rate\", \"class\"]])\nstamp(new, ink=\"annatto\", name=\"Cases per 10,000, smoothed\", column=\"rate\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"consertar_mapa\"))",
+      "fb": "Falta a função `consertar_mapa`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "len(_r1) == len(_m) and list(_r1[\"nome\"]) == list(_m[\"nome\"]) and {\"taxa\", \"classe\"} <= set(_r1.columns)",
+      "fb": "Mantenha todas as linhas, inclusive a do município sem dado, e crie as colunas `taxa` e `classe`."
+     },
+     {
+      "teste": "all((t != t) == (k == 0) for t, k in zip(_r1[\"taxa\"], _q1[1])) and all((t != t) == (k == 0) for t, k in zip(_r2[\"taxa\"], _q2[1]))",
+      "fb": "Lugar sem caso informado, ou sem população, fica com `taxa` vazia (`NaN`). Os demais precisam de número."
+     },
+     {
+      "teste": "_igual([float(t) for t in _r1[\"taxa\"]], _q1[0], 1e-5) and _igual([float(t) for t in _r2[\"taxa\"]], _q2[0], 1e-5)",
+      "fb": "As taxas não batem. Chame `suavizar` só com os lugares que têm dado, e multiplique por 10.000 no fim."
+     },
+     {
+      "teste": "[int(k) for k in _r1[\"classe\"]] == _q1[1] and [int(k) for k in _r2[\"classe\"]] == _q2[1]",
+      "fb": "As classes não batem. Os quartis saem só das taxas válidas, e sem dado é classe 0."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"repair_map\"))",
+      "fb": "The function `repair_map` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "len(_r1) == len(_m) and list(_r1[\"name\"]) == list(_m[\"name\"]) and {\"rate\", \"class\"} <= set(_r1.columns)",
+      "fb": "Keep every row, including the municipality with no data, and create the `rate` and `class` columns."
+     },
+     {
+      "teste": "all((t != t) == (k == 0) for t, k in zip(_r1[\"rate\"], _q1[1])) and all((t != t) == (k == 0) for t, k in zip(_r2[\"rate\"], _q2[1]))",
+      "fb": "A place with no reported cases, or no population, gets a blank `rate` (`NaN`). The others need a number."
+     },
+     {
+      "teste": "_igual([float(t) for t in _r1[\"rate\"]], _q1[0], 1e-5) and _igual([float(t) for t in _r2[\"rate\"]], _q2[0], 1e-5)",
+      "fb": "The rates do not match. Call `smooth` only with places that have data, and multiply by 10,000 at the end."
+     },
+     {
+      "teste": "[int(k) for k in _r1[\"class\"]] == _q1[1] and [int(k) for k in _r2[\"class\"]] == _q2[1]",
+      "fb": "The classes do not match. The quartiles come only from the valid rates, and no data is class 0."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem entra na conta e quem só aparece no mapa?",
+     "en": "Who goes into the sum and who only appears on the map?"
+    },
+    {
+     "pt": "Um filtro `bons`, `r.loc[bons, \"taxa\"] = ...`, e `quantile([0.25, 0.5, 0.75])`, que ignora os vazios.",
+     "en": "A filter `good_ones`, `r.loc[good_ones, \"rate\"] = ...`, and `quantile([0.25, 0.5, 0.75])`, which ignores blanks."
+    },
+    {
+     "pt": "Ao dividir a turma em quatro grupos de altura, meça só quem veio. Quem faltou não é baixo.",
+     "en": "To split a class into four height groups, measure only those present. Whoever is absent is not short."
+    }
+   ],
+   "certo": {
+    "pt": "Três Umbus continua no topo mesmo depois de puxado para a média. Agora dá para acreditar nele.",
+    "en": "Três Umbus is still at the top even after being pulled towards the average. Now you can believe it."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "arquivos": {
+    "pt": {
+     "municipios.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M01\",\"nome\":\"Mandacaru\",\"populacao\":18200,\"casos\":55},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.612,-7.936],[-37.542,-7.953],[-37.469,-7.946],[-37.399,-7.929],[-37.327,-7.926],[-37.256,-7.923],[-37.185,-7.915],[-37.118,-7.888],[-37.046,-7.88],[-37.061,-7.827],[-37.1,-7.79],[-37.095,-7.737],[-37.105,-7.685],[-37.144,-7.648],[-37.163,-7.599],[-37.174,-7.548],[-37.186,-7.497],[-37.229,-7.503],[-37.269,-7.485],[-37.304,-7.463],[-37.332,-7.43],[-37.372,-7.432],[-37.41,-7.45],[-37.45,-7.45],[-37.49,-7.458],[-37.496,-7.521],[-37.526,-7.577],[-37.52,-7.64],[-37.535,-7.701],[-37.56,-7.759],[-37.598,-7.81],[-37.595,-7.874],[-37.612,-7.936]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M02\",\"nome\":\"Alto do Sino\",\"populacao\":9400,\"casos\":47},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.046,-7.88],[-36.969,-7.877],[-36.891,-7.872],[-36.815,-7.859],[-36.742,-7.829],[-36.665,-7.824],[-36.588,-7.831],[-36.512,-7.845],[-36.435,-7.838],[-36.43,-7.784],[-36.442,-7.73],[-36.461,-7.679],[-36.491,-7.633],[-36.509,-7.581],[-36.501,-7.527],[-36.519,-7.476],[-36.52,-7.422],[-36.598,-7.455],[-36.683,-7.467],[-36.767,-7.469],[-36.851,-7.479],[-36.934,-7.463],[-37.019,-7.467],[-37.102,-7.485],[-37.186,-7.497],[-37.174,-7.548],[-37.163,-7.599],[-37.144,-7.648],[-37.105,-7.685],[-37.095,-7.737],[-37.1,-7.79],[-37.061,-7.827],[-37.046,-7.88]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M03\",\"nome\":\"Pedra Solta\",\"populacao\":412,\"casos\":3},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.435,-7.838],[-36.388,-7.85],[-36.348,-7.876],[-36.301,-7.884],[-36.254,-7.882],[-36.23,-7.923],[-36.197,-7.957],[-36.166,-7.994],[-36.121,-8.012],[-36.121,-7.942],[-36.115,-7.872],[-36.104,-7.802],[-36.1,-7.732],[-36.108,-7.662],[-36.117,-7.592],[-36.152,-7.53],[-36.162,-7.459],[-36.203,-7.436],[-36.25,-7.43],[-36.297,-7.425],[-36.341,-7.442],[-36.387,-7.445],[-36.43,-7.428],[-36.476,-7.434],[-36.52,-7.422],[-36.519,-7.476],[-36.501,-7.527],[-36.509,-7.581],[-36.491,-7.633],[-36.461,-7.679],[-36.442,-7.73],[-36.43,-7.784],[-36.435,-7.838]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M04\",\"nome\":\"Ribeira Nova\",\"populacao\":26100,\"casos\":63},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.121,-8.012],[-36.043,-8.002],[-35.967,-8.016],[-35.89,-8.01],[-35.816,-7.986],[-35.748,-7.949],[-35.671,-7.936],[-35.597,-7.913],[-35.52,-7.911],[-35.509,-7.859],[-35.524,-7.809],[-35.543,-7.76],[-35.536,-7.707],[-35.517,-7.658],[-35.511,-7.606],[-35.527,-7.556],[-35.531,-7.503],[-35.611,-7.513],[-35.69,-7.499],[-35.769,-7.496],[-35.848,-7.505],[-35.928,-7.493],[-36.003,-7.464],[-36.083,-7.467],[-36.162,-7.459],[-36.152,-7.53],[-36.117,-7.592],[-36.108,-7.662],[-36.1,-7.732],[-36.104,-7.802],[-36.115,-7.872],[-36.121,-7.942],[-36.121,-8.012]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M05\",\"nome\":\"Juazeiro Alto\",\"populacao\":12800,\"casos\":41},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.49,-7.458],[-37.45,-7.45],[-37.41,-7.45],[-37.372,-7.432],[-37.332,-7.43],[-37.304,-7.463],[-37.269,-7.485],[-37.229,-7.503],[-37.186,-7.497],[-37.184,-7.419],[-37.175,-7.342],[-37.161,-7.265],[-37.159,-7.186],[-37.187,-7.112],[-37.192,-7.033],[-37.181,-6.955],[-37.186,-6.876],[-37.237,-6.894],[-37.285,-6.916],[-37.334,-6.937],[-37.386,-6.95],[-37.439,-6.96],[-37.493,-6.953],[-37.548,-6.953],[-37.598,-6.929],[-37.588,-6.997],[-37.574,-7.065],[-37.545,-7.128],[-37.508,-7.186],[-37.504,-7.255],[-37.491,-7.322],[-37.504,-7.39],[-37.49,-7.458]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M06\",\"nome\":\"Serra do Baião\",\"populacao\":142000,\"casos\":284},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.186,-7.497],[-37.102,-7.485],[-37.019,-7.467],[-36.934,-7.463],[-36.851,-7.479],[-36.767,-7.469],[-36.683,-7.467],[-36.598,-7.455],[-36.52,-7.422],[-36.526,-7.371],[-36.51,-7.323],[-36.535,-7.28],[-36.551,-7.232],[-36.576,-7.187],[-36.577,-7.135],[-36.604,-7.091],[-36.649,-7.066],[-36.712,-7.032],[-36.776,-7.0],[-36.848,-6.991],[-36.913,-6.958],[-36.978,-6.925],[-37.05,-6.918],[-37.12,-6.902],[-37.186,-6.876],[-37.181,-6.955],[-37.192,-7.033],[-37.187,-7.112],[-37.159,-7.186],[-37.161,-7.265],[-37.175,-7.342],[-37.184,-7.419],[-37.186,-7.497]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M07\",\"nome\":\"Cacimba Funda\",\"populacao\":21500,\"casos\":97},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.52,-7.422],[-36.476,-7.434],[-36.43,-7.428],[-36.387,-7.445],[-36.341,-7.442],[-36.297,-7.425],[-36.25,-7.43],[-36.203,-7.436],[-36.162,-7.459],[-36.172,-7.383],[-36.169,-7.307],[-36.159,-7.231],[-36.132,-7.159],[-36.131,-7.083],[-36.107,-7.01],[-36.077,-6.94],[-36.055,-6.868],[-36.134,-6.876],[-36.212,-6.889],[-36.289,-6.91],[-36.358,-6.95],[-36.437,-6.96],[-36.512,-6.987],[-36.579,-7.029],[-36.649,-7.066],[-36.604,-7.091],[-36.577,-7.135],[-36.576,-7.187],[-36.551,-7.232],[-36.535,-7.28],[-36.51,-7.323],[-36.526,-7.371],[-36.52,-7.422]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M08\",\"nome\":\"Três Umbus\",\"populacao\":7600,\"casos\":50},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.162,-7.459],[-36.083,-7.467],[-36.003,-7.464],[-35.928,-7.493],[-35.848,-7.505],[-35.769,-7.496],[-35.69,-7.499],[-35.611,-7.513],[-35.531,-7.503],[-35.516,-7.419],[-35.496,-7.335],[-35.473,-7.251],[-35.473,-7.165],[-35.459,-7.08],[-35.436,-6.997],[-35.427,-6.91],[-35.391,-6.831],[-35.474,-6.82],[-35.558,-6.828],[-35.642,-6.821],[-35.725,-6.812],[-35.809,-6.817],[-35.892,-6.827],[-35.976,-6.841],[-36.055,-6.868],[-36.077,-6.94],[-36.107,-7.01],[-36.131,-7.083],[-36.132,-7.159],[-36.159,-7.231],[-36.169,-7.307],[-36.172,-7.383],[-36.162,-7.459]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M09\",\"nome\":\"Barro Vermelho\",\"populacao\":15300,\"casos\":38},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.598,-6.929],[-37.548,-6.953],[-37.493,-6.953],[-37.439,-6.96],[-37.386,-6.95],[-37.334,-6.937],[-37.285,-6.916],[-37.237,-6.894],[-37.186,-6.876],[-37.165,-6.835],[-37.139,-6.797],[-37.105,-6.767],[-37.071,-6.736],[-37.041,-6.699],[-37.025,-6.654],[-37.033,-6.607],[-37.03,-6.56],[-37.108,-6.53],[-37.189,-6.509],[-37.273,-6.512],[-37.356,-6.504],[-37.44,-6.5],[-37.518,-6.469],[-37.601,-6.465],[-37.682,-6.447],[-37.67,-6.509],[-37.668,-6.572],[-37.649,-6.632],[-37.611,-6.683],[-37.597,-6.744],[-37.586,-6.805],[-37.596,-6.867],[-37.598,-6.929]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M10\",\"nome\":\"Lajedo Grande\",\"populacao\":11900,\"casos\":null},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.186,-6.876],[-37.12,-6.902],[-37.05,-6.918],[-36.978,-6.925],[-36.913,-6.958],[-36.848,-6.991],[-36.776,-7.0],[-36.712,-7.032],[-36.649,-7.066],[-36.641,-7.001],[-36.616,-6.939],[-36.628,-6.874],[-36.617,-6.808],[-36.609,-6.742],[-36.581,-6.683],[-36.564,-6.62],[-36.553,-6.556],[-36.613,-6.558],[-36.672,-6.573],[-36.73,-6.552],[-36.791,-6.55],[-36.852,-6.548],[-36.91,-6.565],[-36.97,-6.563],[-37.03,-6.56],[-37.033,-6.607],[-37.025,-6.654],[-37.041,-6.699],[-37.071,-6.736],[-37.105,-6.767],[-37.139,-6.797],[-37.165,-6.835],[-37.186,-6.876]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M11\",\"nome\":\"Feira Velha\",\"populacao\":64300,\"casos\":148},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.649,-7.066],[-36.579,-7.029],[-36.512,-6.987],[-36.437,-6.96],[-36.358,-6.95],[-36.289,-6.91],[-36.212,-6.889],[-36.134,-6.876],[-36.055,-6.868],[-36.057,-6.81],[-36.06,-6.752],[-36.069,-6.694],[-36.09,-6.64],[-36.06,-6.589],[-36.045,-6.533],[-36.037,-6.475],[-36.035,-6.416],[-36.096,-6.447],[-36.164,-6.455],[-36.23,-6.466],[-36.297,-6.474],[-36.365,-6.482],[-36.425,-6.515],[-36.492,-6.526],[-36.553,-6.556],[-36.564,-6.62],[-36.581,-6.683],[-36.609,-6.742],[-36.617,-6.808],[-36.628,-6.874],[-36.616,-6.939],[-36.641,-7.001],[-36.649,-7.066]]]}},{\"type\":\"Feature\",\"properties\":{\"codigo\":\"M12\",\"nome\":\"Poço da Onça\",\"populacao\":5200,\"casos\":13},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.055,-6.868],[-35.976,-6.841],[-35.892,-6.827],[-35.809,-6.817],[-35.725,-6.812],[-35.642,-6.821],[-35.558,-6.828],[-35.474,-6.82],[-35.391,-6.831],[-35.4,-6.775],[-35.398,-6.719],[-35.383,-6.664],[-35.364,-6.611],[-35.364,-6.554],[-35.374,-6.498],[-35.41,-6.453],[-35.432,-6.4],[-35.504,-6.425],[-35.581,-6.431],[-35.655,-6.451],[-35.732,-6.456],[-35.809,-6.447],[-35.886,-6.457],[-35.964,-6.449],[-36.035,-6.416],[-36.037,-6.475],[-36.045,-6.533],[-36.06,-6.589],[-36.09,-6.64],[-36.069,-6.694],[-36.06,-6.752],[-36.057,-6.81],[-36.055,-6.868]]]}}]}"
+    },
+    "en": {
+     "municipalities.geojson": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"properties\":{\"code\":\"M01\",\"name\":\"Mandacaru\",\"population\":18200,\"cases\":55},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.612,-7.936],[-37.542,-7.953],[-37.469,-7.946],[-37.399,-7.929],[-37.327,-7.926],[-37.256,-7.923],[-37.185,-7.915],[-37.118,-7.888],[-37.046,-7.88],[-37.061,-7.827],[-37.1,-7.79],[-37.095,-7.737],[-37.105,-7.685],[-37.144,-7.648],[-37.163,-7.599],[-37.174,-7.548],[-37.186,-7.497],[-37.229,-7.503],[-37.269,-7.485],[-37.304,-7.463],[-37.332,-7.43],[-37.372,-7.432],[-37.41,-7.45],[-37.45,-7.45],[-37.49,-7.458],[-37.496,-7.521],[-37.526,-7.577],[-37.52,-7.64],[-37.535,-7.701],[-37.56,-7.759],[-37.598,-7.81],[-37.595,-7.874],[-37.612,-7.936]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M02\",\"name\":\"Alto do Sino\",\"population\":9400,\"cases\":47},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.046,-7.88],[-36.969,-7.877],[-36.891,-7.872],[-36.815,-7.859],[-36.742,-7.829],[-36.665,-7.824],[-36.588,-7.831],[-36.512,-7.845],[-36.435,-7.838],[-36.43,-7.784],[-36.442,-7.73],[-36.461,-7.679],[-36.491,-7.633],[-36.509,-7.581],[-36.501,-7.527],[-36.519,-7.476],[-36.52,-7.422],[-36.598,-7.455],[-36.683,-7.467],[-36.767,-7.469],[-36.851,-7.479],[-36.934,-7.463],[-37.019,-7.467],[-37.102,-7.485],[-37.186,-7.497],[-37.174,-7.548],[-37.163,-7.599],[-37.144,-7.648],[-37.105,-7.685],[-37.095,-7.737],[-37.1,-7.79],[-37.061,-7.827],[-37.046,-7.88]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M03\",\"name\":\"Pedra Solta\",\"population\":412,\"cases\":3},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.435,-7.838],[-36.388,-7.85],[-36.348,-7.876],[-36.301,-7.884],[-36.254,-7.882],[-36.23,-7.923],[-36.197,-7.957],[-36.166,-7.994],[-36.121,-8.012],[-36.121,-7.942],[-36.115,-7.872],[-36.104,-7.802],[-36.1,-7.732],[-36.108,-7.662],[-36.117,-7.592],[-36.152,-7.53],[-36.162,-7.459],[-36.203,-7.436],[-36.25,-7.43],[-36.297,-7.425],[-36.341,-7.442],[-36.387,-7.445],[-36.43,-7.428],[-36.476,-7.434],[-36.52,-7.422],[-36.519,-7.476],[-36.501,-7.527],[-36.509,-7.581],[-36.491,-7.633],[-36.461,-7.679],[-36.442,-7.73],[-36.43,-7.784],[-36.435,-7.838]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M04\",\"name\":\"Ribeira Nova\",\"population\":26100,\"cases\":63},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.121,-8.012],[-36.043,-8.002],[-35.967,-8.016],[-35.89,-8.01],[-35.816,-7.986],[-35.748,-7.949],[-35.671,-7.936],[-35.597,-7.913],[-35.52,-7.911],[-35.509,-7.859],[-35.524,-7.809],[-35.543,-7.76],[-35.536,-7.707],[-35.517,-7.658],[-35.511,-7.606],[-35.527,-7.556],[-35.531,-7.503],[-35.611,-7.513],[-35.69,-7.499],[-35.769,-7.496],[-35.848,-7.505],[-35.928,-7.493],[-36.003,-7.464],[-36.083,-7.467],[-36.162,-7.459],[-36.152,-7.53],[-36.117,-7.592],[-36.108,-7.662],[-36.1,-7.732],[-36.104,-7.802],[-36.115,-7.872],[-36.121,-7.942],[-36.121,-8.012]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M05\",\"name\":\"Juazeiro Alto\",\"population\":12800,\"cases\":41},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.49,-7.458],[-37.45,-7.45],[-37.41,-7.45],[-37.372,-7.432],[-37.332,-7.43],[-37.304,-7.463],[-37.269,-7.485],[-37.229,-7.503],[-37.186,-7.497],[-37.184,-7.419],[-37.175,-7.342],[-37.161,-7.265],[-37.159,-7.186],[-37.187,-7.112],[-37.192,-7.033],[-37.181,-6.955],[-37.186,-6.876],[-37.237,-6.894],[-37.285,-6.916],[-37.334,-6.937],[-37.386,-6.95],[-37.439,-6.96],[-37.493,-6.953],[-37.548,-6.953],[-37.598,-6.929],[-37.588,-6.997],[-37.574,-7.065],[-37.545,-7.128],[-37.508,-7.186],[-37.504,-7.255],[-37.491,-7.322],[-37.504,-7.39],[-37.49,-7.458]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M06\",\"name\":\"Serra do Baião\",\"population\":142000,\"cases\":284},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.186,-7.497],[-37.102,-7.485],[-37.019,-7.467],[-36.934,-7.463],[-36.851,-7.479],[-36.767,-7.469],[-36.683,-7.467],[-36.598,-7.455],[-36.52,-7.422],[-36.526,-7.371],[-36.51,-7.323],[-36.535,-7.28],[-36.551,-7.232],[-36.576,-7.187],[-36.577,-7.135],[-36.604,-7.091],[-36.649,-7.066],[-36.712,-7.032],[-36.776,-7.0],[-36.848,-6.991],[-36.913,-6.958],[-36.978,-6.925],[-37.05,-6.918],[-37.12,-6.902],[-37.186,-6.876],[-37.181,-6.955],[-37.192,-7.033],[-37.187,-7.112],[-37.159,-7.186],[-37.161,-7.265],[-37.175,-7.342],[-37.184,-7.419],[-37.186,-7.497]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M07\",\"name\":\"Cacimba Funda\",\"population\":21500,\"cases\":97},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.52,-7.422],[-36.476,-7.434],[-36.43,-7.428],[-36.387,-7.445],[-36.341,-7.442],[-36.297,-7.425],[-36.25,-7.43],[-36.203,-7.436],[-36.162,-7.459],[-36.172,-7.383],[-36.169,-7.307],[-36.159,-7.231],[-36.132,-7.159],[-36.131,-7.083],[-36.107,-7.01],[-36.077,-6.94],[-36.055,-6.868],[-36.134,-6.876],[-36.212,-6.889],[-36.289,-6.91],[-36.358,-6.95],[-36.437,-6.96],[-36.512,-6.987],[-36.579,-7.029],[-36.649,-7.066],[-36.604,-7.091],[-36.577,-7.135],[-36.576,-7.187],[-36.551,-7.232],[-36.535,-7.28],[-36.51,-7.323],[-36.526,-7.371],[-36.52,-7.422]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M08\",\"name\":\"Três Umbus\",\"population\":7600,\"cases\":50},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.162,-7.459],[-36.083,-7.467],[-36.003,-7.464],[-35.928,-7.493],[-35.848,-7.505],[-35.769,-7.496],[-35.69,-7.499],[-35.611,-7.513],[-35.531,-7.503],[-35.516,-7.419],[-35.496,-7.335],[-35.473,-7.251],[-35.473,-7.165],[-35.459,-7.08],[-35.436,-6.997],[-35.427,-6.91],[-35.391,-6.831],[-35.474,-6.82],[-35.558,-6.828],[-35.642,-6.821],[-35.725,-6.812],[-35.809,-6.817],[-35.892,-6.827],[-35.976,-6.841],[-36.055,-6.868],[-36.077,-6.94],[-36.107,-7.01],[-36.131,-7.083],[-36.132,-7.159],[-36.159,-7.231],[-36.169,-7.307],[-36.172,-7.383],[-36.162,-7.459]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M09\",\"name\":\"Barro Vermelho\",\"population\":15300,\"cases\":38},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.598,-6.929],[-37.548,-6.953],[-37.493,-6.953],[-37.439,-6.96],[-37.386,-6.95],[-37.334,-6.937],[-37.285,-6.916],[-37.237,-6.894],[-37.186,-6.876],[-37.165,-6.835],[-37.139,-6.797],[-37.105,-6.767],[-37.071,-6.736],[-37.041,-6.699],[-37.025,-6.654],[-37.033,-6.607],[-37.03,-6.56],[-37.108,-6.53],[-37.189,-6.509],[-37.273,-6.512],[-37.356,-6.504],[-37.44,-6.5],[-37.518,-6.469],[-37.601,-6.465],[-37.682,-6.447],[-37.67,-6.509],[-37.668,-6.572],[-37.649,-6.632],[-37.611,-6.683],[-37.597,-6.744],[-37.586,-6.805],[-37.596,-6.867],[-37.598,-6.929]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M10\",\"name\":\"Lajedo Grande\",\"population\":11900,\"cases\":null},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-37.186,-6.876],[-37.12,-6.902],[-37.05,-6.918],[-36.978,-6.925],[-36.913,-6.958],[-36.848,-6.991],[-36.776,-7.0],[-36.712,-7.032],[-36.649,-7.066],[-36.641,-7.001],[-36.616,-6.939],[-36.628,-6.874],[-36.617,-6.808],[-36.609,-6.742],[-36.581,-6.683],[-36.564,-6.62],[-36.553,-6.556],[-36.613,-6.558],[-36.672,-6.573],[-36.73,-6.552],[-36.791,-6.55],[-36.852,-6.548],[-36.91,-6.565],[-36.97,-6.563],[-37.03,-6.56],[-37.033,-6.607],[-37.025,-6.654],[-37.041,-6.699],[-37.071,-6.736],[-37.105,-6.767],[-37.139,-6.797],[-37.165,-6.835],[-37.186,-6.876]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M11\",\"name\":\"Feira Velha\",\"population\":64300,\"cases\":148},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.649,-7.066],[-36.579,-7.029],[-36.512,-6.987],[-36.437,-6.96],[-36.358,-6.95],[-36.289,-6.91],[-36.212,-6.889],[-36.134,-6.876],[-36.055,-6.868],[-36.057,-6.81],[-36.06,-6.752],[-36.069,-6.694],[-36.09,-6.64],[-36.06,-6.589],[-36.045,-6.533],[-36.037,-6.475],[-36.035,-6.416],[-36.096,-6.447],[-36.164,-6.455],[-36.23,-6.466],[-36.297,-6.474],[-36.365,-6.482],[-36.425,-6.515],[-36.492,-6.526],[-36.553,-6.556],[-36.564,-6.62],[-36.581,-6.683],[-36.609,-6.742],[-36.617,-6.808],[-36.628,-6.874],[-36.616,-6.939],[-36.641,-7.001],[-36.649,-7.066]]]}},{\"type\":\"Feature\",\"properties\":{\"code\":\"M12\",\"name\":\"Poço da Onça\",\"population\":5200,\"cases\":13},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[-36.055,-6.868],[-35.976,-6.841],[-35.892,-6.827],[-35.809,-6.817],[-35.725,-6.812],[-35.642,-6.821],[-35.558,-6.828],[-35.474,-6.82],[-35.391,-6.831],[-35.4,-6.775],[-35.398,-6.719],[-35.383,-6.664],[-35.364,-6.611],[-35.364,-6.554],[-35.374,-6.498],[-35.41,-6.453],[-35.432,-6.4],[-35.504,-6.425],[-35.581,-6.431],[-35.655,-6.451],[-35.732,-6.456],[-35.809,-6.447],[-35.886,-6.457],[-35.964,-6.449],[-36.035,-6.416],[-36.037,-6.475],[-36.045,-6.533],[-36.06,-6.589],[-36.09,-6.64],[-36.069,-6.694],[-36.06,-6.752],[-36.057,-6.81],[-36.055,-6.868]]]}}]}"
+    }
+   },
+   "provas": {
+    "pt": "import geopandas as _g\nfrom shapely.geometry import box as _x\n_m = _g.read_file(\"municipios.geojson\")\n_m2 = _g.GeoDataFrame({\"nome\": list(\"abcdefgh\"), \"casos\": [0, 3, None, 60, 150, 4, 0, 9], \"populacao\": [400, 500, 900, 20000, 90000, 3000, 0, 700]}, geometry=[_x(i, 0, i + 1, 1) for i in range(8)], crs=4326)\ndef _ref(d):\n    c, p = [float(v) for v in d[\"casos\"]], [float(v) for v in d[\"populacao\"]]\n    ok = [a == a and b > 0 for a, b in zip(c, p)]\n    a, b = [v for v, o in zip(c, ok) if o], [v for v, o in zip(p, ok) if o]\n    m, tt = sum(a) / sum(b), sum(b)\n    v = max(0, sum(y * (x / y - m) ** 2 for x, y in zip(a, b)) / tt - m / (tt / len(b)))\n    t = [10000 * (m + v / (v + m / y) * (x / y - m)) if o else float(\"nan\") for x, y, o in zip(c, p, ok)]\n    s = sorted(x for x in t if x == x)\n    q = [s[int(h)] + (h - int(h)) * (s[min(int(h) + 1, len(s) - 1)] - s[int(h)]) for h in ((len(s) - 1) * f for f in (.25, .5, .75))]\n    return t, [1 + sum(x > k + 1e-9 for k in q) if o else 0 for x, o in zip(t, ok)]\n_q1, _q2 = _ref(_m), _ref(_m2)\n_r1, _r2 = consertar_mapa(_m.copy()), consertar_mapa(_m2.copy())",
+    "en": "import geopandas as _g\nfrom shapely.geometry import box as _x\n_m = _g.read_file(\"municipalities.geojson\")\n_m2 = _g.GeoDataFrame({\"name\": list(\"abcdefgh\"), \"cases\": [0, 3, None, 60, 150, 4, 0, 9], \"population\": [400, 500, 900, 20000, 90000, 3000, 0, 700]}, geometry=[_x(i, 0, i + 1, 1) for i in range(8)], crs=4326)\ndef _ref(d):\n    c, p = [float(v) for v in d[\"cases\"]], [float(v) for v in d[\"population\"]]\n    ok = [a == a and b > 0 for a, b in zip(c, p)]\n    a, b = [v for v, o in zip(c, ok) if o], [v for v, o in zip(p, ok) if o]\n    m, tt = sum(a) / sum(b), sum(b)\n    v = max(0, sum(y * (x / y - m) ** 2 for x, y in zip(a, b)) / tt - m / (tt / len(b)))\n    t = [10000 * (m + v / (v + m / y) * (x / y - m)) if o else float(\"nan\") for x, y, o in zip(c, p, ok)]\n    s = sorted(x for x in t if x == x)\n    q = [s[int(h)] + (h - int(h)) * (s[min(int(h) + 1, len(s) - 1)] - s[int(h)]) for h in ((len(s) - 1) * f for f in (.25, .5, .75))]\n    return t, [1 + sum(x > k + 1e-9 for k in q) if o else 0 for x, o in zip(t, ok)]\n_q1, _q2 = _ref(_m), _ref(_m2)\n_r1, _r2 = repair_map(_m.copy()), repair_map(_m2.copy())"
+   },
+   "id": "a07.5"
+  }
+ ],
+ "diario": {
+  "pt": "Lugar pequeno muda de cor por **um caso**. A suavização puxa quem tem pouca gente para a média. Mude a grade e veja o que **sobrevive**. Quadro sem dado não entra nos cortes.",
+  "en": "A small place changes colour with **one case**. Smoothing pulls places with few people towards the average. Change the grid and see what **survives**. Squares with no data stay out of the breaks."
+ }
+}
