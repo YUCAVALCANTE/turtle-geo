@@ -206,7 +206,7 @@ def dois_postos(grafo, candidatos, pessoas, limite):
     return (candidatos[0], candidatos[1]), 0
 ''' + _FIM, _S4,
         [('_igual(_t(dois_postos(_g, ["a", "b", "c"], _q, 30)), (("b", "c"), 180))', "Os dois melhores sozinhos, `a` e `b`, atendem a mesma gente. O par `b` e `c` atende 180. Some a **união**, sem contar ninguém duas vezes.", "The two best on their own, `a` and `b`, serve the same people. The pair `b` and `c` serves 180. Add up the **union**, counting nobody twice."),
-         ('_igual(_t(dois_postos(_h, sorted(_h), _ps[0], 60)), _ref(_ps[0], 60))', "Falhou numa rede de 10 comunidades. Use quem chega **ao** posto, e teste todos os pares.", "It failed on a network of 10 communities. Use who gets **to** the post, and test every pair."),
+         ('_igual(_t(dois_postos(_h, sorted(_h), _u1, 60)), _ref(_u1, 60))', "Falhou numa rede de 10 comunidades. Use quem chega **ao** posto, teste todos os pares e, no empate, fique com o primeiro.", "It failed on a network of 10 communities. Use who gets **to** the post, test every pair and, on a tie, keep the first."),
          ('all(_igual(_t(dois_postos(_h, sorted(_h, reverse=True), q, l)), _ref(q, l)) for q in _ps for l in (20, 45, 400))', "Falhou no empate, ou quando os candidatos chegam fora de ordem. Ordene-os antes e troque de par só se o total for **maior**.", "It failed on a tie, or when the candidates arrive out of order. Sort them first and change pair only if the total is **larger**.")],
         [("Quantos pares existem, e o que medir em cada um?", "How many pairs are there, and what do you measure in each?"), ("Guarde o conjunto de quem chega a cada candidato. Para o par, `alcance[a] | alcance[b]`.", "Store the set of who reaches each candidate. For the pair, `reach[a] | reach[b]`."), ("Duas goleiras excelentes não fazem o melhor time de dois. Conte o que a dupla cobre.", "Two excellent goalkeepers do not make the best team of two. Count what the pair covers.")],
         ("Você resolveu um problema de localização com cobertura máxima, testando todos os pares.", "You solved a maximum coverage location problem by testing every pair."),
@@ -222,10 +222,11 @@ _h = _nx.DiGraph()
 for _i in range(10):
     for _j in {(_i + 1) % 10, _z.randrange(10), _z.randrange(10)} - {_i}:
         _h.add_edge(f"p{_i}", f"p{_j}", minutos=_z.randint(10, 90))
+_u1 = {f"p{i}": 100 + 7 * i ** 2 for i in range(10)}
 _ps = [{f"p{i}": _z.choice([100, 200, 300]) for i in range(10)} for _ in range(5)]
 def _ref(q, l):
     d = dict(_nx.all_pairs_dijkstra_path_length(_h, weight="minutos"))
     m = [((a, b), sum(n for v, n in q.items() if min(d[v][a], d[v][b]) <= l)) for a, b in _cb(sorted(_h), 2)]
     return max(m, key=lambda p: p[1])''',
-        erradas=[([("sum(n for v, n in pessoas.items() if v in alcance[a] | alcance[b])", "sum(n for v, n in pessoas.items() if v in alcance[a]) + sum(n for v, n in pessoas.items() if v in alcance[b])")], 1), ([(".reverse()", "")], 1), ([("total > melhor[1]", "total >= melhor[1]")], 3)], pacotes=NX, semMapa=True),
+        erradas=[([("sum(n for v, n in pessoas.items() if v in alcance[a] | alcance[b])", "sum(n for v, n in pessoas.items() if v in alcance[a]) + sum(n for v, n in pessoas.items() if v in alcance[b])")], 1), ([(".reverse()", "")], 1), ([("total > melhor[1]", "total >= melhor[1]")], 2)], pacotes=NX, semMapa=True),
 ], ("Rede com sentido usa `DiGraph`, e cada seta tem o seu tempo. Para saber quem chega **ao** posto, vire as setas. O melhor par vem da **união** do que cada um atende.", "A network with direction uses `DiGraph`, and each arrow has its own time. To know who gets **to** the post, turn the arrows round. The best pair comes from the **union** of what each one serves."), quem="siri")
