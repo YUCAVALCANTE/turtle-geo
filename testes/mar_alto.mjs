@@ -40,7 +40,8 @@ async function pagina(estado, opts = {}) {
   });
   if (estado) await ctx.addInitScript(e => { if (location.protocol !== 'about:' && !localStorage.getItem('turtle-geo:v1')) localStorage.setItem('turtle-geo:v1', JSON.stringify(e)); }, estado);
   const p = await ctx.newPage();
-  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push(m.text()); });
+  // TopologyException: a03.5 derruba o GEOS de propósito, e o Pyodide avisa no console
+  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|TopologyException/.test(m.text())) erros.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.startsWith('/code-fauna/')) erros.push(`${r.status()} ${r.url()}`); });
   p.on('pageerror', e => erros.push('PAGEERROR ' + e.message));
   return p;
@@ -69,8 +70,18 @@ async function jogar(p, id) {
         testouErro = true;
         ok(!(await rodarCodigo(p, tx(ex.base) + '\n# rascunho\n')), `${ex.id}: o código inicial passou`);
         ok((await p.locator('.foco-retorno').innerText()).length > 30, `${ex.id}: errou sem explicação`);
+        if (/^def /m.test(tx(ex.base))) { // uma função que estoura só nos testes escondidos é erro da pessoa, não falta de Python
+          const nome = tx(ex.solucao).match(/^def (\w+)/m)[1];
+          ok(!(await rodarCodigo(p, `def ${nome}(*a, **k):\n    raise ValueError("de propósito")\n# rascunho\n`)), `${ex.id}: função que estoura passou`);
+          ok(!/O Python não abriu|Python did not open/.test(await p.locator('.foco-retorno').innerText()), `${ex.id}: erro da pessoa virou falha do Python`);
+        }
         await ir(p, `mar-alto/${id}`, '.foco textarea');
         ok((await p.locator('.foco textarea').inputValue()).includes('# rascunho'), `${ex.id}: o rascunho se perdeu ao recarregar`);
+      }
+      if (ex.id === 'a03.5') { // unir sem consertar derruba o GEOS no navegador: vira erro explicado, e a tentativa seguinte roda
+        ok(!(await rodarCodigo(p, tx(ex.solucao).replace(/^    return unary_union.*$/m, '    return g'))), 'a03.5: unir sem consertar passou');
+        const msg = await p.locator('.foco-retorno').innerText();
+        ok(/forma inválida|invalid shape/i.test(msg), `a03.5: o erro do GEOS não foi explicado: ${msg.slice(0, 120)}`);
       }
       const passou = await rodarCodigo(p, tx(ex.solucao));
       ok(passou, `${ex.id}: a solução não passou: ${passou ? '' : (await p.locator('.foco-retorno').innerText()).slice(0, 240)}`);

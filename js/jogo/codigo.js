@@ -20,6 +20,7 @@ function traduzErro(e) {
     TypeError: () => L('Os tipos não combinam: talvez um texto no lugar de um número, ou um argumento a mais ou a menos.', 'The types do not match: perhaps text where a number should be, or one argument too many or too few.'),
     ModuleNotFoundError: () => L(`A biblioteca \`${nome}\` não está disponível nesta missão.`, `The library \`${nome}\` is not available in this mission.`),
     FileNotFoundError: () => L('Esse arquivo não existe aqui. Confira o nome na lista de dados da missão.', 'That file does not exist here. Check the name in the mission data list.'),
+    GEOSException: () => L('Uma forma inválida entrou numa conta de união ou cruzamento, e o Shapely desistiu. Conserte cada forma antes de unir ou cruzar.', 'An invalid shape went into a union or overlay, and Shapely gave up. Repair each shape before joining or crossing it.'),
     ZeroDivisionError: () => L('Alguma conta dividiu por zero.', 'Something was divided by zero.'),
     Tempo: () => L('O código passou de 15 segundos e foi interrompido. Tem algum laço que não termina?', 'The code ran for over 15 seconds and was stopped. Is there a loop that never ends?'),
   };
@@ -74,7 +75,7 @@ export function exercicioCodigo(c) {
   function prova(r) {
     if (!av || !r.ok) return null;
     if (r.nota?.veio) return h('dl', { class: 'prova' }, [[L('Teste', 'Test'), r.nota.chamada], [L('Devolveu', 'Returned'), r.nota.veio], [L('Esperado', 'Expected'), r.nota.quer]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, h('code', {}, b)))));
-    if (r.falha) return h('dl', { class: 'prova' }, h('div', {}, h('dt', {}, L('No teste, o Python parou', 'In the test, Python stopped')), h('dd', {}, h('code', {}, r.nota?.chamada ? `${r.nota.chamada}\n${r.falha}` : r.falha))));
+    if (r.quebra) return h('dl', { class: 'prova' }, h('div', {}, h('dt', {}, L('No teste, o Python parou', 'In the test, Python stopped')), h('dd', {}, h('code', {}, r.nota?.chamada ? `${r.nota.chamada}\n${r.quebra}` : r.quebra))));
     return null;
   }
   function semPython() {

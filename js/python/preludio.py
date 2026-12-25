@@ -244,14 +244,14 @@ def _rodar(pedido):
                 try:
                     exec(compile(ast.Module([bloco], []), "<provas>", "exec"), ns)
                 except Exception as e:  # noqa: BLE001
-                    r.setdefault("falha", f"{type(e).__name__}: {e}"[:300])
+                    r.setdefault("quebra", f"{type(e).__name__}: {e}"[:300])
             del _CAMADAS[camadas:]
             for i, teste in enumerate(p["verifica"]):
                 try:
                     bom = bool(eval(teste, ns))
                 except Exception as e:  # noqa: BLE001
                     bom = False
-                    r["falha"] = f"{type(e).__name__}: {e}"[:300]
+                    r["quebra"] = f"{type(e).__name__}: {e}"[:300]
                 if not bom:
                     r["verifica"] = i
                     if _NOTA:

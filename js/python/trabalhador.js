@@ -25,8 +25,11 @@ async function iniciar() {
   rodar = ns.get('_rodar');
   return py;
 }
-async function preparar(pacotes) {
-  const py = await (pronto = pronto || iniciar());
+// Um pedido por vez: quem roda o código antes de o download adiantado terminar espera por ele, sem carregar tudo em dobro.
+let vez = Promise.resolve();
+const preparar = pacotes => (vez = vez.catch(() => {}).then(() => carregar(pacotes)));
+async function carregar(pacotes) {
+  const py = await (pronto = pronto || iniciar().catch(e => { pronto = null; throw e; }));
   for (const p of pacotes || []) {
     if (carregados.has(p)) continue;
     const c = CONJUNTOS[p];
@@ -44,6 +47,12 @@ self.onmessage = async e => {
     self.postMessage({ id, fase: 'rodando' });
     self.postMessage({ id, fim: true, r: JSON.parse(rodar(JSON.stringify(pedido))) });
   } catch (err) {
-    self.postMessage({ id, fim: true, falha: String(err?.message || err).slice(0, 300) });
+    const msg = String(err?.message || err).slice(0, 300);
+    // No navegador, um erro de geometria do GEOS atravessa o Python em vez de virar exceção. Isso é erro do código da pessoa,
+    // não falta de Python: ele volta explicado, e o próximo pedido abre um Python novo, porque este ficou pela metade.
+    if (/^(Topology|IllegalArgument|IllegalState|UnsupportedOperation|Assertion\w*|GEOS)Exception/.test(msg)) {
+      pronto = null; carregados.clear();
+      self.postMessage({ id, fim: true, r: { ok: false, saida: '', camadas: [], verifica: null, erro: { tipo: 'GEOSException', msg, linha: null } } });
+    } else self.postMessage({ id, fim: true, falha: msg });
   }
 };

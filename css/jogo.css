@@ -330,3 +330,5 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
   .noite { background: linear-gradient(var(--ceu) 0 calc(70px + 96cqw), var(--noite) 0); }
 }
 @media (max-width: 360px) { .ma-abre h1, .noite-txt h2 { margin: 0 0 .2rem; } .ma-lead, .noite-txt p:not([class]), .noite-sit { font-size: .94rem; line-height: 1.35; } .ma-abre .noite-sit { max-width: 74%; } }
+/* o bicho da resposta pousa na beira, à frente dela */
+.vivo.ret-bicho { position: relative; z-index: 1; }

@@ -50,7 +50,7 @@ def uma(mid):
             for nome, c, a in [("a solução", ex["solucao"][k], antes), *((f"a alternativa {i}", c[k], c["antes"][k] + "\n\n" if "antes" in c else antes) for i, c in enumerate(ex.get("_outras", []), 1))]:
                 r = rodar(c, a)
                 if not r["ok"] or r["verifica"] != -1:
-                    ruins.append(f"{ex['id']} {k}: {nome} não passa: {r['erro'] or ex['verifica'][k][r['verifica']]['fb']} {r.get('falha', '')} {r.get('nota', '')}\n{r['saida']}")
+                    ruins.append(f"{ex['id']} {k}: {nome} não passa: {r['erro'] or ex['verifica'][k][r['verifica']]['fb']} {r.get('quebra', '')} {r.get('nota', '')}\n{r['saida']}")
                 elif "-v" in sys.argv and nome == "a solução":
                     print(f"--- {ex['id']} {k}\n{r['saida']}")
             r = rodar(ex["base"][k])
@@ -62,7 +62,7 @@ def uma(mid):
                 r = rodar(c[k])
                 veio = r["verifica"] if r["ok"] else r["erro"]["tipo"]
                 if veio != quer:
-                    ruins.append(f"{ex['id']} {k}: o erro conhecido {i} devia cair em {quer} e caiu em {veio} {r.get('falha', '')} {r.get('nota', '')}")
+                    ruins.append(f"{ex['id']} {k}: o erro conhecido {i} devia cair em {quer} e caiu em {veio} {r.get('quebra', '')} {r.get('nota', '')}")
     print(f"{mid}: {n} execuções, a mais longa em {pior:.1f} s")
     if ruins:
         sys.exit("\n".join(ruins))
