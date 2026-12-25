@@ -565,5 +565,6 @@
  "diario": {
   "pt": "Deformação se **mede num ponto**: h para o norte, k para o leste, h × k na área. Para comparar área em região grande, use projeção **equivalente**; se faltar código, escreva uma `laea` centrada no lugar.",
   "en": "Distortion is **measured at a point**: h northwards, k eastwards, h × k for area. To compare areas over a large region, use an **equal-area** projection; if there is no code, write a `laea` centred on the place."
- }
+ },
+ "figura": "a02"
 }

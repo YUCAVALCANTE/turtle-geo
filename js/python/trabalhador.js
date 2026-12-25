@@ -11,6 +11,7 @@ const CONJUNTOS = {
   geopandas: { nomes: ['numpy', 'pandas', 'shapely', 'pyproj', 'packaging'], rodas: ['geopandas-1.0.1-py3-none-any.whl'] },
   networkx: { nomes: ['numpy'], rodas: ['networkx-3.4.2-py3-none-any.whl'] },
   numpy: { nomes: ['numpy'] },
+  pandas: { nomes: ['numpy', 'pandas'] },
 };
 let pronto = null, rodar = null;
 const carregados = new Set();

@@ -591,5 +591,6 @@
  "diario": {
   "pt": "Sem CRS, **teste cada suspeito contra um lugar conhecido**. Etiqueta errada se troca com `set_crs`; só depois vem `to_crs`. Se dois servem, a resposta é “não sei”.",
   "en": "With no CRS, **test each suspect against a known place**. A wrong label is replaced with `set_crs`; only then comes `to_crs`. If two fit, the answer is “I don't know”."
- }
+ },
+ "figura": "a01"
 }

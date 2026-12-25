@@ -140,7 +140,7 @@ def noite():
         total += chapas("cenas", nome, g, 560, 420)
         total += grava(f"cenas/{nome}-papel.svg", svg("0 0 560 420", f'<path fill="{PAPEL}" d="{caminho(mar_alto.recorte(g))}"/>'))
     A = mar_alto
-    for nome, w, h, resto in (("ceu-d", 1200, 440, ((930, 150), (560, 130, .92), 62, 352, 341)), ("ceu-m", 390, 470, ((312, 92), (66, 330, .62), 38, 408, 342))):
+    for nome, w, h, resto in (("ceu-d", 1200, 440, ((930, 150), (560, 130, .92), 62, 352, 341, (500, 14))), ("ceu-m", 390, 470, ((312, 92), (338, 292, .6), 38, 408, 342, (286, 14)))):
         g = A.ceu(w, h, *resto)
         total += grava(f"mar-alto/{nome}.svg", svg(f"0 0 {w} {h}", f'<rect width="{w}" height="{h}" fill="{A.CEU}"/>' + g.cor_svg(0, 0)))
     total += grava("mar-alto/agua.svg", svg("0 0 480 360", A.agua().cor_svg(0, 0), ' width="480" height="360"'))

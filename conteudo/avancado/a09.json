@@ -519,5 +519,6 @@
  "diario": {
   "pt": "IDW é média com peso `1 / d^p`. Meça o erro **escondendo** estações. Se elas vêm em grupos, esconda o bloco inteiro. Longe de toda estação, deixe **em branco**.",
   "en": "IDW is an average with weights `1 / d^p`. Measure the error by **hiding** stations. If they come in clusters, hide the whole block. Far from every station, leave it **blank**."
- }
+ },
+ "figura": "a09"
 }

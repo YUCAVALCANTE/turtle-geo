@@ -536,5 +536,6 @@
  "diario": {
   "pt": "Mancha se **mede**: índice de Moran com a vizinhança declarada. O tamanho da sorte vem de **embaralhar** os valores. O valor p nunca é zero, e \"sem resposta\" também é resultado.",
   "en": "A patch is **measured**: Moran's index with a declared neighbourhood. The size of luck comes from **shuffling** the values. The p-value is never zero, and \"no answer\" is a result too."
- }
+ },
+ "figura": "a08"
 }

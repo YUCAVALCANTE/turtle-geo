@@ -536,5 +536,6 @@
  "diario": {
   "pt": "Primeiro **diagnostique** (`is_valid_reason`), depois conserte com `make_valid` e guarde só os polígonos. **Una antes de medir**: a soma das partes conta a sobreposição duas vezes.",
   "en": "First **diagnose** (`is_valid_reason`), then repair with `make_valid` and keep only the polygons. **Merge before measuring**: the sum of the parts counts overlaps twice."
- }
+ },
+ "figura": "a03"
 }

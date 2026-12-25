@@ -539,5 +539,6 @@
  "diario": {
   "pt": "Índice espacial em duas etapas: a **caixa descarta**, a **forma decide**. `query` devolve candidatos, e não respostas. Forma gigante derrota o índice: corte em pedaços.",
   "en": "A spatial index in two stages: the **box rules out**, the **shape decides**. `query` returns candidates, not answers. A giant shape defeats the index: cut it into pieces."
- }
+ },
+ "figura": "a06"
 }

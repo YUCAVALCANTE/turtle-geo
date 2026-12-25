@@ -535,5 +535,6 @@
  "diario": {
   "pt": "Antes de juntar, leve a chave a **uma forma só** e liste quem ficou sem par. Some antes do `merge`. Só com o nome, use nome **e** estado. Sem dado não é zero.",
   "en": "Before joining, bring the key to **one single form** and list what is unmatched. Sum before the `merge`. With only a name, use name **and** state. No data is not zero."
- }
+ },
+ "figura": "a04"
 }

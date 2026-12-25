@@ -548,5 +548,6 @@
  "diario": {
   "pt": "O pixel tem endereço: origem, lado e SRC. A **linha cresce para o sul**, e o centro fica a meio pixel. Converta `uint16` antes de subtrair e apague a nuvem. Escolha o corte num conjunto de pontos e dê a nota em **outro**.",
   "en": "A pixel has an address: origin, side and CRS. The **row grows southwards**, and the centre is half a pixel in. Convert `uint16` before subtracting and blank out clouds. Choose the cut-off on one set of points and mark it on **another**."
- }
+ },
+ "figura": "a11"
 }

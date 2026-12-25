@@ -530,5 +530,6 @@
  "diario": {
   "pt": "Rede com sentido usa `DiGraph`, e cada seta tem o seu tempo. Para saber quem chega **ao** posto, vire as setas. O melhor par vem da **união** do que cada um atende.",
   "en": "A network with direction uses `DiGraph`, and each arrow has its own time. To know who gets **to** the post, turn the arrows round. The best pair comes from the **union** of what each one serves."
- }
+ },
+ "figura": "a10"
 }

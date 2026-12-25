@@ -306,8 +306,9 @@ def estrela(g, x, y, r, n=4, tom=PAPEL):
 CRUZEIRO = [(0, -62, 15), (-4, 64, 17), (-46, 2, 14), (42, -14, 12), (20, 18, 7)]  # Gacrux, Acrux, Mimosa, Imai e Ginan
 
 
-def ceu(w, h, lua, cruz, raio, horizonte, semente):
-    """O céu da noite: tinta azul-escura com lua, Cruzeiro do Sul e nuvens entalhadas em papel."""
+def ceu(w, h, lua, cruz, raio, horizonte, semente, texto):
+    """O céu da noite: tinta azul-escura com lua, Cruzeiro do Sul e estrelas entalhadas em papel. `texto` (x, y) é o canto de baixo à direita
+    da área em que a tela escreve: ali não há estrela."""
     g, r = Gravura(semente), random.Random(semente)
     lx, ly = lua
     for k, (a, b) in enumerate(((1.34, 1.62), (1.78, 1.98), (2.14, 2.26))):  # halos de goiva em volta da lua
@@ -324,9 +325,9 @@ def ceu(w, h, lua, cruz, raio, horizonte, semente):
     cx, cy, e = cruz
     for dx, dy, s in CRUZEIRO:
         estrela(g, cx + dx * e, cy + dy * e, s * e * 1.15)
-    livre = lambda x, y: math.dist((x, y), lua) > raio * 2.6 and math.dist((x, y), (cx, cy)) > 100 * e
+    livre = lambda x, y: math.dist((x, y), lua) > raio * 2.6 and math.dist((x, y), (cx, cy)) > 100 * e and (x > texto[0] or y < texto[1])
     n = 0
-    while n < w * horizonte / 7400:
+    while n < w * horizonte / 9000:
         x, y = r.uniform(14, w - 14), r.uniform(14, horizonte - 50)
         if livre(x, y):
             estrela(g, x, y, r.choice((3.4, 4.4, 6.5)))

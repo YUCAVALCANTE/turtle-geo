@@ -12,12 +12,14 @@ const NOMES = {
   procedimento: ['Procedimento e testes', 'Procedure and tests'],
   leitura: ['Mapa e leitura', 'Map and reading'],
 };
-export const pontos = notas => Object.entries(RUBRICA).reduce((s, [k, p]) => s + Math.round(p * (notas[k] ?? 0)), 0);
+// rubrica própria (o projeto do Mar Alto): [{ id, peso, nome }]
+const criterios = r => r ? r.map(c => [c.id, c.peso, tx(c.nome)]) : Object.entries(RUBRICA).map(([k, p]) => [k, p, L(...NOMES[k])]);
+export const pontos = (notas, r) => criterios(r).reduce((s, [k, p]) => s + Math.round(p * (notas[k] ?? 0)), 0);
 
-export function tabelaRubrica(notas) {
-  const n = pontos(notas);
-  return h('table', { class: 'rubrica' }, h('caption', {}, n >= MINIMO ? L(`Seu atlas: ${n} de 100`, `Your atlas: ${n} out of 100`) : L(`Seu atlas: ${n} de 100. O mínimo é ${MINIMO}.`, `Your atlas: ${n} out of 100. The minimum is ${MINIMO}.`)),
-    h('tbody', {}, Object.entries(RUBRICA).map(([k, p]) => h('tr', {}, h('th', { scope: 'row' }, L(...NOMES[k])), h('td', {}, `${Math.round(p * (notas[k] ?? 0))}/${p}`)))));
+export function tabelaRubrica(notas, r) {
+  const n = pontos(notas, r), seu = r ? L('Sua carta', 'Your chart') : L('Seu atlas', 'Your atlas');
+  return h('table', { class: 'rubrica' }, h('caption', {}, n >= MINIMO ? `${seu}: ${n} ${L('de', 'out of')} 100` : `${seu}: ${n} ${L('de', 'out of')} 100. ${L('O mínimo é', 'The minimum is')} ${MINIMO}.`),
+    h('tbody', {}, criterios(r).map(([k, p, nome]) => h('tr', {}, h('th', { scope: 'row' }, nome), h('td', {}, `${Math.round(p * (notas[k] ?? 0))}/${p}`)))));
 }
 
 // O SVG do jogo depende do CSS da página; para abrir fora daqui, cada peça leva o próprio estilo.
@@ -139,12 +141,35 @@ ${linhas}
 `);
 };
 
+// A Carta do Mar Alto: o roteiro junta as quatro etapas, e o leia-me é o texto que o código da pessoa escreveu.
+const CARTA = () => L(`# Carta do Mar Alto, feita no Turtle.geo
+# Precisa de: pip install pyproj matplotlib
+# Deixe este arquivo na mesma pasta de municipios.csv
+import matplotlib.pyplot as plt
+
+_eixo = plt.subplots(figsize=(8, 8))[1]
+_cores = {"mar": "#4f93b0", "sol": "#e3a13a", "urucum": "#c8442c", "mata": "#5d8f7a", "tinta": "#1d1b18", "areia": "#e8c97a"}
+def imprimir(lugares, tinta="mar", nome=None, **_):
+    _eixo.scatter([p["lon"] for p in lugares], [p["lat"] for p in lugares], color=_cores[tinta], label=nome, s=14)
+
+`, `# High Seas chart, made in Turtle.geo
+# Needs: pip install pyproj matplotlib
+# Keep this file in the same folder as municipalities.csv
+import matplotlib.pyplot as plt
+
+_axis = plt.subplots(figsize=(8, 8))[1]
+_colours = {"sea": "#4f93b0", "sun": "#e3a13a", "annatto": "#c8442c", "forest": "#5d8f7a", "ink": "#1d1b18", "sand": "#e8c97a"}
+def stamp(places, ink="sea", name=None, **_):
+    _axis.scatter([p["lon"] for p in places], [p["lat"] for p in places], color=_colours[ink], label=name, s=14)
+
+`);
+
 export function botoesAtlas(p, notas, ex) {
   const [nomeCsv, csv] = Object.entries(tx(ex.arquivos))[0];
   const b = (rot, fn) => h('button', { class: 'btn alt mini', type: 'button', onclick: fn }, icone('baixar'), rot);
-  return h('div', { class: 'atlas-arquivos', role: 'group', 'aria-label': L('Baixar o atlas', 'Download the atlas') },
-    b(L('Roteiro (.py)', 'Script (.py)'), () => baixar('atlas.py', 'text/x-python', CABECALHO() + p.codigo.trimEnd() + FIM())),
+  return h('div', { class: 'atlas-arquivos', role: 'group', 'aria-label': p.junta ? L('Baixar a carta', 'Download the chart') : L('Baixar o atlas', 'Download the atlas') },
+    b(L('Roteiro (.py)', 'Script (.py)'), () => p.junta ? baixar(L('carta.py', 'chart.py'), 'text/x-python', CARTA() + p.junta + p.codigo.trimEnd() + FIM()) : baixar('atlas.py', 'text/x-python', CABECALHO() + p.codigo.trimEnd() + FIM())),
     b(L('Mapa (.svg)', 'Map (.svg)'), () => baixar(L('mapa.svg', 'map.svg'), 'image/svg+xml', p.svg)),
-    b('README.md', () => baixar('README.md', 'text/markdown', leiame(p, notas, ex))),
+    b('README.md', () => baixar('README.md', 'text/markdown', p.junta ? `${p.saida.trim()}\n` : leiame(p, notas, ex))),
     b(L('Dados (.csv)', 'Data (.csv)'), () => baixar(nomeCsv, 'text/csv', csv)));
 }

@@ -595,5 +595,6 @@
  "diario": {
   "pt": "Carimbe a entrada com um **hash**, sorteie com um gerador **seu**, com semente e lista em ordem, barre na porta o que fere o contrato e guarde um manifesto com cada passo.",
   "en": "Stamp the input with a **hash**, draw with **your own** seeded generator from a sorted list, stop at the door whatever breaks the contract and keep a manifest of every step."
- }
+ },
+ "figura": "a12"
 }

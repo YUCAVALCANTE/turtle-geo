@@ -525,5 +525,6 @@
  "diario": {
   "pt": "Para passar um **total** de uma divisão para outra, reparta pela fração da área de **origem** e confira a soma. Com os pontos das casas, reparta por eles. Dois métodos que discordam mostram o tamanho da dúvida.",
   "en": "To move a **total** from one set of areas to another, share by the fraction of the **source** area and check the sum. With the points of the homes, share by them. Two methods that disagree show the size of the doubt."
- }
+ },
+ "figura": "a05"
 }

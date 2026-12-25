@@ -31,7 +31,9 @@ const emTabela = t => t.split('\n').filter(l => /\S {2,}\S/.test(l)).length > 1;
 export function exercicioCodigo(c) {
   const { ex, corpo, lado, botao, principal } = c;
   const sol = tx(ex.solucao);
-  const ed = criarEditor({ codigo: tx(ex.base), pecas: ex.pecas ? tx(ex.pecas) : [], aoMudar: () => { if (!c.feito()) principal.disabled = false; } });
+  // no Mar Alto o código é longo: o rascunho fica guardado neste aparelho
+  const av = c.av, rasc = av?.rascunhos, guardado = rasc?.ler(ex.id);
+  const ed = criarEditor({ codigo: guardado ?? tx(ex.base), pecas: ex.pecas ? tx(ex.pecas) : [], aoMudar: v => { rasc?.guardar(ex.id, v === tx(ex.base) ? null : v); if (!c.feito()) principal.disabled = false; } });
   const saida = h('div', { class: 'saida', role: 'region', 'aria-label': L('Resultado do código', 'Code output'), tabindex: '0' }, h('p', { class: 'saida-vazia' }, L('Rode o código para ver a saída aqui.', 'Run the code to see its output here.')));
   const mapa = ex.semMapa ? null : mapaDados({ classe: 'mapa-missao', ...ex.painel, camadas: [] });
   const progresso = h('p', { class: 'py-estado', role: 'status' });
@@ -41,6 +43,8 @@ export function exercicioCodigo(c) {
   const dados = Object.keys(arquivos).length ? h('details', { class: 'ficha-dados' }, h('summary', {}, icone('camadas'), L('Dados da missão', 'Mission data')),
     Object.entries(arquivos).map(([nome, txt]) => h('div', {}, h('p', {}, h('code', {}, nome)), nome.endsWith('.csv') ? h('pre', { class: 'amostra', tabindex: '0', role: 'region', 'aria-label': nome }, txt.split('\n').slice(0, 6).join('\n')) : campos(txt))),
     ex.fonte ? h('p', { class: 'small' }, L('Fonte: ', 'Source: '), tx(ex.fonte)) : null) : null;
+  // projeto avançado: as etapas anteriores entram antes, com o código que a pessoa escreveu (ou a solução, se ela viu a resposta)
+  const junta = () => (ex.junta || []).map(id => rasc?.aceito(id) ?? tx(c.def.exercicios.find(x => x.id === id).solucao)).map(x => `${x.trimEnd()}\n\n\n`).join('');
   function campos(txt) {
     const j = JSON.parse(txt), p = j.features[0]?.properties || {};
     return h('ul', { class: 'small' }, h('li', {}, L(`${j.features.length} formas do tipo ${j.features[0]?.geometry?.type}`, `${j.features.length} shapes of type ${j.features[0]?.geometry?.type}`)),
@@ -48,7 +52,7 @@ export function exercicioCodigo(c) {
   }
 
   limpar(lado).append(mapa ? null : c.ilustra(), h('div', { class: 'bancada-mapa' }, mapa?.el, h('div', { class: 'saida-bloco' }, h('p', { class: 'saida-rot' }, L('Saída', 'Output')), saida)));
-  const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar', 'Reset'));
+  const refazer = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ed.valor = tx(ex.base); rasc?.guardar(ex.id, null); som('virar'); ed.area.focus(); } }, icone('volta'), L('Recomeçar', 'Reset'));
   corpo.append(h('div', { class: 'cod' }, dados, ed.el, progresso));
   ed.el.querySelector('.ed-simbolos').append(refazer);
   principal.title = L('Ctrl + Enter também roda', 'Ctrl + Enter also runs');
@@ -66,6 +70,13 @@ export function exercicioCodigo(c) {
     if (matchMedia('(max-width: 900px)').matches) scrollTo({ top: Math.max(0, lado.getBoundingClientRect().top + scrollY - innerHeight * .34), behavior: suave });
     else scrollTo({ top: 0, behavior: suave });
   }
+  // o caso escondido que falhou, com o que a função devolveu e o que se esperava
+  function prova(r) {
+    if (!av || !r.ok) return null;
+    if (r.nota?.veio) return h('dl', { class: 'prova' }, [[L('Teste', 'Test'), r.nota.chamada], [L('Devolveu', 'Returned'), r.nota.veio], [L('Esperado', 'Expected'), r.nota.quer]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, h('code', {}, b)))));
+    if (r.falha) return h('dl', { class: 'prova' }, h('div', {}, h('dt', {}, L('No teste, o Python parou', 'In the test, Python stopped')), h('dd', {}, h('code', {}, r.nota?.chamada ? `${r.nota.chamada}\n${r.falha}` : r.falha))));
+    return null;
+  }
   function semPython() {
     // Sem rede ou navegador antigo: dá para seguir lendo a solução comentada e o resultado
     c.mostrarRetorno(false, L('O Python não abriu aqui', 'Python did not open here'), L('Pode ser a conexão. Tente de novo ou siga vendo a solução comentada; a missão conta do mesmo jeito.', 'It may be your connection. Try again, or go on by reading the explained solution; the mission still counts.'),
@@ -77,19 +88,19 @@ export function exercicioCodigo(c) {
     if (ocupado || c.feito()) return;
     ocupado = true; principal.disabled = true; c.limparRetorno();
     progresso.textContent = L('Preparando o Python… na primeira vez, demora um pouco.', 'Getting Python ready… the first time takes a moment.');
-    const r = await rodar({ pacotes: ex.pacotes || [], arquivos, antes: ex.antes ? tx(ex.antes) : '', codigo: ed.valor, verifica: tx(ex.verifica).map(v => v.teste) }, () => { progresso.textContent = L('Rodando…', 'Running…'); });
+    const r = await rodar({ pacotes: ex.pacotes || [], arquivos, junta: junta(), antes: ex.antes ? tx(ex.antes) : '', codigo: ed.valor, provas: ex.provas ? tx(ex.provas) : '', verifica: tx(ex.verifica).map(v => v.teste) }, () => { progresso.textContent = L('Rodando…', 'Running…'); });
     ocupado = false;
     if (!corpo.isConnected) return;
     progresso.textContent = '';
     principal.disabled = false;
     if (r.falha) { semPython(); return; }
     mostrarSaida(r);
-    if (r.ok && r.verifica === -1) { som('prensa'); if (ex.exporta) c.aoExportar?.({ codigo: ed.valor, saida: r.saida, svg: svgSolto(mapa.el.querySelector('svg')) }); c.acertou(ex.certo); ed.area.readOnly = true; return; }
+    if (r.ok && r.verifica === -1) { som('prensa'); rasc?.aceitar(ex.id, ed.valor); if (ex.exporta) c.aoExportar?.({ junta: junta(), codigo: ed.valor, saida: r.saida, svg: svgSolto(mapa.el.querySelector('svg')) }); c.acertou(ex.certo); ed.area.readOnly = true; return; }
     tentativas++;
     const v = r.ok ? tx(ex.verifica)[r.verifica] : null;
     const fb = v ? v.fb : traduzErro(r.erro);
     c.errou(null, r.ok ? `teste${r.verifica}` : r.erro.tipo);
-    c.mostrarRetorno(false, r.ok ? L('Rodou, mas ainda não responde', 'It ran, but does not answer yet') : L(`Parou${r.erro.linha ? ` na linha ${r.erro.linha}` : ''}`, `Stopped${r.erro.linha ? ` at line ${r.erro.linha}` : ''}`), fb,
+    c.mostrarRetorno(false, r.ok ? L('Rodou, mas ainda não responde', 'It ran, but does not answer yet') : L(`Parou${r.erro.linha ? ` na linha ${r.erro.linha}` : ''}`, `Stopped${r.erro.linha ? ` at line ${r.erro.linha}` : ''}`), fb, prova(r),
       tentativas >= 3 && !corpo.querySelector('.solucao') ? h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt mini', type: 'button', onclick: () => { mostrarSolucao(); corpo.querySelector('.solucao .trecho').focus(); } }, L('Ver a solução comentada', 'See the explained solution'))) : null);
     anunciar(L('Ainda não. A explicação está no rodapé.', 'Not yet. The explanation is at the bottom.'));
   }

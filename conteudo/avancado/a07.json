@@ -454,5 +454,6 @@
  "diario": {
   "pt": "Lugar pequeno muda de cor por **um caso**. A suavização puxa quem tem pouca gente para a média. Mude a grade e veja o que **sobrevive**. Quadro sem dado não entra nos cortes.",
   "en": "A small place changes colour with **one case**. Smoothing pulls places with few people towards the average. Change the grid and see what **survives**. Squares with no data stay out of the breaks."
- }
+ },
+ "figura": "a07"
 }
