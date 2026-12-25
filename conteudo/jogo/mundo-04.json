@@ -2852,8 +2852,8 @@
    },
    {
     "titulo": {
-     "pt": "Quatro códigos que resolvem quase tudo",
-     "en": "Four codes that solve almost everything"
+     "pt": "Cinco códigos que resolvem quase tudo",
+     "en": "Five codes that solve almost everything"
     },
     "texto": [
      {
@@ -2863,6 +2863,10 @@
      {
       "pt": "`31985`, `31982` e vizinhos: **UTM** em metros, uma faixa de 6° cada, ótimos para uma cidade. `5880`: policônica, em metros, para desenhar o Brasil inteiro.",
       "en": "`31985`, `31982` and neighbours: **UTM** in metres, one 6° strip each, great for a city. `5880`: polyconic, in metres, for drawing the whole of Brazil."
+     },
+     {
+      "pt": "Os mapas do IBGE vêm em `4674`: também em graus, no sistema brasileiro, o SIRGAS 2000. Os números quase não mudam em relação ao `4326`, mas o código é outro e precisa ir junto.",
+      "en": "Maps from IBGE, Brazil's statistics office, come in `4674`: also in degrees, in the Brazilian system, SIRGAS 2000. The numbers barely differ from `4326`, but the code is another one and has to travel with the file."
      }
     ],
     "quem": "iara"
@@ -3737,8 +3741,8 @@
      }
     ],
     "certo": {
-     "pt": "O UTM da própria zona erra menos de 0,1%. O da zona vizinha já erra bem mais.",
-     "en": "The town's own UTM zone is off by less than 0.1%. The neighbouring one is off by much more."
+     "pt": "O UTM da própria zona erra menos de 0,1%. O da zona 25, três faixas para o leste, erra quase 8%.",
+     "en": "The town's own UTM zone is off by less than 0.1%. Zone 25, three strips to the east, is off by almost 8%."
     },
     "pecas": {
      "pt": [
@@ -3792,8 +3796,8 @@
       },
       "ok": false,
       "fb": {
-       "pt": "Qual das 60 zonas? A vizinha errava bem mais.",
-       "en": "Which of the 60 zones? The neighbour was much worse."
+       "pt": "Qual das 60 zonas? A 25 errava quase 8%.",
+       "en": "Which of the 60 zones? Zone 25 was off by almost 8%."
       }
      },
      {

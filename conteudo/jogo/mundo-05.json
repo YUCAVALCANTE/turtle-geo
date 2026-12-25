@@ -23,6 +23,10 @@
      {
       "pt": "Uma coluna é especial, a `geometry`: nela mora a forma.",
       "en": "One column is special, `geometry`: that is where the shape lives."
+     },
+     {
+      "pt": "No jogo os arquivos são **GeoJSON**. Lá fora você vai encontrar também o **GeoPackage** (`.gpkg`, um arquivo só) e o **Shapefile** (`.shp`, que só abre direito junto com o `.shx`, o `.dbf` e o `.prj`). O mesmo `read_file` lê os três.",
+      "en": "In the game the files are **GeoJSON**. Out there you will also meet the **GeoPackage** (`.gpkg`, a single file) and the **Shapefile** (`.shp`, which only opens properly alongside its `.shx`, `.dbf` and `.prj`). The same `read_file` reads all three."
      }
     ],
     "termo": {

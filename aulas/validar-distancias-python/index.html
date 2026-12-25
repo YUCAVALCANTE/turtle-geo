@@ -73,7 +73,7 @@ assert all(testes.values())
 
 pontos = gpd.GeoDataFrame(municipios, geometry=gpd.points_from_xy(municipios[&quot;lon&quot;], municipios[&quot;lat&quot;]), crs=4326)
 imprimir(pontos, tinta=&quot;mata&quot;, nome=&quot;Sedes conferidas&quot;)</code></pre>
-      <p class="conclusao">Quatro conferências verdes. Agora sim, a análise.</p>
+      <p class="conclusao">Quatro conferências verdes. O limite de -34 vale para o continente: numa lista nacional, com Fernando de Noronha (perto de -32,4), use -32.</p>
   </section>
   <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
     <p>Escreva <code>assert</code> para o que <strong>precisa</strong> ser verdade e confira a medida por <strong>outro caminho</strong>.</p>

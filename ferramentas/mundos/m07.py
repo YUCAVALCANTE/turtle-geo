@@ -49,7 +49,7 @@ LICOES = [
             op("Nenhuma das duas", "Neither", "Sem número nenhum fica difícil comprar leito.", "With no number at all it is hard to buy beds.")],
             [("A pergunta é “quanto?” ou “qual a chance?”", "Is the question “how many?” or “what chance?”"), ("“Quantos leitos” é quantidade.", "“How many beds” is a quantity."), ("Para comprar merenda conta-se aluno; para comparar escolas, usa-se nota média.", "To buy school meals you count pupils; to compare schools you use average marks.")],
             ("Contagem dimensiona recurso. Taxa compara risco.", "Counts size resources. Rates compare risk.")),
-    ], ("**Contagem** responde “quanto”. **Taxa** compara lugares de tamanhos diferentes. Diga sempre “por quê”: por mil, por km².", "**Counts** answer “how many”. **Rates** compare places of different sizes. Always say “per what”: per thousand, per km².")),
+    ], ("**Contagem** responde “quanto”. **Taxa** compara lugares de tamanhos diferentes. Diga sempre **por quanto**: por mil, por km².", "**Counts** answer “how many”. **Rates** compare places of different sizes. Always say **per what**: per thousand, per km².")),
 
     licao(("Onde cortar as classes", "Where to cut the classes"), 6, [
         ideia(("Quatro potes de tinta", "Four pots of ink"), [

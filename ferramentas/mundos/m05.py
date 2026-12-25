@@ -22,7 +22,8 @@ LICOES = [
     licao(("Uma tabela com forma", "A table with shapes"), 5, [
         ideia(("O GeoDataFrame", "The GeoDataFrame"), [
             ("O **GeoPandas** lê um arquivo de mapa e devolve uma tabela. Cada linha é uma coisa do mundo: um posto, uma escola. As colunas são os **atributos**.", "**GeoPandas** reads a map file and returns a table. Each row is something in the world: a health post, a school. The columns are its **attributes**."),
-            ("Uma coluna é especial, a `geometry`: nela mora a forma.", "One column is special, `geometry`: that is where the shape lives.")],
+            ("Uma coluna é especial, a `geometry`: nela mora a forma.", "One column is special, `geometry`: that is where the shape lives."),
+            ("No jogo os arquivos são **GeoJSON**. Lá fora você vai encontrar também o **GeoPackage** (`.gpkg`, um arquivo só) e o **Shapefile** (`.shp`, que só abre direito junto com o `.shx`, o `.dbf` e o `.prj`). O mesmo `read_file` lê os três.", "In the game the files are **GeoJSON**. Out there you will also meet the **GeoPackage** (`.gpkg`, a single file) and the **Shapefile** (`.shp`, which only opens properly alongside its `.shx`, `.dbf` and `.prj`). The same `read_file` reads all three.")],
             termo=(("Atributo", "Attribute"), ("Uma informação sobre a coisa que não é a forma dela: nome, tipo, capacidade.", "A piece of information about the thing that is not its shape: name, kind, capacity."))),
         ideia(("As três primeiras perguntas", "The first three questions"), [
             ("Antes de qualquer análise, pergunte ao arquivo: **quantas linhas** você tem (`len`), **quais colunas** (`columns`) e **qual o CRS** (`crs`).", "Before any analysis, ask the file: **how many rows** (`len`), **which columns** (`columns`) and **which CRS** (`crs`).")], quem="siri",
