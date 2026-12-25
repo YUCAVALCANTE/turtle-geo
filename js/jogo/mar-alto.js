@@ -35,12 +35,14 @@ const situacao = c => c.feitas === c.total ? L(`As ${c.total} ilhas visitadas`, 
 
 // ---------- entradas na folha do atlas ----------
 export function garrafa(C) {
+  if (!C.avancado.missoes.length) return null;
   const c = contagem(C);
   return h('a', { class: 'garrafa', href: '#/mar-alto' }, h('img', { src: 'img/mar-alto/garrafa.svg', alt: '', width: 330, height: 140 }),
     h('span', { class: 'garrafa-txt' }, h('b', {}, L('Mensagem do Mar Alto', 'Message from the High Seas')), h('span', {}, L('Nível avançado. ', 'Advanced level. '), situacao(c))));
 }
 
 export function noite(C) {
+  if (!C.avancado.missoes.length) return null;
   const c = contagem(C);
   return h('section', { class: 'noite', 'aria-labelledby': 'noite-t' },
     h('div', { class: 'noite-ceu', 'aria-hidden': 'true' }, h('img', { class: 'so-d', src: 'img/mar-alto/ceu-d.svg', alt: '' }), h('img', { class: 'so-m', src: 'img/mar-alto/ceu-m.svg', alt: '' })),
@@ -115,6 +117,7 @@ function tracar(mar, svg) {
 
 // ---------- coleção e caderno ----------
 export function secaoColecao(C) {
+  if (!C.avancado.missoes.length) return null;
   const c = contagem(C), tudo = c.feitas === c.total;
   return h('section', { class: 'colecao-mar', 'aria-labelledby': 'cm-t' },
     h('span', { class: `carimbo ${tudo ? 'ganho' : ''}`, 'aria-hidden': 'true' }, icone('estrela')),

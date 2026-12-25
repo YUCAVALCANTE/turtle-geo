@@ -23,7 +23,7 @@ let C = null, encerrarTela = null;
 async function carregarConteudo() {
   const base = new URL('../../conteudo/jogo/', import.meta.url);
   const pega = async u => { const r = await fetch(new URL(u, base)); if (!r.ok) throw new Error(u); return r.json(); };
-  const [j, avancado] = await Promise.all([pega('mundos.json'), carregarIndice()]);
+  const [j, avancado] = await Promise.all([pega('mundos.json'), carregarIndice().catch(() => ({ aguas: [], missoes: [] }))]); // sem o Mar Alto, o curso abre igual
   registrarBases(j.bases);
   const licoes = Object.fromEntries((await Promise.all(j.mundos.map(m => pega(`mundo-${m.numero}.json`)))).flat().map(l => [l.id, l]));
   return { mundos: j.mundos, licoes, ordem: j.mundos.flatMap(m => [...m.licoes, m.desafio]), avancado };
@@ -316,7 +316,7 @@ function rota() {
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Turtle.geo`;
     encerrarTela = abrirLicao(def, raiz, { C, refazer: rota, certificado: () => cursoCompleto(C), mundo: tx(m.titulo), lugar: m.lugar, aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
-  } else if (tela === 'mar-alto') {
+  } else if (tela === 'mar-alto' && C.avancado.missoes.length) {
     const m = C.avancado.missoes.find(x => x.id === id);
     if (id && (!m || !aberta(C, m))) { location.replace('#/mar-alto'); return; }
     document.title = `${m ? tx(m.titulo) : L('O Mar Alto', 'The High Seas')} · Turtle.geo`;
