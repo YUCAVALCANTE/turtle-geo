@@ -235,6 +235,10 @@ if (!SO || SO === 'telas') {
     }
     await ir(p, 'colecao', '.colecao-mar'); await auditar('coleção');
     await ir(p, 'caderno', '.caderno-mar .termos'); await auditar('caderno');
+    if (modo === 'computador') for (const w of [320, 351, 360, 375, 390, 421, 481, 501, 600, 761]) { // o topo cabe em toda largura, sem encostar no nome
+      await p.setViewportSize({ width: w, height: 800 });
+      ok(await p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return r('.controles').right <= innerWidth && r('.marca-txt').right <= r('.controles').left; }), `topo aperta em ${w}px`);
+    }
     await p.context().close();
     console.log(`  ✓ telas: ${modo}`);
   }
