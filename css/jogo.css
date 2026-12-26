@@ -284,7 +284,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .ma-abre { position: relative; padding: 1.6cqw 6cqw 0; width: min(46cqw, 38rem); min-width: 440px; box-sizing: border-box; } .ma-abre h1 { font-size: clamp(2.5rem, 6cqw, 5rem); color: var(--claro); margin: 0 0 .5rem; } .ma-abre .voltar { color: var(--claro); display: flex; width: fit-content; }
 .ma-abre { width: max(440px, 47cqw); } .ma-lead { font-size: 1.14rem; font-weight: 600; margin-bottom: .4rem; }
 .ma-regra { width: min(62rem, 100% - 12cqw); margin: 0 auto; padding: .2rem 0 1.4rem; font-size: 1.05rem; text-align: center; text-wrap: balance; }
-.ma-regra, .ilha-resumo { text-shadow: 0 0 6px var(--noite), 0 0 3px var(--noite), 0 0 2px var(--noite); }
+.ma-regra { background: var(--noite); }
 .ma-mar { position: relative; padding: 0 3cqw 90px; }
 .ma-rota { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .ma-rota path { fill: none; stroke: var(--sol); stroke-width: 6; stroke-dasharray: 17 14; stroke-linecap: round; }
 .agua-trecho { position: relative; padding: 1rem 0 2.6rem; }
@@ -319,7 +319,6 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
   .ma-mar { padding: 0 5cqw 70px; } .agua-trecho { padding: .6rem 0 1.4rem; } .ma-baleia, .ma-cardume { display: none; }
   .ilhas { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 1rem; } .ilha { width: 74cqw; margin: 0 !important; padding: 0; } .ilha:nth-child(even) { align-self: flex-end; } .volta .ilha:nth-child(odd) { align-self: flex-end; } .volta .ilha:nth-child(even) { align-self: flex-start; }
   .ilha-resumo { font-size: .98rem; } .cm-ilhas li { width: 92px; } .colecao-mar { flex-direction: column; }
-  .prova > div { display: block; }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
   .ma-ceu { aspect-ratio: 1200 / 530; } .ma-ceu .noite-ceu { overflow: hidden; } .ma-ceu .noite-ceu img { width: 122%; max-width: none; margin-left: -10%; } .ma-abre .voltar { display: inline-flex; margin-right: .8rem; } .ma-abre .noite-selo { margin: 0; } .ma-lead { max-width: 37cqw; font-size: 1.04rem; }

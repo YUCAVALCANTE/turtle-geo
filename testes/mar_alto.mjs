@@ -40,8 +40,8 @@ async function pagina(estado, opts = {}) {
   });
   if (estado) await ctx.addInitScript(e => { if (location.protocol !== 'about:' && !localStorage.getItem('turtle-geo:v1')) localStorage.setItem('turtle-geo:v1', JSON.stringify(e)); }, estado);
   const p = await ctx.newPage();
-  // TopologyException: a03.5 derruba o GEOS de propósito, e o Pyodide avisa no console
-  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|TopologyException/.test(m.text())) erros.push(m.text()); });
+  // a03.5 derruba o GEOS de propósito, e o Pyodide avisa no console: só nessa hora a conferência se cala
+  p.on('console', m => { if (m.type() === 'error' && !p.provocando && !/Failed to load resource/.test(m.text())) erros.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.startsWith('/code-fauna/')) erros.push(`${r.status()} ${r.url()}`); });
   p.on('pageerror', e => erros.push('PAGEERROR ' + e.message));
   return p;
@@ -79,9 +79,11 @@ async function jogar(p, id) {
         ok((await p.locator('.foco textarea').inputValue()).includes('# rascunho'), `${ex.id}: o rascunho se perdeu ao recarregar`);
       }
       if (ex.id === 'a03.5') { // unir sem consertar derruba o GEOS no navegador: vira erro explicado, e a tentativa seguinte roda
+        p.provocando = true;
         ok(!(await rodarCodigo(p, tx(ex.solucao).replace(/^    return unary_union.*$/m, '    return g'))), 'a03.5: unir sem consertar passou');
         const msg = await p.locator('.foco-retorno').innerText();
         ok(/forma inválida|invalid shape/i.test(msg), `a03.5: o erro do GEOS não foi explicado: ${msg.slice(0, 120)}`);
+        p.provocando = false;
       }
       const passou = await rodarCodigo(p, tx(ex.solucao));
       ok(passou, `${ex.id}: a solução não passou: ${passou ? '' : (await p.locator('.foco-retorno').innerText()).slice(0, 240)}`);
