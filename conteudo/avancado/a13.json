@@ -57,8 +57,8 @@
    },
    "texto": [
     {
-     "pt": "Uma conferência que chama a mesma função concorda com ela até quando ela erra. Vale refazer com **outra** fórmula, como a do arco sobre uma esfera, ou testar a definição nome por nome. As duas medidas diferem em até meio por cento, e isso é normal.",
-     "en": "A check that calls the same function agrees with it even when it is wrong. Redo it with **another** formula, such as the arc on a sphere, or test the definition name by name. The two measures differ by up to half a per cent, and that is normal."
+     "pt": "Uma conferência que chama a mesma função concorda com ela até quando ela erra. Vale refazer com **outra** fórmula, como a do arco sobre uma esfera, ou testar a definição nome por nome. As duas medidas diferem em pouco mais de meio por cento, no máximo, e isso é normal.",
+     "en": "A check that calls the same function agrees with it even when it is wrong. Redo it with **another** formula, such as the arc on a sphere, or test the definition name by name. The two measures differ by a little over half a per cent at most, and that is normal."
     }
    ],
    "quem": "siri",

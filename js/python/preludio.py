@@ -251,7 +251,9 @@ def _rodar(pedido):
                     bom = bool(eval(teste, ns))
                 except Exception as e:  # noqa: BLE001
                     bom = False
-                    r["quebra"] = f"{type(e).__name__}: {e}"[:300]
+                    # um nome das provas que não chegou a existir é só o eco da quebra anterior, que já está guardada
+                    if not ("quebra" in r and isinstance(e, NameError) and str(getattr(e, "name", "")).startswith("_")):
+                        r["quebra"] = f"{type(e).__name__}: {e}"[:300]
                 if not bom:
                     r["verifica"] = i
                     if _NOTA:

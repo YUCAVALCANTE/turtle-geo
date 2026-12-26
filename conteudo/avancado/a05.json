@@ -467,7 +467,7 @@
      },
      {
       "teste": "_igual(plano_abrigos(*_e1), {\"I\": 450, \"E\": 425})",
-      "fb": "No exemplo dá 450 na igreja e 425 na escola. Confira se os abrigos passaram para metros, no SRC dos bairros, antes de medir distância."
+      "fb": "No exemplo dá 450 na igreja e 425 na escola. Confira se os abrigos passaram para metros, no CRS dos bairros, antes de medir distância."
      },
      {
       "teste": "_igual(plano_abrigos(*_e2), _r2, 1e-6)",

@@ -430,8 +430,8 @@
     }
    ],
    "certo": {
-    "pt": "Três Umbus continua no topo mesmo depois de puxado para a média. Agora dá para acreditar nele.",
-    "en": "Três Umbus is still at the top even after being pulled towards the average. Now you can believe it."
+    "pt": "Três Umbus continua no topo mesmo depois de puxado para a média. A cor dele não vem só do tamanho: vale ir lá investigar.",
+    "en": "Três Umbus is still at the top even after being pulled towards the average. Its colour does not come from size alone: it is worth going there to look."
    },
    "pacotes": [
     "geopandas"

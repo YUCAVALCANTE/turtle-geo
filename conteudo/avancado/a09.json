@@ -88,8 +88,8 @@
      "en": "Three buckets in the same yard measure almost the same. Hiding one tests nothing: the other two give the answer away. The error comes out low, and across the valley the map fails."
     },
     {
-     "pt": "Quando os pontos vêm em grupos, esconda o **grupo inteiro**: corte o mapa em blocos e tire um bloco por vez. O erro sobe, e fica honesto. Vale também para modelos de aprendizado de máquina com dado espacial.",
-     "en": "When points come in clusters, hide the **whole cluster**: cut the map into blocks and remove one block at a time. The error goes up, and becomes honest. The same goes for machine learning models with spatial data."
+     "pt": "Quando os pontos vêm em grupos, esconda o **grupo inteiro**: corte o mapa em blocos e tire um bloco por vez. O erro costuma subir, e fica honesto. O nome disso é **validação cruzada por blocos** (Roberts e colegas, 2017), e vale também para modelos de aprendizado de máquina com dado espacial.",
+     "en": "When points come in clusters, hide the **whole cluster**: cut the map into blocks and remove one block at a time. The error usually goes up, and becomes honest. This is called **block cross-validation** (Roberts and colleagues, 2017), and it also holds for machine learning models with spatial data."
     }
    ],
    "quem": "iara"

@@ -27,6 +27,7 @@ def pedido(ex, k, codigo, antes=""):
 def uma(mid):
     import gerar_avancado
     import preludio
+    from avancado_alternativas import CERTAS, ERRADAS, USA
     gerar_avancado.montar_curso()
     m = next(x for x in gerar_avancado.carregar() if x["id"] == mid)
     ruins, n, pior = [], 0, 0
@@ -53,6 +54,16 @@ def uma(mid):
                     ruins.append(f"{ex['id']} {k}: {nome} não passa: {r['erro'] or ex['verifica'][k][r['verifica']]['fb']} {r.get('quebra', '')} {r.get('nota', '')}\n{r['saida']}")
                 elif "-v" in sys.argv and nome == "a solução":
                     print(f"--- {ex['id']} {k}\n{r['saida']}")
+            if k == "pt":  # escritas sem olhar a oficial, só em português
+                for i, c in enumerate(CERTAS.get(ex["id"], []), 1):
+                    r = rodar((sol[USA[ex["id"]]]["solucao"][k] + "\n" if ex["id"] in USA else "") + c)
+                    if r["verifica"] != -1:
+                        ruins.append(f"{ex['id']}: a solução de fora {i} devia passar: {r['erro'] or ex['verifica'][k][r['verifica']]['fb']} {r.get('quebra', '')} {r.get('nota', '')}")
+                for i, (c, frase) in enumerate(ERRADAS.get(ex["id"], []), 1):
+                    r = rodar(c)
+                    fb = "passou" if r["verifica"] == -1 else ex["verifica"][k][r["verifica"]]["fb"] if r["ok"] else str(r["erro"])
+                    if r["verifica"] == -1 or frase not in fb:
+                        ruins.append(f"{ex['id']}: o erro de fora {i} devia falar de '{frase}' e veio: {fb}")
             r = rodar(ex["base"][k])
             if not r["ok"] and "não estava" not in str(r["erro"]):
                 ruins.append(f"{ex['id']} {k}: o código inicial nem roda: {r['erro']}")

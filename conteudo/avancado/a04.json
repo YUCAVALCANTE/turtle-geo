@@ -36,8 +36,8 @@
    },
    "texto": [
     {
-     "pt": "O código do IBGE tem 7 algarismos, e o último é um dígito verificador. Muitos sistemas de saúde usam só os 6 primeiros. E o pandas transforma a coluna em decimal quando falta algum valor: `240810.0`.",
-     "en": "The IBGE code has 7 digits, and the last is a check digit. Many health systems use only the first 6. And pandas turns the column into decimals when a value is missing: `240810.0`."
+     "pt": "O código do IBGE tem 7 algarismos, e o último é um dígito verificador. Vários arquivos do DATASUS, como os do CNES, usam só os 6 primeiros. E o pandas transforma a coluna em decimal quando falta algum valor: `240810.0`.",
+     "en": "The IBGE code has 7 digits, and the last is a check digit. Several files from DATASUS, the health ministry's data office, use only the first 6. And pandas turns the column into decimals when a value is missing: `240810.0`."
     },
     {
      "pt": "A saída é levar os dois lados para **uma forma só** antes de juntar: texto, 6 algarismos.",

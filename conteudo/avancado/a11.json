@@ -20,7 +20,7 @@
    },
    "texto": [
     {
-     "pt": "No Mundo 09 a imagem era uma tabela de números. Falta o que a torna um **mapa**: saber que chão cada número cobre. Bastam o canto noroeste, o lado do pixel e o SRC.",
+     "pt": "No Mundo 09 a imagem era uma tabela de números. Falta o que a torna um **mapa**: saber que chão cada número cobre. Bastam o canto noroeste, o lado do pixel e o CRS.",
      "en": "In World 09 the image was a table of numbers. What is missing is what makes it a **map**: knowing which ground each number covers. All it takes is the north-west corner, the pixel side and the CRS."
     },
     {
@@ -63,8 +63,8 @@
    },
    "texto": [
     {
-     "pt": "`NDVI = (infravermelho - vermelho) / (infravermelho + vermelho)`. As bandas chegam como `uint16`, inteiros **sem sinal**. Neles, 300 − 900 não dá −600: dá 64.936. A água vira floresta. Converta para decimal antes.",
-     "en": "`NDVI = (infrared - red) / (infrared + red)`. Bands arrive as `uint16`, **unsigned** integers. In them, 300 − 900 is not −600: it is 64,936. Water becomes forest. Convert to decimals first."
+     "pt": "`NDVI = (infravermelho - vermelho) / (infravermelho + vermelho)`. As bandas chegam como `uint16`, inteiros **sem sinal**. Neles, 300 − 900 não dá −600: dá 64.936. A água vira floresta. Converta para decimal antes. No Sentinel-2, o vermelho é a banda B4 e o infravermelho é a B8, as duas com pixel de 10 m.",
+     "en": "`NDVI = (infrared - red) / (infrared + red)`. Bands arrive as `uint16`, **unsigned** integers. In them, 300 − 900 is not −600: it is 64,936. Water becomes forest. Convert to decimals first. In Sentinel-2, red is band B4 and infrared is B8, both with 10 m pixels."
     },
     {
      "pt": "E a nuvem tem número também. Marque nuvem e borda sem dado como `nan` antes de qualquer média.",
@@ -88,8 +88,8 @@
      "en": "Go to some points and write down what is there. If 90% of the area is not mangrove, a map saying \"not mangrove\" everywhere is 90% right, and useless. That is why there are three numbers."
     },
     {
-     "pt": "**Geral**: acertos sobre o total. **Do usuário**: do que o mapa pintou de mangue, quanto é mangue. **Do produtor**: do mangue que existe, quanto o mapa pegou.",
-     "en": "**Overall**: right answers over the total. **User's**: of what the map painted as mangrove, how much is mangrove. **Producer's**: of the mangrove that exists, how much the map caught."
+     "pt": "**Geral**: acertos sobre o total. **Do usuário**: do que o mapa pintou de mangue, quanto é mangue. **Do produtor**: do mangue que existe, quanto o mapa pegou. Nos relatórios esses números aparecem como **exatidão** (ou acurácia) global, do usuário e do produtor.",
+     "en": "**Overall**: right answers over the total. **User's**: of what the map painted as mangrove, how much is mangrove. **Producer's**: of the mangrove that exists, how much the map caught. Reports call them overall, user's and producer's **accuracy**."
     },
     {
      "pt": "E a regra da prova sem cola vale aqui: o ponto que serviu para escolher o corte não serve para dar a nota.",
@@ -303,8 +303,8 @@
     }
    ],
    "certo": {
-    "pt": "Água com −0,5, mata perto de 0,7 e a nuvem calada.",
-    "en": "Water at −0.5, forest near 0.7 and the cloud silent."
+    "pt": "Água com −0,5, mata perto de 0,7 e a nuvem calada. Num Sentinel-2 processado desde 25/1/2022, tire antes os 1.000 que os metadados mandam descontar de cada banda.",
+    "en": "Water at −0.5, forest near 0.7 and the cloud silent. With Sentinel-2 processed since 25 January 2022, first take off the 1,000 that the metadata says to remove from each band."
    },
    "pacotes": [
     "numpy"
@@ -487,7 +487,7 @@
      },
      {
       "teste": "_perto(calibrar(*_c1)[0], .3, 1e-6)",
-      "fb": "Num treino em que o mangue tem 0,30 ou mais e o resto 0,25 ou menos, o corte é 0,30."
+      "fb": "Num treino em que o mangue tem 0,31 ou mais e o resto 0,26 ou menos, o corte é 0,30."
      },
      {
       "teste": "_perto(calibrar(*_c1)[1], .5, 1e-6)",
@@ -505,7 +505,7 @@
      },
      {
       "teste": "_perto(calibrate(*_c1)[0], .3, 1e-6)",
-      "fb": "With training where mangrove is 0.30 or more and the rest 0.25 or less, the cut-off is 0.30."
+      "fb": "With training where mangrove is 0.31 or more and the rest 0.26 or less, the cut-off is 0.30."
      },
      {
       "teste": "_perto(calibrate(*_c1)[1], .5, 1e-6)",
@@ -539,14 +539,14 @@
     "numpy"
    ],
    "provas": {
-    "pt": "import numpy as _n\n_i1 = _n.array([[.3, .25, .6], [.1, .28, .9]])\n_c1 = (_i1, (0, 20), 10, [(5, 15, 1), (15, 15, 0), (25, 15, 1), (5, 5, 0), (99, 5, 0)], [(15, 5, 1), (25, 5, 1)])\n_g = _n.random.default_rng(12)\ndef _cena():\n    i = _g.random((9, 7))\n    i[_g.random((9, 7)) < .15] = _n.nan\n    p = [(float(x), float(y), int(v)) for x, y, v in zip(_g.uniform(960, 1240, 40), _g.uniform(1980, 2300, 40), _g.random(40) < .5)]\n    return i, (1000, 2270), 30, p[:20], p[20:]\n_cs = [_cena() for _ in range(6)]\ndef _ref(i, o, s, a, b):\n    def f(ps):\n        r = []\n        for x, y, v in ps:\n            l, c = math.floor((o[1] - y) / s), math.floor((x - o[0]) / s)\n            if 0 <= l < i.shape[0] and 0 <= c < i.shape[1] and i[l, c] == i[l, c]:\n                r.append((i[l, c], v))\n        return r\n    q = lambda k, ps: sum((u >= k) == (v == 1) for u, v in ps) / len(ps)\n    a, b = f(a), f(b)\n    k = max([round(.05 * j, 2) for j in range(1, 20)], key=lambda k: q(k, a))\n    return k, q(k, b)",
-    "en": "import numpy as _n\n_i1 = _n.array([[.3, .25, .6], [.1, .28, .9]])\n_c1 = (_i1, (0, 20), 10, [(5, 15, 1), (15, 15, 0), (25, 15, 1), (5, 5, 0), (99, 5, 0)], [(15, 5, 1), (25, 5, 1)])\n_g = _n.random.default_rng(12)\ndef _cena():\n    i = _g.random((9, 7))\n    i[_g.random((9, 7)) < .15] = _n.nan\n    p = [(float(x), float(y), int(v)) for x, y, v in zip(_g.uniform(960, 1240, 40), _g.uniform(1980, 2300, 40), _g.random(40) < .5)]\n    return i, (1000, 2270), 30, p[:20], p[20:]\n_cs = [_cena() for _ in range(6)]\ndef _ref(i, o, s, a, b):\n    def f(ps):\n        r = []\n        for x, y, v in ps:\n            l, c = math.floor((o[1] - y) / s), math.floor((x - o[0]) / s)\n            if 0 <= l < i.shape[0] and 0 <= c < i.shape[1] and i[l, c] == i[l, c]:\n                r.append((i[l, c], v))\n        return r\n    q = lambda k, ps: sum((u >= k) == (v == 1) for u, v in ps) / len(ps)\n    a, b = f(a), f(b)\n    k = max([round(.05 * j, 2) for j in range(1, 20)], key=lambda k: q(k, a))\n    return k, q(k, b)"
+    "pt": "import numpy as _n\n_i1 = _n.array([[.31, .26, .6], [.1, .28, .9]])\n_c1 = (_i1, (0, 20), 10, [(5, 15, 1), (15, 15, 0), (25, 15, 1), (5, 5, 0), (99, 5, 0)], [(15, 5, 1), (25, 5, 1)])\n_g = _n.random.default_rng(12)\ndef _cena():\n    i = _g.random((9, 7))\n    i[_g.random((9, 7)) < .15] = _n.nan\n    p = [(float(x), float(y), int(v)) for x, y, v in zip(_g.uniform(960, 1240, 40), _g.uniform(1980, 2300, 40), _g.random(40) < .5)]\n    return i, (1000, 2270), 30, p[:20], p[20:]\n_cs = [_cena() for _ in range(6)]\ndef _ref(i, o, s, a, b):\n    def f(ps):\n        r = []\n        for x, y, v in ps:\n            l, c = math.floor((o[1] - y) / s), math.floor((x - o[0]) / s)\n            if 0 <= l < i.shape[0] and 0 <= c < i.shape[1] and i[l, c] == i[l, c]:\n                r.append((i[l, c], v))\n        return r\n    q = lambda k, ps: sum((u >= k) == (v == 1) for u, v in ps) / len(ps)\n    a, b = f(a), f(b)\n    k = max([round(.05 * j, 2) for j in range(1, 20)], key=lambda k: q(k, a))\n    return k, q(k, b)",
+    "en": "import numpy as _n\n_i1 = _n.array([[.31, .26, .6], [.1, .28, .9]])\n_c1 = (_i1, (0, 20), 10, [(5, 15, 1), (15, 15, 0), (25, 15, 1), (5, 5, 0), (99, 5, 0)], [(15, 5, 1), (25, 5, 1)])\n_g = _n.random.default_rng(12)\ndef _cena():\n    i = _g.random((9, 7))\n    i[_g.random((9, 7)) < .15] = _n.nan\n    p = [(float(x), float(y), int(v)) for x, y, v in zip(_g.uniform(960, 1240, 40), _g.uniform(1980, 2300, 40), _g.random(40) < .5)]\n    return i, (1000, 2270), 30, p[:20], p[20:]\n_cs = [_cena() for _ in range(6)]\ndef _ref(i, o, s, a, b):\n    def f(ps):\n        r = []\n        for x, y, v in ps:\n            l, c = math.floor((o[1] - y) / s), math.floor((x - o[0]) / s)\n            if 0 <= l < i.shape[0] and 0 <= c < i.shape[1] and i[l, c] == i[l, c]:\n                r.append((i[l, c], v))\n        return r\n    q = lambda k, ps: sum((u >= k) == (v == 1) for u, v in ps) / len(ps)\n    a, b = f(a), f(b)\n    k = max([round(.05 * j, 2) for j in range(1, 20)], key=lambda k: q(k, a))\n    return k, q(k, b)"
    },
    "id": "a11.6"
   }
  ],
  "diario": {
-  "pt": "O pixel tem endereço: origem, lado e SRC. A **linha cresce para o sul**, e o centro fica a meio pixel. Converta `uint16` antes de subtrair e apague a nuvem. Escolha o corte num conjunto de pontos e dê a nota em **outro**.",
+  "pt": "O pixel tem endereço: origem, lado e CRS. A **linha cresce para o sul**, e o centro fica a meio pixel. Converta `uint16` antes de subtrair e apague a nuvem. Escolha o corte num conjunto de pontos e dê a nota em **outro**.",
   "en": "A pixel has an address: origin, side and CRS. The **row grows southwards**, and the centre is half a pixel in. Convert `uint16` before subtracting and blank out clouds. Choose the cut-off on one set of points and mark it on **another**."
  },
  "figura": "a11"

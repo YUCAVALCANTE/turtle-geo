@@ -71,8 +71,8 @@
      "en": "Call **h** the scale northwards and **k** the scale eastwards. In the projections of this mission, the area scale is the product of the two."
     },
     {
-     "pt": "**Conforme** (UTM, Web Mercator): h = k. A forma pequena se mantém e a área cresce ao quadrado. **Equivalente** (Albers, cilíndrica de áreas iguais): h × k = 1. A área se mantém e a forma achata. **Nem uma nem outra** (policônica): mente um pouco em tudo.",
-     "en": "**Conformal** (UTM, Web Mercator): h = k. Small shapes hold and area grows with the square. **Equal-area** (Albers, cylindrical equal-area): h × k = 1. Area holds and shapes get squashed. **Neither** (polyconic): lies a little about everything."
+     "pt": "**Conforme** (UTM, Web Mercator): h = k. A forma pequena se mantém e a área cresce ao quadrado. A Web Mercator é quase: usa a conta da esfera, e h passa de k em até 0,7%. **Equivalente** (Albers, cilíndrica de áreas iguais): h × k = 1. A área se mantém e a forma achata. **Nem uma nem outra** (policônica): mente um pouco em tudo.",
+     "en": "**Conformal** (UTM, Web Mercator): h = k. Small shapes hold and area grows with the square. Web Mercator is nearly so: it uses the formula for a sphere, and h exceeds k by up to 0.7%. **Equal-area** (Albers, cylindrical equal-area): h × k = 1. Area holds and shapes get squashed. **Neither** (polyconic): lies a little about everything."
     },
     {
      "pt": "Nenhuma projeção é conforme e equivalente ao mesmo tempo: a superfície curva não abre sem esticar.",
@@ -82,8 +82,8 @@
    "quem": "iara",
    "tabela": {
     "legenda": {
-     "pt": "Em 60° oeste, 15° sul (Mato Grosso)",
-     "en": "At 60° west, 15° south (Mato Grosso)"
+     "pt": "Em 60° oeste, 15° sul (oeste de Mato Grosso)",
+     "en": "At 60° west, 15° south (western Mato Grosso)"
     },
     "colunas": [
      "EPSG",
@@ -97,21 +97,27 @@
     "linhas": [
      [
       "3857",
-      1.161,
-      1.154,
-      1.34
+      1.042,
+      1.035,
+      1.078
      ],
      [
-      "31982",
-      0.9996,
-      0.9996,
-      0.9992
+      "31981",
+      1.001,
+      1.001,
+      1.002
      ],
      [
       "6933",
-      0.999,
-      1.001,
+      1.115,
+      0.897,
       1.0
+     ],
+     [
+      "5880",
+      1.005,
+      1.0,
+      1.005
      ]
     ]
    }
@@ -123,8 +129,8 @@
    },
    "texto": [
     {
-     "pt": "Para comparar áreas no país inteiro, a UTM não serve: ela só mente pouco perto da própria faixa. Use uma equivalente. O registro EPSG tem a `10857`, **SIRGAS 2000 / Brazil Albers**, com paralelos em 2° S e 22° S. Como é recente, instalações antigas não a conhecem, e a deste jogo é uma delas.",
-     "en": "To compare areas across the country, UTM will not do: it only lies little near its own strip. Use an equal-area one. The EPSG registry has `10857`, **SIRGAS 2000 / Brazil Albers**, with parallels at 2° S and 22° S. Being recent, older installations do not know it, and the one in this game is among them."
+     "pt": "Para comparar áreas no país inteiro, a UTM não serve: ela só mente pouco perto da própria faixa. Use uma equivalente. O registro EPSG tem a `10857`, **SIRGAS 2000 / Brazil Albers**, com paralelos em 2° S e 22° S, registrada com base nas notas da malha municipal de 2024 do IBGE. Como é recente, instalações antigas não a conhecem, e a deste jogo é uma delas.",
+     "en": "To compare areas across the country, UTM will not do: it only lies little near its own strip. Use an equal-area one. The EPSG registry has `10857`, **SIRGAS 2000 / Brazil Albers**, with parallels at 2° S and 22° S, registered from the notes to IBGE's 2024 municipal boundaries. Being recent, older installations do not know it, and the one in this game is among them."
     },
     {
      "pt": "Quando falta código, dá para **escrever a projeção**. Uma azimutal equivalente (`laea`) centrada na sua região tem área certa e quase não deforma no meio.",
@@ -203,7 +209,7 @@
      },
      {
       "teste": "_confere(fator_area, [(-51, -30, 3857), (-51, -10, 3857), (-48, -1, 3857)], _ref, .003)",
-      "fb": "Compare com o exemplo resolvido: área projetada em cima, área do `Geod` embaixo, com `abs`, porque ela sai negativa num dos sentidos de giro."
+      "fb": "Compare com o exemplo resolvido: área projetada em cima, área do `Geod` embaixo, com `abs`, porque ela sai negativa num dos sentidos de giro. O `get_factors` do pyproj não serve de juiz na 3857: ele supõe uma esfera."
      },
      {
       "teste": "_confere(fator_area, [(-51, -30, 31982), (-35, -8, 31985)], _ref, .0005)",
@@ -221,7 +227,7 @@
      },
      {
       "teste": "_confere(area_factor, [(-51, -30, 3857), (-51, -10, 3857), (-48, -1, 3857)], _ref, .003)",
-      "fb": "Compare with the worked example: projected area on top, `Geod` area below, with `abs`, because it comes out negative for one winding direction."
+      "fb": "Compare with the worked example: projected area on top, `Geod` area below, with `abs`, because it comes out negative for one winding direction. pyproj's `get_factors` is no judge for 3857: it assumes a sphere."
      },
      {
       "teste": "_confere(area_factor, [(-51, -30, 31982), (-35, -8, 31985)], _ref, .0005)",

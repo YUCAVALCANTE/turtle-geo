@@ -67,8 +67,8 @@
    },
    "texto": [
     {
-     "pt": "Amostra, embaralho e modelo usam sorteio. Com **semente**, a sequência é sempre a mesma. Crie um sorteador seu, `random.Random(42)`, em vez de mexer no geral: outra parte do programa pode usá-lo no meio do caminho.",
-     "en": "Samples, shuffles and models use random draws. With a **seed**, the sequence is always the same. Create your own generator, `random.Random(42)`, rather than touching the global one: another part of the program may use it halfway through."
+     "pt": "Amostra, embaralho e modelo usam sorteio. Com **semente**, a sequência é sempre a mesma, desde que a versão do Python também seja: por isso ela vai anotada. Crie um sorteador seu, `random.Random(42)`, em vez de mexer no geral: outra parte do programa pode usá-lo no meio do caminho.",
+     "en": "Samples, shuffles and models use random draws. With a **seed**, the sequence is always the same, as long as the Python version is too: that is why you write it down. Create your own generator, `random.Random(42)`, rather than touching the global one: another part of the program may use it halfway through."
     },
     {
      "pt": "A semente fixa os números, e não a lista. Se os itens chegam em outra ordem, os sorteados mudam. Ordene antes.",
@@ -228,7 +228,7 @@
      },
      {
       "teste": "len({impressao(t) for t in _ts}) == len(_ts)",
-      "fb": "Duas tabelas diferentes deram o mesmo hash. Linha repetida conta, e o nome da coluna também faz parte."
+      "fb": "Duas tabelas diferentes deram o mesmo hash. Linha repetida conta, o nome da coluna faz parte, e texto com 1 dentro não é o número 1."
      }
     ],
     "en": [
@@ -246,7 +246,7 @@
      },
      {
       "teste": "len({fingerprint(t) for t in _ts}) == len(_ts)",
-      "fb": "Two different tables gave the same hash. A repeated row counts, and the column name is part of it too."
+      "fb": "Two different tables gave the same hash. A repeated row counts, the column name is part of it, and text holding a 1 is not the number 1."
      }
     ]
    },

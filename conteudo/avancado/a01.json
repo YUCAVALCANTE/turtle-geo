@@ -238,8 +238,8 @@
     }
    ],
    "certo": {
-    "pt": "Uma função de duas linhas que evita o erro mais comum de quem trabalha no país inteiro.",
-    "en": "A two-line function that avoids the most common mistake of anyone working across the whole country."
+    "pt": "Uma função de duas linhas para o país inteiro. A conta vale da zona 17 à 25 no sul e da 11 à 22 no norte. Fora daí o código segue outra série: a ilha da Trindade, na zona 26 Sul, é `5396`.",
+    "en": "A two-line function for the whole country. The sum holds from zone 17 to 25 in the south and 11 to 22 in the north. Beyond that the code follows another series: Trindade island, in zone 26 South, is `5396`."
    },
    "semMapa": true,
    "provas": {
@@ -540,8 +540,8 @@
      },
      "ok": false,
      "fb": {
-      "pt": "O arquivo não dizia isso. Um SAD 69 na mesma zona também cairia na região, uns 60 m ao lado.",
-      "en": "The file did not say so. SAD 69 in the same zone would also land in the region, some 60 m away."
+      "pt": "O arquivo não dizia isso. Um SAD 69 na mesma zona também cairia na região, uns 56 m ao lado.",
+      "en": "The file did not say so. SAD 69 in the same zone would also land in the region, some 56 m away."
      }
     },
     {
