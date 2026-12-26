@@ -10,6 +10,8 @@ Meta: WCAG 2.2 nível AA em todas as páginas (jogo, ementa, aulas abertas e 404
 - **Alvos de toque:** pelo menos 24 por 24 px (2.5.8). Os botões principais têm 44 px ou mais.
 - **Foco visível e descoberto:** ao andar com Tab, o elemento em foco nunca fica escondido atrás do topo ou da faixa de baixo (2.4.11).
 
+O nível avançado tem o próprio teste, `testes/mar_alto.mjs`: as mesmas regras em 1440, 768, 390 e 320 px, e um passeio com Tab por todas as ilhas abertas.
+
 ## Como o jogo foi pensado
 
 - **Mapas sem mouse:** toda bancada de mapa tem controles em texto (campos de latitude e longitude, botões, listas) que fazem o mesmo que apontar no desenho. O mapa tem descrição.

@@ -4,6 +4,7 @@
 2. Faça um fork, crie uma branch com nome descritivo e mande um pull request para a `main`.
 3. Onde fica cada coisa:
    - lições e missões: `ferramentas/mundos/m01.py` a `m10.py` (rode `python3 ferramentas/gerar_conteudo.py` para regravar `conteudo/jogo/`);
+   - nível avançado: `ferramentas/avancado/a01.py` a `a13.py` (rode `python3 ferramentas/gerar_avancado.py`); `python3 testes/avancado.py` confere soluções, outras respostas aceitas e erros conhecidos;
    - códigos das missões: `python3 testes/solucoes.py` confere cada solução com as bibliotecas instaladas (`pip install shapely pyproj geopandas networkx`);
    - ementa: textos em `ementa/fonte/` e `python3 ferramentas/gerar_ementa.py`;
    - aulas abertas: `python3 ferramentas/gerar_aulas.py` (títulos de busca em `ferramentas/aulas_seo.py`);
