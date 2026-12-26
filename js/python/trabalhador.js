@@ -49,10 +49,9 @@ self.onmessage = async e => {
   } catch (err) {
     const msg = String(err?.message || err).slice(0, 300);
     // No navegador, um erro de geometria do GEOS atravessa o Python em vez de virar exceção. Isso é erro do código da pessoa,
-    // não falta de Python: ele volta explicado, e o próximo pedido abre um Python novo, porque este ficou pela metade.
+    // não falta de Python: ele volta explicado, e o worker sai de cena, porque este Python ficou pela metade.
     if (/^(Topology|IllegalArgument|IllegalState|UnsupportedOperation|Assertion\w*|GEOS)Exception/.test(msg)) {
-      pronto = null; carregados.clear();
-      self.postMessage({ id, fim: true, r: { ok: false, saida: '', camadas: [], verifica: null, erro: { tipo: 'GEOSException', msg, linha: null } } });
+      self.postMessage({ id, fim: true, morto: true, r: { ok: false, saida: '', camadas: [], verifica: null, erro: { tipo: 'GEOSException', msg, linha: null } } });
     } else self.postMessage({ id, fim: true, falha: msg });
   }
 };

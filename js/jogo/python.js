@@ -12,6 +12,7 @@ function trabalhador() {
     if (!p) return;
     if (e.data.fase === 'rodando') { p.aoRodar?.(); p.t = setTimeout(() => { desligar(); p.ok({ ok: false, erro: { tipo: 'Tempo' }, saida: '', camadas: [] }); }, TEMPO); return; }
     clearTimeout(p.t); espera.delete(e.data.id);
+    if (e.data.morto) desligar(); // o Python deste worker ficou pela metade: o próximo pedido abre outro
     p.ok(e.data.falha ? { falha: e.data.falha } : e.data.r || {});
   };
   W.onerror = e => { e.preventDefault?.(); const ps = [...espera.values()]; desligar(); ps.forEach(p => p.ok({ falha: e.message || 'worker' })); };
