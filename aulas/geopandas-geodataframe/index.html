@@ -50,6 +50,7 @@
       <h3>O GeoDataFrame</h3>
       <p>O <strong>GeoPandas</strong> lê um arquivo de mapa e devolve uma tabela. Cada linha é uma coisa do mundo: um posto, uma escola. As colunas são os <strong>atributos</strong>.</p>
       <p>Uma coluna é especial, a <code>geometry</code>: nela mora a forma.</p>
+      <p>No jogo os arquivos são <strong>GeoJSON</strong>. Lá fora você vai encontrar também o <strong>GeoPackage</strong> (<code>.gpkg</code>, um arquivo só) e o <strong>Shapefile</strong> (<code>.shp</code>, que só abre direito junto com o <code>.shx</code>, o <code>.dbf</code> e o <code>.prj</code>). O mesmo <code>read_file</code> lê os três.</p>
       <h3>As três primeiras perguntas</h3>
       <p>Antes de qualquer análise, pergunte ao arquivo: <strong>quantas linhas</strong> você tem (<code>len</code>), <strong>quais colunas</strong> (<code>columns</code>) e <strong>qual o CRS</strong> (<code>crs</code>).</p>
       <pre class="codigo" tabindex="0" role="region" aria-label="Código Python"><code>import geopandas as gpd
@@ -79,6 +80,7 @@ imprimir(servicos, tinta=&quot;mar&quot;, nome=&quot;Serviços&quot;)</code></pr
   <details lang="en"><summary>In English: A table with shapes</summary>
       <p><strong>GeoPandas</strong> reads a map file and returns a table. Each row is something in the world: a health post, a school. The columns are its <strong>attributes</strong>.</p>
       <p>One column is special, <code>geometry</code>: that is where the shape lives.</p>
+      <p>In the game the files are <strong>GeoJSON</strong>. Out there you will also meet the <strong>GeoPackage</strong> (<code>.gpkg</code>, a single file) and the <strong>Shapefile</strong> (<code>.shp</code>, which only opens properly alongside its <code>.shx</code>, <code>.dbf</code> and <code>.prj</code>). The same <code>read_file</code> reads all three.</p>
       <p>Before any analysis, ask the file: <strong>how many rows</strong> (<code>len</code>), <strong>which columns</strong> (<code>columns</code>) and <strong>which CRS</strong> (<code>crs</code>).</p>
     <p>A GeoDataFrame is a table with a <code>geometry</code> column. Always ask: <strong>how many rows, which columns, which CRS</strong>.</p>
     <p><a href="../../?lang=en#/licao/m05-1">Practise it in the game</a></p>

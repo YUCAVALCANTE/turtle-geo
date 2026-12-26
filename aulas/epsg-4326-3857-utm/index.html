@@ -50,9 +50,10 @@
       <h3>O que é CRS</h3>
       <p>Os números <code>241723, 9423645</code> são um lugar? Só se vierem com o <strong>CRS</strong>, o sistema de referência: a receita que diz qual projeção, que unidade e de onde se começa a contar.</p>
       <p>Cada CRS tem um código <strong>EPSG</strong>, como um RG.</p>
-      <h3>Quatro códigos que resolvem quase tudo</h3>
+      <h3>Cinco códigos que resolvem quase tudo</h3>
       <p><code>4326</code>: graus, o do GPS. <code>3857</code>: Web Mercator, para mapa de fundo na internet.</p>
       <p><code>31985</code>, <code>31982</code> e vizinhos: <strong>UTM</strong> em metros, uma faixa de 6° cada, ótimos para uma cidade. <code>5880</code>: policônica, em metros, para desenhar o Brasil inteiro.</p>
+      <p>Os mapas do IBGE vêm em <code>4674</code>: também em graus, no sistema brasileiro, o SIRGAS 2000. Os números quase não mudam em relação ao <code>4326</code>, mas o código é outro e precisa ir junto.</p>
   </section>
   <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>CRS e EPSG</dt><dd>CRS é o sistema de referência das coordenadas. EPSG é o número que o identifica, igual em qualquer programa.</dd></div></dl></section>
   <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
@@ -72,6 +73,7 @@
       <p>Each CRS has an <strong>EPSG</strong> code, like an ID card.</p>
       <p><code>4326</code>: degrees, the GPS one. <code>3857</code>: Web Mercator, for internet basemaps.</p>
       <p><code>31985</code>, <code>31982</code> and neighbours: <strong>UTM</strong> in metres, one 6° strip each, great for a city. <code>5880</code>: polyconic, in metres, for drawing the whole of Brazil.</p>
+      <p>Maps from IBGE, Brazil&#x27;s statistics office, come in <code>4674</code>: also in degrees, in the Brazilian system, SIRGAS 2000. The numbers barely differ from <code>4326</code>, but the code is another one and has to travel with the file.</p>
     <p>A coordinate is only useful with its <strong>CRS</strong>. Store in <code>4326</code>, measure in the local <strong>UTM</strong>.</p>
     <p><a href="../../?lang=en#/licao/m04-2">Practise it in the game</a></p>
   </details>

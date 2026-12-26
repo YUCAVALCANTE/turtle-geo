@@ -666,8 +666,8 @@
      }
     ],
     "certo": {
-     "pt": "Quatro conferências verdes. Agora sim, a análise.",
-     "en": "Four checks passed. Now, the analysis."
+     "pt": "Quatro conferências verdes. O limite de -34 vale para o continente: numa lista nacional, com Fernando de Noronha (perto de -32,4), use -32.",
+     "en": "Four checks passed. The -34 limit holds for the mainland: in a national list, with Fernando de Noronha (near -32.4), use -32."
     },
     "pecas": {
      "pt": [
@@ -728,8 +728,8 @@
      }
     ],
     "explicacao": {
-     "pt": "9%: o CRS não serve para medir ali. É o erro da Web Mercator no Rio de Janeiro.",
-     "en": "9%: the CRS is no good for measuring there. It is the Web Mercator error in Rio de Janeiro."
+     "pt": "9%: o CRS não serve para medir ali. No Rio de Janeiro, a Web Mercator erra cerca de 8%.",
+     "en": "9%: the CRS is no good for measuring there. In Rio de Janeiro, Web Mercator is off by about 8%."
     },
     "unidade": {
      "pt": "%",
@@ -1248,13 +1248,13 @@
       },
       {
        "texto": {
-        "pt": "`3857` (Web Mercator): 291 km",
-        "en": "`3857` (Web Mercator): 291 km"
+        "pt": "`3857` (Web Mercator): 290 km",
+        "en": "`3857` (Web Mercator): 290 km"
        },
        "certa": "n",
        "fb": {
-        "pt": "Quase 9% a mais: cinco municípios entrariam na lista de “mais de 100 km” por engano.",
-        "en": "Almost 9% more: five municipalities would enter the “over 100 km” list by mistake."
+        "pt": "Cerca de 8% a mais: cinco municípios entrariam na lista de “mais de 100 km” por engano.",
+        "en": "About 8% more: five municipalities would enter the “over 100 km” list by mistake."
        }
       },
       {

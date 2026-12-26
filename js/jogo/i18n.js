@@ -7,7 +7,7 @@ export const L = (pt, en) => lang === 'en' ? en : pt;
 
 const T = {
   pt: {
-    titulo: 'Turtle.geo · curso de algoritmos grátis, jogando', voltarMapa: 'Voltar ao mapa', ajustes: 'Ajustes', fechar: 'Fechar',
+    titulo: 'Turtle.geo · curso de geoprocessamento grátis, jogando', voltarMapa: 'Voltar ao mapa', ajustes: 'Ajustes', fechar: 'Fechar',
     conferir: 'Conferir', responder: 'Responder', suaResposta: 'Sua resposta', ok: 'Isso!', quase: 'Quase', nao: 'Ainda não',
     numeroInvalido: 'Escreva um número, como 12 ou 1.000.', mundo: 'Mundo {n}', emBreve: 'Em breve',
     certeza: 'Quanta certeza você tem?', certeza1: 'É um chute', certeza2: 'Acho que sim', certeza3: 'Tenho certeza',
@@ -16,7 +16,7 @@ const T = {
     erroCarregar: 'Não deu para abrir o jogo. Verifique a conexão e atualize a página.',
   },
   en: {
-    titulo: 'Turtle.geo · free algorithms course, by playing', voltarMapa: 'Back to the map', ajustes: 'Settings', fechar: 'Close',
+    titulo: 'Turtle.geo · free geospatial course, by playing', voltarMapa: 'Back to the map', ajustes: 'Settings', fechar: 'Close',
     conferir: 'Check', responder: 'Answer', suaResposta: 'Your answer', ok: 'That\'s it!', quase: 'Almost', nao: 'Not yet',
     numeroInvalido: 'Type a number, such as 12 or 1,000.', mundo: 'World {n}', emBreve: 'Coming soon',
     certeza: 'How sure are you?', certeza1: 'It\'s a guess', certeza2: 'I think so', certeza3: 'I\'m sure',
