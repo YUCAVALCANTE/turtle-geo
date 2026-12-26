@@ -100,7 +100,7 @@ function tracar(mar, svg) {
   const desenhar = () => {
     const base = mar.getBoundingClientRect();
     if (!base.width) return;
-    const ps = [...mar.querySelectorAll('.ilha-cena')].map(e => { const r = e.getBoundingClientRect(); return [r.left - base.left + r.width / 2, r.top - base.top + r.height * .62]; });
+    const ps = [...mar.querySelectorAll('.ilha-cena, .cm-carta .cena')].map(e => { const r = e.getBoundingClientRect(); return [r.left - base.left + r.width / 2, r.top - base.top + r.height * .62]; });
     svg.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
     let d = `M${ps[0][0].toFixed(0)} ${ps[0][1].toFixed(0)}`;
     for (let i = 0; i < ps.length - 1; i++) {
@@ -119,12 +119,16 @@ function tracar(mar, svg) {
 export function secaoColecao(C) {
   if (!C.avancado.missoes.length) return null;
   const c = contagem(C), tudo = c.feitas === c.total;
+  // uma carta náutica: as ilhas no lugar, ligadas pela rota; a cor entra em cada uma quando a pessoa a visita
+  const rota = s('svg', { class: 'ma-rota', 'aria-hidden': 'true' }, s('path'));
+  const carta = h('div', { class: 'cm-carta' }, rota, h('img', { class: 'cm-rosa', src: 'img/ui/rosa.svg', alt: '', width: 120, height: 120 }),
+    h('ol', { class: 'cm-ilhas' }, C.avancado.missoes.map(m => { const ok = E.concluida(m.id); return h('li', { class: ok ? 'ok' : '' }, cena(m.id), h('span', { class: 'cm-nome' }, tx(m.titulo), h('span', { class: 'visualmente-oculto' }, ok ? L(', visitada', ', visited') : L(', por visitar', ', not visited yet')))); })));
+  tracar(carta, rota);
   return h('section', { class: 'colecao-mar', 'aria-labelledby': 'cm-t' },
     h('span', { class: `carimbo ${tudo ? 'ganho' : ''}`, 'aria-hidden': 'true' }, icone('estrela')),
     h('div', {}, h('p', { class: 'noite-selo' }, L('Nível avançado', 'Advanced level')), h('h2', { id: 'cm-t' }, L('O Mar Alto', 'The High Seas')),
       h('p', {}, situacao(c), '. ', L('Esta conta é separada: não muda os carimbos nem o certificado.', 'This count is separate: it does not change the stamps or the certificate.')),
-      h('ul', { class: 'cm-ilhas' }, C.avancado.missoes.map(m => { const ok = E.concluida(m.id); return h('li', { class: ok ? 'ok' : '' }, cena(m.id), h('span', {}, tx(m.titulo), h('span', { class: 'visualmente-oculto' }, ok ? L(', visitada', ', visited') : L(', por visitar', ', not visited yet')))); })),
-      h('a', { class: 'btn alt mini', href: '#/mar-alto' }, L('Ir para o Mar Alto', 'Go to the High Seas'))));
+      h('a', { class: 'btn alt mini', href: '#/mar-alto' }, L('Ir para o Mar Alto', 'Go to the High Seas'))), carta);
 }
 
 export function secaoCaderno(C) {

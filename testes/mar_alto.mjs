@@ -190,6 +190,9 @@ if (!SO || SO === 'telas') {
       ok(!v.length && sobra <= 0, `${modo} · ${nome}: ${v.join(' | ')}${sobra > 0 ? ` rolagem lateral de ${sobra}px` : ''}`);
     };
     await ir(p, 'mar-alto', '.mar-alto'); await auditar('o lugar');
+    ok(await p.locator('.marca-txt').isVisible(), `${modo}: o nome do jogo não aparece no topo`);
+    ok(await p.evaluate(() => [...document.querySelectorAll('.topo a, .topo button, .ilha-resumo, .ma-placa')].every(e => { const r = e.getBoundingClientRect(); return !r.width || (r.left >= 0 && r.right <= document.documentElement.clientWidth + 1); })), `${modo}: algo do topo ou das ilhas passa da borda`);
+    ok(await p.evaluate(() => innerWidth > 760 || document.querySelector('.ma-mar').offsetHeight / innerWidth < 13), `${modo}: o mar voltou a ficar comprido demais`);
     ok(await p.evaluate(() => !document.getAnimations().some(a => a.playState === 'running')), `${modo}: algo se mexe com as animações desligadas`);
     // teclado: Tab percorre as ilhas abertas, com foco à vista, e Enter entra
     await p.locator('.ma-abre .voltar').focus();
@@ -214,7 +217,22 @@ if (!SO || SO === 'telas') {
       ok(!v.length && sobra <= 0, `${modo} · ${id}: ${v.join(' | ')} sobra ${sobra}`);
       await q.context().close();
     }
+    { // código que erra: a faixa de baixo é curta, o teste aparece junto da saída e o mapa vazio não ocupa a tela
+      const d = DEF.a04, j = d.exercicios.findIndex(e => e.tipo === 'codigo');
+      const q = await pagina(antigo(50, { avancado: { a04: { concluida: false, passo: d.cartoes.length + j, pistas: 0 } } }), opts);
+      await ir(q, 'mar-alto/a04', '.foco textarea');
+      ok(!(await rodarCodigo(q, tx(d.exercicios[j].base))), `${modo}: o código inicial passou`); await q.waitForTimeout(500);
+      ok(await q.locator('.teste-falho').isVisible(), `${modo}: o teste que falhou não aparece junto da saída`);
+      ok(await q.evaluate(() => document.querySelector('.foco-rodape').offsetHeight <= innerHeight * (innerHeight < 700 ? .5 : .4)), `${modo}: a faixa da resposta cobre a tela`);
+      ok(await q.evaluate(() => { const m = document.querySelector('.mapa-missao'); return !m || !m.offsetHeight || !!m.querySelector('.m-camada, .m-pixel'); }), `${modo}: mapa vazio à mostra depois do erro`);
+      await q.context().close();
+    }
     await ir(p, '', '.garrafa'); await p.locator('.noite').scrollIntoViewIfNeeded(); await auditar('início com a noite');
+    { // a noite não encobre as lições do último mundo, fechado ou aberto
+      const livres = () => p.evaluate(() => { const n = document.querySelector('.noite').getBoundingClientRect().top + 24; return [...document.querySelectorAll('.atlas > li:last-child :is(.marco a, .marco-corpo, .cartela)')].every(e => { const r = e.getBoundingClientRect(); return !r.height || r.bottom <= n; }); });
+      ok(await livres(), `${modo}: a noite encobre o último mundo`);
+      const bt = p.locator('.atlas > li:last-child .so-m-bt'); if (await bt.isVisible()) { await bt.click(); ok(await livres(), `${modo}: a noite encobre as lições abertas do último mundo`); }
+    }
     await ir(p, 'colecao', '.colecao-mar'); await auditar('coleção');
     await ir(p, 'caderno', '.caderno-mar .termos'); await auditar('caderno');
     await p.context().close();

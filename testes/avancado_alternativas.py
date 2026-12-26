@@ -286,6 +286,21 @@ def idw(estacoes, x, y, potencia):
     if (d == 0).any():
         return e[d.argmin(), 2]
     return np.average(e[:, 2], weights=d ** -potencia)'''],
+    "a09.4": ['''import numpy as np
+def erro_por_bloco(estacoes, potencia, lado):
+    e = np.array(estacoes, float)
+    blocos = {}
+    for k, (x, y) in enumerate((e[:, :2] // lado).astype(int)):
+        blocos.setdefault((x, y), []).append(k)
+    erros = []
+    for fora in blocos.values():
+        treino = np.delete(e, fora, axis=0)
+        if not len(treino):
+            continue
+        for x, y, chuva in e[fora]:
+            d = np.maximum(np.hypot(treino[:, 0] - x, treino[:, 1] - y), 1e-12)
+            erros.append(np.average(treino[:, 2], weights=d ** -float(potencia)) - chuva)
+    return float(np.sqrt(np.mean(np.square(erros))))'''],
     "a10.2": ['''import networkx as nx
 def montar_rio(trechos, barco):
     g = nx.DiGraph()
