@@ -6,6 +6,7 @@
 """
 import ast
 import contextlib
+import copy
 import io
 import json
 import math
@@ -138,6 +139,50 @@ def _perto(a, b, tol=.01):
         return False
 
 
+def _igual(a, b, tol=1e-6):
+    """Compara respostas de qualquer formato: números com folga, listas, dicionários, conjuntos, grades e vazios."""
+    if hasattr(a, "tolist"):
+        a = a.tolist()
+    if hasattr(b, "tolist"):
+        b = b.tolist()
+    if a is None or b is None or isinstance(a, bool) or isinstance(b, bool):
+        return a is b or (isinstance(a, bool) and isinstance(b, bool) and a == b)
+    if isinstance(b, (int, float)):
+        if not isinstance(a, (int, float)):
+            return False
+        if math.isnan(b) or math.isnan(a):
+            return math.isnan(b) and math.isnan(a)
+        return a == b or abs(a - b) <= max(abs(b) * tol, 1e-9)
+    if isinstance(b, (list, tuple)):
+        return isinstance(a, (list, tuple)) and len(a) == len(b) and all(_igual(x, y, tol) for x, y in zip(a, b))
+    if isinstance(b, dict):
+        return isinstance(a, dict) and set(a) == set(b) and all(_igual(a[k], b[k], tol) for k in b)
+    return type(a) is type(b) and a == b
+
+
+_NOTA = {}
+
+
+def _curto(v):
+    t = " ".join(repr(v.tolist() if hasattr(v, "tolist") else v).split())
+    return t if len(t) <= 150 else t[:147] + "..."
+
+
+def _confere(f, casos, esperado, tol=1e-6):
+    """Chama a função da pessoa em cada caso e compara com a referência. Guarda o caso que falhou, para mostrar."""
+    for c in casos:
+        c = c if isinstance(c, tuple) else (c,)
+        _NOTA.clear()
+        _NOTA["chamada"] = f"{f.__name__}({', '.join(map(_curto, c))})"
+        quer = esperado(*copy.deepcopy(c))
+        veio = f(*copy.deepcopy(c))
+        if not _igual(veio, quer, tol):
+            _NOTA.update(veio=_curto(veio), quer=_curto(quer))
+            return False
+    _NOTA.clear()
+    return True
+
+
 def _usa(codigo, *nomes):
     """O código usa algum destes nomes (função, método, atributo ou variável)? Comentários não contam."""
     try:
@@ -164,6 +209,10 @@ def _rodar(pedido):
     r = {"ok": True, "erro": None, "verifica": None}
     with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(io.StringIO()):
         try:
+            if p.get("junta"):  # projeto avançado: o código das etapas anteriores roda calado e sem sujar o mapa
+                with contextlib.redirect_stdout(io.StringIO()):
+                    exec(compile(p["junta"], "<junta>", "exec"), ns)
+                _CAMADAS.clear()
             if p.get("antes"):
                 exec(compile(p["antes"], "<antes>", "exec"), ns)
             arv = ast.parse(p["codigo"], "<codigo>")
@@ -185,16 +234,30 @@ def _rodar(pedido):
     txt = saida.getvalue()
     r["saida"] = txt if len(txt) < 6000 else txt[:6000] + "\n(...)"
     if r["ok"] and p.get("verifica"):
-        ns.update(_perto=_perto, _usa=_usa, _saida=txt, _camadas=_CAMADAS, _codigo=p["codigo"], math=math, re=re, json=json)
+        _NOTA.clear()
+        ns.update(_perto=_perto, _usa=_usa, _confere=_confere, _igual=_igual, _saida=txt, _camadas=_CAMADAS, _codigo=p["codigo"], math=math, re=re, json=json)
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            # nível avançado: a referência e os casos escondidos entram depois do código da pessoa; se uma chamada dela
+            # quebrar aqui, o teste que depende do resultado falha e mostra o motivo
+            camadas = len(_CAMADAS)
+            for bloco in ast.parse(p.get("provas") or "").body:
+                try:
+                    exec(compile(ast.Module([bloco], []), "<provas>", "exec"), ns)
+                except Exception as e:  # noqa: BLE001
+                    r.setdefault("quebra", f"{type(e).__name__}: {e}"[:300])
+            del _CAMADAS[camadas:]
             for i, teste in enumerate(p["verifica"]):
                 try:
                     bom = bool(eval(teste, ns))
                 except Exception as e:  # noqa: BLE001
                     bom = False
-                    r["falha"] = f"{type(e).__name__}: {e}"
+                    # um nome das provas que não chegou a existir é só o eco da quebra anterior, que já está guardada
+                    if not ("quebra" in r and isinstance(e, NameError) and str(getattr(e, "name", "")).startswith("_")):
+                        r["quebra"] = f"{type(e).__name__}: {e}"[:300]
                 if not bom:
                     r["verifica"] = i
+                    if _NOTA:
+                        r["nota"] = dict(_NOTA)
                     break
             else:
                 r["verifica"] = -1

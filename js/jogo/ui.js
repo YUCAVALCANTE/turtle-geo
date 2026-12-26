@@ -61,6 +61,8 @@ export function bicho(quem, classe = '') {
 // Uma cena impressa em duas chapas: a cor embaixo e a matriz preta em cima, com um pequeno desencontro de registro
 export function cena(nome, classe = '') {
   return h('div', { class: `cena ${classe}`, 'aria-hidden': 'true' },
+    // as ilhas do Mar Alto têm uma chapa a mais: o recorte de papel que as solta do mar escuro
+    /^a\d\d$/.test(nome) ? h('img', { class: 'chapa-papel', src: `img/cenas/${nome}-papel.svg`, alt: '', width: 560, height: 420, decoding: 'async' }) : null,
     h('img', { class: 'chapa-cor', src: `img/cenas/${nome}-cor.svg`, alt: '', width: 560, height: 420, decoding: 'async' }),
     h('img', { class: 'chapa-preta', src: `img/cenas/${nome}-matriz.svg`, alt: '', width: 560, height: 420, decoding: 'async' }));
 }

@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 S = json.loads((RAIZ / "ementa/fonte/ementa.json").read_text(encoding="utf-8"))
 MUNDOS = json.loads((RAIZ / "conteudo/jogo/mundos.json").read_text(encoding="utf-8"))["mundos"]
 LICOES = {d["id"]: d for m in MUNDOS for d in json.loads((RAIZ / f"conteudo/jogo/mundo-{m['numero']}.json").read_text(encoding="utf-8"))}
+AV = json.loads((RAIZ / "conteudo/avancado/indice.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
 a = lambda s: html.escape(str(s), quote=True)
 RAIZ_URL = f"https://yucavalcante.com/{S['slug']}/"
@@ -85,6 +86,15 @@ pers_html = "".join(
 rub_regua = "".join(f'<span class="rg p{r["peso"]}"><b>{r["peso"]}</b></span>' for r in S["rubrica"])
 rub_html = "".join(f'<div><dt>{T(r["nome"])} · {r["peso"]}</dt>{T(r["ev"], "dd")}</div>' for r in S["rubrica"])
 princ_html = "".join(f'<li>{T(p["t"], "b")}{T(p["d"])}</li>' for p in S["principios"])
+
+# ---------- o nível avançado: as treze ilhas, por água ----------
+AVM = {m["id"]: m for m in AV["missoes"]}
+horas = round(sum(m["minutos"] for m in AV["missoes"]) / 60)
+aguas_html = "".join(
+    f'<li><h3>{T(w["nome"])}</h3><ul>' + "".join(
+        f'<li><div class="ilha-mini" aria-hidden="true">' + "".join(f'<img src="../img/cenas/{i}-{c}.svg" alt="" width="560" height="420" loading="lazy">' for c in ("papel", "cor", "matriz")) +
+        f'</div><p>{T(AVM[i]["titulo"], "b")}{T(AVM[i]["resumo"])}<small>{T(L(f"Abre com o Mundo {AVM[i]['mundo']} · {AVM[i]['minutos']} min", f"Opens with World {AVM[i]['mundo']} · {AVM[i]['minutos']} min"))}</small></p></li>' for i in w["missoes"]) + "</ul></li>"
+    for w in AV["aguas"])
 
 course = {
     "@context": "https://schema.org", "@type": "Course", "name": S["seo"]["titulo"]["pt"],
@@ -184,6 +194,16 @@ pagina = f'''<!doctype html>
     <dl class="quatro">{rub_html}</dl>
     {T(S["rubrica_nota"], "p")}
     <p><a class="btn" href="../">{T(L("Começar a jornada", "Start the journey"))}</a> <a class="lido" href="../aulas/">{T(L("ou ler as 40 aulas abertas", "or read the 40 open lessons (in Portuguese)"))}</a></p>
+  </section>
+
+  <section class="mar-alto" id="avancado" aria-labelledby="t-av">
+    <div class="ma-in">
+      <p class="kicker">{T(L("Nível avançado", "Advanced level"))}</p>
+      <h2 id="t-av">{T(L("O Mar Alto", "The High Seas"))}</h2>
+      {T(L(f"Depois do atlas, {len(AVM)} casos inteiros para resolver escrevendo código, cerca de {horas} horas. É opcional: cada ilha abre com um mundo, em qualquer ordem, e nada aqui muda o certificado.", f"Past the atlas, {len(AVM)} whole cases to solve by writing code, about {horas} hours. It is optional: each island opens with a world, in any order, and nothing here changes the certificate."), "p", "lead")}
+      <ul class="aguas">{aguas_html}</ul>
+      <p><a class="btn" href="../#/mar-alto">{T(L("Olhar o Mar Alto", "Look at the High Seas"))}</a></p>
+    </div>
   </section>
 
   <section class="folha" id="principios" aria-labelledby="t-princ">

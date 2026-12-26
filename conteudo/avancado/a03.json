@@ -1,0 +1,541 @@
+{
+ "id": "a03",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "A cerca que se cruza",
+  "en": "The fence that crosses itself"
+ },
+ "minutos": 50,
+ "mundo": "03",
+ "resumo": {
+  "pt": "Achar, explicar e consertar geometria inválida, e unir lotes sem contar área duas vezes.",
+  "en": "Find, explain and repair invalid geometry, and merge plots without counting area twice."
+ },
+ "quem": "siri",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "O cadastro que somava demais",
+    "en": "The register that added up too much"
+   },
+   "texto": [
+    {
+     "pt": "Uma associação de pescadores juntou os lotes de duas aldeias, desenhados por cinco pessoas. A soma das áreas passou do tamanho da ilha. E uma das áreas deu **zero**.",
+     "en": "A fishing association gathered the plots of two villages, drawn by five people. The areas added up to more than the island. And one of the areas came out as **zero**."
+    },
+    {
+     "pt": "No Mundo 03 você arrumou os cantos de um polígono com a mão. Com quatrocentos lotes, o conserto precisa ser código, e código que conserta também precisa **contar o que fez**.",
+     "en": "In World 03 you fixed a polygon's corners by hand. With four hundred plots, the repair has to be code, and code that repairs also has to **say what it did**."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "O laço de área zero",
+    "en": "The zero-area bow tie"
+   },
+   "texto": [
+    {
+     "pt": "Se os cantos entram fora de ordem, a cerca se cruza e vira um laço. A fórmula da área soma um lado com sinal de mais e o outro com sinal de menos. Os dois se anulam.",
+     "en": "If the corners go in out of order, the fence crosses itself and becomes a bow tie. The area formula adds one side with a plus sign and the other with a minus. They cancel out."
+    },
+    {
+     "pt": "`is_valid_reason` diz o motivo e o lugar do defeito. É a primeira coisa a pedir, antes de consertar.",
+     "en": "`is_valid_reason` gives the reason and the place of the defect. It is the first thing to ask for, before repairing."
+    }
+   ],
+   "quem": "siri",
+   "termo": {
+    "termo": {
+     "pt": "Geometria válida",
+     "en": "Valid geometry"
+    },
+    "def": {
+     "pt": "Forma cuja borda não se cruza e cujos buracos ficam dentro dela. As contas de área e de cruzamento só são confiáveis em formas válidas.",
+     "en": "A shape whose edge does not cross itself and whose holes lie inside it. Area and overlay sums are only reliable on valid shapes."
+    }
+   },
+   "trecho": {
+    "pt": "from shapely import is_valid_reason, make_valid\nfrom shapely.geometry import Polygon\n\nlaco = Polygon([(0, 0), (8, 8), (8, 0), (0, 8)])\nprint(laco.area)                # 0.0\nprint(is_valid_reason(laco))    # Self-intersection[4 4]\nprint(make_valid(laco).area)    # 32.0\nprint(laco.buffer(0).area)      # 16.0",
+    "en": "from shapely import is_valid_reason, make_valid\nfrom shapely.geometry import Polygon\n\nbow_tie = Polygon([(0, 0), (8, 8), (8, 0), (0, 8)])\nprint(bow_tie.area)                # 0.0\nprint(is_valid_reason(bow_tie))    # Self-intersection[4 4]\nprint(make_valid(bow_tie).area)    # 32.0\nprint(bow_tie.buffer(0).area)      # 16.0"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "`make_valid` ou `buffer(0)`?",
+    "en": "`make_valid` or `buffer(0)`?"
+   },
+   "texto": [
+    {
+     "pt": "`buffer(0)` é um truque antigo que ainda aparece em muito código. No laço, ele **joga metade fora** sem avisar: 16 em vez de 32. `make_valid` guarda tudo, mas pode devolver uma mistura de polígonos com linhas soltas. Fique só com os polígonos.",
+     "en": "`buffer(0)` is an old trick that still turns up in plenty of code. On the bow tie, it **throws half away** without a word: 16 instead of 32. `make_valid` keeps everything, but may return a mix of polygons and loose lines. Keep only the polygons."
+    },
+    {
+     "pt": "E nenhum dos dois adivinha a intenção. Se a pessoa queria um quadrado e trocou dois cantos, a área certa é 64, e só ela sabe. Por isso todo conserto entra num **relatório** para alguém conferir.",
+     "en": "And neither of them guesses the intent. If the person meant a square and swapped two corners, the right area is 64, and only they know. That is why every repair goes into a **report** for someone to check."
+    }
+   ],
+   "quem": "iara"
+  },
+  {
+   "titulo": {
+    "pt": "Unir antes de somar",
+    "en": "Merge before adding"
+   },
+   "texto": [
+    {
+     "pt": "Lotes vizinhos desenhados por mãos diferentes se **sobrepõem** em alguns lugares e deixam **frestas** em outros. Somar as áreas conta a sobreposição duas vezes. Unir primeiro (`unary_union`, ou `dissolve` no GeoPandas) e medir depois conta cada pedaço de chão uma vez só.",
+     "en": "Neighbouring plots drawn by different hands **overlap** in some places and leave **slivers** in others. Adding the areas counts the overlap twice. Merging first (`unary_union`, or `dissolve` in GeoPandas) and measuring afterwards counts each patch of ground once."
+    },
+    {
+     "pt": "Um teste rápido de saúde: `soma das áreas - área da união` é o total de chão contado em dobro. Vizinhos que só encostam têm interseção de área zero, e isso é normal.",
+     "en": "A quick health check: `sum of areas - area of the union` is the total ground counted twice. Neighbours that merely touch have an intersection of zero area, and that is normal."
+    }
+   ],
+   "quem": "iara",
+   "trecho": {
+    "pt": "dobrado = camada.area.sum() - camada.union_all().area",
+    "en": "doubled = layer.area.sum() - layer.union_all().area"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "O laço `(0, 0), (10, 10), (10, 0), (0, 10)` se cruza em `(5, 5)`. Que área `make_valid` recupera?",
+    "en": "The bow tie `(0, 0), (10, 10), (10, 0), (0, 10)` crosses itself at `(5, 5)`. What area does `make_valid` recover?"
+   },
+   "valor": 50,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 100,
+     "fb": {
+      "pt": "100 é o quadrado inteiro. O laço cobre só dois triângulos dele.",
+      "en": "100 is the whole square. The bow tie covers only two triangles of it."
+     }
+    },
+    {
+     "valor": 25,
+     "fb": {
+      "pt": "25 é um triângulo só. É o que o `buffer(0)` deixaria.",
+      "en": "25 is a single triangle. That is what `buffer(0)` would leave."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Que formas sobram dos dois lados do cruzamento?",
+     "en": "What shapes are left on each side of the crossing?"
+    },
+    {
+     "pt": "Dois triângulos, cada um com base 10 e altura 5.",
+     "en": "Two triangles, each with base 10 and height 5."
+    },
+    {
+     "pt": "No laço de lado 8: dois triângulos de 8 × 4 ÷ 2 = 16, no total 32.",
+     "en": "In the bow tie of side 8: two triangles of 8 × 4 ÷ 2 = 16, 32 in total."
+    }
+   ],
+   "explicacao": {
+    "pt": "2 × (10 × 5 ÷ 2) = 50. É metade do quadrado que a pessoa talvez quisesse desenhar.",
+    "en": "2 × (10 × 5 ÷ 2) = 50. It is half of the square the person perhaps meant to draw."
+   },
+   "id": "a03.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `consertar(g)`: devolva uma geometria **válida**, só de polígonos, sem perder nenhum pedaço. Forma que já é válida volta igual.",
+    "en": "Write `repair(g)`: return a **valid** geometry, polygons only, without losing any piece. A shape that is already valid comes back the same."
+   },
+   "base": {
+    "pt": "from shapely import make_valid\nfrom shapely.geometry import Polygon\nfrom shapely.ops import unary_union\n\ndef consertar(g):\n    return g\n\nlaco = Polygon([(0, 0), (10, 10), (10, 0), (0, 10)])\nprint(laco.is_valid, consertar(laco).area)",
+    "en": "from shapely import make_valid\nfrom shapely.geometry import Polygon\nfrom shapely.ops import unary_union\n\ndef repair(g):\n    return g\n\nbow_tie = Polygon([(0, 0), (10, 10), (10, 0), (0, 10)])\nprint(bow_tie.is_valid, repair(bow_tie).area)"
+   },
+   "solucao": {
+    "pt": "from shapely import make_valid\nfrom shapely.geometry import Polygon\nfrom shapely.ops import unary_union\n\ndef consertar(g):\n    v = make_valid(g)\n    partes = v.geoms if hasattr(v, \"geoms\") else [v]\n    return unary_union([p for p in partes if p.geom_type in (\"Polygon\", \"MultiPolygon\")])\n\nlaco = Polygon([(0, 0), (10, 10), (10, 0), (0, 10)])\nprint(laco.is_valid, consertar(laco).area)",
+    "en": "from shapely import make_valid\nfrom shapely.geometry import Polygon\nfrom shapely.ops import unary_union\n\ndef repair(g):\n    v = make_valid(g)\n    parts = v.geoms if hasattr(v, \"geoms\") else [v]\n    return unary_union([p for p in parts if p.geom_type in (\"Polygon\", \"MultiPolygon\")])\n\nbow_tie = Polygon([(0, 0), (10, 10), (10, 0), (0, 10)])\nprint(bow_tie.is_valid, repair(bow_tie).area)"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"consertar\"))",
+      "fb": "Falta a função `consertar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "all(consertar(g).is_valid for g in _casos)",
+      "fb": "Ainda sai forma inválida. `make_valid` conserta."
+     },
+     {
+      "teste": "all(_perto(consertar(g).area, a, 1e-6) for g, a in zip(_casos, _areas))",
+      "fb": "Sumiu ou sobrou área. O `buffer(0)` joga pedaço fora; o `make_valid` não."
+     },
+     {
+      "teste": "all(consertar(g).geom_type in (\"Polygon\", \"MultiPolygon\") for g in _casos)",
+      "fb": "Veio linha ou ponto junto. Separe as partes com `.geoms` e una só os polígonos."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"repair\"))",
+      "fb": "The function `repair` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "all(repair(g).is_valid for g in _casos)",
+      "fb": "An invalid shape still comes out. `make_valid` repairs it."
+     },
+     {
+      "teste": "all(_perto(repair(g).area, a, 1e-6) for g, a in zip(_casos, _areas))",
+      "fb": "Area went missing or was added. `buffer(0)` throws pieces away; `make_valid` does not."
+     },
+     {
+      "teste": "all(repair(g).geom_type in (\"Polygon\", \"MultiPolygon\") for g in _casos)",
+      "fb": "A line or point came along. Split the parts with `.geoms` and merge only the polygons."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que `make_valid` pode devolver além de polígono?",
+     "en": "What can `make_valid` return besides a polygon?"
+    },
+    {
+     "pt": "Percorra `v.geoms` quando ele existir, filtre por `geom_type` e use `unary_union`.",
+     "en": "Loop over `v.geoms` when it exists, filter by `geom_type` and use `unary_union`."
+    },
+    {
+     "pt": "Peneirar areia: passa tudo pela peneira, guarda o que interessa, descarta os fiapos.",
+     "en": "Sifting sand: everything goes through the sieve, you keep what matters and drop the lint."
+    }
+   ],
+   "certo": {
+    "pt": "Nada se perdeu, e o que era fiapo de linha ficou de fora.",
+    "en": "Nothing was lost, and the stray bits of line were left out."
+   },
+   "pacotes": [
+    "shapely"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "from shapely.geometry import Polygon as _P, box as _b\n_casos = [_P([(0, 0), (10, 10), (10, 0), (0, 10)]), _P([(0, 0), (4, 0), (4, 4), (4, 9), (4, 4), (0, 4)]), _b(0, 0, 3, 2),\n          _P([(0, 0), (6, 0), (6, 6), (0, 6)], [[(1, 1), (5, 1), (5, 5), (1, 5)], [(2, 2), (3, 2), (3, 3), (2, 3)]]), _P([(0, 0), (4, 4), (8, 0), (8, 4), (4, 0), (0, 4)])]\n_areas = [50, 16, 6, 21, 16]",
+    "en": "from shapely.geometry import Polygon as _P, box as _b\n_casos = [_P([(0, 0), (10, 10), (10, 0), (0, 10)]), _P([(0, 0), (4, 0), (4, 4), (4, 9), (4, 4), (0, 4)]), _b(0, 0, 3, 2),\n          _P([(0, 0), (6, 0), (6, 6), (0, 6)], [[(1, 1), (5, 1), (5, 5), (1, 5)], [(2, 2), (3, 2), (3, 3), (2, 3)]]), _P([(0, 0), (4, 4), (8, 0), (8, 4), (4, 0), (0, 4)])]\n_areas = [50, 16, 6, 21, 16]"
+   },
+   "id": "a03.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `defeitos(camada)`: uma lista de `(codigo, motivo)` só para as formas com problema, na ordem da camada. O motivo é o texto de `is_valid_reason` **antes do colchete**. Geometria ausente ou vazia recebe `\"sem geometria\"`.",
+    "en": "Write `defects(layer)`: a list of `(code, reason)` only for the shapes with a problem, in the layer's order. The reason is the text of `is_valid_reason` **before the bracket**. A missing or empty geometry gets `\"no geometry\"`."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\nfrom shapely import is_valid_reason\nfrom shapely.geometry import Polygon\n\ndef defeitos(camada):\n    return []\n\nlotes = gpd.GeoDataFrame({\"codigo\": [\"A\", \"B\", \"C\"]}, geometry=[Polygon([(0, 0), (9, 0), (9, 9)]), Polygon([(0, 0), (9, 9), (9, 0), (0, 9)]), None], crs=31985)\nprint(defeitos(lotes))",
+    "en": "import geopandas as gpd\nfrom shapely import is_valid_reason\nfrom shapely.geometry import Polygon\n\ndef defects(layer):\n    return []\n\nplots = gpd.GeoDataFrame({\"code\": [\"A\", \"B\", \"C\"]}, geometry=[Polygon([(0, 0), (9, 0), (9, 9)]), Polygon([(0, 0), (9, 9), (9, 0), (0, 9)]), None], crs=31985)\nprint(defects(plots))"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\nfrom shapely import is_valid_reason\nfrom shapely.geometry import Polygon\n\ndef defeitos(camada):\n    r = []\n    for codigo, g in zip(camada[\"codigo\"], camada.geometry):\n        if g is None or g.is_empty:\n            r.append((codigo, \"sem geometria\"))\n        elif not g.is_valid:\n            r.append((codigo, is_valid_reason(g).split(\"[\")[0]))\n    return r\n\nlotes = gpd.GeoDataFrame({\"codigo\": [\"A\", \"B\", \"C\"]}, geometry=[Polygon([(0, 0), (9, 0), (9, 9)]), Polygon([(0, 0), (9, 9), (9, 0), (0, 9)]), None], crs=31985)\nprint(defeitos(lotes))",
+    "en": "import geopandas as gpd\nfrom shapely import is_valid_reason\nfrom shapely.geometry import Polygon\n\ndef defects(layer):\n    r = []\n    for code, g in zip(layer[\"code\"], layer.geometry):\n        if g is None or g.is_empty:\n            r.append((code, \"no geometry\"))\n        elif not g.is_valid:\n            r.append((code, is_valid_reason(g).split(\"[\")[0]))\n    return r\n\nplots = gpd.GeoDataFrame({\"code\": [\"A\", \"B\", \"C\"]}, geometry=[Polygon([(0, 0), (9, 0), (9, 9)]), Polygon([(0, 0), (9, 9), (9, 0), (0, 9)]), None], crs=31985)\nprint(defects(plots))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"defeitos\"))",
+      "fb": "Falta a função `defeitos`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(defeitos(_c1), [(\"B\", \"Self-intersection\")])",
+      "fb": "Neste teste só o lote B tem defeito, e o motivo é `Self-intersection`, sem as coordenadas."
+     },
+     {
+      "teste": "_igual(defeitos(_c2), [(\"Z\", \"sem geometria\"), (\"X\", \"Hole lies outside shell\"), (\"W\", \"sem geometria\")])",
+      "fb": "Trate a geometria `None` e a vazia (`is_empty`) antes de perguntar se é válida."
+     },
+     {
+      "teste": "defeitos(_c3) == []",
+      "fb": "Camada sem defeito devolve lista vazia."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"defects\"))",
+      "fb": "The function `defects` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(defects(_c1), [(\"B\", \"Self-intersection\")])",
+      "fb": "In this test only plot B is faulty, and the reason is `Self-intersection`, without the coordinates."
+     },
+     {
+      "teste": "_igual(defects(_c2), [(\"Z\", \"no geometry\"), (\"X\", \"Hole lies outside shell\"), (\"W\", \"no geometry\")])",
+      "fb": "Handle a `None` geometry and an empty one (`is_empty`) before asking whether it is valid."
+     },
+     {
+      "teste": "defects(_c3) == []",
+      "fb": "A layer with no defects returns an empty list."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que perguntas fazer a cada forma, e em que ordem?",
+     "en": "Which questions should you ask each shape, and in what order?"
+    },
+    {
+     "pt": "`g is None or g.is_empty`, depois `g.is_valid`. O texto: `is_valid_reason(g).split(\"[\")[0]`.",
+     "en": "`g is None or g.is_empty`, then `g.is_valid`. The text: `is_valid_reason(g).split(\"[\")[0]`."
+    },
+    {
+     "pt": "`\"Porta[3 7]\".split(\"[\")[0]` devolve `\"Porta\"`.",
+     "en": "`\"Door[3 7]\".split(\"[\")[0]` returns `\"Door\"`."
+    }
+   ],
+   "certo": {
+    "pt": "Com essa lista, quem desenhou o lote sabe qual abrir e o que procurar.",
+    "en": "With that list, whoever drew the plot knows which one to open and what to look for."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import geopandas as _g\nfrom shapely.geometry import Polygon as _P, box as _b\n_f = lambda ks, gs: _g.GeoDataFrame({\"codigo\": ks}, geometry=gs, crs=31985)\n_laco = _P([(0, 0), (9, 9), (9, 0), (0, 9)])\n_c1 = _f([\"A\", \"B\", \"D\"], [_b(0, 0, 1, 1), _laco, _b(3, 3, 4, 4)])\n_c2 = _f([\"Z\", \"Y\", \"X\", \"W\"], [None, _b(0, 0, 1, 1), _P([(0, 0), (4, 0), (4, 4), (0, 4)], [[(6, 6), (7, 6), (7, 7)]]), _P()])\n_c3 = _f([\"Q\"], [_b(0, 0, 1, 1)])",
+    "en": "import geopandas as _g\nfrom shapely.geometry import Polygon as _P, box as _b\n_f = lambda ks, gs: _g.GeoDataFrame({\"code\": ks}, geometry=gs, crs=31985)\n_laco = _P([(0, 0), (9, 9), (9, 0), (0, 9)])\n_c1 = _f([\"A\", \"B\", \"D\"], [_b(0, 0, 1, 1), _laco, _b(3, 3, 4, 4)])\n_c2 = _f([\"Z\", \"Y\", \"X\", \"W\"], [None, _b(0, 0, 1, 1), _P([(0, 0), (4, 0), (4, 4), (0, 4)], [[(6, 6), (7, 6), (7, 7)]]), _P()])\n_c3 = _f([\"Q\"], [_b(0, 0, 1, 1)])"
+   },
+   "id": "a03.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `sobrepostos(camada, minimo)`: os pares de códigos cuja interseção tem **mais** de `minimo` m². Cada par sai uma vez, em ordem alfabética, e a lista também. Vizinhos que só encostam não contam.",
+    "en": "Write `overlapping(layer, minimum)`: the pairs of codes whose intersection is **more** than `minimum` m². Each pair appears once, in alphabetical order, and so does the list. Neighbours that merely touch do not count."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import box\n\ndef sobrepostos(camada, minimo):\n    return []\n\nlotes = gpd.GeoDataFrame({\"codigo\": [\"C\", \"A\", \"B\"]}, geometry=[box(0, 0, 10, 10), box(9, 0, 20, 10), box(20, 0, 30, 10)], crs=31985)\nprint(sobrepostos(lotes, 1))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import box\n\ndef overlapping(layer, minimum):\n    return []\n\nplots = gpd.GeoDataFrame({\"code\": [\"C\", \"A\", \"B\"]}, geometry=[box(0, 0, 10, 10), box(9, 0, 20, 10), box(20, 0, 30, 10)], crs=31985)\nprint(overlapping(plots, 1))"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import box\n\ndef sobrepostos(camada, minimo):\n    pares = []\n    codigos, formas = list(camada[\"codigo\"]), list(camada.geometry)\n    for i in range(len(formas)):\n        for j in range(i + 1, len(formas)):\n            if formas[i].intersection(formas[j]).area > minimo:\n                pares.append(tuple(sorted((codigos[i], codigos[j]))))\n    return sorted(pares)\n\nlotes = gpd.GeoDataFrame({\"codigo\": [\"C\", \"A\", \"B\"]}, geometry=[box(0, 0, 10, 10), box(9, 0, 20, 10), box(20, 0, 30, 10)], crs=31985)\nprint(sobrepostos(lotes, 1))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import box\n\ndef overlapping(layer, minimum):\n    pairs = []\n    codes, shapes = list(layer[\"code\"]), list(layer.geometry)\n    for i in range(len(shapes)):\n        for j in range(i + 1, len(shapes)):\n            if shapes[i].intersection(shapes[j]).area > minimum:\n                pairs.append(tuple(sorted((codes[i], codes[j]))))\n    return sorted(pairs)\n\nplots = gpd.GeoDataFrame({\"code\": [\"C\", \"A\", \"B\"]}, geometry=[box(0, 0, 10, 10), box(9, 0, 20, 10), box(20, 0, 30, 10)], crs=31985)\nprint(overlapping(plots, 1))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"sobrepostos\"))",
+      "fb": "Falta a função `sobrepostos`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(sobrepostos(_c1, 1), [(\"A\", \"C\")])",
+      "fb": "O resultado do exemplo é `[(\"A\", \"C\")]`: A e B só encostam, e um lote não se compara com ele mesmo."
+     },
+     {
+      "teste": "_igual(sobrepostos(_c2, 5), _r2) and _igual(sobrepostos(_c2, 0), _r0)",
+      "fb": "Num cadastro sorteado de 25 lotes, a lista não bateu. Confira o `minimo`, a ordem e se cada par aparece uma vez só."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"overlapping\"))",
+      "fb": "The function `overlapping` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(overlapping(_c1, 1), [(\"A\", \"C\")])",
+      "fb": "The example's result is `[(\"A\", \"C\")]`: A and B merely touch, and a plot is not compared with itself."
+     },
+     {
+      "teste": "_igual(overlapping(_c2, 5), _r2) and _igual(overlapping(_c2, 0), _r0)",
+      "fb": "On a random register of 25 plots, the list did not match. Check the `minimum`, the order and that each pair appears only once."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "`intersects` diz sim para quem só encosta. Que medida separa os casos?",
+     "en": "`intersects` says yes to shapes that merely touch. Which measure separates the cases?"
+    },
+    {
+     "pt": "Dois laços, `i` e `j > i`, e `a.intersection(b).area > minimo`. `tuple(sorted(...))` ordena o par.",
+     "en": "Two loops, `i` and `j > i`, and `a.intersection(b).area > minimum`. `tuple(sorted(...))` orders the pair."
+    },
+    {
+     "pt": "Numa roda de 4 pessoas há 6 apertos de mão, e não 16: cada par conta uma vez.",
+     "en": "In a group of 4 people there are 6 handshakes, not 16: each pair counts once."
+    }
+   ],
+   "certo": {
+    "pt": "Agora dá para bater na porta dos dois vizinhos certos.",
+    "en": "Now you can knock on the right two neighbours' doors."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\nimport geopandas as _g\nfrom shapely.geometry import box as _b\n_z = _r.Random(4)\n_c1 = _g.GeoDataFrame({\"codigo\": [\"C\", \"A\", \"B\"]}, geometry=[_b(0, 0, 10, 10), _b(9, 0, 20, 10), _b(20, 0, 30, 10)], crs=31985)\n_q = [(_z.uniform(0, 90), _z.uniform(0, 90), _z.uniform(8, 25), _z.uniform(8, 25)) for _ in range(25)]\n_k = [f\"L{i:02d}\" for i in range(25)]\n_z.shuffle(_k)\n_c2 = _g.GeoDataFrame({\"codigo\": _k}, geometry=[_b(x, y, x + a, y + b) for x, y, a, b in _q], crs=31985)\n_par = lambda m: sorted(tuple(sorted((_k[i], _k[j]))) for i in range(25) for j in range(i) if max(0, min(_q[i][0] + _q[i][2], _q[j][0] + _q[j][2]) - max(_q[i][0], _q[j][0])) * max(0, min(_q[i][1] + _q[i][3], _q[j][1] + _q[j][3]) - max(_q[i][1], _q[j][1])) > m)\n_r2, _r0 = _par(5), _par(0)",
+    "en": "import random as _r\nimport geopandas as _g\nfrom shapely.geometry import box as _b\n_z = _r.Random(4)\n_c1 = _g.GeoDataFrame({\"code\": [\"C\", \"A\", \"B\"]}, geometry=[_b(0, 0, 10, 10), _b(9, 0, 20, 10), _b(20, 0, 30, 10)], crs=31985)\n_q = [(_z.uniform(0, 90), _z.uniform(0, 90), _z.uniform(8, 25), _z.uniform(8, 25)) for _ in range(25)]\n_k = [f\"L{i:02d}\" for i in range(25)]\n_z.shuffle(_k)\n_c2 = _g.GeoDataFrame({\"code\": _k}, geometry=[_b(x, y, x + a, y + b) for x, y, a, b in _q], crs=31985)\n_par = lambda m: sorted(tuple(sorted((_k[i], _k[j]))) for i in range(25) for j in range(i) if max(0, min(_q[i][0] + _q[i][2], _q[j][0] + _q[j][2]) - max(_q[i][0], _q[j][0])) * max(0, min(_q[i][1] + _q[i][3], _q[j][1] + _q[j][3]) - max(_q[i][1], _q[j][1])) > m)\n_r2, _r0 = _par(5), _par(0)"
+   },
+   "id": "a03.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "O serviço completo. Escreva `limpar(camada, coluna)`: **uma linha por valor** de `coluna`, com geometria válida só de polígonos e a coluna `area_ha`, em hectares, sem contar chão duas vezes. Lote sem geometria fica de fora. A camada vem em metros.",
+    "en": "The full job. Write `clean_up(layer, column)`: **one row per value** of `column`, with valid polygon-only geometry and an `area_ha` column, in hectares, counting no ground twice. Plots with no geometry are left out. The layer comes in metres."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Polygon, box\n\nx, y = 240000, 9400000\nlotes = gpd.GeoDataFrame(\n    {\"codigo\": [\"A1\", \"A2\", \"B1\", \"B2\"], \"aldeia\": [\"norte\", \"norte\", \"sul\", \"sul\"]},\n    geometry=[box(x, y + 4000, x + 5000, y + 9000), box(x + 4000, y + 4000, x + 9000, y + 9000), box(x, y, x + 5000, y + 4000),\n              Polygon([(x + 5000, y), (x + 9000, y + 4000), (x + 9000, y), (x + 5000, y + 4000)])], crs=31985)\n\ndef limpar(camada, coluna):\n    return camada\n\naldeias = limpar(lotes, \"aldeia\")\nprint(aldeias)\nimprimir(aldeias, tinta=\"mata\", nome=\"Aldeias\")",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Polygon, box\n\nx, y = 240000, 9400000\nplots = gpd.GeoDataFrame(\n    {\"code\": [\"A1\", \"A2\", \"B1\", \"B2\"], \"village_name\": [\"north\", \"north\", \"south\", \"south\"]},\n    geometry=[box(x, y + 4000, x + 5000, y + 9000), box(x + 4000, y + 4000, x + 9000, y + 9000), box(x, y, x + 5000, y + 4000),\n              Polygon([(x + 5000, y), (x + 9000, y + 4000), (x + 9000, y), (x + 5000, y + 4000)])], crs=31985)\n\ndef clean_up(layer, column):\n    return layer\n\nvillage_names = clean_up(plots, \"village_name\")\nprint(village_names)\nstamp(village_names, ink=\"forest\", name=\"Villages\")"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Polygon, box\n\nx, y = 240000, 9400000\nlotes = gpd.GeoDataFrame(\n    {\"codigo\": [\"A1\", \"A2\", \"B1\", \"B2\"], \"aldeia\": [\"norte\", \"norte\", \"sul\", \"sul\"]},\n    geometry=[box(x, y + 4000, x + 5000, y + 9000), box(x + 4000, y + 4000, x + 9000, y + 9000), box(x, y, x + 5000, y + 4000),\n              Polygon([(x + 5000, y), (x + 9000, y + 4000), (x + 9000, y), (x + 5000, y + 4000)])], crs=31985)\n\nfrom shapely import make_valid\nfrom shapely.ops import unary_union\n\ndef polir(g):\n    v = make_valid(g)\n    partes = v.geoms if hasattr(v, \"geoms\") else [v]\n    return unary_union([p for p in partes if p.geom_type in (\"Polygon\", \"MultiPolygon\")])\n\ndef limpar(camada, coluna):\n    c = camada[camada.geometry.notna()].copy()\n    c[\"geometry\"] = [polir(g) for g in c.geometry]\n    c = c.dissolve(by=coluna, as_index=False)\n    c[\"geometry\"] = [polir(g) for g in c.geometry]\n    c[\"area_ha\"] = c.geometry.area / 10000\n    return c[[coluna, \"area_ha\", \"geometry\"]]\n\naldeias = limpar(lotes, \"aldeia\")\nprint(aldeias[[\"aldeia\", \"area_ha\"]])\nimprimir(aldeias, tinta=\"mata\", nome=\"Aldeias\")",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Polygon, box\n\nx, y = 240000, 9400000\nplots = gpd.GeoDataFrame(\n    {\"code\": [\"A1\", \"A2\", \"B1\", \"B2\"], \"village_name\": [\"north\", \"north\", \"south\", \"south\"]},\n    geometry=[box(x, y + 4000, x + 5000, y + 9000), box(x + 4000, y + 4000, x + 9000, y + 9000), box(x, y, x + 5000, y + 4000),\n              Polygon([(x + 5000, y), (x + 9000, y + 4000), (x + 9000, y), (x + 5000, y + 4000)])], crs=31985)\n\nfrom shapely import make_valid\nfrom shapely.ops import unary_union\n\ndef polish_(g):\n    v = make_valid(g)\n    parts = v.geoms if hasattr(v, \"geoms\") else [v]\n    return unary_union([p for p in parts if p.geom_type in (\"Polygon\", \"MultiPolygon\")])\n\ndef clean_up(layer, column):\n    c = layer[layer.geometry.notna()].copy()\n    c[\"geometry\"] = [polish_(g) for g in c.geometry]\n    c = c.dissolve(by=column, as_index=False)\n    c[\"geometry\"] = [polish_(g) for g in c.geometry]\n    c[\"area_ha\"] = c.geometry.area / 10000\n    return c[[column, \"area_ha\", \"geometry\"]]\n\nvillage_names = clean_up(plots, \"village_name\")\nprint(village_names[[\"village_name\", \"area_ha\"]])\nstamp(village_names, ink=\"forest\", name=\"Villages\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"limpar\"))",
+      "fb": "Falta a função `limpar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "len(_r1) == 2 and sorted(_r1[\"aldeia\"]) == [\"norte\", \"sul\"] and \"area_ha\" in _r1.columns",
+      "fb": "Uma linha por aldeia, com as colunas `aldeia`, `area_ha` e a geometria. `dissolve(by=coluna, as_index=False)` faz a união por grupo."
+     },
+     {
+      "teste": "_r1.geometry.is_valid.all() and set(_r1.geom_type) <= {\"Polygon\", \"MultiPolygon\"}",
+      "fb": "Ainda há forma inválida ou linha solta no resultado."
+     },
+     {
+      "teste": "_igual(_areas(_r1, \"aldeia\"), {\"norte\": 4500.0, \"sul\": 2800.0}, .0001)",
+      "fb": "As áreas não batem. Conserte antes de unir e meça **depois** da união: no norte, dois lotes dividem uma faixa de 500 ha. Um hectare são 10.000 m²."
+     },
+     {
+      "teste": "_igual(_areas(limpar(_c2, \"dono\"), \"dono\"), _a2, .0001)",
+      "fb": "Falhou em outro cadastro, com outra coluna de grupo, um lote sem geometria e lotes repetidos."
+     },
+     {
+      "teste": "\"geometry\" in _c1.columns and len(_c1) == 4 and not _c1.geometry.is_valid.all()",
+      "fb": "A função mudou a camada original. Trabalhe numa cópia."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"clean_up\"))",
+      "fb": "The function `clean_up` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "len(_r1) == 2 and sorted(_r1[\"village_name\"]) == [\"north\", \"south\"] and \"area_ha\" in _r1.columns",
+      "fb": "One row per village, with the columns `village_name`, `area_ha` and the geometry. `dissolve(by=column, as_index=False)` merges by group."
+     },
+     {
+      "teste": "_r1.geometry.is_valid.all() and set(_r1.geom_type) <= {\"Polygon\", \"MultiPolygon\"}",
+      "fb": "There is still an invalid shape or a loose line in the result."
+     },
+     {
+      "teste": "_igual(_areas(_r1, \"village_name\"), {\"north\": 4500.0, \"south\": 2800.0}, .0001)",
+      "fb": "The areas do not match. Repair before merging and measure **after** the merge: in the north, two plots share a 500 ha strip. One hectare is 10,000 m²."
+     },
+     {
+      "teste": "_igual(_areas(clean_up(_c2, \"owner\"), \"owner\"), _a2, .0001)",
+      "fb": "It failed on another register, with another grouping column, a plot with no geometry and repeated plots."
+     },
+     {
+      "teste": "\"geometry\" in _c1.columns and len(_c1) == 4 and not _c1.geometry.is_valid.all()",
+      "fb": "The function changed the original layer. Work on a copy."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Em que ordem ficam: medir, unir, consertar, descartar?",
+     "en": "What is the order of: measure, merge, repair, discard?"
+    },
+    {
+     "pt": "Descartar ausentes, consertar cada forma, `dissolve`, medir. A sua `consertar` do exercício 2 serve aqui.",
+     "en": "Discard missing ones, repair each shape, `dissolve`, measure. Your `repair` from exercise 2 works here."
+    },
+    {
+     "pt": "Contar convidados de duas famílias: primeiro uma lista única por família, depois o total. Somar as listas soltas conta o primo duas vezes.",
+     "en": "Counting guests from two families: first one list per family, then the total. Adding loose lists counts the cousin twice."
+    }
+   ],
+   "certo": {
+    "pt": "O cadastro fecha: 7.300 ha, e não os 7.800 da soma apressada.",
+    "en": "The register adds up: 7,300 ha, not the 7,800 of the hasty sum."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "provas": {
+    "pt": "import geopandas as _g\nfrom shapely.geometry import Polygon as _P, box as _b\n_x, _y = 240000, 9400000\n_c1 = _g.GeoDataFrame({\"codigo\": [\"A1\", \"A2\", \"B1\", \"B2\"], \"aldeia\": [\"norte\", \"norte\", \"sul\", \"sul\"]}, geometry=[_b(_x, _y + 4000, _x + 5000, _y + 9000), _b(_x + 4000, _y + 4000, _x + 9000, _y + 9000), _b(_x, _y, _x + 5000, _y + 4000), _P([(_x + 5000, _y), (_x + 9000, _y + 4000), (_x + 9000, _y), (_x + 5000, _y + 4000)])], crs=31985)\n_r1 = limpar(_c1, \"aldeia\")\n_areas = lambda c, k: {a: float(b) for a, b in zip(c[k], c[\"area_ha\"])}\n_c2 = _g.GeoDataFrame({\"dono\": [\"u\", \"v\", \"u\", \"u\", \"w\"]}, geometry=[_b(0, 0, 300, 300), None, _b(0, 0, 300, 300), _b(300, 0, 400, 300), _P([(0, 0), (200, 0), (200, 200), (200, 500), (200, 200), (0, 200)])], crs=31985)\n_a2 = {\"u\": 12.0, \"w\": 4.0}",
+    "en": "import geopandas as _g\nfrom shapely.geometry import Polygon as _P, box as _b\n_x, _y = 240000, 9400000\n_c1 = _g.GeoDataFrame({\"code\": [\"A1\", \"A2\", \"B1\", \"B2\"], \"village_name\": [\"north\", \"north\", \"south\", \"south\"]}, geometry=[_b(_x, _y + 4000, _x + 5000, _y + 9000), _b(_x + 4000, _y + 4000, _x + 9000, _y + 9000), _b(_x, _y, _x + 5000, _y + 4000), _P([(_x + 5000, _y), (_x + 9000, _y + 4000), (_x + 9000, _y), (_x + 5000, _y + 4000)])], crs=31985)\n_r1 = clean_up(_c1, \"village_name\")\n_areas = lambda c, k: {a: float(b) for a, b in zip(c[k], c[\"area_ha\"])}\n_c2 = _g.GeoDataFrame({\"owner\": [\"u\", \"v\", \"u\", \"u\", \"w\"]}, geometry=[_b(0, 0, 300, 300), None, _b(0, 0, 300, 300), _b(300, 0, 400, 300), _P([(0, 0), (200, 0), (200, 200), (200, 500), (200, 200), (0, 200)])], crs=31985)\n_a2 = {\"u\": 12.0, \"w\": 4.0}"
+   },
+   "id": "a03.5"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O programa consertou 37 de 412 lotes. O que vai junto com o arquivo novo?",
+    "en": "The program repaired 37 of 412 plots. What goes along with the new file?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A lista dos 37, com o motivo, a área antes e a área depois",
+      "en": "The list of the 37, with the reason, the area before and the area after"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Quem desenhou confere só esses, e sabe onde o conserto pode ter mudado o sentido.",
+      "en": "Whoever drew them checks only those, and knows where the repair may have changed the meaning."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma nota de que todas as geometrias foram validadas e estão corretas",
+      "en": "A note that all geometries have been validated and are correct"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Válida não é correta. Um quadrado desenhado como laço sai válido, com metade da área.",
+      "en": "Valid is not correct. A square drawn as a bow tie comes out valid, with half the area."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O código usado, já que quem precisar pode rodar tudo de novo e comparar",
+      "en": "The code used, since anyone who needs it can run everything again and compare"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O código ajuda, mas o pescador não vai rodá-lo. Entregue também a lista.",
+      "en": "The code helps, but the fisherman will not run it. Hand over the list too."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem consegue dizer se o conserto respeitou a intenção?",
+     "en": "Who can say whether the repair respected the intent?"
+    },
+    {
+     "pt": "Procure o que essa pessoa precisa ver.",
+     "en": "Look for what that person needs to see."
+    },
+    {
+     "pt": "O revisor devolve o texto com as mudanças marcadas, e não só a versão final.",
+     "en": "An editor returns the text with changes marked, not just the final version."
+    }
+   ],
+   "explicacao": {
+    "pt": "Conserto automático pede lista do que mudou.",
+    "en": "Automatic repair calls for a list of what changed."
+   },
+   "id": "a03.6"
+  }
+ ],
+ "diario": {
+  "pt": "Primeiro **diagnostique** (`is_valid_reason`), depois conserte com `make_valid` e guarde só os polígonos. **Una antes de medir**: a soma das partes conta a sobreposição duas vezes.",
+  "en": "First **diagnose** (`is_valid_reason`), then repair with `make_valid` and keep only the polygons. **Merge before measuring**: the sum of the parts counts overlaps twice."
+ },
+ "figura": "a03"
+}

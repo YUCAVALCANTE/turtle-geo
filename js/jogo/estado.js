@@ -7,6 +7,7 @@ const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, sons: true, metricas: true },
   licoes: {}, xp: 0, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: false,
+  avancado: {}, // o Mar Alto: mesmas fichas das lições, numa gaveta à parte
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -17,7 +18,7 @@ export function carregar() {
     const bruto = localStorage.getItem(CHAVE);
     if (bruto) {
       const j = JSON.parse(bruto);
-      if (j && j.v === VERSAO) E = { ...novo(), ...j, ajustes: { ...novo().ajustes, ...j.ajustes } };
+      if (j && j.v === VERSAO) E = { ...novo(), ...j, ajustes: { ...novo().ajustes, ...j.ajustes }, avancado: j.avancado || {} };
     }
   } catch { disponivel = false; }
   return E;
@@ -35,22 +36,27 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto } = E;
-  return { v: VERSAO, licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto };
+  const { licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto, avancado } = E;
+  return { v: VERSAO, licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto, avancado };
+}
+
+function juntarFichas(aqui, la) {
+  for (const [id, m] of Object.entries(la || {})) {
+    const l = aqui[id];
+    if (!l) { aqui[id] = m; continue; }
+    l.concluida = l.concluida || m.concluida;
+    l.semErro = l.semErro || m.semErro;
+    l.concluidaEm = Math.min(l.concluidaEm || Infinity, m.concluidaEm || Infinity);
+    if (!isFinite(l.concluidaEm)) delete l.concluidaEm;
+    if ((m.passo || 0) > (l.passo || 0)) { l.passo = m.passo; if (m.notas) l.notas = m.notas; }
+  }
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
 export function juntarProgresso(nuvem) {
   if (!nuvem || nuvem.v !== VERSAO) return;
-  for (const [id, m] of Object.entries(nuvem.licoes || {})) {
-    const l = E.licoes[id];
-    if (!l) { E.licoes[id] = m; continue; }
-    l.concluida = l.concluida || m.concluida;
-    l.semErro = l.semErro || m.semErro;
-    l.concluidaEm = Math.min(l.concluidaEm || Infinity, m.concluidaEm || Infinity);
-    if (!isFinite(l.concluidaEm)) delete l.concluidaEm;
-    l.passo = Math.max(l.passo || 0, m.passo || 0);
-  }
+  juntarFichas(E.licoes, nuvem.licoes);
+  juntarFichas(E.avancado, nuvem.avancado);
   E.xp = Math.max(E.xp || 0, nuvem.xp || 0);
   E.dias = [...new Set([...(nuvem.dias || []), ...E.dias])].sort((a, b) => a - b).slice(-400);
   if (!E.meta?.porSemana && nuvem.meta?.porSemana) E.meta = nuvem.meta;
@@ -67,8 +73,10 @@ export function juntarProgresso(nuvem) {
 
 export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; salvar(); }
 
-export const licao = id => E.licoes[id] || (E.licoes[id] = { concluida: false, passo: 0, pistas: 0 });
-export const concluida = id => !!E.licoes[id]?.concluida;
+// As missões do Mar Alto (a01, a02...) têm gaveta própria: certificado, carimbos e percentual só olham E.licoes.
+const gaveta = id => /^a\d\d$/.test(id) ? E.avancado : E.licoes;
+export const licao = id => gaveta(id)[id] || (gaveta(id)[id] = { concluida: false, passo: 0, pistas: 0 });
+export const concluida = id => !!gaveta(id)[id]?.concluida;
 
 export function registrarAtividade() {
   const d = hoje();
@@ -77,7 +85,7 @@ export function registrarAtividade() {
 export function ganharXP(n) { E.xp = (E.xp || 0) + n; registrarAtividade(); salvar(); }
 
 // Guarda em que passo a pessoa está (para continuar de onde parou)
-export function salvarPasso(id, passo) { licao(id).passo = passo; E.ultima = id; salvar(); }
+export function salvarPasso(id, passo, notas) { licao(id).passo = passo; if (notas) licao(id).notas = notas; E.ultima = id; salvar(); }
 // Conclui uma lição. Devolve true se for a primeira vez (só a primeira dá o XP cheio).
 export function concluirLicao(id, { semErro = false, pistas = 0 } = {}) {
   const l = licao(id); const primeira = !l.concluida;
@@ -85,6 +93,7 @@ export function concluirLicao(id, { semErro = false, pistas = 0 } = {}) {
   l.semErro = l.semErro || semErro;
   l.pistas = primeira ? pistas : Math.min(l.pistas ?? pistas, pistas);
   l.passo = 0;
+  delete l.notas;
   registrarAtividade();
   salvar();
   return primeira;

@@ -1,0 +1,576 @@
+{
+ "id": "a02",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Quanto a projeção mente",
+  "en": "How much the projection lies"
+ },
+ "minutos": 50,
+ "mundo": "04",
+ "resumo": {
+  "pt": "Medir a deformação de qualquer projeção em qualquer lugar e construir uma sob medida.",
+  "en": "Measure the distortion of any projection anywhere and build a tailored one."
+ },
+ "quem": "iara",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "A fazenda que cresceu no papel",
+    "en": "The farm that grew on paper"
+   },
+   "texto": [
+    {
+     "pt": "Duas propriedades de mesmo tamanho no chão, uma em Belém e outra em Porto Alegre, vão pagar uma taxa por hectare. O sistema mede na Web Mercator. A do sul sai um terço maior.",
+     "en": "Two properties of the same size on the ground, one in Belém and one in Porto Alegre, will pay a fee per hectare. The system measures in Web Mercator. The southern one comes out a third larger."
+    },
+    {
+     "pt": "No Mundo 04 você comparou projeções prontas. Agora vai **medir a mentira**: num ponto qualquer, quanto o mapa estica para o norte, quanto estica para o leste e quanto isso muda a área.",
+     "en": "In World 04 you compared ready-made projections. Now you will **measure the lie**: at any point, how much the map stretches northwards, how much eastwards, and how much that changes the area."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "O experimento do quadradinho",
+    "en": "The little square experiment"
+   },
+   "texto": [
+    {
+     "pt": "Desenhe um quadrado minúsculo no lugar. Meça a área dele no mapa, com o CRS sob suspeita, e na superfície curva, com o `Geod`. A divisão é o **fator de área**. Se der 1, não há mentira ali. Se der 1,34, cada hectare vira 1,34.",
+     "en": "Draw a tiny square at the place. Measure its area on the map, with the CRS under suspicion, and on the curved surface, with `Geod`. The ratio is the **area factor**. If it is 1, there is no lie there. If it is 1.34, each hectare turns into 1.34."
+    },
+    {
+     "pt": "O quadrado tem que ser pequeno porque a deformação **muda de lugar para lugar**. Um fator vale para um ponto, e não para a projeção inteira.",
+     "en": "The square has to be small because distortion **changes from place to place**. A factor holds for one point, not for the whole projection."
+    }
+   ],
+   "quem": "iara",
+   "termo": {
+    "termo": {
+     "pt": "Fator de escala",
+     "en": "Scale factor"
+    },
+    "def": {
+     "pt": "Quanto um comprimento no mapa cresce em relação ao mesmo comprimento no chão, num ponto e numa direção.",
+     "en": "How much a length on the map grows relative to the same length on the ground, at one point and in one direction."
+    }
+   },
+   "trecho": {
+    "pt": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\n\nd = 0.01\ncanto = [(-51 - d, -30 - d), (-51 + d, -30 - d), (-51 + d, -30 + d), (-51 - d, -30 + d)]\nt = Transformer.from_crs(4674, 3857, always_xy=True)\nno_mapa = Polygon([t.transform(x, y) for x, y in canto]).area\nno_chao = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(Polygon(canto))[0])\nprint(round(no_mapa / no_chao, 3))   # 1.338",
+    "en": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\n\nd = 0.01\ncorners = [(-51 - d, -30 - d), (-51 + d, -30 - d), (-51 + d, -30 + d), (-51 - d, -30 + d)]\nt = Transformer.from_crs(4674, 3857, always_xy=True)\non_map = Polygon([t.transform(x, y) for x, y in corners]).area\non_ground = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(Polygon(corners))[0])\nprint(round(on_map / on_ground, 3))   # 1.338"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Duas escalas, três famílias",
+    "en": "Two scales, three families"
+   },
+   "texto": [
+    {
+     "pt": "Chame de **h** a escala para o norte e de **k** a escala para o leste. Nas projeções desta missão, a de área é o produto das duas.",
+     "en": "Call **h** the scale northwards and **k** the scale eastwards. In the projections of this mission, the area scale is the product of the two."
+    },
+    {
+     "pt": "**Conforme** (UTM, Web Mercator): h = k. A forma pequena se mantém e a área cresce ao quadrado. A Web Mercator é quase: usa a conta da esfera, e h passa de k em até 0,7%. **Equivalente** (Albers, cilíndrica de áreas iguais): h × k = 1. A área se mantém e a forma achata. **Nem uma nem outra** (policônica): mente um pouco em tudo.",
+     "en": "**Conformal** (UTM, Web Mercator): h = k. Small shapes hold and area grows with the square. Web Mercator is nearly so: it uses the formula for a sphere, and h exceeds k by up to 0.7%. **Equal-area** (Albers, cylindrical equal-area): h × k = 1. Area holds and shapes get squashed. **Neither** (polyconic): lies a little about everything."
+    },
+    {
+     "pt": "Nenhuma projeção é conforme e equivalente ao mesmo tempo: a superfície curva não abre sem esticar.",
+     "en": "No projection is conformal and equal-area at once: a curved surface will not unfold without stretching."
+    }
+   ],
+   "quem": "iara",
+   "tabela": {
+    "legenda": {
+     "pt": "Em 60° oeste, 15° sul (oeste de Mato Grosso)",
+     "en": "At 60° west, 15° south (western Mato Grosso)"
+    },
+    "colunas": [
+     "EPSG",
+     "h",
+     "k",
+     {
+      "pt": "área",
+      "en": "area"
+     }
+    ],
+    "linhas": [
+     [
+      "3857",
+      1.042,
+      1.035,
+      1.078
+     ],
+     [
+      "31981",
+      1.001,
+      1.001,
+      1.002
+     ],
+     [
+      "6933",
+      1.115,
+      0.897,
+      1.0
+     ],
+     [
+      "5880",
+      1.005,
+      1.0,
+      1.005
+     ]
+    ]
+   }
+  },
+  {
+   "titulo": {
+    "pt": "O Brasil tem uma Albers",
+    "en": "Brazil has an Albers"
+   },
+   "texto": [
+    {
+     "pt": "Para comparar áreas no país inteiro, a UTM não serve: ela só mente pouco perto da própria faixa. Use uma equivalente. O registro EPSG tem a `10857`, **SIRGAS 2000 / Brazil Albers**, com paralelos em 2° S e 22° S, registrada com base nas notas da malha municipal de 2024 do IBGE. Como é recente, instalações antigas não a conhecem, e a deste jogo é uma delas.",
+     "en": "To compare areas across the country, UTM will not do: it only lies little near its own strip. Use an equal-area one. The EPSG registry has `10857`, **SIRGAS 2000 / Brazil Albers**, with parallels at 2° S and 22° S, registered from the notes to IBGE's 2024 municipal boundaries. Being recent, older installations do not know it, and the one in this game is among them."
+    },
+    {
+     "pt": "Quando falta código, dá para **escrever a projeção**. Uma azimutal equivalente (`laea`) centrada na sua região tem área certa e quase não deforma no meio.",
+     "en": "When there is no code, you can **write the projection**. An azimuthal equal-area (`laea`) centred on your region has the right area and hardly distorts near the middle."
+    }
+   ],
+   "quem": "siri",
+   "trecho": {
+    "pt": "CRS.from_proj4(\"+proj=laea +lat_0=-10 +lon_0=-67 +ellps=GRS80 +units=m\")",
+    "en": "CRS.from_proj4(\"+proj=laea +lat_0=-10 +lon_0=-67 +ellps=GRS80 +units=m\")"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Na Web Mercator, a escala cresce para todo lado por volta de `1 / cos(latitude)`. A 60° de latitude, `cos` vale 0,5. Um terreno de **12 ha** ali aparece com quantos **hectares**?",
+    "en": "In Web Mercator, the scale grows in every direction by about `1 / cos(latitude)`. At 60° latitude, `cos` is 0.5. A **12 ha** plot there shows up as how many **hectares**?"
+   },
+   "valor": 48,
+   "tol": 0.5,
+   "erros": [
+    {
+     "valor": 24,
+     "fb": {
+      "pt": "24 é o crescimento de um lado só. A área cresce nas duas direções.",
+      "en": "24 is the growth of one side only. Area grows both ways."
+     },
+     "tol": 0.5
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quanto cresce cada lado?",
+     "en": "How much does each side grow?"
+    },
+    {
+     "pt": "Cada lado dobra. E a área?",
+     "en": "Each side doubles. What about the area?"
+    },
+    {
+     "pt": "A 45°, `cos` é 0,707: lado 1,41 vezes maior, área 2 vezes maior.",
+     "en": "At 45°, `cos` is 0.707: side 1.41 times longer, area 2 times larger."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dois lados dobram: 12 × 4 = 48 ha.",
+    "en": "Both sides double: 12 × 4 = 48 ha."
+   },
+   "unidade": {
+    "pt": "ha",
+    "en": "ha"
+   },
+   "id": "a02.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `fator_area(lon, lat, epsg)`: a área no mapa dividida pela área no chão, num quadradinho em volta do ponto.",
+    "en": "Write `area_factor(lon, lat, epsg)`: the area on the map divided by the area on the ground, in a little square around the point."
+   },
+   "base": {
+    "pt": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\n\ndef fator_area(lon, lat, epsg):\n    # quadradinho em graus -> área no mapa (Transformer) -> área no chão (Geod)\n    return 0\n\nfor lat in (0, -10, -20, -30):\n    print(lat, round(fator_area(-51, lat, 3857), 3))",
+    "en": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\n\ndef area_factor(lon, lat, epsg):\n    # little square in degrees -> area on the map (Transformer) -> area on the ground (Geod)\n    return 0\n\nfor lat in (0, -10, -20, -30):\n    print(lat, round(area_factor(-51, lat, 3857), 3))"
+   },
+   "solucao": {
+    "pt": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\n\ndef fator_area(lon, lat, epsg):\n    d = 0.01\n    canto = [(lon - d, lat - d), (lon + d, lat - d), (lon + d, lat + d), (lon - d, lat + d)]\n    t = Transformer.from_crs(4674, epsg, always_xy=True)\n    no_mapa = Polygon([t.transform(x, y) for x, y in canto]).area\n    no_chao = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(Polygon(canto))[0])\n    return no_mapa / no_chao\n\nfor lat in (0, -10, -20, -30):\n    print(lat, round(fator_area(-51, lat, 3857), 3))",
+    "en": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\n\ndef area_factor(lon, lat, epsg):\n    d = 0.01\n    corners = [(lon - d, lat - d), (lon + d, lat - d), (lon + d, lat + d), (lon - d, lat + d)]\n    t = Transformer.from_crs(4674, epsg, always_xy=True)\n    on_map = Polygon([t.transform(x, y) for x, y in corners]).area\n    on_ground = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(Polygon(corners))[0])\n    return on_map / on_ground\n\nfor lat in (0, -10, -20, -30):\n    print(lat, round(area_factor(-51, lat, 3857), 3))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"fator_area\"))",
+      "fb": "Falta a função `fator_area`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(fator_area, [(-51, -30, 3857), (-51, -10, 3857), (-48, -1, 3857)], _ref, .003)",
+      "fb": "Compare com o exemplo resolvido: área projetada em cima, área do `Geod` embaixo, com `abs`, porque ela sai negativa num dos sentidos de giro. O `get_factors` do pyproj não serve de juiz na 3857: ele supõe uma esfera."
+     },
+     {
+      "teste": "_confere(fator_area, [(-51, -30, 31982), (-35, -8, 31985)], _ref, .0005)",
+      "fb": "Na UTM o fator é quase 1. O seu se afastou: o quadradinho está grande demais?"
+     },
+     {
+      "teste": "_confere(fator_area, [(-60, -20, 6933), (-40, 3, 6933), (-70, -5, 5880)], _ref, .001)",
+      "fb": "Tem que valer para qualquer `epsg`, também para os que não são conformes."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"area_factor\"))",
+      "fb": "The function `area_factor` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(area_factor, [(-51, -30, 3857), (-51, -10, 3857), (-48, -1, 3857)], _ref, .003)",
+      "fb": "Compare with the worked example: projected area on top, `Geod` area below, with `abs`, because it comes out negative for one winding direction. pyproj's `get_factors` is no judge for 3857: it assumes a sphere."
+     },
+     {
+      "teste": "_confere(area_factor, [(-51, -30, 31982), (-35, -8, 31985)], _ref, .0005)",
+      "fb": "In UTM the factor is nearly 1. Yours strayed: is the little square too big?"
+     },
+     {
+      "teste": "_confere(area_factor, [(-60, -20, 6933), (-40, 3, 6933), (-70, -5, 5880)], _ref, .001)",
+      "fb": "It has to work for any `epsg`, including those that are not conformal."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quais são as duas áreas do mesmo quadradinho?",
+     "en": "What are the two areas of the same little square?"
+    },
+    {
+     "pt": "`Polygon([...]).area` nos cantos transformados e `geometry_area_perimeter(...)[0]` nos cantos em graus.",
+     "en": "`Polygon([...]).area` on the transformed corners and `geometry_area_perimeter(...)[0]` on the corners in degrees."
+    },
+    {
+     "pt": "Uma foto em que uma moeda de 2 cm aparece com 3 cm tem fator de área (3 ÷ 2)² = 2,25.",
+     "en": "A photo in which a 2 cm coin shows as 3 cm has an area factor of (3 ÷ 2)² = 2.25."
+    }
+   ],
+   "certo": {
+    "pt": "De 1,01 no Equador a 1,34 em Porto Alegre: a mesma lei, com cobranças diferentes.",
+    "en": "From 1.01 at the Equator to 1.34 in Porto Alegre: the same law, with different bills."
+   },
+   "pacotes": [
+    "pyproj"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "from pyproj import Geod as _G, Transformer as _T\nfrom shapely.geometry import Polygon as _P\ndef _ref(lon, lat, epsg):\n    d = .002\n    c = [(lon - d, lat - d), (lon + d, lat - d), (lon + d, lat + d), (lon - d, lat + d)]\n    t = _T.from_crs(4674, epsg, always_xy=True)\n    return _P([t.transform(*p) for p in c]).area / abs(_G(ellps=\"GRS80\").geometry_area_perimeter(_P(c))[0])",
+    "en": "from pyproj import Geod as _G, Transformer as _T\nfrom shapely.geometry import Polygon as _P\ndef _ref(lon, lat, epsg):\n    d = .002\n    c = [(lon - d, lat - d), (lon + d, lat - d), (lon + d, lat + d), (lon - d, lat + d)]\n    t = _T.from_crs(4674, epsg, always_xy=True)\n    return _P([t.transform(*p) for p in c]).area / abs(_G(ellps=\"GRS80\").geometry_area_perimeter(_P(c))[0])"
+   },
+   "id": "a02.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Separe as direções. Escreva `fatores(lon, lat, epsg)`, que devolve `(h, k)`: a escala para o **norte** e a escala para o **leste**. `geod.fwd(lon, lat, rumo, 100)` anda 100 m no chão: rumo 0 é norte, 90 é leste.",
+    "en": "Split the directions. Write `factors(lon, lat, epsg)`, which returns `(h, k)`: the scale to the **north** and the scale to the **east**. `geod.fwd(lon, lat, heading, 100)` walks 100 m on the ground: heading 0 is north, 90 is east."
+   },
+   "base": {
+    "pt": "from math import dist\nfrom pyproj import Geod, Transformer\n\ndef fatores(lon, lat, epsg):\n    return 0, 0\n\nprint(fatores(-51, -30, 3857))\nprint(fatores(-51, -30, 31982))\nprint(fatores(-51, -30, 6933))",
+    "en": "from math import dist\nfrom pyproj import Geod, Transformer\n\ndef factors(lon, lat, epsg):\n    return 0, 0\n\nprint(factors(-51, -30, 3857))\nprint(factors(-51, -30, 31982))\nprint(factors(-51, -30, 6933))"
+   },
+   "solucao": {
+    "pt": "from math import dist\nfrom pyproj import Geod, Transformer\n\ndef fatores(lon, lat, epsg):\n    t = Transformer.from_crs(4674, epsg, always_xy=True)\n    aqui = t.transform(lon, lat)\n    geod, r = Geod(ellps=\"GRS80\"), []\n    for rumo in (0, 90):\n        x, y, _ = geod.fwd(lon, lat, rumo, 100)\n        r.append(dist(aqui, t.transform(x, y)) / 100)\n    return tuple(r)\n\nprint(fatores(-51, -30, 3857))\nprint(fatores(-51, -30, 31982))\nprint(fatores(-51, -30, 6933))",
+    "en": "from math import dist\nfrom pyproj import Geod, Transformer\n\ndef factors(lon, lat, epsg):\n    t = Transformer.from_crs(4674, epsg, always_xy=True)\n    here = t.transform(lon, lat)\n    geod, r = Geod(ellps=\"GRS80\"), []\n    for heading in (0, 90):\n        x, y, _ = geod.fwd(lon, lat, heading, 100)\n        r.append(dist(here, t.transform(x, y)) / 100)\n    return tuple(r)\n\nprint(factors(-51, -30, 3857))\nprint(factors(-51, -30, 31982))\nprint(factors(-51, -30, 6933))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"fatores\"))",
+      "fb": "Falta a função `fatores`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(fatores, [(-51, -30, 31982), (-51, -29, 31982)], _ref, .0005)",
+      "fb": "Ande 100 m com `fwd`, projete os dois pontos e divida a distância no mapa por 100."
+     },
+     {
+      "teste": "_confere(fatores, [(-51, -50, 6933), (-60, 10, 6933)], _ref, .001)",
+      "fb": "Aqui norte e leste são diferentes. Confira a ordem: primeiro norte (rumo 0), depois leste (rumo 90)."
+     },
+     {
+      "teste": "_confere(fatores, [(-70, -5, 5880), (-36, -20, 5880), (-51, -30, 3857)], _ref, .001)",
+      "fb": "A linha norte-sul pode sair inclinada no mapa. Use a distância entre os pontos, e não só a diferença de `x` ou de `y`."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"factors\"))",
+      "fb": "The function `factors` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(factors, [(-51, -30, 31982), (-51, -29, 31982)], _ref, .0005)",
+      "fb": "Walk 100 m with `fwd`, project both points and divide the distance on the map by 100."
+     },
+     {
+      "teste": "_confere(factors, [(-51, -50, 6933), (-60, 10, 6933)], _ref, .001)",
+      "fb": "Here north and east differ. Check the order: north first (heading 0), then east (heading 90)."
+     },
+     {
+      "teste": "_confere(factors, [(-70, -5, 5880), (-36, -20, 5880), (-51, -30, 3857)], _ref, .001)",
+      "fb": "The north-south line may come out slanted on the map. Use the distance between the points, not just the difference in `x` or `y`."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quanto mede, no mapa, um passo de 100 m para o norte?",
+     "en": "How long, on the map, is a 100 m step to the north?"
+    },
+    {
+     "pt": "`x, y, _ = geod.fwd(lon, lat, 0, 100)`; projete `(lon, lat)` e `(x, y)`; `dist(a, b) / 100`.",
+     "en": "`x, y, _ = geod.fwd(lon, lat, 0, 100)`; project `(lon, lat)` and `(x, y)`; `dist(a, b) / 100`."
+    },
+    {
+     "pt": "Se 100 m viram 116 no mapa, a escala é 1,16.",
+     "en": "If 100 m become 116 on the map, the scale is 1.16."
+    }
+   ],
+   "certo": {
+    "pt": "Na 6933, em 50° sul, um lado estica e o outro encolhe na mesma medida: a área se salva e a forma paga.",
+    "en": "In 6933, at 50° south, one side stretches and the other shrinks by the same amount: area is saved and shape pays."
+   },
+   "pacotes": [
+    "pyproj"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "from math import dist as _d\nfrom pyproj import Geod as _G, Transformer as _T\ndef _ref(lon, lat, epsg):\n    t, g = _T.from_crs(4674, epsg, always_xy=True), _G(ellps=\"GRS80\")\n    return tuple(_d(t.transform(lon, lat), t.transform(*g.fwd(lon, lat, r, 50)[:2])) / 50 for r in (0, 90))",
+    "en": "from math import dist as _d\nfrom pyproj import Geod as _G, Transformer as _T\ndef _ref(lon, lat, epsg):\n    t, g = _T.from_crs(4674, epsg, always_xy=True), _G(ellps=\"GRS80\")\n    return tuple(_d(t.transform(lon, lat), t.transform(*g.fwd(lon, lat, r, 50)[:2])) / 50 for r in (0, 90))"
+   },
+   "id": "a02.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `melhor_para_area(poligono, candidatos)`. O polígono vem em graus (`4674`). Devolva `(epsg, erro)`: o candidato com menor erro de área contra o `Geod` e esse erro em **por cento**.",
+    "en": "Write `best_for_area(polygon, candidates)`. The polygon comes in degrees (`4674`). Return `(epsg, error)`: the candidate with the smallest area error against `Geod`, and that error in **per cent**."
+   },
+   "base": {
+    "pt": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef melhor_para_area(poligono, candidatos):\n    # transform(t, poligono) aplica um Transformer a todos os vértices\n    return None, None\n\nreserva = Polygon([(-69, -8), (-68, -8), (-68, -9), (-69, -9)])\nprint(melhor_para_area(reserva, [3857, 31979, 31985, 5880]))",
+    "en": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef best_for_area(polygon, candidates):\n    # transform(t, polygon) applies a Transformer to every vertex\n    return None, None\n\nreserve = Polygon([(-69, -8), (-68, -8), (-68, -9), (-69, -9)])\nprint(best_for_area(reserve, [3857, 31979, 31985, 5880]))"
+   },
+   "solucao": {
+    "pt": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef melhor_para_area(poligono, candidatos):\n    certa = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(poligono)[0])\n    erros = []\n    for epsg in candidatos:\n        t = Transformer.from_crs(4674, epsg, always_xy=True).transform\n        erros.append((abs(transform(t, poligono).area / certa - 1) * 100, epsg))\n    erro, epsg = min(erros)\n    return epsg, erro\n\nreserva = Polygon([(-69, -8), (-68, -8), (-68, -9), (-69, -9)])\nprint(melhor_para_area(reserva, [3857, 31979, 31985, 5880]))",
+    "en": "from pyproj import Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef best_for_area(polygon, candidates):\n    right_area = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(polygon)[0])\n    errors = []\n    for epsg in candidates:\n        t = Transformer.from_crs(4674, epsg, always_xy=True).transform\n        errors.append((abs(transform(t, polygon).area / right_area - 1) * 100, epsg))\n    error, epsg = min(errors)\n    return epsg, error\n\nreserve = Polygon([(-69, -8), (-68, -8), (-68, -9), (-69, -9)])\nprint(best_for_area(reserve, [3857, 31979, 31985, 5880]))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"melhor_para_area\"))",
+      "fb": "Falta a função `melhor_para_area`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(lambda p, c: melhor_para_area(p, c)[0], _casos[:2], lambda p, c: _ref(p, c)[0])",
+      "fb": "Este não é o de menor erro. Compare `abs(area / certa - 1)` de cada candidato: errar para menos também é errar."
+     },
+     {
+      "teste": "_confere(melhor_para_area, _casos, _ref, .02)",
+      "fb": "O EPSG está certo, mas o erro não bate. Ele sai em por cento, sempre positivo."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"best_for_area\"))",
+      "fb": "The function `best_for_area` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(lambda p, c: best_for_area(p, c)[0], _casos[:2], lambda p, c: _ref(p, c)[0])",
+      "fb": "This is not the one with the smallest error. Compare `abs(area / right - 1)` for each candidate: erring low is still an error."
+     },
+     {
+      "teste": "_confere(best_for_area, _casos, _ref, .02)",
+      "fb": "The EPSG code is right, but the error does not match. It goes in per cent, always positive."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem é o juiz da área certa?",
+     "en": "Who is the judge of the right area?"
+    },
+    {
+     "pt": "Guarde pares `(erro, epsg)` numa lista e use `min`.",
+     "en": "Store `(error, epsg)` pairs in a list and use `min`."
+    },
+    {
+     "pt": "`min([(3.1, \"a\"), (0.2, \"b\")])` devolve `(0.2, \"b\")`.",
+     "en": "`min([(3.1, \"a\"), (0.2, \"b\")])` returns `(0.2, \"b\")`."
+    }
+   ],
+   "certo": {
+    "pt": "No Acre, a UTM da zona 19 erra centésimos de por cento. A da zona 25 passa de 49%.",
+    "en": "In Acre, UTM zone 19 is off by hundredths of a per cent. Zone 25 is over 49% off."
+   },
+   "pacotes": [
+    "pyproj"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "from pyproj import CRS as _C, Geod as _G, Transformer as _T\nfrom shapely.geometry import Polygon as _P\nfrom shapely.ops import transform as _tr\n_g = _G(ellps=\"GRS80\")\ndef _caixa(x0, y0, x1, y1):\n    return _P([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]).segmentize(.05)\ndef _erro(pol, crs):\n    return abs(_tr(_T.from_crs(4674, crs, always_xy=True).transform, pol).area / abs(_g.geometry_area_perimeter(pol)[0]) - 1) * 100\ndef _ref(p, c):\n    return min((_erro(p, e), e) for e in c)[::-1]\n_casos = [(_caixa(-69, -9, -68, -8), [3857, 31979, 31985, 5880]), (_caixa(-36, -8, -35, -7), [31982, 5880, 31985]), (_caixa(-60, -25, -45, -5), [31982, 5880, 6933, 3857]), (_caixa(-52, -31, -51, -30), [3857, 5880])]",
+    "en": "from pyproj import CRS as _C, Geod as _G, Transformer as _T\nfrom shapely.geometry import Polygon as _P\nfrom shapely.ops import transform as _tr\n_g = _G(ellps=\"GRS80\")\ndef _caixa(x0, y0, x1, y1):\n    return _P([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]).segmentize(.05)\ndef _erro(pol, crs):\n    return abs(_tr(_T.from_crs(4674, crs, always_xy=True).transform, pol).area / abs(_g.geometry_area_perimeter(pol)[0]) - 1) * 100\ndef _ref(p, c):\n    return min((_erro(p, e), e) for e in c)[::-1]\n_casos = [(_caixa(-69, -9, -68, -8), [3857, 31979, 31985, 5880]), (_caixa(-36, -8, -35, -7), [31982, 5880, 31985]), (_caixa(-60, -25, -45, -5), [31982, 5880, 6933, 3857]), (_caixa(-52, -31, -51, -30), [3857, 5880])]"
+   },
+   "id": "a02.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Construa. Escreva `crs_sob_medida(poligono)`: devolva um CRS em metros que erre **menos de 0,05%** na área daquele polígono, onde quer que ele esteja, e que quase não deforme o meio dele. Nenhuma lista de códigos: a projeção é sua.",
+    "en": "Build. Write `tailored_crs(polygon)`: return a CRS in metres that is **less than 0.05%** off on that polygon's area, wherever it is, and hardly distorts its middle. No list of codes: the projection is yours."
+   },
+   "base": {
+    "pt": "from pyproj import CRS, Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef crs_sob_medida(poligono):\n    return None\n\nreserva = Polygon([(-69, -8), (-66, -8), (-66, -11), (-69, -11)]).segmentize(0.1)\nmeu = crs_sob_medida(reserva)\nif meu is not None:\n    t = Transformer.from_crs(4674, meu, always_xy=True).transform\n    certa = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(reserva)[0])\n    print(\"erro %:\", round((transform(t, reserva).area / certa - 1) * 100, 5))\nimprimir(reserva, tinta=\"mata\", nome=\"Reserva\")",
+    "en": "from pyproj import CRS, Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef tailored_crs(polygon):\n    return None\n\nreserve = Polygon([(-69, -8), (-66, -8), (-66, -11), (-69, -11)]).segmentize(0.1)\nmine = tailored_crs(reserve)\nif mine is not None:\n    t = Transformer.from_crs(4674, mine, always_xy=True).transform\n    right_area = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(reserve)[0])\n    print(\"error %:\", round((transform(t, reserve).area / right_area - 1) * 100, 5))\nstamp(reserve, ink=\"forest\", name=\"Reserve\")"
+   },
+   "solucao": {
+    "pt": "from pyproj import CRS, Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef crs_sob_medida(poligono):\n    c = poligono.centroid\n    return CRS.from_proj4(f\"+proj=laea +lat_0={c.y} +lon_0={c.x} +ellps=GRS80 +units=m\")\n\nreserva = Polygon([(-69, -8), (-66, -8), (-66, -11), (-69, -11)]).segmentize(0.1)\nmeu = crs_sob_medida(reserva)\nif meu is not None:\n    t = Transformer.from_crs(4674, meu, always_xy=True).transform\n    certa = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(reserva)[0])\n    print(\"erro %:\", round((transform(t, reserva).area / certa - 1) * 100, 5))\nimprimir(reserva, tinta=\"mata\", nome=\"Reserva\")",
+    "en": "from pyproj import CRS, Geod, Transformer\nfrom shapely.geometry import Polygon\nfrom shapely.ops import transform\n\ndef tailored_crs(polygon):\n    c = polygon.centroid\n    return CRS.from_proj4(f\"+proj=laea +lat_0={c.y} +lon_0={c.x} +ellps=GRS80 +units=m\")\n\nreserve = Polygon([(-69, -8), (-66, -8), (-66, -11), (-69, -11)]).segmentize(0.1)\nmine = tailored_crs(reserve)\nif mine is not None:\n    t = Transformer.from_crs(4674, mine, always_xy=True).transform\n    right_area = abs(Geod(ellps=\"GRS80\").geometry_area_perimeter(reserve)[0])\n    print(\"error %:\", round((transform(t, reserve).area / right_area - 1) * 100, 5))\nstamp(reserve, ink=\"forest\", name=\"Reserve\")"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"crs_sob_medida\"))",
+      "fb": "Falta a função `crs_sob_medida`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "crs_sob_medida(_caixa(-69, -11, -66, -8)) is not None and _C(crs_sob_medida(_caixa(-69, -11, -66, -8))).is_projected",
+      "fb": "Devolva um CRS projetado. `CRS.from_proj4(\"+proj=laea ...\")` monta um a partir do texto."
+     },
+     {
+      "teste": "_C(crs_sob_medida(_caixa(-69, -11, -66, -8))).axis_info[0].unit_name in (\"metre\", \"meter\")",
+      "fb": "As unidades têm que ser metros: `+units=m`."
+     },
+     {
+      "teste": "all(_erro(p, crs_sob_medida(p)) < .05 for p in _casos)",
+      "fb": "A área passou de 0,05% em algum lugar. Projeção conforme, como a UTM, não resolve num polígono largo: use uma equivalente."
+     },
+     {
+      "teste": "all(_forma(p, crs_sob_medida(p)) < .01 for p in _casos)",
+      "fb": "A área está certa, mas o meio do polígono saiu achatado. Centre a projeção **no polígono recebido**."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"tailored_crs\"))",
+      "fb": "The function `tailored_crs` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "tailored_crs(_caixa(-69, -11, -66, -8)) is not None and _C(tailored_crs(_caixa(-69, -11, -66, -8))).is_projected",
+      "fb": "Return a projected CRS. `CRS.from_proj4(\"+proj=laea ...\")` builds one from text."
+     },
+     {
+      "teste": "_C(tailored_crs(_caixa(-69, -11, -66, -8))).axis_info[0].unit_name in (\"metre\", \"meter\")",
+      "fb": "Units must be metres: `+units=m`."
+     },
+     {
+      "teste": "all(_erro(p, tailored_crs(p)) < .05 for p in _casos)",
+      "fb": "Area went over 0.05% off somewhere. A conformal projection such as UTM will not do for a wide polygon: use an equal-area one."
+     },
+     {
+      "teste": "all(_forma(p, tailored_crs(p)) < .01 for p in _casos)",
+      "fb": "The area is right, but the middle of the polygon came out squashed. Centre the projection **on the polygon you receive**."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que família de projeção protege a área?",
+     "en": "Which family of projections protects area?"
+    },
+    {
+     "pt": "`+proj=laea +lat_0=… +lon_0=…` com o centro do polígono: `poligono.centroid.x` e `.y`.",
+     "en": "`+proj=laea +lat_0=… +lon_0=…` with the polygon's centre: `polygon.centroid.x` and `.y`."
+    },
+    {
+     "pt": "Um alfaiate mede quem vai vestir. Terno pronto serve a quem tem aquele tamanho.",
+     "en": "A tailor measures whoever will wear it. An off-the-peg suit fits those who have that size."
+    }
+   ],
+   "certo": {
+    "pt": "Sua projeção vale para o Acre, para o Rio Grande do Sul e para a Noruega. É assim que se mede área onde nenhum código serve bem.",
+    "en": "Your projection works for Acre, for Rio Grande do Sul and for Norway. That is how area is measured where no code fits well."
+   },
+   "pacotes": [
+    "pyproj"
+   ],
+   "provas": {
+    "pt": "from pyproj import CRS as _C, Geod as _G, Transformer as _T\nfrom shapely.geometry import Polygon as _P\nfrom shapely.ops import transform as _tr\n_g = _G(ellps=\"GRS80\")\ndef _caixa(x0, y0, x1, y1):\n    return _P([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]).segmentize(.05)\ndef _erro(pol, crs):\n    return abs(_tr(_T.from_crs(4674, crs, always_xy=True).transform, pol).area / abs(_g.geometry_area_perimeter(pol)[0]) - 1) * 100\nfrom math import dist as _d\ndef _forma(p, crs):\n    t, c = _T.from_crs(4674, crs, always_xy=True), p.centroid\n    h, k = (_d(t.transform(c.x, c.y), t.transform(*_g.fwd(c.x, c.y, r, 100)[:2])) / 100 for r in (0, 90))\n    return max(abs(h - 1), abs(k - 1))\n_casos = [_caixa(-69, -11, -66, -8), _caixa(-57, -33, -50, -28), _caixa(8, 60, 14, 64), _caixa(-60, -20, -45, -5)]",
+    "en": "from pyproj import CRS as _C, Geod as _G, Transformer as _T\nfrom shapely.geometry import Polygon as _P\nfrom shapely.ops import transform as _tr\n_g = _G(ellps=\"GRS80\")\ndef _caixa(x0, y0, x1, y1):\n    return _P([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]).segmentize(.05)\ndef _erro(pol, crs):\n    return abs(_tr(_T.from_crs(4674, crs, always_xy=True).transform, pol).area / abs(_g.geometry_area_perimeter(pol)[0]) - 1) * 100\nfrom math import dist as _d\ndef _forma(p, crs):\n    t, c = _T.from_crs(4674, crs, always_xy=True), p.centroid\n    h, k = (_d(t.transform(c.x, c.y), t.transform(*_g.fwd(c.x, c.y, r, 100)[:2])) / 100 for r in (0, 90))\n    return max(abs(h - 1), abs(k - 1))\n_casos = [_caixa(-69, -11, -66, -8), _caixa(-57, -33, -50, -28), _caixa(8, 60, 14, 64), _caixa(-60, -20, -45, -5)]"
+   },
+   "id": "a02.5"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Um painel vai mostrar a área desmatada por município do Brasil inteiro, num mapa de fundo da internet. O que você defende?",
+    "en": "A dashboard will show deforested area for every municipality in Brazil, on an internet basemap. What do you argue for?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Calcular na UTM da zona de cada município e somar os totais por estado",
+      "en": "Compute in each municipality's UTM zone and add up the totals by state"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona para um município pequeno. Os grandes do Norte atravessam zonas, e a regra complica sem ganho.",
+      "en": "It works for a small municipality. The large ones in the North cross zones, and the rule gets complicated for no gain."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Calcular a área numa projeção equivalente e só desenhar em 3857",
+      "en": "Compute area in an equal-area projection and only draw in 3857"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Medir num sistema e mostrar em outro é o normal. O número vai pronto para o mapa.",
+      "en": "Measuring in one system and showing in another is normal. The number reaches the map ready-made."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Calcular em 3857 e dividir tudo por um fator médio de correção para o país",
+      "en": "Compute in 3857 and divide everything by one average correction factor for the country"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O fator vai de 1,01 no Equador a mais de 1,40 no extremo sul. Um só não serve.",
+      "en": "The factor runs from 1.01 at the Equator to over 1.40 in the far south. A single one will not do."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Medir e mostrar precisam usar o mesmo CRS?",
+     "en": "Do measuring and showing need the same CRS?"
+    },
+    {
+     "pt": "Separe o CRS da conta do CRS da tela.",
+     "en": "Separate the CRS of the sum from the CRS of the screen."
+    },
+    {
+     "pt": "Pesa-se em gramas e anuncia-se em quilos, sem perder nada.",
+     "en": "You weigh in grams and advertise in kilos, losing nothing."
+    }
+   ],
+   "explicacao": {
+    "pt": "Meça na equivalente, mostre na que o site pede.",
+    "en": "Measure in the equal-area one, show in the one the site needs."
+   },
+   "id": "a02.6"
+  }
+ ],
+ "diario": {
+  "pt": "Deformação se **mede num ponto**: h para o norte, k para o leste, h × k na área. Para comparar área em região grande, use projeção **equivalente**; se faltar código, escreva uma `laea` centrada no lugar.",
+  "en": "Distortion is **measured at a point**: h northwards, k eastwards, h × k for area. To compare areas over a large region, use an **equal-area** projection; if there is no code, write a `laea` centred on the place."
+ },
+ "figura": "a02"
+}

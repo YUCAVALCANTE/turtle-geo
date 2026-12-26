@@ -36,6 +36,14 @@
 .lido { display: inline-block; margin-left: .8rem; min-height: 28px; font-weight: 700; }
 .princ { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2.4rem; max-width: none !important; } .princ li { border-top: 4px solid var(--tinta); padding-top: .5rem; } .princ b { display: block; font: 400 1.25rem var(--titulo); }
 
+/* o Mar Alto: a única parte da ementa à noite */
+.ementa .mar-alto { position: relative; background: linear-gradient(#1b2c38 70px, #2a4a5a 200px, transparent 0), #2a4a5a url(../img/mar-alto/agua.svg); color: var(--claro); margin: 3.4rem 0 0; padding: 78px 1.2rem 2.6rem; }
+.ementa .mar-alto::before { content: ''; position: absolute; inset: 0 0 auto; height: 70px; background: url(../img/mar-alto/borda.svg) 50% 0 repeat-x, #7fb3c9; }
+.ma-in { position: relative; max-width: 1080px; margin: 0 auto; } .ementa .mar-alto h2 { color: var(--claro); font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 0; } .ementa .mar-alto .kicker { display: inline-block; background: #f4d58a; color: var(--tinta); font-weight: 700; padding: .1rem .6rem; margin-top: 1rem; }
+.aguas, .aguas ul { list-style: none; margin: 0; padding: 0; max-width: none !important; } .aguas h3 { width: max-content; max-width: 100%; box-sizing: border-box; margin: 1.6rem 0 .6rem; color: var(--tinta); font-size: 1.25rem; border: 13px solid transparent; border-image: url(../img/mar-alto/placa.svg) 26 34 fill / 18px 24px stretch; padding: 0 1.1rem .1rem; rotate: -1deg; }
+.aguas ul { display: flex; flex-wrap: wrap; gap: 1rem 1.8rem; } .aguas ul li { flex: 1 1 300px; max-width: 520px; display: grid; grid-template-columns: 132px 1fr; gap: .9rem; align-items: start; } .aguas ul li p { margin: 0; line-height: 1.42; background: #2a4a5a; } .aguas b { display: block; font: 400 1.16rem/1.2 var(--titulo); margin-bottom: .2rem; } .mar-alto .lead { background: #2a4a5a; width: fit-content; } .aguas small { display: block; white-space: nowrap; font-size: .9rem; font-weight: 700; color: #f4d58a; margin-top: .2rem; }
+.ilha-mini { position: relative; aspect-ratio: 560 / 420; } .ilha-mini img { position: absolute; inset: 0; width: 100%; height: 100%; } .mar-alto + .folha { margin-top: 3rem; }
+
 .rodape-mar { position: relative; margin-top: 4rem; background: var(--tinta); color: var(--claro); padding: 1.6rem 1rem 2rem; } .rodape-mar::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 7px); height: 44px; background: url(../img/ui/beira-tinta.svg) 50% 0 repeat-x; } .rodape-mar p { max-width: 1080px; margin: .5rem auto; } .rodape-mar a { color: var(--claro); display: inline-block; min-height: 30px; margin-right: 1.1rem; }
 
 @media (max-width: 760px) {
@@ -50,3 +58,5 @@
   .pers-bicho { height: auto; padding-top: .6rem; } .pers-bicho .bicho { height: auto; max-height: 190px; width: min(78%, 270px); }
   .lido { margin: .8rem 0 0; display: block; }
 }
+.aguas ul li { min-width: 0; } .aguas ul li p { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 420px) { .aguas ul li { flex-basis: 100%; grid-template-columns: 96px minmax(0, 1fr); } .aguas small { white-space: normal; } }

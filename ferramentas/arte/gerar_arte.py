@@ -10,6 +10,7 @@ from shapely.ops import unary_union  # noqa: E402
 
 import icones  # noqa: E402
 import mapa  # noqa: E402
+import mar_alto  # noqa: E402
 from bichos import BICHOS  # noqa: E402
 from cenas import CENAS, ondas  # noqa: E402
 from figuras import todas  # noqa: E402
@@ -59,7 +60,7 @@ def carimbo(nome, tinta, semente):
     return grava(f"ui/{nome}.svg", svg("0 0 120 120", g.matriz_svg("", tinta), ' width="120" height="120"'))
 
 
-def beira(nome, areia, chao):
+def beira(nome, areia, chao, mar=MAR):
     """A beira da praia, em ladrilho de 600: o rodapé da lição é a areia onde o mar termina."""
     import math
     y = lambda x: 17 + 6 * math.sin(x / 600 * 2 * math.pi) + 3.4 * math.sin(x / 600 * 6 * math.pi + 1)
@@ -70,7 +71,7 @@ def beira(nome, areia, chao):
     g.corte.append(__import__("shapely.geometry", fromlist=["box"]).box(-40, -9, 640, 2))
     # a espuma entre as duas linhas cobre o que passa por baixo: o texto some na água, não atravessado pelo traço
     agua = caminho(__import__("shapely.geometry", fromlist=["Polygon"]).Polygon([(x, max(0, y(x) - 9)) for x in range(-20, 621, 10)] + [(620, 30), (-20, 30)]))
-    return grava(f"ui/{nome}.svg", svg("0 0 600 44", f'<path fill="{MAR}" d="{agua}"/>' + g.cor_svg(0, 0) + g.matriz_svg(), ' width="600" height="44"'))
+    return grava(f"ui/{nome}.svg", svg("0 0 600 44", f'<path fill="{mar}" d="{agua}"/>' + g.cor_svg(0, 0) + g.matriz_svg(), ' width="600" height="44"'))
 
 
 def etiqueta(nome, fundo, semente, w=5, cheia=False):
@@ -131,6 +132,29 @@ def pecas():
     grava("ui/rosa.svg", svg("0 0 240 240", f'<path fill="#fbf5e8" d="{elipse(120, 120, 108)}"/>' + g.cor_svg(2, 1) + g.matriz_svg()))
 
 
+def noite():
+    """O Mar Alto: ilhas com recorte de papel."""
+    total = 0
+    for nome, f in mar_alto.ILHAS.items():
+        g = f().falhar(.4)
+        total += chapas("cenas", nome, g, 560, 420)
+        total += grava(f"cenas/{nome}-papel.svg", svg("0 0 560 420", f'<path fill="{PAPEL}" d="{caminho(mar_alto.recorte(g))}"/>'))
+    A = mar_alto
+    for nome, w, h, resto in (("ceu-d", 1200, 440, ((930, 150), (560, 130, .92), 62, 352, 341, (500, 14))), ("ceu-m", 390, 470, ((312, 92), (338, 292, .6), 38, 408, 342, (286, 14)))):
+        g = A.ceu(w, h, *resto)
+        total += grava(f"mar-alto/{nome}.svg", svg(f"0 0 {w} {h}", f'<rect width="{w}" height="{h}" fill="{A.CEU}"/>' + g.cor_svg(0, 0)))
+    total += grava("mar-alto/agua.svg", svg("0 0 480 360", A.agua().cor_svg(0, 0), ' width="480" height="360"'))
+    for nome, vb in (("baleia", "20 30 380 360"), ("garrafa", "10 34 330 140"), ("cardume", "0 0 300 124")):
+        g = getattr(A, nome)()
+        total += grava(f"mar-alto/{nome}.svg", svg(vb, f'<path fill="{PAPEL}" d="{caminho(A.recorte(g, 7))}"/>' + g.cor_svg(3, 2) + g.matriz_svg()))
+    total += grava("mar-alto/placa.svg", svg("0 0 242 82", A.placa().cor_svg(0, 0) + A.placa().matriz_svg(), ' width="242" height="82"'))
+    g = A.borda()
+    total += grava("mar-alto/borda.svg", svg("0 0 600 70", g.cor_svg(0, 0) + g.matriz_svg(), ' width="600" height="70"'))
+    for nome, areia, chao in (("beira-noite", AREIA, "#f3ead6"), ("beira-noite-ok", "#9dbf97", "#cfdcc0"), ("beira-noite-nao", "#e0a184", "#f3d3bd"), ("beira-noite-tinta", AREIA, TINTA)):
+        beira(nome, areia, chao, A.NOITE)
+    return total
+
+
 def main():
     total = 0
     for i, (nome, f) in enumerate(CENAS):
@@ -139,6 +163,7 @@ def main():
         total += chapas("cenas", nome, g, 560, 420)
     for nome, f in todas().items():
         total += chapas("cenas", nome, f(), 560, 420)
+    total += noite()
     pecas()
     beira("beira", AREIA, "#f3ead6")
     beira("beira-ok", "#9dbf97", "#cfdcc0")

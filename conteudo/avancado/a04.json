@@ -1,0 +1,540 @@
+{
+ "id": "a04",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "A tabela que não casa com o mapa",
+  "en": "The table that will not match the map"
+ },
+ "minutos": 50,
+ "mundo": "05",
+ "resumo": {
+  "pt": "Ligar uma tabela suja a um mapa sem perder linha, sem duplicar gente e sem misturar homônimos.",
+  "en": "Tie a messy table to a map without losing rows, doubling people or mixing up namesakes."
+ },
+ "quem": "iara",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "A junção que perde calada",
+    "en": "The join that loses quietly"
+   },
+   "texto": [
+    {
+     "pt": "No Mundo 05 você cruzou camadas pelo **lugar**. Metade do trabalho real, porém, chega em planilha: uma coluna de código ou de nome, e nenhuma geometria. Aí quem liga é a **chave**.",
+     "en": "In World 05 you crossed layers by **place**. Half of real work, though, arrives as a spreadsheet: a column of codes or names, and no geometry. There the link is the **key**."
+    },
+    {
+     "pt": "O `merge` do pandas não avisa quando dá errado. Sem par, a linha some. Com par repetido, ela se multiplica. O mapa sai bonito nos dois casos.",
+     "en": "The pandas `merge` does not warn you when it goes wrong. With no match, the row vanishes. With a repeated match, it multiplies. The map looks fine either way."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "O mesmo município, quatro códigos",
+    "en": "The same municipality, four codes"
+   },
+   "texto": [
+    {
+     "pt": "O código do IBGE tem 7 algarismos, e o último é um dígito verificador. Vários arquivos do DATASUS, como os do CNES, usam só os 6 primeiros. E o pandas transforma a coluna em decimal quando falta algum valor: `240810.0`.",
+     "en": "The IBGE code has 7 digits, and the last is a check digit. Several files from DATASUS, the health ministry's data office, use only the first 6. And pandas turns the column into decimals when a value is missing: `240810.0`."
+    },
+    {
+     "pt": "A saída é levar os dois lados para **uma forma só** antes de juntar: texto, 6 algarismos.",
+     "en": "The way out is to bring both sides to **one single form** before joining: text, 6 digits."
+    }
+   ],
+   "quem": "iara",
+   "termo": {
+    "termo": {
+     "pt": "Chave",
+     "en": "Key"
+    },
+    "def": {
+     "pt": "Coluna que identifica cada linha sem repetir. Uma junção só é segura quando a chave é única em pelo menos um dos lados.",
+     "en": "A column that identifies each row without repeating. A join is only safe when the key is unique on at least one side."
+    }
+   },
+   "trecho": {
+    "pt": "import pandas as pd\n\nmapa = pd.DataFrame({\"codigo\": [2408102, 2408003], \"nome\": [\"Natal\", \"Mossoró\"]})\ndados = pd.DataFrame({\"codigo\": [\"240810\", \"240800\"], \"casos\": [90, 41]})\n\ndados[\"codigo\"] = dados[\"codigo\"].astype(int)\nprint(len(mapa.merge(dados, on=\"codigo\")))   # 0\nmapa[\"codigo\"] = mapa[\"codigo\"] // 10\nprint(len(mapa.merge(dados, on=\"codigo\")))   # 2",
+    "en": "import pandas as pd\n\nbase_map = pd.DataFrame({\"code\": [2408102, 2408003], \"name\": [\"Natal\", \"Mossoró\"]})\ndata = pd.DataFrame({\"code\": [\"240810\", \"240800\"], \"cases\": [90, 41]})\n\ndata[\"code\"] = data[\"code\"].astype(int)\nprint(len(base_map.merge(data, on=\"code\")))   # 0\nbase_map[\"code\"] = base_map[\"code\"] // 10\nprint(len(base_map.merge(data, on=\"code\")))   # 2"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Peça contas à junção",
+    "en": "Make the join show its accounts"
+   },
+   "texto": [
+    {
+     "pt": "Três perguntas antes de qualquer mapa: quem está no mapa e **não** na tabela, quem está na tabela e **não** no mapa, e que chaves se **repetem**. As três listas vazias valem mais que olhar as cinco primeiras linhas.",
+     "en": "Three questions before any map: who is on the map and **not** in the table, who is in the table and **not** on the map, and which keys **repeat**. Three empty lists are worth more than glancing at the first five rows."
+    },
+    {
+     "pt": "O pandas ajuda: `validate=\"1:1\"` interrompe se houver repetição, e `indicator=True` conta de que lado veio cada linha.",
+     "en": "Pandas helps: `validate=\"1:1\"` stops if anything repeats, and `indicator=True` tells which side each row came from."
+    }
+   ],
+   "quem": "iara"
+  },
+  {
+   "titulo": {
+    "pt": "Quando só há o nome",
+    "en": "When there is only the name"
+   },
+   "texto": [
+    {
+     "pt": "Nome é chave ruim: acento, maiúscula, hífen e espaço duplo mudam o texto sem mudar o lugar. Limpe os dois lados com a **mesma** função.",
+     "en": "A name is a poor key: accents, capitals, hyphens and double spaces change the text without changing the place. Clean both sides with the **same** function."
+    },
+    {
+     "pt": "E há homônimos. Existe Areia Branca no Rio Grande do Norte e em Sergipe, e Riachuelo também. Nome sozinho junta os dois. Nome **e** estado separam.",
+     "en": "And there are namesakes. There is an Areia Branca in Rio Grande do Norte and one in Sergipe, and a Riachuelo in both too. The name alone merges them. Name **and** state keep them apart."
+    }
+   ],
+   "quem": "siri"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "O mapa tem 167 municípios. A tabela de casos traz **duas linhas** para cada um, uma por semestre. Depois do `merge` pelo código, quantas linhas tem o resultado?",
+    "en": "The map has 167 municipalities. The table of cases has **two rows** for each, one per half-year. After the `merge` by code, how many rows does the result have?"
+   },
+   "valor": 334,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 167,
+     "fb": {
+      "pt": "167 é o tamanho do mapa antes. Cada município acha dois pares e sai duas vezes.",
+      "en": "167 is the size of the map before. Each municipality finds two matches and comes out twice."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com a linha do mapa quando ela acha dois pares?",
+     "en": "What happens to the map's row when it finds two matches?"
+    },
+    {
+     "pt": "Uma linha sai para cada par encontrado.",
+     "en": "One row comes out for each match found."
+    },
+    {
+     "pt": "Três camisas e duas calças dão seis conjuntos. Aqui, cada município é uma camisa com duas calças.",
+     "en": "Three shirts and two pairs of trousers make six outfits. Here, each municipality is a shirt with two pairs of trousers."
+    }
+   ],
+   "explicacao": {
+    "pt": "167 × 2 = 334. Somar a população dessa tabela dobraria o estado. Some os casos por município **antes** de juntar.",
+    "en": "167 × 2 = 334. Adding up the population in that table would double the state. Sum the cases per municipality **before** joining."
+   },
+   "id": "a04.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `chave(valor)`: devolva o código como **texto de 6 algarismos**. Aceite 6 ou 7 algarismos, em número inteiro, decimal ou texto com espaços. O que não for código vira `None`.",
+    "en": "Write `key(value)`: return the code as **6-digit text**. Accept 6 or 7 digits, as an integer, a decimal or text with spaces. Anything that is not a code becomes `None`."
+   },
+   "base": {
+    "pt": "def chave(valor):\n    return str(valor)\n\nfor v in (2408102, \"240810\", 240810.0, \" 2408102 \", None, \"Natal\"):\n    print(repr(v), \"->\", chave(v))",
+    "en": "def key(value):\n    return str(value)\n\nfor v in (2408102, \"240810\", 240810.0, \" 2408102 \", None, \"Natal\"):\n    print(repr(v), \"->\", key(v))"
+   },
+   "solucao": {
+    "pt": "def chave(valor):\n    if valor is None or valor != valor:\n        return None\n    texto = str(valor).strip()\n    if texto.endswith(\".0\"):\n        texto = texto[:-2]\n    if not texto.isdigit() or len(texto) not in (6, 7):\n        return None\n    return texto[:6]\n\nfor v in (2408102, \"240810\", 240810.0, \" 2408102 \", None, \"Natal\"):\n    print(repr(v), \"->\", chave(v))",
+    "en": "def key(value):\n    if value is None or value != value:\n        return None\n    text = str(value).strip()\n    if text.endswith(\".0\"):\n        text = text[:-2]\n    if not text.isdigit() or len(text) not in (6, 7):\n        return None\n    return text[:6]\n\nfor v in (2408102, \"240810\", 240810.0, \" 2408102 \", None, \"Natal\"):\n    print(repr(v), \"->\", key(v))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"chave\"))",
+      "fb": "Falta a função `chave`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(chave, [2408102, \"2800308\", 240810, \"280030\"], _ref)",
+      "fb": "Guarde só os 6 primeiros algarismos, como texto."
+     },
+     {
+      "teste": "_confere(chave, [240810.0, \" 2408102 \", 2800308.0], _ref)",
+      "fb": "Trate o `.0` do decimal e os espaços nas pontas."
+     },
+     {
+      "teste": "_confere(chave, [None, float(\"nan\"), \"Natal\", \"\", \"2408\", 24081023, \"24081O\"], _ref)",
+      "fb": "Vazio, texto e código com outro tamanho devem virar `None`."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"key\"))",
+      "fb": "The function `key` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(key, [2408102, \"2800308\", 240810, \"280030\"], _ref)",
+      "fb": "Keep only the first 6 digits, as text."
+     },
+     {
+      "teste": "_confere(key, [240810.0, \" 2408102 \", 2800308.0], _ref)",
+      "fb": "Handle the decimal's `.0` and the spaces at the ends."
+     },
+     {
+      "teste": "_confere(key, [None, float(\"nan\"), \"Natal\", \"\", \"2408\", 24081023, \"24081O\"], _ref)",
+      "fb": "Empty values, text and codes of another length should become `None`."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quais das seis linhas impressas ainda estão erradas?",
+     "en": "Which of the six printed lines are still wrong?"
+    },
+    {
+     "pt": "Converta para texto, `strip()`, tire o `.0` do fim, confira `isdigit()` e o tamanho, corte com `[:6]`.",
+     "en": "Convert to text, `strip()`, remove the trailing `.0`, check `isdigit()` and the length, slice with `[:6]`."
+    },
+    {
+     "pt": "Para um CEP: `\" 59000-000 \"` vira `\"59000000\"` depois de tirar espaço e hífen. Só então se confere se tem 8 algarismos.",
+     "en": "For a postcode: `\" 59000-000 \"` becomes `\"59000000\"` after removing space and hyphen. Only then do you check that it has 8 digits."
+    }
+   ],
+   "certo": {
+    "pt": "Agora os dois sistemas falam a mesma língua.",
+    "en": "Now both systems speak the same language."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "def _ref(v):\n    t = str(v).strip()\n    t = t[:-2] if t.endswith(\".0\") else t\n    return t[:6] if t.isdigit() and len(t) in (6, 7) else None",
+    "en": "def _ref(v):\n    t = str(v).strip()\n    t = t[:-2] if t.endswith(\".0\") else t\n    return t[:6] if t.isdigit() and len(t) in (6, 7) else None"
+   },
+   "id": "a04.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `conferir_chaves(mapa, tabela)`. As duas entradas são listas de chaves. Devolva um dicionário com três listas em ordem e sem repetir: `\"mapa sem dado\"`, `\"dado sem mapa\"` e `\"repetidas\"` (as que se repetem na tabela).",
+    "en": "Write `check_keys(base_map, table)`. Both inputs are lists of keys. Return a dictionary with three sorted lists, without repeats: `\"map without data\"`, `\"data without map\"` and `\"repeated\"` (those that repeat in the table)."
+   },
+   "base": {
+    "pt": "def conferir_chaves(mapa, tabela):\n    return {\"mapa sem dado\": [], \"dado sem mapa\": [], \"repetidas\": []}\n\nmapa = [\"240810\", \"240800\", \"240200\"]\ntabela = [\"240810\", \"240810\", \"240800\", \"249999\"]\nprint(conferir_chaves(mapa, tabela))",
+    "en": "def check_keys(base_map, table):\n    return {\"map without data\": [], \"data without map\": [], \"repeated\": []}\n\nbase_map = [\"240810\", \"240800\", \"240200\"]\ntable = [\"240810\", \"240810\", \"240800\", \"249999\"]\nprint(check_keys(base_map, table))"
+   },
+   "solucao": {
+    "pt": "from collections import Counter\n\ndef conferir_chaves(mapa, tabela):\n    conta = Counter(tabela)\n    return {\n        \"mapa sem dado\": sorted(set(mapa) - set(tabela)),\n        \"dado sem mapa\": sorted(set(tabela) - set(mapa)),\n        \"repetidas\": sorted(c for c in conta if conta[c] > 1),\n    }\n\nmapa = [\"240810\", \"240800\", \"240200\"]\ntabela = [\"240810\", \"240810\", \"240800\", \"249999\"]\nprint(conferir_chaves(mapa, tabela))",
+    "en": "from collections import Counter\n\ndef check_keys(base_map, table):\n    tally = Counter(table)\n    return {\n        \"map without data\": sorted(set(base_map) - set(table)),\n        \"data without map\": sorted(set(table) - set(base_map)),\n        \"repeated\": sorted(c for c in tally if tally[c] > 1),\n    }\n\nbase_map = [\"240810\", \"240800\", \"240200\"]\ntable = [\"240810\", \"240810\", \"240800\", \"249999\"]\nprint(check_keys(base_map, table))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"conferir_chaves\"))",
+      "fb": "Falta a função `conferir_chaves`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(conferir_chaves, [([\"a\", \"b\", \"c\"], [\"a\", \"b\", \"d\"]), ([\"c\", \"b\", \"a\"], [])], _ref)",
+      "fb": "Compare os dois lados: `set(mapa) - set(tabela)` e o contrário. As listas saem em ordem."
+     },
+     {
+      "teste": "_confere(conferir_chaves, [([\"a\", \"b\"], [\"b\", \"a\", \"b\", \"b\"]), ([\"a\"], [\"z\", \"z\", \"a\", \"y\", \"y\"])], _ref)",
+      "fb": "Uma chave que aparece 3 vezes entra uma vez só em `repetidas`. Uma chave fora do mapa também pode se repetir."
+     },
+     {
+      "teste": "_confere(conferir_chaves, [([], []), ([\"a\"], [\"a\"])], _ref)",
+      "fb": "Quando tudo casa, as três listas ficam vazias."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"check_keys\"))",
+      "fb": "The function `check_keys` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(check_keys, [([\"a\", \"b\", \"c\"], [\"a\", \"b\", \"d\"]), ([\"c\", \"b\", \"a\"], [])], _ref)",
+      "fb": "Compare both sides: `set(base_map) - set(table)` and the other way round. The lists come out sorted."
+     },
+     {
+      "teste": "_confere(check_keys, [([\"a\", \"b\"], [\"b\", \"a\", \"b\", \"b\"]), ([\"a\"], [\"z\", \"z\", \"a\", \"y\", \"y\"])], _ref)",
+      "fb": "A key that appears 3 times goes into `repeated` only once. A key that is not on the map can repeat too."
+     },
+     {
+      "teste": "_confere(check_keys, [([], []), ([\"a\"], [\"a\"])], _ref)",
+      "fb": "When everything matches, the three lists are empty."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que operação entre conjuntos diz quem está num e falta no outro?",
+     "en": "Which set operation tells who is in one and missing from the other?"
+    },
+    {
+     "pt": "`sorted(set(a) - set(b))`. Para as repetidas, `Counter(tabela)` conta cada chave.",
+     "en": "`sorted(set(a) - set(b))`. For the repeated ones, `Counter(table)` counts each key."
+    },
+    {
+     "pt": "`Counter(\"arara\")` devolve a: 3 e r: 2. As duas letras se repetem.",
+     "en": "`Counter(\"level\")` returns l: 2, e: 2 and v: 1. Two of the letters repeat."
+    }
+   ],
+   "certo": {
+    "pt": "Três listas curtas que evitam um mapa errado.",
+    "en": "Three short lists that prevent a wrong map."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "from collections import Counter as _K\ndef _ref(m, t):\n    return {\"mapa sem dado\": sorted(set(m) - set(t)), \"dado sem mapa\": sorted(set(t) - set(m)), \"repetidas\": sorted(c for c, n in _K(t).items() if n > 1)}",
+    "en": "from collections import Counter as _K\ndef _ref(m, t):\n    return {\"map without data\": sorted(set(m) - set(t)), \"data without map\": sorted(set(t) - set(m)), \"repeated\": sorted(c for c, n in _K(t).items() if n > 1)}"
+   },
+   "id": "a04.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `nome_limpo(texto)`: minúsculas, sem acento, com hífen e apóstrofo trocados por espaço, e um espaço só entre as palavras.",
+    "en": "Write `clean_name(text)`: lower case, no accents, with hyphens and apostrophes replaced by a space, and a single space between words."
+   },
+   "base": {
+    "pt": "def nome_limpo(texto):\n    return texto.lower()\n\nfor t in (\"Olho-d'Água do Borges\", \"OLHO D AGUA  DO BORGES\", \"Açu\", \" Assú \"):\n    print(repr(t), \"->\", repr(nome_limpo(t)))",
+    "en": "def clean_name(text):\n    return text.lower()\n\nfor t in (\"Olho-d'Água do Borges\", \"OLHO D AGUA  DO BORGES\", \"Açu\", \" Assú \"):\n    print(repr(t), \"->\", repr(clean_name(t)))"
+   },
+   "solucao": {
+    "pt": "import re\nimport unicodedata\n\ndef nome_limpo(texto):\n    texto = unicodedata.normalize(\"NFD\", texto.lower())\n    texto = \"\".join(c for c in texto if not unicodedata.combining(c))\n    return \" \".join(re.sub(\"[^a-z0-9]\", \" \", texto).split())\n\nfor t in (\"Olho-d'Água do Borges\", \"OLHO D AGUA  DO BORGES\", \"Açu\", \" Assú \"):\n    print(repr(t), \"->\", repr(nome_limpo(t)))",
+    "en": "import re\nimport unicodedata\n\ndef clean_name(text):\n    text = unicodedata.normalize(\"NFD\", text.lower())\n    text = \"\".join(c for c in text if not unicodedata.combining(c))\n    return \" \".join(re.sub(\"[^a-z0-9]\", \" \", text).split())\n\nfor t in (\"Olho-d'Água do Borges\", \"OLHO D AGUA  DO BORGES\", \"Açu\", \" Assú \"):\n    print(repr(t), \"->\", repr(clean_name(t)))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"nome_limpo\"))",
+      "fb": "Falta a função `nome_limpo`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(nome_limpo, [\"Mossoró\", \"São Gonçalo do Amarante\", \"BRASILÉIA\", \"Açu\"], _ref)",
+      "fb": "Tire os acentos: `unicodedata.normalize(\"NFD\", texto)` separa a letra do acento, e `combining` diz o que é acento."
+     },
+     {
+      "teste": "_confere(nome_limpo, [\"Olho-d'Água do Borges\", \"Ceará-Mirim\", \"Lagoa d’Anta\", \"Venha-Ver\"], _ref)",
+      "fb": "Hífen e apóstrofo viram **espaço**. Apagar juntaria as palavras."
+     },
+     {
+      "teste": "_confere(nome_limpo, [\"  Natal \", \"OLHO D AGUA  DO BORGES\", \"Lagoa   Nova\"], _ref)",
+      "fb": "Sobrou espaço nas pontas ou dobrado. `\" \".join(texto.split())` resolve."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"clean_name\"))",
+      "fb": "The function `clean_name` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(clean_name, [\"Mossoró\", \"São Gonçalo do Amarante\", \"BRASILÉIA\", \"Açu\"], _ref)",
+      "fb": "Remove the accents: `unicodedata.normalize(\"NFD\", text)` splits the letter from its accent, and `combining` says what is an accent."
+     },
+     {
+      "teste": "_confere(clean_name, [\"Olho-d'Água do Borges\", \"Ceará-Mirim\", \"Lagoa d’Anta\", \"Venha-Ver\"], _ref)",
+      "fb": "Hyphens and apostrophes become a **space**. Deleting them would glue the words together."
+     },
+     {
+      "teste": "_confere(clean_name, [\"  Natal \", \"OLHO D AGUA  DO BORGES\", \"Lagoa   Nova\"], _ref)",
+      "fb": "There is a leading, trailing or double space left. `\" \".join(text.split())` fixes it."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que diferenças restam entre as duas primeiras linhas impressas?",
+     "en": "What differences remain between the first two printed lines?"
+    },
+    {
+     "pt": "Três passos: tirar acento com `unicodedata`, trocar o que não é letra por espaço com `re.sub`, juntar com um espaço.",
+     "en": "Three steps: strip accents with `unicodedata`, replace non-letters with a space using `re.sub`, join with one space."
+    },
+    {
+     "pt": "`re.sub(\"[^0-9]\", \" \", \"12/03-2026\")` devolve `\"12 03 2026\"`.",
+     "en": "`re.sub(\"[^0-9]\", \" \", \"12/03-2026\")` returns `\"12 03 2026\"`."
+    }
+   ],
+   "certo": {
+    "pt": "Repare: `Açu` e `Assú` continuam diferentes. Grafia diferente não é sujeira, e exige uma lista de apelidos feita por gente.",
+    "en": "Notice: `Açu` and `Assú` are still different. A different spelling is not dirt, and needs a list of aliases made by people."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import re as _re, unicodedata as _u\ndef _ref(t):\n    t = \"\".join(c for c in _u.normalize(\"NFD\", t.lower()) if not _u.combining(c))\n    return \" \".join(_re.sub(\"[^a-z0-9]\", \" \", t).split())",
+    "en": "import re as _re, unicodedata as _u\ndef _ref(t):\n    t = \"\".join(c for c in _u.normalize(\"NFD\", t.lower()) if not _u.combining(c))\n    return \" \".join(_re.sub(\"[^a-z0-9]\", \" \", t).split())"
+   },
+   "id": "a04.4"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Chegou um boletim de casos (números inventados) para os municípios reais do Rio Grande do Norte e de Sergipe. Há códigos de 6 e de 7 algarismos, linhas só com o nome e municípios em mais de uma linha. Escreva `juntar(municipios, boletim)`: as **mesmas linhas** de `municipios`, na mesma ordem, com a coluna `casos` somada. Quem não aparece no boletim fica **sem valor**, e não com zero.",
+    "en": "A bulletin of cases has arrived (made-up numbers) for the real municipalities of Rio Grande do Norte and Sergipe. There are 6 and 7-digit codes, rows with only the name, and municipalities on more than one row. Write `join_up(municipalities, bulletin)`: the **same rows** as `municipalities`, in the same order, with the summed `cases` column. Those that are not in the bulletin stay **without a value**, not zero."
+   },
+   "base": {
+    "pt": "import re\nimport unicodedata\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\nboletim = pd.read_csv(\"boletim.csv\")\n\ndef nome_limpo(texto):\n    texto = unicodedata.normalize(\"NFD\", str(texto).lower())\n    texto = \"\".join(c for c in texto if not unicodedata.combining(c))\n    return \" \".join(re.sub(\"[^a-z0-9]\", \" \", texto).split())\n\ndef chave(valor):\n    texto = str(valor).strip().removesuffix(\".0\")\n    return texto[:6] if texto.isdigit() and len(texto) in (6, 7) else None\n\ndef juntar(municipios, boletim):\n    return municipios.merge(boletim, on=[\"codigo\", \"nome\", \"uf\"])\n\nfinal = juntar(municipios, boletim)\nprint(len(municipios), len(final))\nprint(final[\"casos\"].sum(), final[\"casos\"].isna().sum())",
+    "en": "import re\nimport unicodedata\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\nbulletin = pd.read_csv(\"bulletin.csv\")\n\ndef clean_name(text):\n    text = unicodedata.normalize(\"NFD\", str(text).lower())\n    text = \"\".join(c for c in text if not unicodedata.combining(c))\n    return \" \".join(re.sub(\"[^a-z0-9]\", \" \", text).split())\n\ndef key(value):\n    text = str(value).strip().removesuffix(\".0\")\n    return text[:6] if text.isdigit() and len(text) in (6, 7) else None\n\ndef join_up(municipalities, bulletin):\n    return municipalities.merge(bulletin, on=[\"code\", \"name\", \"uf\"])\n\nfinal = join_up(municipalities, bulletin)\nprint(len(municipalities), len(final))\nprint(final[\"cases\"].sum(), final[\"cases\"].isna().sum())"
+   },
+   "solucao": {
+    "pt": "import re\nimport unicodedata\nimport pandas as pd\n\nmunicipios = pd.read_csv(\"municipios.csv\")\nboletim = pd.read_csv(\"boletim.csv\")\n\ndef nome_limpo(texto):\n    texto = unicodedata.normalize(\"NFD\", str(texto).lower())\n    texto = \"\".join(c for c in texto if not unicodedata.combining(c))\n    return \" \".join(re.sub(\"[^a-z0-9]\", \" \", texto).split())\n\ndef chave(valor):\n    texto = str(valor).strip().removesuffix(\".0\")\n    return texto[:6] if texto.isdigit() and len(texto) in (6, 7) else None\n\ndef juntar(municipios, boletim):\n    por_codigo = {chave(c): c for c in municipios[\"codigo\"]}\n    por_nome = {(nome_limpo(n), u): c for n, u, c in zip(municipios[\"nome\"], municipios[\"uf\"], municipios[\"codigo\"])}\n    soma = {}\n    for codigo, nome, uf, casos in zip(boletim[\"codigo\"], boletim[\"nome\"], boletim[\"uf\"], boletim[\"casos\"]):\n        dono = por_codigo.get(chave(codigo)) if chave(codigo) else por_nome.get((nome_limpo(nome), uf))\n        if dono is not None:\n            soma[dono] = soma.get(dono, 0) + casos\n    r = municipios.copy()\n    r[\"casos\"] = r[\"codigo\"].map(soma)\n    return r\n\nfinal = juntar(municipios, boletim)\nprint(len(municipios), len(final))\nprint(final[\"casos\"].sum(), final[\"casos\"].isna().sum())",
+    "en": "import re\nimport unicodedata\nimport pandas as pd\n\nmunicipalities = pd.read_csv(\"municipalities.csv\")\nbulletin = pd.read_csv(\"bulletin.csv\")\n\ndef clean_name(text):\n    text = unicodedata.normalize(\"NFD\", str(text).lower())\n    text = \"\".join(c for c in text if not unicodedata.combining(c))\n    return \" \".join(re.sub(\"[^a-z0-9]\", \" \", text).split())\n\ndef key(value):\n    text = str(value).strip().removesuffix(\".0\")\n    return text[:6] if text.isdigit() and len(text) in (6, 7) else None\n\ndef join_up(municipalities, bulletin):\n    by_code = {key(c): c for c in municipalities[\"code\"]}\n    by_name = {(clean_name(n), u): c for n, u, c in zip(municipalities[\"name\"], municipalities[\"uf\"], municipalities[\"code\"])}\n    totals = {}\n    for code, name, uf, cases in zip(bulletin[\"code\"], bulletin[\"name\"], bulletin[\"uf\"], bulletin[\"cases\"]):\n        owner = by_code.get(key(code)) if key(code) else by_name.get((clean_name(name), uf))\n        if owner is not None:\n            totals[owner] = totals.get(owner, 0) + cases\n    r = municipalities.copy()\n    r[\"cases\"] = r[\"code\"].map(totals)\n    return r\n\nfinal = join_up(municipalities, bulletin)\nprint(len(municipalities), len(final))\nprint(final[\"cases\"].sum(), final[\"cases\"].isna().sum())"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"juntar\"))",
+      "fb": "Falta a função `juntar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "len(_r) == len(_m) and list(_r[\"codigo\"]) == list(_m[\"codigo\"])",
+      "fb": "O resultado precisa ter as mesmas linhas de `municipios`, uma por município. Some o boletim antes de juntar."
+     },
+     {
+      "teste": "_igual(_v(\"Natal\", \"RN\"), _q(\"Natal\", \"RN\")) and _igual([_v(n, u) for n, u in zip(_m[\"nome\"], _m[\"uf\"]) if n in (\"Riachuelo\", \"Areia Branca\")], [_q(n, u) for n, u in zip(_m[\"nome\"], _m[\"uf\"]) if n in (\"Riachuelo\", \"Areia Branca\")])",
+      "fb": "Riachuelo e Areia Branca existem nos dois estados. Use o nome **e** a UF."
+     },
+     {
+      "teste": "_igual([_v(n, u) for n, u in _achados], [_q(n, u) for n, u in _achados])",
+      "fb": "Há municípios com o total errado. Confira as linhas sem código, que só têm o nome, e as repetidas, que se somam."
+     },
+     {
+      "teste": "int(_r[\"casos\"].isna().sum()) == 9",
+      "fb": "Nove municípios não mandaram dado. Eles devem ficar sem valor (`NaN`): zero diria que não houve caso."
+     },
+     {
+      "teste": "_igual([None if x != x else x for x in juntar(_m2, _b2)[\"casos\"].tolist()], [7, None, 4])",
+      "fb": "Falhou numa tabela menor, em que nenhuma linha tem código."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"join_up\"))",
+      "fb": "The function `join_up` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "len(_r) == len(_m) and list(_r[\"code\"]) == list(_m[\"code\"])",
+      "fb": "The result must have the same rows as `municipalities`, one each. Sum the bulletin before joining."
+     },
+     {
+      "teste": "_igual(_v(\"Natal\", \"RN\"), _q(\"Natal\", \"RN\")) and _igual([_v(n, u) for n, u in zip(_m[\"name\"], _m[\"uf\"]) if n in (\"Riachuelo\", \"Areia Branca\")], [_q(n, u) for n, u in zip(_m[\"name\"], _m[\"uf\"]) if n in (\"Riachuelo\", \"Areia Branca\")])",
+      "fb": "Riachuelo and Areia Branca exist in both states. Use the name **and** the state."
+     },
+     {
+      "teste": "_igual([_v(n, u) for n, u in _achados], [_q(n, u) for n, u in _achados])",
+      "fb": "Some municipalities have the wrong total. Check the rows with no code, which only have the name, and the repeated ones, which add up."
+     },
+     {
+      "teste": "int(_r[\"cases\"].isna().sum()) == 9",
+      "fb": "Nine municipalities sent no data. They should stay without a value (`NaN`): zero would say there were no cases."
+     },
+     {
+      "teste": "_igual([None if x != x else x for x in join_up(_m2, _b2)[\"cases\"].tolist()], [7, None, 4])",
+      "fb": "It failed on a smaller table in which no row has a code."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Separe o boletim em dois montes: linhas com código e linhas sem. Como cada monte acha o município?",
+     "en": "Split the bulletin into two piles: rows with a code and rows without. How does each pile find the municipality?"
+    },
+    {
+     "pt": "Dois dicionários resolvem: chave → código e (nome limpo, uf) → código. Some por código e use `.map(soma)`.",
+     "en": "Two dictionaries do it: key → code and (clean name, state) → code. Sum by code and use `.map(totals)`."
+    },
+    {
+     "pt": "Um carteiro com cartas sem CEP: ele olha a rua **e** a cidade. As cartas sem endereço nenhum ele anota numa lista à parte.",
+     "en": "A postman with letters missing the postcode: they look at the street **and** the town. Letters with no address at all go on a separate list."
+    }
+   ],
+   "certo": {
+    "pt": "Mesmas linhas, casos no lugar certo e nove vazios honestos. O boletim ainda tem 17 casos sem município: diga isso na legenda.",
+    "en": "Same rows, cases in the right place and nine honest blanks. The bulletin still has 17 cases with no municipality: say so in the caption."
+   },
+   "pacotes": [
+    "pandas"
+   ],
+   "arquivos": {
+    "pt": {
+     "municipios.csv": "codigo,nome,uf\n2400109,Acari,RN\n2400307,Afonso Bezerra,RN\n2400505,Alexandria,RN\n2400604,Almino Afonso,RN\n2400703,Alto do Rodrigues,RN\n2400802,Angicos,RN\n2400901,Antônio Martins,RN\n2401008,Apodi,RN\n2401107,Areia Branca,RN\n2401206,Arês,RN\n2401305,Augusto Severo (Campo Grande),RN\n2400208,Açu,RN\n2401453,Baraúna,RN\n2401503,Barcelona,RN\n2401404,Baía Formosa,RN\n2401602,Bento Fernandes,RN\n2401651,Bodó,RN\n2401701,Bom Jesus,RN\n2401800,Brejinho,RN\n2402006,Caicó,RN\n2401859,Caiçara do Norte,RN\n2401909,Caiçara do Rio do Vento,RN\n2402105,Campo Redondo,RN\n2402204,Canguaretama,RN\n2402303,Caraúbas,RN\n2402501,Carnaubais,RN\n2402402,Carnaúba dos Dantas,RN\n2402600,Ceará-Mirim,RN\n2402709,Cerro Corá,RN\n2402808,Coronel Ezequiel,RN\n2402907,Coronel João Pessoa,RN\n2403004,Cruzeta,RN\n2403103,Currais Novos,RN\n2403202,Doutor Severiano,RN\n2403301,Encanto,RN\n2403400,Equador,RN\n2403509,Espírito Santo,RN\n2403608,Extremoz,RN\n2403707,Felipe Guerra,RN\n2403756,Fernando Pedroza,RN\n2403806,Florânia,RN\n2403905,Francisco Dantas,RN\n2404002,Frutuoso Gomes,RN\n2404101,Galinhos,RN\n2404200,Goianinha,RN\n2404309,Governador Dix-Sept Rosado,RN\n2404408,Grossos,RN\n2404507,Guamaré,RN\n2404606,Ielmo Marinho,RN\n2404705,Ipanguaçu,RN\n2404804,Ipueira,RN\n2404853,Itajá,RN\n2404903,Itaú,RN\n2405108,Jandaíra,RN\n2405207,Janduís,RN\n2405306,Januário Cicco (Boa Saúde),RN\n2405405,Japi,RN\n2405504,Jardim de Angicos,RN\n2405603,Jardim de Piranhas,RN\n2405702,Jardim do Seridó,RN\n2405009,Jaçanã,RN\n2406007,José da Penha,RN\n2405801,João Câmara,RN\n2405900,João Dias,RN\n2406106,Jucurutu,RN\n2406155,Jundiá,RN\n2406502,Lagoa Nova,RN\n2406601,Lagoa Salgada,RN\n2406205,Lagoa d'Anta,RN\n2406304,Lagoa de Pedras,RN\n2406403,Lagoa de Velhos,RN\n2406700,Lajes,RN\n2406809,Lajes Pintadas,RN\n2406908,Lucrécia,RN\n2407005,Luís Gomes,RN\n2407203,Macau,RN\n2407104,Macaíba,RN\n2407252,Major Sales,RN\n2407302,Marcelino Vieira,RN\n2407401,Martins,RN\n2407500,Maxaranguape,RN\n2407609,Messias Targino,RN\n2407708,Montanhas,RN\n2407807,Monte Alegre,RN\n2407906,Monte das Gameleiras,RN\n2408003,Mossoró,RN\n2408102,Natal,RN\n2408300,Nova Cruz,RN\n2408201,Nísia Floresta,RN\n2408409,Olho-d'Água do Borges,RN\n2408508,Ouro Branco,RN\n2408607,Paraná,RN\n2408805,Parazinho,RN\n2408706,Paraú,RN\n2408904,Parelhas,RN\n2403251,Parnamirim,RN\n2409100,Passa e Fica,RN\n2409209,Passagem,RN\n2409308,Patu,RN\n2409407,Pau dos Ferros,RN\n2409506,Pedra Grande,RN\n2409605,Pedra Preta,RN\n2409704,Pedro Avelino,RN\n2409803,Pedro Velho,RN\n2409902,Pendências,RN\n2410009,Pilões,RN\n2410207,Portalegre,RN\n2410256,Porto do Mangue,RN\n2410108,Poço Branco,RN\n2410405,Pureza,RN\n2410504,Rafael Fernandes,RN\n2410603,Rafael Godeiro,RN\n2410702,Riacho da Cruz,RN\n2410801,Riacho de Santana,RN\n2410900,Riachuelo,RN\n2408953,Rio do Fogo,RN\n2411007,Rodolfo Fernandes,RN\n2411106,Ruy Barbosa,RN\n2411205,Santa Cruz,RN\n2409332,Santa Maria,RN\n2411403,Santana do Matos,RN\n2411429,Santana do Seridó,RN\n2411502,Santo Antônio,RN\n2413102,Senador Elói de Souza,RN\n2413201,Senador Georgino Avelino,RN\n2410306,Serra Caiada,RN\n2413409,Serra Negra do Norte,RN\n2413300,Serra de São Bento,RN\n2413359,Serra do Mel,RN\n2413508,Serrinha,RN\n2413557,Serrinha dos Pintos,RN\n2413607,Severiano Melo,RN\n2411601,São Bento do Norte,RN\n2411700,São Bento do Trairí,RN\n2411809,São Fernando,RN\n2411908,São Francisco do Oeste,RN\n2412005,São Gonçalo do Amarante,RN\n2412203,São José de Mipibu,RN\n2412302,São José do Campestre,RN\n2412401,São José do Seridó,RN\n2412104,São João do Sabugi,RN\n2412500,São Miguel,RN\n2412559,São Miguel do Gostoso,RN\n2412609,São Paulo do Potengi,RN\n2412708,São Pedro,RN\n2412807,São Rafael,RN\n2412906,São Tomé,RN\n2413003,São Vicente,RN\n2413706,Sítio Novo,RN\n2413805,Taboleiro Grande,RN\n2413904,Taipu,RN\n2414001,Tangará,RN\n2414100,Tenente Ananias,RN\n2414159,Tenente Laurentino Cruz,RN\n2411056,Tibau,RN\n2414209,Tibau do Sul,RN\n2414308,Timbaúba dos Batistas,RN\n2414407,Touros,RN\n2414456,Triunfo Potiguar,RN\n2414506,Umarizal,RN\n2414605,Upanema,RN\n2414753,Venha-Ver,RN\n2414803,Vera Cruz,RN\n2415008,Vila Flor,RN\n2414902,Viçosa,RN\n2414704,Várzea,RN\n2400406,Água Nova,RN\n2800100,Amparo de São Francisco,SE\n2800209,Aquidabã,SE\n2800308,Aracaju,SE\n2800407,Arauá,SE\n2800506,Areia Branca,SE\n2800605,Barra dos Coqueiros,SE\n2800670,Boquim,SE\n2800704,Brejo Grande,SE\n2801009,Campo do Brito,SE\n2801108,Canhoba,SE\n2801207,Canindé de São Francisco,SE\n2801306,Capela,SE\n2801405,Carira,SE\n2801504,Carmópolis,SE\n2801603,Cedro de São João,SE\n2801702,Cristinápolis,SE\n2801900,Cumbe,SE\n2802007,Divina Pastora,SE\n2802106,Estância,SE\n2802205,Feira Nova,SE\n2802304,Frei Paulo,SE\n2802403,Gararu,SE\n2802502,General Maynard,SE\n2802601,Gracho Cardoso,SE\n2802700,Ilha das Flores,SE\n2802809,Indiaroba,SE\n2802908,Itabaiana,SE\n2803005,Itabaianinha,SE\n2803104,Itabi,SE\n2803203,Itaporanga d'Ajuda,SE\n2803302,Japaratuba,SE\n2803401,Japoatã,SE\n2803500,Lagarto,SE\n2803609,Laranjeiras,SE\n2803708,Macambira,SE\n2803807,Malhada dos Bois,SE\n2803906,Malhador,SE\n2804003,Maruim,SE\n2804102,Moita Bonita,SE\n2804201,Monte Alegre de Sergipe,SE\n2804300,Muribeca,SE\n2804409,Neópolis,SE\n2804458,Nossa Senhora Aparecida,SE\n2804508,Nossa Senhora da Glória,SE\n2804607,Nossa Senhora das Dores,SE\n2804706,Nossa Senhora de Lourdes,SE\n2804805,Nossa Senhora do Socorro,SE\n2804904,Pacatuba,SE\n2805000,Pedra Mole,SE\n2805109,Pedrinhas,SE\n2805208,Pinhão,SE\n2805307,Pirambu,SE\n2805604,Porto da Folha,SE\n2805406,Poço Redondo,SE\n2805505,Poço Verde,SE\n2805703,Propriá,SE\n2805901,Riachuelo,SE\n2805802,Riachão do Dantas,SE\n2806008,Ribeirópolis,SE\n2806107,Rosário do Catete,SE\n2806206,Salgado,SE\n2806305,Santa Luzia do Itanhy,SE\n2806503,Santa Rosa de Lima,SE\n2806404,Santana do São Francisco,SE\n2806602,Santo Amaro das Brotas,SE\n2807105,Simão Dias,SE\n2807204,Siriri,SE\n2806701,São Cristóvão,SE\n2806800,São Domingos,SE\n2806909,São Francisco,SE\n2807006,São Miguel do Aleixo,SE\n2807303,Telha,SE\n2807402,Tobias Barreto,SE\n2807501,Tomar do Geru,SE\n2807600,Umbaúba,SE\n",
+     "boletim.csv": "codigo,nome,uf,casos\n,CARNAUBAIS,RN,9\n240890,Parelhas,RN,57\n,ANTÔNIO MARTINS,RN,51\n,Lagarto,SE,8\n280470,Nossa Senhora de Lourdes,SE,17\n,LAGOA DE VELHOS,RN,57\n2403806,Florânia,RN,35\n280440,Neópolis,SE,80\n241400,Tangará,RN,26\n240610,Jucurutu,RN,9\n,Gararu,SE,4\n,Malhada dos Bois,SE,14\n,SENADOR GEORGINO AVELINO,RN,46\n,UPANEMA,RN,2\n241360,SEVERIANO MELO,RN,44\n,Rio do Fogo,RN,5\n280170,Cristinápolis,SE,20\n,Marcelino Vieira,RN,43\n241230,SÃO JOSÉ DO CAMPESTRE,RN,68\n,Santa Luzia do Itanhy,SE,46\n,Aracaju,SE,43\n240000,Município ignorado,RN,12\n2410504,Rafael Fernandes,RN,42\n241420,Tibau do Sul,RN,36\n240930,Patu,RN,33\n2405900,JOÃO DIAS,RN,31\n2408201,Nísia Floresta,RN,26\n241290,SÃO TOMÉ,RN,48\n,Cruzeta,RN,79\n,ENCANTO,RN,84\n240480,Ipueira,RN,25\n280230,Frei Paulo,SE,79\n,Barcelona,RN,41\n2404705,IPANGUAÇU,RN,76\n240980,PEDRO VELHO,RN,33\n2403608,EXTREMOZ,RN,10\n2801108,Canhoba,SE,42\n,Areia Branca,SE,32\n,MACAMBIRA,SE,79\n240370,FELIPE GUERRA,RN,33\n2804003,MARUIM,SE,48\n280410,MOITA BONITA,SE,64\n,Parnamirim,RN,8\n,RIBEIRÓPOLIS,SE,29\n,Vila Flor,RN,14\n,Lagoa Salgada,RN,8\n,SERRINHA DOS PINTOS,RN,80\n241445,Triunfo Potiguar,RN,49\n280260,GRACHO CARDOSO,SE,30\n240810,NATAL,RN,32\n,Santa Cruz,RN,37\n2411809,SÃO FERNANDO,RN,22\n,Aquidabã,SE,7\n280720,Siriri,SE,6\n2413805,TABOLEIRO GRANDE,RN,58\n280500,Pedra Mole,SE,83\n,PEDRA PRETA,RN,82\n,NOSSA SENHORA DO SOCORRO,SE,51\n280130,Capela,SE,67\n241150,Santo Antônio,RN,19\n2400604,ALMINO AFONSO,RN,15\n,Parazinho,RN,22\n,SÃO BENTO DO NORTE,RN,56\n240140,Baía Formosa,RN,56\n2410256,PORTO DO MANGUE,RN,86\n241170,São Bento do Trairí,RN,65\n280160,CEDRO DE SÃO JOÃO,SE,57\n,Ilha das Flores,SE,50\n2412559,São Miguel do Gostoso,RN,80\n2408607,Paraná,RN,23\n,TOMAR DO GERU,SE,24\n2803807,MALHADA DOS BOIS,SE,46\n,PEDRO AVELINO,RN,25\n,Janduís,RN,35\n241280,SÃO RAFAEL,RN,62\n280067,BOQUIM,SE,22\n2404903,Itaú,RN,81\n,FELIPE GUERRA,RN,1\n,CURRAIS NOVOS,RN,65\n240560,Jardim de Piranhas,RN,87\n280290,ITABAIANA,SE,32\n280190,Cumbe,SE,87\n240670,LAJES,RN,61\n2804458,Nossa Senhora Aparecida,SE,88\n241110,Ruy Barbosa,RN,51\n241340,Serra Negra do Norte,RN,10\n280690,SÃO FRANCISCO,SE,53\n,PORTO DA FOLHA,SE,50\n2405504,JARDIM DE ANGICOS,RN,75\n2413706,Sítio Novo,RN,65\n240050,Alexandria,RN,75\n2800407,ARAUÁ,SE,16\n2410256,Porto do Mangue,RN,78\n2401503,Barcelona,RN,31\n2403509,Espírito Santo,RN,40\n240180,Brejinho,RN,24\n2800704,Brejo Grande,SE,79\n280610,ROSÁRIO DO CATETE,SE,37\n240790,MONTE DAS GAMELEIRAS,RN,2\n280150,CARMÓPOLIS,SE,28\n240190,Caiçara do Rio do Vento,RN,19\n280550,POÇO VERDE,SE,3\n,Lagarto,SE,69\n2407401,Martins,RN,37\n2411007,Rodolfo Fernandes,RN,53\n240720,Macau,RN,8\n,Umarizal,RN,6\n280140,Carira,SE,84\n240130,Augusto Severo (Campo Grande),RN,90\n,Tibau,RN,17\n2409332,Santa Maria,RN,26\n240680,LAJES PINTADAS,RN,14\n2401008,Apodi,RN,83\n,Maxaranguape,RN,38\n,CORONEL EZEQUIEL,RN,78\n280340,JAPOATÃ,SE,10\n,ITABI,SE,58\n2405900,JOÃO DIAS,RN,18\n241430,TIMBAÚBA DOS BATISTAS,RN,36\n,BENTO FERNANDES,RN,3\n240240,Carnaúba dos Dantas,RN,78\n2407609,Messias Targino,RN,21\n,LAGOA SALGADA,RN,69\n2414506,Umarizal,RN,32\n,BOM JESUS,RN,29\n2408003,Mossoró,RN,66\n2405405,Japi,RN,68\n2410603,Rafael Godeiro,RN,24\n280650,Santa Rosa de Lima,SE,82\n,SANTA MARIA,RN,24\n2401859,Caiçara do Norte,RN,65\n240185,Caiçara do Norte,RN,9\n,Santana do Seridó,RN,53\n,Itaporanga d Ajuda,SE,41\n2400109,ACARI,RN,73\n,Lucrécia,RN,42\n,Campo do Brito,SE,43\n2408607,PARANÁ,RN,59\n,MOSSORÓ,RN,85\n2405207,Janduís,RN,2\n,Alto do Rodrigues,RN,22\n241350,Serrinha,RN,86\n2410009,Pilões,RN,56\n2804201,Monte Alegre de Sergipe,SE,89\n2412559,SÃO MIGUEL DO GOSTOSO,RN,22\n2807105,SIMÃO DIAS,SE,63\n240850,Ouro Branco,RN,50\n240770,MONTANHAS,RN,53\n241415,Tenente Laurentino Cruz,RN,11\n2413102,Senador Elói de Souza,RN,27\n280700,São Miguel do Aleixo,SE,4\n241140,SANTANA DO MATOS,RN,14\n280530,PIRAMBU,SE,0\n,São Rafael,RN,41\n,SANTANA DO SÃO FRANCISCO,SE,76\n,Campo do Brito,SE,53\n,SANTO AMARO DAS BROTAS,SE,53\n240530,JANUÁRIO CICCO (BOA SAÚDE),RN,79\n,ALTO DO RODRIGUES,RN,79\n2410405,PUREZA,RN,65\n2410702,Riacho da Cruz,RN,27\n,Japaratuba,SE,68\n2411908,São Francisco do Oeste,RN,89\n241200,SÃO GONÇALO DO AMARANTE,RN,56\n240310,Currais Novos,RN,23\n2807600,Umbaúba,SE,81\n241260,SÃO PAULO DO POTENGI,RN,67\n,Estância,SE,54\n,CANINDÉ DE SÃO FRANCISCO,SE,89\n,PEDRO VELHO,RN,86\n2401651,BODÓ,RN,70\n2404002,FRUTUOSO GOMES,RN,85\n240620,LAGOA D ANTA,RN,53\n240260,Ceará Mirim,RN,80\n2403400,EQUADOR,RN,13\n2805109,PEDRINHAS,SE,68\n240485,ITAJÁ,RN,88\n240770,Montanhas,RN,7\n2402006,Caicó,RN,45\n,SERRA CAIADA,RN,27\n241010,Poço Branco,RN,69\n240440,GROSSOS,RN,37\n240725,Major Sales,RN,56\n280010,AMPARO DE SÃO FRANCISCO,SE,48\n280580,RIACHÃO DO DANTAS,SE,62\n240270,CERRO CORÁ,RN,22\n2400802,ANGICOS,RN,52\n,JOÃO CÂMARA,RN,84\n240190,Caiçara do Rio do Vento,RN,51\n2403905,FRANCISCO DANTAS,RN,60\n,JOSÉ DA PENHA,RN,11\n240210,CAMPO REDONDO,RN,90\n2404606,Ielmo Marinho,RN,1\n2403202,Doutor Severiano,RN,24\n2404200,GOIANINHA,RN,31\n2400208,AÇU,RN,30\n,São João do Sabugi,RN,36\n,CARAÚBAS,RN,56\n240090,Antônio Martins,RN,10\n,TOUROS,RN,77\n,Poço Redondo,SE,17\n,Jardim do Seridó,RN,81\n,LAGOA NOVA,RN,9\n,Nossa Senhora da Glória,SE,62\n240030,AFONSO BEZERRA,RN,40\n2806206,Salgado,SE,30\n,AREIA BRANCA,RN,8\n2402204,CANGUARETAMA,RN,88\n280620,Salgado,SE,5\n,Luís Gomes,RN,79\n,Guamaré,RN,73\n2403756,FERNANDO PEDROZA,RN,24\n2804102,MOITA BONITA,SE,63\n2805703,Propriá,SE,25\n280310,Itabi,SE,51\n2400802,ANGICOS,RN,7\n241300,SÃO VICENTE,RN,77\n240990,Pendências,RN,80\n2409100,PASSA E FICA,RN,81\n2412708,São Pedro,RN,1\n2410207,Portalegre,RN,53\n,INDIAROBA,SE,72\n,Coronel João Pessoa,RN,67\n,BARRA DOS COQUEIROS,SE,41\n240870,Paraú,RN,42\n,SERRA DO MEL,RN,23\n2401453,BARAÚNA,RN,57\n2807402,TOBIAS BARRETO,SE,87\n2802809,Indiaroba,SE,18\n,Muribeca,SE,49\n,Feira Nova,SE,34\n2409209,PASSAGEM,RN,88\n280460,NOSSA SENHORA DAS DORES,SE,78\n2408409,OLHO D ÁGUA DO BORGES,RN,90\n280300,ITABAIANINHA,SE,54\n,Riachuelo,SE,21\n241220,SÃO JOSÉ DE MIPIBU,RN,85\n2406304,Lagoa de Pedras,RN,79\n,Venha Ver,RN,33\n2406155,Jundiá,RN,11\n,GENERAL MAYNARD,SE,50\n,JAPARATUBA,SE,21\n,Não informado,SE,5\n241490,VIÇOSA,RN,3\n,RIACHUELO,RN,66\n,LARANJEIRAS,SE,59\n2414803,Vera Cruz,RN,53\n240060,Almino Afonso,RN,46\n,Afonso Bezerra,RN,2\n241080,RIACHO DE SANTANA,RN,77\n241060,Rafael Godeiro,RN,7\n280200,DIVINA PASTORA,SE,70\n,GOVERNADOR DIX SEPT ROSADO,RN,6\n,PINHÃO,SE,26\n240840,OLHO D ÁGUA DO BORGES,RN,77\n2413300,SERRA DE SÃO BENTO,RN,44\n,ÁGUA NOVA,RN,41\n241410,TENENTE ANANIAS,RN,60\n2405108,Jandaíra,RN,88\n,Várzea,RN,7\n241240,SÃO JOSÉ DO SERIDÓ,RN,39\n240710,MACAÍBA,RN,54\n,PACATUBA,SE,34\n2409100,Passa e Fica,RN,66\n,MALHADOR,SE,13\n240880,Parazinho,RN,17\n,Itajá,RN,60\n2401206,Arês,RN,13\n,TENENTE ANANIAS,RN,23\n240890,Parelhas,RN,23\n2403806,Florânia,RN,15\n,Monte Alegre,RN,17\n241250,São Miguel,RN,25\n"
+    },
+    "en": {
+     "municipalities.csv": "code,name,uf\n2400109,Acari,RN\n2400307,Afonso Bezerra,RN\n2400505,Alexandria,RN\n2400604,Almino Afonso,RN\n2400703,Alto do Rodrigues,RN\n2400802,Angicos,RN\n2400901,Antônio Martins,RN\n2401008,Apodi,RN\n2401107,Areia Branca,RN\n2401206,Arês,RN\n2401305,Augusto Severo (Campo Grande),RN\n2400208,Açu,RN\n2401453,Baraúna,RN\n2401503,Barcelona,RN\n2401404,Baía Formosa,RN\n2401602,Bento Fernandes,RN\n2401651,Bodó,RN\n2401701,Bom Jesus,RN\n2401800,Brejinho,RN\n2402006,Caicó,RN\n2401859,Caiçara do Norte,RN\n2401909,Caiçara do Rio do Vento,RN\n2402105,Campo Redondo,RN\n2402204,Canguaretama,RN\n2402303,Caraúbas,RN\n2402501,Carnaubais,RN\n2402402,Carnaúba dos Dantas,RN\n2402600,Ceará-Mirim,RN\n2402709,Cerro Corá,RN\n2402808,Coronel Ezequiel,RN\n2402907,Coronel João Pessoa,RN\n2403004,Cruzeta,RN\n2403103,Currais Novos,RN\n2403202,Doutor Severiano,RN\n2403301,Encanto,RN\n2403400,Equador,RN\n2403509,Espírito Santo,RN\n2403608,Extremoz,RN\n2403707,Felipe Guerra,RN\n2403756,Fernando Pedroza,RN\n2403806,Florânia,RN\n2403905,Francisco Dantas,RN\n2404002,Frutuoso Gomes,RN\n2404101,Galinhos,RN\n2404200,Goianinha,RN\n2404309,Governador Dix-Sept Rosado,RN\n2404408,Grossos,RN\n2404507,Guamaré,RN\n2404606,Ielmo Marinho,RN\n2404705,Ipanguaçu,RN\n2404804,Ipueira,RN\n2404853,Itajá,RN\n2404903,Itaú,RN\n2405108,Jandaíra,RN\n2405207,Janduís,RN\n2405306,Januário Cicco (Boa Saúde),RN\n2405405,Japi,RN\n2405504,Jardim de Angicos,RN\n2405603,Jardim de Piranhas,RN\n2405702,Jardim do Seridó,RN\n2405009,Jaçanã,RN\n2406007,José da Penha,RN\n2405801,João Câmara,RN\n2405900,João Dias,RN\n2406106,Jucurutu,RN\n2406155,Jundiá,RN\n2406502,Lagoa Nova,RN\n2406601,Lagoa Salgada,RN\n2406205,Lagoa d'Anta,RN\n2406304,Lagoa de Pedras,RN\n2406403,Lagoa de Velhos,RN\n2406700,Lajes,RN\n2406809,Lajes Pintadas,RN\n2406908,Lucrécia,RN\n2407005,Luís Gomes,RN\n2407203,Macau,RN\n2407104,Macaíba,RN\n2407252,Major Sales,RN\n2407302,Marcelino Vieira,RN\n2407401,Martins,RN\n2407500,Maxaranguape,RN\n2407609,Messias Targino,RN\n2407708,Montanhas,RN\n2407807,Monte Alegre,RN\n2407906,Monte das Gameleiras,RN\n2408003,Mossoró,RN\n2408102,Natal,RN\n2408300,Nova Cruz,RN\n2408201,Nísia Floresta,RN\n2408409,Olho-d'Água do Borges,RN\n2408508,Ouro Branco,RN\n2408607,Paraná,RN\n2408805,Parazinho,RN\n2408706,Paraú,RN\n2408904,Parelhas,RN\n2403251,Parnamirim,RN\n2409100,Passa e Fica,RN\n2409209,Passagem,RN\n2409308,Patu,RN\n2409407,Pau dos Ferros,RN\n2409506,Pedra Grande,RN\n2409605,Pedra Preta,RN\n2409704,Pedro Avelino,RN\n2409803,Pedro Velho,RN\n2409902,Pendências,RN\n2410009,Pilões,RN\n2410207,Portalegre,RN\n2410256,Porto do Mangue,RN\n2410108,Poço Branco,RN\n2410405,Pureza,RN\n2410504,Rafael Fernandes,RN\n2410603,Rafael Godeiro,RN\n2410702,Riacho da Cruz,RN\n2410801,Riacho de Santana,RN\n2410900,Riachuelo,RN\n2408953,Rio do Fogo,RN\n2411007,Rodolfo Fernandes,RN\n2411106,Ruy Barbosa,RN\n2411205,Santa Cruz,RN\n2409332,Santa Maria,RN\n2411403,Santana do Matos,RN\n2411429,Santana do Seridó,RN\n2411502,Santo Antônio,RN\n2413102,Senador Elói de Souza,RN\n2413201,Senador Georgino Avelino,RN\n2410306,Serra Caiada,RN\n2413409,Serra Negra do Norte,RN\n2413300,Serra de São Bento,RN\n2413359,Serra do Mel,RN\n2413508,Serrinha,RN\n2413557,Serrinha dos Pintos,RN\n2413607,Severiano Melo,RN\n2411601,São Bento do Norte,RN\n2411700,São Bento do Trairí,RN\n2411809,São Fernando,RN\n2411908,São Francisco do Oeste,RN\n2412005,São Gonçalo do Amarante,RN\n2412203,São José de Mipibu,RN\n2412302,São José do Campestre,RN\n2412401,São José do Seridó,RN\n2412104,São João do Sabugi,RN\n2412500,São Miguel,RN\n2412559,São Miguel do Gostoso,RN\n2412609,São Paulo do Potengi,RN\n2412708,São Pedro,RN\n2412807,São Rafael,RN\n2412906,São Tomé,RN\n2413003,São Vicente,RN\n2413706,Sítio Novo,RN\n2413805,Taboleiro Grande,RN\n2413904,Taipu,RN\n2414001,Tangará,RN\n2414100,Tenente Ananias,RN\n2414159,Tenente Laurentino Cruz,RN\n2411056,Tibau,RN\n2414209,Tibau do Sul,RN\n2414308,Timbaúba dos Batistas,RN\n2414407,Touros,RN\n2414456,Triunfo Potiguar,RN\n2414506,Umarizal,RN\n2414605,Upanema,RN\n2414753,Venha-Ver,RN\n2414803,Vera Cruz,RN\n2415008,Vila Flor,RN\n2414902,Viçosa,RN\n2414704,Várzea,RN\n2400406,Água Nova,RN\n2800100,Amparo de São Francisco,SE\n2800209,Aquidabã,SE\n2800308,Aracaju,SE\n2800407,Arauá,SE\n2800506,Areia Branca,SE\n2800605,Barra dos Coqueiros,SE\n2800670,Boquim,SE\n2800704,Brejo Grande,SE\n2801009,Campo do Brito,SE\n2801108,Canhoba,SE\n2801207,Canindé de São Francisco,SE\n2801306,Capela,SE\n2801405,Carira,SE\n2801504,Carmópolis,SE\n2801603,Cedro de São João,SE\n2801702,Cristinápolis,SE\n2801900,Cumbe,SE\n2802007,Divina Pastora,SE\n2802106,Estância,SE\n2802205,Feira Nova,SE\n2802304,Frei Paulo,SE\n2802403,Gararu,SE\n2802502,General Maynard,SE\n2802601,Gracho Cardoso,SE\n2802700,Ilha das Flores,SE\n2802809,Indiaroba,SE\n2802908,Itabaiana,SE\n2803005,Itabaianinha,SE\n2803104,Itabi,SE\n2803203,Itaporanga d'Ajuda,SE\n2803302,Japaratuba,SE\n2803401,Japoatã,SE\n2803500,Lagarto,SE\n2803609,Laranjeiras,SE\n2803708,Macambira,SE\n2803807,Malhada dos Bois,SE\n2803906,Malhador,SE\n2804003,Maruim,SE\n2804102,Moita Bonita,SE\n2804201,Monte Alegre de Sergipe,SE\n2804300,Muribeca,SE\n2804409,Neópolis,SE\n2804458,Nossa Senhora Aparecida,SE\n2804508,Nossa Senhora da Glória,SE\n2804607,Nossa Senhora das Dores,SE\n2804706,Nossa Senhora de Lourdes,SE\n2804805,Nossa Senhora do Socorro,SE\n2804904,Pacatuba,SE\n2805000,Pedra Mole,SE\n2805109,Pedrinhas,SE\n2805208,Pinhão,SE\n2805307,Pirambu,SE\n2805604,Porto da Folha,SE\n2805406,Poço Redondo,SE\n2805505,Poço Verde,SE\n2805703,Propriá,SE\n2805901,Riachuelo,SE\n2805802,Riachão do Dantas,SE\n2806008,Ribeirópolis,SE\n2806107,Rosário do Catete,SE\n2806206,Salgado,SE\n2806305,Santa Luzia do Itanhy,SE\n2806503,Santa Rosa de Lima,SE\n2806404,Santana do São Francisco,SE\n2806602,Santo Amaro das Brotas,SE\n2807105,Simão Dias,SE\n2807204,Siriri,SE\n2806701,São Cristóvão,SE\n2806800,São Domingos,SE\n2806909,São Francisco,SE\n2807006,São Miguel do Aleixo,SE\n2807303,Telha,SE\n2807402,Tobias Barreto,SE\n2807501,Tomar do Geru,SE\n2807600,Umbaúba,SE\n",
+     "bulletin.csv": "code,name,uf,cases\n,CARNAUBAIS,RN,9\n240890,Parelhas,RN,57\n,ANTÔNIO MARTINS,RN,51\n,Lagarto,SE,8\n280470,Nossa Senhora de Lourdes,SE,17\n,LAGOA DE VELHOS,RN,57\n2403806,Florânia,RN,35\n280440,Neópolis,SE,80\n241400,Tangará,RN,26\n240610,Jucurutu,RN,9\n,Gararu,SE,4\n,Malhada dos Bois,SE,14\n,SENADOR GEORGINO AVELINO,RN,46\n,UPANEMA,RN,2\n241360,SEVERIANO MELO,RN,44\n,Rio do Fogo,RN,5\n280170,Cristinápolis,SE,20\n,Marcelino Vieira,RN,43\n241230,SÃO JOSÉ DO CAMPESTRE,RN,68\n,Santa Luzia do Itanhy,SE,46\n,Aracaju,SE,43\n240000,Unknown municipality,RN,12\n2410504,Rafael Fernandes,RN,42\n241420,Tibau do Sul,RN,36\n240930,Patu,RN,33\n2405900,JOÃO DIAS,RN,31\n2408201,Nísia Floresta,RN,26\n241290,SÃO TOMÉ,RN,48\n,Cruzeta,RN,79\n,ENCANTO,RN,84\n240480,Ipueira,RN,25\n280230,Frei Paulo,SE,79\n,Barcelona,RN,41\n2404705,IPANGUAÇU,RN,76\n240980,PEDRO VELHO,RN,33\n2403608,EXTREMOZ,RN,10\n2801108,Canhoba,SE,42\n,Areia Branca,SE,32\n,MACAMBIRA,SE,79\n240370,FELIPE GUERRA,RN,33\n2804003,MARUIM,SE,48\n280410,MOITA BONITA,SE,64\n,Parnamirim,RN,8\n,RIBEIRÓPOLIS,SE,29\n,Vila Flor,RN,14\n,Lagoa Salgada,RN,8\n,SERRINHA DOS PINTOS,RN,80\n241445,Triunfo Potiguar,RN,49\n280260,GRACHO CARDOSO,SE,30\n240810,NATAL,RN,32\n,Santa Cruz,RN,37\n2411809,SÃO FERNANDO,RN,22\n,Aquidabã,SE,7\n280720,Siriri,SE,6\n2413805,TABOLEIRO GRANDE,RN,58\n280500,Pedra Mole,SE,83\n,PEDRA PRETA,RN,82\n,NOSSA SENHORA DO SOCORRO,SE,51\n280130,Capela,SE,67\n241150,Santo Antônio,RN,19\n2400604,ALMINO AFONSO,RN,15\n,Parazinho,RN,22\n,SÃO BENTO DO NORTE,RN,56\n240140,Baía Formosa,RN,56\n2410256,PORTO DO MANGUE,RN,86\n241170,São Bento do Trairí,RN,65\n280160,CEDRO DE SÃO JOÃO,SE,57\n,Ilha das Flores,SE,50\n2412559,São Miguel do Gostoso,RN,80\n2408607,Paraná,RN,23\n,TOMAR DO GERU,SE,24\n2803807,MALHADA DOS BOIS,SE,46\n,PEDRO AVELINO,RN,25\n,Janduís,RN,35\n241280,SÃO RAFAEL,RN,62\n280067,BOQUIM,SE,22\n2404903,Itaú,RN,81\n,FELIPE GUERRA,RN,1\n,CURRAIS NOVOS,RN,65\n240560,Jardim de Piranhas,RN,87\n280290,ITABAIANA,SE,32\n280190,Cumbe,SE,87\n240670,LAJES,RN,61\n2804458,Nossa Senhora Aparecida,SE,88\n241110,Ruy Barbosa,RN,51\n241340,Serra Negra do Norte,RN,10\n280690,SÃO FRANCISCO,SE,53\n,PORTO DA FOLHA,SE,50\n2405504,JARDIM DE ANGICOS,RN,75\n2413706,Sítio Novo,RN,65\n240050,Alexandria,RN,75\n2800407,ARAUÁ,SE,16\n2410256,Porto do Mangue,RN,78\n2401503,Barcelona,RN,31\n2403509,Espírito Santo,RN,40\n240180,Brejinho,RN,24\n2800704,Brejo Grande,SE,79\n280610,ROSÁRIO DO CATETE,SE,37\n240790,MONTE DAS GAMELEIRAS,RN,2\n280150,CARMÓPOLIS,SE,28\n240190,Caiçara do Rio do Vento,RN,19\n280550,POÇO VERDE,SE,3\n,Lagarto,SE,69\n2407401,Martins,RN,37\n2411007,Rodolfo Fernandes,RN,53\n240720,Macau,RN,8\n,Umarizal,RN,6\n280140,Carira,SE,84\n240130,Augusto Severo (Campo Grande),RN,90\n,Tibau,RN,17\n2409332,Santa Maria,RN,26\n240680,LAJES PINTADAS,RN,14\n2401008,Apodi,RN,83\n,Maxaranguape,RN,38\n,CORONEL EZEQUIEL,RN,78\n280340,JAPOATÃ,SE,10\n,ITABI,SE,58\n2405900,JOÃO DIAS,RN,18\n241430,TIMBAÚBA DOS BATISTAS,RN,36\n,BENTO FERNANDES,RN,3\n240240,Carnaúba dos Dantas,RN,78\n2407609,Messias Targino,RN,21\n,LAGOA SALGADA,RN,69\n2414506,Umarizal,RN,32\n,BOM JESUS,RN,29\n2408003,Mossoró,RN,66\n2405405,Japi,RN,68\n2410603,Rafael Godeiro,RN,24\n280650,Santa Rosa de Lima,SE,82\n,SANTA MARIA,RN,24\n2401859,Caiçara do Norte,RN,65\n240185,Caiçara do Norte,RN,9\n,Santana do Seridó,RN,53\n,Itaporanga d Ajuda,SE,41\n2400109,ACARI,RN,73\n,Lucrécia,RN,42\n,Campo do Brito,SE,43\n2408607,PARANÁ,RN,59\n,MOSSORÓ,RN,85\n2405207,Janduís,RN,2\n,Alto do Rodrigues,RN,22\n241350,Serrinha,RN,86\n2410009,Pilões,RN,56\n2804201,Monte Alegre de Sergipe,SE,89\n2412559,SÃO MIGUEL DO GOSTOSO,RN,22\n2807105,SIMÃO DIAS,SE,63\n240850,Ouro Branco,RN,50\n240770,MONTANHAS,RN,53\n241415,Tenente Laurentino Cruz,RN,11\n2413102,Senador Elói de Souza,RN,27\n280700,São Miguel do Aleixo,SE,4\n241140,SANTANA DO MATOS,RN,14\n280530,PIRAMBU,SE,0\n,São Rafael,RN,41\n,SANTANA DO SÃO FRANCISCO,SE,76\n,Campo do Brito,SE,53\n,SANTO AMARO DAS BROTAS,SE,53\n240530,JANUÁRIO CICCO (BOA SAÚDE),RN,79\n,ALTO DO RODRIGUES,RN,79\n2410405,PUREZA,RN,65\n2410702,Riacho da Cruz,RN,27\n,Japaratuba,SE,68\n2411908,São Francisco do Oeste,RN,89\n241200,SÃO GONÇALO DO AMARANTE,RN,56\n240310,Currais Novos,RN,23\n2807600,Umbaúba,SE,81\n241260,SÃO PAULO DO POTENGI,RN,67\n,Estância,SE,54\n,CANINDÉ DE SÃO FRANCISCO,SE,89\n,PEDRO VELHO,RN,86\n2401651,BODÓ,RN,70\n2404002,FRUTUOSO GOMES,RN,85\n240620,LAGOA D ANTA,RN,53\n240260,Ceará Mirim,RN,80\n2403400,EQUADOR,RN,13\n2805109,PEDRINHAS,SE,68\n240485,ITAJÁ,RN,88\n240770,Montanhas,RN,7\n2402006,Caicó,RN,45\n,SERRA CAIADA,RN,27\n241010,Poço Branco,RN,69\n240440,GROSSOS,RN,37\n240725,Major Sales,RN,56\n280010,AMPARO DE SÃO FRANCISCO,SE,48\n280580,RIACHÃO DO DANTAS,SE,62\n240270,CERRO CORÁ,RN,22\n2400802,ANGICOS,RN,52\n,JOÃO CÂMARA,RN,84\n240190,Caiçara do Rio do Vento,RN,51\n2403905,FRANCISCO DANTAS,RN,60\n,JOSÉ DA PENHA,RN,11\n240210,CAMPO REDONDO,RN,90\n2404606,Ielmo Marinho,RN,1\n2403202,Doutor Severiano,RN,24\n2404200,GOIANINHA,RN,31\n2400208,AÇU,RN,30\n,São João do Sabugi,RN,36\n,CARAÚBAS,RN,56\n240090,Antônio Martins,RN,10\n,TOUROS,RN,77\n,Poço Redondo,SE,17\n,Jardim do Seridó,RN,81\n,LAGOA NOVA,RN,9\n,Nossa Senhora da Glória,SE,62\n240030,AFONSO BEZERRA,RN,40\n2806206,Salgado,SE,30\n,AREIA BRANCA,RN,8\n2402204,CANGUARETAMA,RN,88\n280620,Salgado,SE,5\n,Luís Gomes,RN,79\n,Guamaré,RN,73\n2403756,FERNANDO PEDROZA,RN,24\n2804102,MOITA BONITA,SE,63\n2805703,Propriá,SE,25\n280310,Itabi,SE,51\n2400802,ANGICOS,RN,7\n241300,SÃO VICENTE,RN,77\n240990,Pendências,RN,80\n2409100,PASSA E FICA,RN,81\n2412708,São Pedro,RN,1\n2410207,Portalegre,RN,53\n,INDIAROBA,SE,72\n,Coronel João Pessoa,RN,67\n,BARRA DOS COQUEIROS,SE,41\n240870,Paraú,RN,42\n,SERRA DO MEL,RN,23\n2401453,BARAÚNA,RN,57\n2807402,TOBIAS BARRETO,SE,87\n2802809,Indiaroba,SE,18\n,Muribeca,SE,49\n,Feira Nova,SE,34\n2409209,PASSAGEM,RN,88\n280460,NOSSA SENHORA DAS DORES,SE,78\n2408409,OLHO D ÁGUA DO BORGES,RN,90\n280300,ITABAIANINHA,SE,54\n,Riachuelo,SE,21\n241220,SÃO JOSÉ DE MIPIBU,RN,85\n2406304,Lagoa de Pedras,RN,79\n,Venha Ver,RN,33\n2406155,Jundiá,RN,11\n,GENERAL MAYNARD,SE,50\n,JAPARATUBA,SE,21\n,Not stated,SE,5\n241490,VIÇOSA,RN,3\n,RIACHUELO,RN,66\n,LARANJEIRAS,SE,59\n2414803,Vera Cruz,RN,53\n240060,Almino Afonso,RN,46\n,Afonso Bezerra,RN,2\n241080,RIACHO DE SANTANA,RN,77\n241060,Rafael Godeiro,RN,7\n280200,DIVINA PASTORA,SE,70\n,GOVERNADOR DIX SEPT ROSADO,RN,6\n,PINHÃO,SE,26\n240840,OLHO D ÁGUA DO BORGES,RN,77\n2413300,SERRA DE SÃO BENTO,RN,44\n,ÁGUA NOVA,RN,41\n241410,TENENTE ANANIAS,RN,60\n2405108,Jandaíra,RN,88\n,Várzea,RN,7\n241240,SÃO JOSÉ DO SERIDÓ,RN,39\n240710,MACAÍBA,RN,54\n,PACATUBA,SE,34\n2409100,Passa e Fica,RN,66\n,MALHADOR,SE,13\n240880,Parazinho,RN,17\n,Itajá,RN,60\n2401206,Arês,RN,13\n,TENENTE ANANIAS,RN,23\n240890,Parelhas,RN,23\n2403806,Florânia,RN,15\n,Monte Alegre,RN,17\n241250,São Miguel,RN,25\n"
+    }
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import unicodedata as _u, re as _re, pandas as _pd\n_m, _b = _pd.read_csv(\"municipios.csv\"), _pd.read_csv(\"boletim.csv\", dtype={\"codigo\": str})\ndef _n(t):\n    t = \"\".join(c for c in _u.normalize(\"NFD\", str(t).lower()) if not _u.combining(c))\n    return \" \".join(_re.sub(\"[^a-z0-9]\", \" \", t).split())\n_cod = {str(c)[:6]: (n, u) for c, n, u in zip(_m[\"codigo\"], _m[\"nome\"], _m[\"uf\"])}\n_nom = {(_n(n), u): (n, u) for n, u in zip(_m[\"nome\"], _m[\"uf\"])}\n_tot = {}\nfor _c, _x, _y, _z in zip(_b[\"codigo\"], _b[\"nome\"], _b[\"uf\"], _b[\"casos\"]):\n    _d = _cod.get(_c[:6]) if isinstance(_c, str) else _nom.get((_n(_x), _y))\n    if _d:\n        _tot[_d] = _tot.get(_d, 0) + _z\n_achados = list(_tot)\n_q = lambda n, u: _tot[(n, u)]\n_r = juntar(_m.copy(), _pd.read_csv(\"boletim.csv\"))\n_v = lambda n, u: float(_r[\"casos\"][(_r[\"nome\"] == n) & (_r[\"uf\"] == u)].iloc[0])\n_m2 = _pd.DataFrame({\"codigo\": [2700300, 2408102, 2800308], \"nome\": [\"Arapiraca\", \"Natal\", \"Aracaju\"], \"uf\": [\"AL\", \"RN\", \"SE\"]})\n_b2 = _pd.DataFrame({\"codigo\": [None, None, None], \"nome\": [\"ARACAJÚ\", \"arapiraca\", \"Arapiraca \"], \"uf\": [\"SE\", \"AL\", \"AL\"], \"casos\": [4, 5, 2]})",
+    "en": "import unicodedata as _u, re as _re, pandas as _pd\n_m, _b = _pd.read_csv(\"municipalities.csv\"), _pd.read_csv(\"bulletin.csv\", dtype={\"code\": str})\ndef _n(t):\n    t = \"\".join(c for c in _u.normalize(\"NFD\", str(t).lower()) if not _u.combining(c))\n    return \" \".join(_re.sub(\"[^a-z0-9]\", \" \", t).split())\n_cod = {str(c)[:6]: (n, u) for c, n, u in zip(_m[\"code\"], _m[\"name\"], _m[\"uf\"])}\n_nom = {(_n(n), u): (n, u) for n, u in zip(_m[\"name\"], _m[\"uf\"])}\n_tot = {}\nfor _c, _x, _y, _z in zip(_b[\"code\"], _b[\"name\"], _b[\"uf\"], _b[\"cases\"]):\n    _d = _cod.get(_c[:6]) if isinstance(_c, str) else _nom.get((_n(_x), _y))\n    if _d:\n        _tot[_d] = _tot.get(_d, 0) + _z\n_achados = list(_tot)\n_q = lambda n, u: _tot[(n, u)]\n_r = join_up(_m.copy(), _pd.read_csv(\"bulletin.csv\"))\n_v = lambda n, u: float(_r[\"cases\"][(_r[\"name\"] == n) & (_r[\"uf\"] == u)].iloc[0])\n_m2 = _pd.DataFrame({\"code\": [2700300, 2408102, 2800308], \"name\": [\"Arapiraca\", \"Natal\", \"Aracaju\"], \"uf\": [\"AL\", \"RN\", \"SE\"]})\n_b2 = _pd.DataFrame({\"code\": [None, None, None], \"name\": [\"ARACAJÚ\", \"arapiraca\", \"Arapiraca \"], \"uf\": [\"SE\", \"AL\", \"AL\"], \"cases\": [4, 5, 2]})"
+   },
+   "id": "a04.5"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Você entrega o mapa de casos amanhã. O que fazer com os nove municípios que não mandaram dado?",
+    "en": "You deliver the case map tomorrow. What do you do with the nine municipalities that sent no data?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Preencher com a média dos vizinhos, para o mapa não ficar com buracos",
+      "en": "Fill in with the neighbours' average, so the map has no holes in it"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Inventa um número e esconde que ele foi inventado.",
+      "en": "It makes up a number and hides that it was made up."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pintar com a cor de sem dado e dizer na legenda quantos são",
+      "en": "Paint them in the no-data colour and say in the caption how many there are"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Quem lê separa silêncio de ausência de caso, e alguém pode cobrar o dado.",
+      "en": "Readers can tell silence from absence of cases, and someone can chase the data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pintar com a cor mais clara, já que nenhum caso foi registrado neles",
+      "en": "Paint them in the lightest colour, since no cases were recorded there"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não registrar não é não ter. O pior lugar pode ser o que parou de avisar.",
+      "en": "Not recorded is not the same as none. The worst place may be the one that stopped reporting."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Que diferença há entre zero e silêncio?",
+     "en": "What is the difference between zero and silence?"
+    },
+    {
+     "pt": "Escolha a opção que deixa essa diferença visível.",
+     "en": "Choose the option that keeps that difference visible."
+    },
+    {
+     "pt": "Num livro de ponto, dia em branco não é dia trabalhado nem falta: é pergunta a fazer.",
+     "en": "On a timesheet, a blank day is neither worked nor missed: it is a question to ask."
+    }
+   ],
+   "explicacao": {
+    "pt": "Vazio também é informação.",
+    "en": "A blank is information too."
+   },
+   "id": "a04.6"
+  }
+ ],
+ "diario": {
+  "pt": "Antes de juntar, leve a chave a **uma forma só** e liste quem ficou sem par. Some antes do `merge`. Só com o nome, use nome **e** estado. Sem dado não é zero.",
+  "en": "Before joining, bring the key to **one single form** and list what is unmatched. Sum before the `merge`. With only a name, use name **and** state. No data is not zero."
+ },
+ "figura": "a04"
+}

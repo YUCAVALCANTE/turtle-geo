@@ -3,6 +3,7 @@ name: Testes
 # Roda a cada envio e a cada pull request: confere se o jogo, a ementa, o conteúdo e as páginas de aula estão em dia
 # com os geradores, a sintaxe do JavaScript, a página no Chromium, joga as 40 lições e as 10 missões de ponta a ponta, com o Python rodando,
 # e faz a auditoria de acessibilidade (axe, WCAG 2.2 AA) no computador, no celular e em 320 px.
+# O nível avançado (Mar Alto) roda num job à parte, com as soluções também conferidas no Python da máquina.
 on:
   push:
     branches: [main]  # nas outras branches, os testes rodam no pull request
@@ -45,3 +46,27 @@ jobs:
           node testes/jogo.mjs http://localhost:8765/
           node testes/conta.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
+
+  mar-alto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Missões geradas a partir das fontes
+        run: python3 ferramentas/gerar_avancado.py --conferir
+      - name: Soluções passam, erros conhecidos falham (português e inglês)
+        run: |
+          python3 -m venv /tmp/py
+          /tmp/py/bin/pip install --quiet numpy==2.0.2 pandas==2.2.3 shapely==2.0.6 pyproj==3.6.1 geopandas==1.0.1 networkx==3.4.2
+          /tmp/py/bin/python testes/avancado.py
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Missões, progresso antigo, conta e telas no navegador
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/mar_alto.mjs http://localhost:8765/

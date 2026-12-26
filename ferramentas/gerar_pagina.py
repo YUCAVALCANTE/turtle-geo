@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://yucavalcante.com/turtle-geo/"
-VERSAO = "1"
+VERSAO = "2"
 TITULO = "Curso de geoprocessamento com Python grátis · Turtle.geo"
 DESC = "Aprenda geoprocessamento com Python de graça e jogando: coordenadas, projeções, Shapely, GeoPandas, mapas temáticos, rotas e satélite. 10 mundos, direto no navegador."
 OG_ALT = "Tartaruga-verde em xilogravura de cordel nadando diante da costa, com o nome Turtle.geo."
@@ -54,13 +54,22 @@ def mundos():
     return json.loads((RAIZ / "conteudo/jogo/mundos.json").read_text(encoding="utf-8"))["mundos"]
 
 
+def avancado():
+    return json.loads((RAIZ / "conteudo/avancado/indice.json").read_text(encoding="utf-8"))
+
+
 def json_ld():
+    av = avancado()["missoes"]
+    minutos = sum(m["minutos"] for m in av)
     d = {"@context": "https://schema.org", "@type": "Course", "name": TITULO, "description": DESC, "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
          "educationalLevel": "Intermediário", "coursePrerequisites": "Noções de Python: variáveis, listas, funções e condições",
          "teaches": ["Geoprocessamento", "Python", "GeoPandas", "Shapely", "Sistemas de referência de coordenadas", "Projeções cartográficas", "Junção espacial", "Mapas temáticos", "Análise de redes", "Sensoriamento remoto"],
          "image": URL + "img/og.png", "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
          "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
          "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT11H"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+         # o nível avançado é opcional e fica fora do certificado: a duração dele não entra na do curso
+         "hasPart": {"@type": "LearningResource", "name": "O Mar Alto: nível avançado", "description": f"{len(av)} casos reais resolvidos em Python, opcionais e fora do certificado.", "url": URL + "#/mar-alto",
+                     "learningResourceType": "Projeto prático", "educationalLevel": "Avançado", "timeRequired": f"PT{minutos}M", "isAccessibleForFree": True, "inLanguage": ["pt-BR", "en"], "teaches": [m["titulo"]["pt"] for m in av]},
          "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']}: {m['titulo']['pt']}", "description": m["competencia"]["pt"]} for m in mundos()]}
     return json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 
@@ -95,6 +104,7 @@ def pagina():
     <h1>Turtle.geo: curso de geoprocessamento com Python, grátis</h1>
     <p>{e(DESC)}</p>
     <ol>{ms}</ol>
+    <p><b>Nível avançado, opcional:</b> {len(avancado()["missoes"])} casos para resolver escrevendo código, fora do certificado.</p>
     <p><a href="ementa/">Ementa completa</a> · <a href="aulas/">Aulas abertas</a> · <a href="/code-fauna/">Todos os jogos da Code Fauna</a></p>
     <noscript><p><b>O jogo precisa de JavaScript.</b> A ementa e as aulas abertas funcionam sem ele.</p></noscript>
   </div>

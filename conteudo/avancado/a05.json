@@ -1,0 +1,530 @@
+{
+ "id": "a05",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Metade do bairro está na várzea",
+  "en": "Half the district is on the floodplain"
+ },
+ "minutos": 50,
+ "mundo": "06",
+ "resumo": {
+  "pt": "Estimar quanta gente mora numa área que não respeita os limites do censo, e para onde ela vai.",
+  "en": "Estimate how many people live in an area that ignores census boundaries, and where they will go."
+ },
+ "quem": "iara",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "A enchente não lê o mapa do censo",
+    "en": "The flood does not read the census map"
+   },
+   "texto": [
+    {
+     "pt": "O rio subiu, e a Defesa Civil quer saber quantas pessoas estão na várzea. A população vem por bairro. A mancha da água corta os bairros ao meio.",
+     "en": "The river has risen, and Civil Defence wants to know how many people are on the floodplain. Population comes by district. The water cuts the districts in half."
+    },
+    {
+     "pt": "Juntar por \"toca\" conta o bairro inteiro. Juntar por \"está dentro\" não conta ninguém. A resposta está no meio, e depende de **como** a gente está espalhada.",
+     "en": "Joining by \"touches\" counts the whole district. Joining by \"is within\" counts nobody. The answer lies in between, and depends on **how** people are spread."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "Repartir pela área",
+    "en": "Share out by area"
+   },
+   "texto": [
+    {
+     "pt": "A primeira hipótese: as pessoas estão espalhadas por igual. Se um quarto do chão alaga, um quarto da população entra na conta. Chama-se **ponderação por área**.",
+     "en": "The first assumption: people are spread evenly. If a quarter of the ground floods, a quarter of the population counts. This is called **areal weighting**."
+    },
+    {
+     "pt": "O peso é a área do pedaço dividida pela área do bairro **inteiro**. Dividir pela área da várzea é o engano mais comum.",
+     "en": "The weight is the area of the piece divided by the area of the **whole** district. Dividing by the area of the floodplain is the most common slip."
+    }
+   ],
+   "quem": "iara",
+   "termo": {
+    "termo": {
+     "pt": "Ponderação por área",
+     "en": "Areal weighting"
+    },
+    "def": {
+     "pt": "Repartir um total entre pedaços na proporção da área de cada um. Vale quando a coisa medida está espalhada por igual.",
+     "en": "Sharing a total between pieces in proportion to the area of each. It holds when what you measure is evenly spread."
+    }
+   },
+   "trecho": {
+    "pt": "from shapely.geometry import box\n\nbairro, pessoas = box(0, 0, 400, 200), 1200\nvarzea = box(300, 0, 900, 200)\n\nparte = bairro.intersection(varzea).area / bairro.area\nprint(parte)             # 0.25\nprint(pessoas * parte)   # 300.0",
+    "en": "from shapely.geometry import box\n\ndistrict, people = box(0, 0, 400, 200), 1200\nfloodplain = box(300, 0, 900, 200)\n\npart = district.intersection(floodplain).area / district.area\nprint(part)             # 0.25\nprint(people * part)   # 300.0"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "O total precisa sobreviver",
+    "en": "The total must survive"
+   },
+   "texto": [
+    {
+     "pt": "Toda vez que você passa um total de uma divisão para outra, some antes e depois. Se os setores novos cobrem os bairros inteiros, a soma tem de ser **a mesma**. Se sobrou ou faltou gente, há sobreposição, fresta ou erro de peso.",
+     "en": "Every time you move a total from one set of areas to another, add up before and after. If the new sectors cover the whole districts, the sum has to be **the same**. If people are left over or missing, there is an overlap, a gap or a wrong weight."
+    },
+    {
+     "pt": "Isso vale para **totais**. Taxa e densidade não se somam: refaça a divisão com os totais já repartidos.",
+     "en": "This holds for **totals**. Rates and densities do not add up: divide again using the totals already shared out."
+    }
+   ],
+   "quem": "iara"
+  },
+  {
+   "titulo": {
+    "pt": "Melhor que área: onde há casa",
+    "en": "Better than area: where the homes are"
+   },
+   "texto": [
+    {
+     "pt": "Ninguém mora no campo de futebol. Se você tem os pontos das casas, reparta por eles: 5 casas no bairro, 1 na água, um quinto das pessoas. É a ideia do mapa **dasimétrico**, que usa uma informação extra para dizer onde a população pode estar.",
+     "en": "Nobody lives on the football pitch. If you have the points of the homes, share by them: 5 homes in the district, 1 in the water, a fifth of the people. This is the idea of a **dasymetric** map, which uses extra information to say where the population can be."
+    },
+    {
+     "pt": "E quando o bairro não tem nenhuma casa mapeada? Dividir por zero não é resposta. Volte à área e **anote** que ali a conta é mais fraca.",
+     "en": "And when the district has no mapped home at all? Dividing by zero is no answer. Fall back on area and **note** that the estimate is weaker there."
+    }
+   ],
+   "quem": "siri"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "O bairro A tem 900 pessoas e 20% da área na várzea. O bairro B tem 400 pessoas e 75% da área na várzea. Pela ponderação por área, quantas pessoas estão na várzea?",
+    "en": "District A has 900 people and 20% of its area on the floodplain. District B has 400 people and 75% of its area on the floodplain. By areal weighting, how many people are on the floodplain?"
+   },
+   "valor": 480,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1300,
+     "fb": {
+      "pt": "1.300 é a população inteira. Só uma parte da área alaga.",
+      "en": "1,300 is the whole population. Only part of the area floods."
+     }
+    },
+    {
+     "valor": 617.5,
+     "fb": {
+      "pt": "617,5 usa a média das porcentagens. Cada bairro tem o seu tamanho, e a conta é por bairro.",
+      "en": "617.5 uses the average of the percentages. Each district has its own size, so work district by district."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Faça um bairro de cada vez.",
+     "en": "Do one district at a time."
+    },
+    {
+     "pt": "Pessoas × parte alagada, e depois some.",
+     "en": "People × flooded share, then add."
+    },
+    {
+     "pt": "No bairro do exemplo: 1.200 × 0,25 = 300.",
+     "en": "In the example's district: 1,200 × 0.25 = 300."
+    }
+   ],
+   "explicacao": {
+    "pt": "900 × 0,20 = 180 e 400 × 0,75 = 300. No total, 480.",
+    "en": "900 × 0.20 = 180 and 400 × 0.75 = 300. In total, 480."
+   },
+   "id": "a05.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `repartir(bairros, varzea)`: o total de pessoas na várzea, pela área. `bairros` é uma camada em metros com a coluna `pessoas`, e `varzea` é uma geometria só.",
+    "en": "Write `share_out(districts, floodplain)`: the total number of people on the floodplain, by area. `districts` is a layer in metres with a `people` column, and `floodplain` is a single geometry."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nvarzea = box(0, 0, 500, 100)\n\ndef repartir(bairros, varzea):\n    return float(bairros[\"pessoas\"][bairros.intersects(varzea)].sum())\n\nprint(repartir(bairros, varzea))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nfloodplain = box(0, 0, 500, 100)\n\ndef share_out(districts, floodplain):\n    return float(districts[\"people\"][districts.intersects(floodplain)].sum())\n\nprint(share_out(districts, floodplain))"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nvarzea = box(0, 0, 500, 100)\n\ndef repartir(bairros, varzea):\n    dentro = bairros.geometry.intersection(varzea).area / bairros.geometry.area\n    return float((bairros[\"pessoas\"] * dentro).sum())\n\nprint(repartir(bairros, varzea))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nfloodplain = box(0, 0, 500, 100)\n\ndef share_out(districts, floodplain):\n    inside = districts.geometry.intersection(floodplain).area / districts.geometry.area\n    return float((districts[\"people\"] * inside).sum())\n\nprint(share_out(districts, floodplain))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"repartir\"))",
+      "fb": "Falta a função `repartir`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_perto(repartir(_b1, _v1), 1300 / 3, 1e-6)",
+      "fb": "No exemplo, a várzea cobre um terço de cada bairro: dá 433,3. Multiplique as pessoas pela parte alagada."
+     },
+     {
+      "teste": "_perto(repartir(_b2, _v2), 100 + 150, 1e-6)",
+      "fb": "Com bairros de tamanhos diferentes o peso falhou. Divida pela área do **próprio** bairro."
+     },
+     {
+      "teste": "repartir(_b1, _longe) == 0",
+      "fb": "Quando a água não toca nenhum bairro, a resposta é 0."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"share_out\"))",
+      "fb": "The function `share_out` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_perto(share_out(_b1, _v1), 1300 / 3, 1e-6)",
+      "fb": "In the example, the floodplain covers a third of each district: that gives 433.3. Multiply the people by the flooded share."
+     },
+     {
+      "teste": "_perto(share_out(_b2, _v2), 100 + 150, 1e-6)",
+      "fb": "With districts of different sizes the weight failed. Divide by the area of the district **itself**."
+     },
+     {
+      "teste": "share_out(_b1, _longe) == 0",
+      "fb": "When the water touches no district, the answer is 0."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O código de agora conta o bairro inteiro. Que fração dele deveria contar?",
+     "en": "The current code counts the whole district. What fraction of it should count?"
+    },
+    {
+     "pt": "`bairros.geometry.intersection(varzea).area` dá uma área por bairro. Divida por `bairros.geometry.area`.",
+     "en": "`districts.geometry.intersection(floodplain).area` gives one area per district. Divide by `districts.geometry.area`."
+    },
+    {
+     "pt": "Uma pizza de 8 fatias, 3 no prato: 3/8 da pizza. O divisor é a pizza, e não o prato.",
+     "en": "A pizza with 8 slices, 3 on the plate: 3/8 of the pizza. The divisor is the pizza, not the plate."
+    }
+   ],
+   "certo": {
+    "pt": "433 pessoas, e não 1.300.",
+    "en": "433 people, not 1,300."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import geopandas as _g\nfrom shapely.geometry import box as _x\nfrom shapely.ops import unary_union as _un\n_f = lambda ps, gs: _g.GeoDataFrame({\"pessoas\": ps, \"bairro\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_b1, _v1 = _f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)]), _x(0, 0, 500, 100)\n_b2, _v2, _longe = _f([1000, 200, 70], [_x(0, 0, 100, 100), _x(100, 0, 140, 100), _x(500, 500, 600, 600)]), _un([_x(0, 0, 10, 100), _x(100, 0, 130, 100)]), _x(9000, 0, 9001, 1)",
+    "en": "import geopandas as _g\nfrom shapely.geometry import box as _x\nfrom shapely.ops import unary_union as _un\n_f = lambda ps, gs: _g.GeoDataFrame({\"people\": ps, \"district\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_b1, _v1 = _f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)]), _x(0, 0, 500, 100)\n_b2, _v2, _longe = _f([1000, 200, 70], [_x(0, 0, 100, 100), _x(100, 0, 140, 100), _x(500, 500, 600, 600)]), _un([_x(0, 0, 10, 100), _x(100, 0, 130, 100)]), _x(9000, 0, 9001, 1)"
+   },
+   "id": "a05.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "A prefeitura trocou a divisão. Escreva `passar(bairros, setores)`: uma lista com a população de cada setor, na ordem dos setores. Os setores cobrem os bairros, então a soma precisa continuar 1.300.",
+    "en": "The council has redrawn the map. Write `carry_over(districts, sectors)`: a list with the population of each sector, in the order of the sectors. The sectors cover the districts, so the sum must still be 1,300."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nsetores = gpd.GeoDataFrame({\"setor\": [\"1\", \"2\"]}, geometry=[box(0, 0, 400, 300), box(400, 0, 500, 300)], crs=31985)\n\ndef passar(bairros, setores):\n    return [0 for forma in setores.geometry]\n\nnovo = passar(bairros, setores)\nprint(novo, sum(novo))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nsectors = gpd.GeoDataFrame({\"sector\": [\"1\", \"2\"]}, geometry=[box(0, 0, 400, 300), box(400, 0, 500, 300)], crs=31985)\n\ndef carry_over(districts, sectors):\n    return [0 for shape in sectors.geometry]\n\nnew = carry_over(districts, sectors)\nprint(new, sum(new))"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nsetores = gpd.GeoDataFrame({\"setor\": [\"1\", \"2\"]}, geometry=[box(0, 0, 400, 300), box(400, 0, 500, 300)], crs=31985)\n\ndef passar(bairros, setores):\n    r = []\n    for forma in setores.geometry:\n        parte = bairros.geometry.intersection(forma).area / bairros.geometry.area\n        r.append(float((bairros[\"pessoas\"] * parte).sum()))\n    return r\n\nnovo = passar(bairros, setores)\nprint(novo, sum(novo))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nsectors = gpd.GeoDataFrame({\"sector\": [\"1\", \"2\"]}, geometry=[box(0, 0, 400, 300), box(400, 0, 500, 300)], crs=31985)\n\ndef carry_over(districts, sectors):\n    r = []\n    for shape in sectors.geometry:\n        part = districts.geometry.intersection(shape).area / districts.geometry.area\n        r.append(float((districts[\"people\"] * part).sum()))\n    return r\n\nnew = carry_over(districts, sectors)\nprint(new, sum(new))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"passar\"))",
+      "fb": "Falta a função `passar`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(list(passar(_b1, _s1)), [1100, 200])",
+      "fb": "O esperado é `[1100, 200]`: o setor 1 leva o Cais inteiro e metade do Alto."
+     },
+     {
+      "teste": "_perto(sum(passar(_b2, _s2)), 1270, 1e-9)",
+      "fb": "Numa divisão em 12 setores o total mudou. Cada pessoa entra uma vez só."
+     },
+     {
+      "teste": "_igual([float(x) for x in passar(_b2, _s2)], _r2, 1e-6)",
+      "fb": "O total bate, mas a repartição entre os setores não. O divisor é a área do bairro de **origem**."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"carry_over\"))",
+      "fb": "The function `carry_over` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(list(carry_over(_b1, _s1)), [1100, 200])",
+      "fb": "The expected result is `[1100, 200]`: sector 1 takes all of Cais and half of Alto."
+     },
+     {
+      "teste": "_perto(sum(carry_over(_b2, _s2)), 1270, 1e-9)",
+      "fb": "With 12 sectors the total changed. Each person counts only once."
+     },
+     {
+      "teste": "_igual([float(x) for x in carry_over(_b2, _s2)], _r2, 1e-6)",
+      "fb": "The total matches, but the split between sectors does not. The divisor is the area of the **source** district."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Cada setor é uma \"várzea\" diferente. O que você já tem pronto?",
+     "en": "Each sector is a different \"floodplain\". What have you already built?"
+    },
+    {
+     "pt": "Um laço nos setores, com a conta do exercício anterior dentro.",
+     "en": "A loop over the sectors, with the sum from the previous exercise inside."
+    },
+    {
+     "pt": "Repartir a conta do bar por mesa: para cada mesa, some a parte de cada prato que foi para lá.",
+     "en": "Splitting a bill by table: for each table, add the share of each dish that went there."
+    }
+   ],
+   "certo": {
+    "pt": "A soma continua 1.300. Esse é o teste que se mostra ao chefe.",
+    "en": "The sum is still 1,300. That is the test to show your boss."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import geopandas as _g\nfrom shapely.geometry import box as _x\n_f = lambda ps, gs: _g.GeoDataFrame({\"pessoas\": ps, \"bairro\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_b1 = _f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)])\n_s1 = _g.GeoDataFrame({\"setor\": [\"1\", \"2\"]}, geometry=[_x(0, 0, 400, 300), _x(400, 0, 500, 300)], crs=31985)\n_c2 = [(0, 0, 100, 100), (100, 0, 140, 100), (0, 100, 140, 160)]\n_p2 = [1000, 200, 70]\n_b2 = _f(_p2, [_x(*c) for c in _c2])\n_k2 = [(i * 35, j * 55, i * 35 + 35, j * 55 + 55) for j in range(3) for i in range(4)]\n_s2 = _g.GeoDataFrame({\"setor\": [str(i) for i in range(12)]}, geometry=[_x(*c) for c in _k2], crs=31985)\n_r2 = [sum(p * max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1])) / ((a[2] - a[0]) * (a[3] - a[1])) for a, p in zip(_c2, _p2)) for b in _k2]",
+    "en": "import geopandas as _g\nfrom shapely.geometry import box as _x\n_f = lambda ps, gs: _g.GeoDataFrame({\"people\": ps, \"district\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_b1 = _f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)])\n_s1 = _g.GeoDataFrame({\"sector\": [\"1\", \"2\"]}, geometry=[_x(0, 0, 400, 300), _x(400, 0, 500, 300)], crs=31985)\n_c2 = [(0, 0, 100, 100), (100, 0, 140, 100), (0, 100, 140, 160)]\n_p2 = [1000, 200, 70]\n_b2 = _f(_p2, [_x(*c) for c in _c2])\n_k2 = [(i * 35, j * 55, i * 35 + 35, j * 55 + 55) for j in range(3) for i in range(4)]\n_s2 = _g.GeoDataFrame({\"sector\": [str(i) for i in range(12)]}, geometry=[_x(*c) for c in _k2], crs=31985)\n_r2 = [sum(p * max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1])) / ((a[2] - a[0]) * (a[3] - a[1])) for a, p in zip(_c2, _p2)) for b in _k2]"
+   },
+   "id": "a05.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `repartir_casas(bairros, casas, varzea)`: em cada bairro, reparta as pessoas pela fração das **casas** que está na várzea. Bairro sem casa mapeada volta a usar a área.",
+    "en": "Write `share_by_homes(districts, homes, floodplain)`: in each district, share the people by the fraction of **homes** on the floodplain. A district with no mapped home falls back on area."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nvarzea = box(0, 0, 500, 100)\ncasas = gpd.GeoDataFrame(geometry=[Point(50, 50), Point(100, 200), Point(150, 250), Point(200, 220), Point(250, 150)], crs=31985)\n\ndef repartir_casas(bairros, casas, varzea):\n    return 0\n\nprint(repartir_casas(bairros, casas, varzea))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nfloodplain = box(0, 0, 500, 100)\nhomes = gpd.GeoDataFrame(geometry=[Point(50, 50), Point(100, 200), Point(150, 250), Point(200, 220), Point(250, 150)], crs=31985)\n\ndef share_by_homes(districts, homes, floodplain):\n    return 0\n\nprint(share_by_homes(districts, homes, floodplain))"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nvarzea = box(0, 0, 500, 100)\ncasas = gpd.GeoDataFrame(geometry=[Point(50, 50), Point(100, 200), Point(150, 250), Point(200, 220), Point(250, 150)], crs=31985)\n\ndef repartir_casas(bairros, casas, varzea):\n    total = 0\n    for forma, pessoas in zip(bairros.geometry, bairros[\"pessoas\"]):\n        daqui = casas[casas.within(forma)]\n        if len(daqui):\n            parte = daqui.within(varzea).mean()\n        else:\n            parte = forma.intersection(varzea).area / forma.area\n        total += pessoas * parte\n    return float(total)\n\nprint(repartir_casas(bairros, casas, varzea))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nfloodplain = box(0, 0, 500, 100)\nhomes = gpd.GeoDataFrame(geometry=[Point(50, 50), Point(100, 200), Point(150, 250), Point(200, 220), Point(250, 150)], crs=31985)\n\ndef share_by_homes(districts, homes, floodplain):\n    total = 0\n    for shape, people in zip(districts.geometry, districts[\"people\"]):\n        these = homes[homes.within(shape)]\n        if len(these):\n            part = these.within(floodplain).mean()\n        else:\n            part = shape.intersection(floodplain).area / shape.area\n        total += people * part\n    return float(total)\n\nprint(share_by_homes(districts, homes, floodplain))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"repartir_casas\"))",
+      "fb": "Falta a função `repartir_casas`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_perto(repartir_casas(_b1, _c1, _v1), 180, 1e-6)",
+      "fb": "No bairro com 900 pessoas, 1 de cada 5 casas está na várzea: 180 pessoas."
+     },
+     {
+      "teste": "_perto(repartir_casas(_b2, _c1, _v1), 180 + 400 / 3, 1e-6)",
+      "fb": "Um bairro sem casa mapeada sumiu ou quebrou a conta. Ali, use a parte da área."
+     },
+     {
+      "teste": "_perto(repartir_casas(_b2, _c3, _v1), 600 + 0, 1e-6)",
+      "fb": "Falhou com outra distribuição de casas. A fração é por bairro, e não geral."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"share_by_homes\"))",
+      "fb": "The function `share_by_homes` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_perto(share_by_homes(_b1, _c1, _v1), 180, 1e-6)",
+      "fb": "In the district with 900 people, 1 in 5 homes is on the floodplain: 180 people."
+     },
+     {
+      "teste": "_perto(share_by_homes(_b2, _c1, _v1), 180 + 400 / 3, 1e-6)",
+      "fb": "A district with no mapped home vanished or broke the sum. Use the share of the area there."
+     },
+     {
+      "teste": "_perto(share_by_homes(_b2, _c3, _v1), 600 + 0, 1e-6)",
+      "fb": "It failed with another spread of homes. The fraction is per district, not overall."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quantas casas há em cada bairro, e quantas delas na água?",
+     "en": "How many homes are in each district, and how many of them in the water?"
+    },
+    {
+     "pt": "Um laço nos bairros: `casas[casas.within(forma)]`, e depois `.within(varzea).mean()`. Trate o caso vazio com `if`.",
+     "en": "A loop over the districts: `homes[homes.within(shape)]`, then `.within(floodplain).mean()`. Handle the empty case with `if`."
+    },
+    {
+     "pt": "A média de verdadeiro e falso é uma fração: `[True, False, False, False]` tem média 0,25.",
+     "en": "The mean of true and false is a fraction: `[True, False, False, False]` has mean 0.25."
+    }
+   ],
+   "certo": {
+    "pt": "A mesma água, outra resposta: 313 em vez de 433. A hipótese sobre onde a gente mora mudou.",
+    "en": "Same water, another answer: 313 instead of 433. The assumption about where people live has changed."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import geopandas as _g\nfrom shapely.geometry import box as _x, Point as _P\n_f = lambda ps, gs: _g.GeoDataFrame({\"pessoas\": ps, \"bairro\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_pt = lambda ps: _g.GeoDataFrame(geometry=[_P(*p) for p in ps], crs=31985)\n_v1 = _x(0, 0, 500, 100)\n_b1 = _f([900], [_x(0, 0, 300, 300)])\n_b2 = _f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)])\n_c1 = _pt([(50, 50), (100, 200), (150, 250), (200, 220), (250, 150)])\n_c3 = _pt([(50, 50), (60, 50), (150, 250), (350, 220), (450, 150), (460, 150), (470, 150)])",
+    "en": "import geopandas as _g\nfrom shapely.geometry import box as _x, Point as _P\n_f = lambda ps, gs: _g.GeoDataFrame({\"people\": ps, \"district\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_pt = lambda ps: _g.GeoDataFrame(geometry=[_P(*p) for p in ps], crs=31985)\n_v1 = _x(0, 0, 500, 100)\n_b1 = _f([900], [_x(0, 0, 300, 300)])\n_b2 = _f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)])\n_c1 = _pt([(50, 50), (100, 200), (150, 250), (200, 220), (250, 150)])\n_c3 = _pt([(50, 50), (60, 50), (150, 250), (350, 220), (450, 150), (460, 150), (470, 150)])"
+   },
+   "id": "a05.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Pela área, 433 pessoas estão na várzea. Pelas casas, 313. Qual número vai para o plano de emergência?",
+    "en": "By area, 433 people are on the floodplain. By homes, 313. Which number goes into the emergency plan?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O das casas, que é o método mais fino e por isso está mais perto da verdade",
+      "en": "The one by homes, as it is the finer method and so must be closer to the truth"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só é mais fino onde as casas foram mapeadas. Um dos dois bairros não tinha nenhuma.",
+      "en": "It is only finer where the homes were mapped. One of the two districts had none."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A média dos dois, 373, que divide o erro dos métodos em partes iguais",
+      "en": "The average of the two, 373, which splits the methods' error into equal shares"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A média não vem de nenhuma hipótese. E esconde que os métodos discordam.",
+      "en": "The average comes from no assumption at all. And it hides that the methods disagree."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os dois, dizendo de onde vem a diferença, e colchões para o maior",
+      "en": "Both, saying where the gap comes from, and mattresses for the larger one"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A distância entre as contas mede a dúvida. E faltar colchão custa mais que sobrar.",
+      "en": "The gap between the sums measures the doubt. And running out of mattresses costs more than having spares."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece se o plano errar para menos? E para mais?",
+     "en": "What happens if the plan errs on the low side? And on the high side?"
+    },
+    {
+     "pt": "Procure a resposta que mostra a dúvida em vez de apagá-la.",
+     "en": "Look for the answer that shows the doubt instead of erasing it."
+    },
+    {
+     "pt": "Num churrasco com 30 ou 40 convidados, ninguém compra carne para 35 e fica tranquilo.",
+     "en": "For a barbecue with 30 or 40 guests, nobody buys food for 35 and relaxes."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dois métodos que discordam são uma informação, e não um problema a esconder.",
+    "en": "Two methods that disagree are information, not a problem to hide."
+   },
+   "id": "a05.5"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Agora o plano. Escreva `plano_abrigos(bairros, casas, varzea, abrigos)`: um dicionário com **cada abrigo fora da várzea** e quantas pessoas ele recebe. Cada casa vale as pessoas do bairro divididas pelas casas do bairro. Só saem de casa os que estão na várzea, e cada casa vai para o abrigo seco mais próximo. Os abrigos chegam em **graus** (EPSG:4674).",
+    "en": "Now the plan. Write `shelter_plan(districts, homes, floodplain, shelters)`: a dictionary with **each shelter outside the floodplain** and how many people it takes in. Each home is worth the district's people divided by the district's homes. Only those on the floodplain leave, and each home goes to the nearest dry shelter. The shelters arrive in **degrees** (EPSG:4674)."
+   },
+   "base": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nvarzea = box(0, 0, 500, 100)\ncasas = gpd.GeoDataFrame(geometry=[Point(20, 50), Point(120, 60), Point(280, 90), Point(200, 220), Point(350, 50), Point(450, 200)], crs=31985)\nabrigos = gpd.GeoDataFrame({\"nome\": [\"Igreja\", \"Escola\", \"Cais\"]}, geometry=[Point(100, 250), Point(400, 250), Point(150, 40)], crs=31985).to_crs(4674)\n\ndef plano_abrigos(bairros, casas, varzea, abrigos):\n    return {nome: 0 for nome in abrigos[\"nome\"]}\n\nprint(plano_abrigos(bairros, casas, varzea, abrigos))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nfloodplain = box(0, 0, 500, 100)\nhomes = gpd.GeoDataFrame(geometry=[Point(20, 50), Point(120, 60), Point(280, 90), Point(200, 220), Point(350, 50), Point(450, 200)], crs=31985)\nshelters = gpd.GeoDataFrame({\"name\": [\"Church\", \"School\", \"Quay\"]}, geometry=[Point(100, 250), Point(400, 250), Point(150, 40)], crs=31985).to_crs(4674)\n\ndef shelter_plan(districts, homes, floodplain, shelters):\n    return {name: 0 for name in shelters[\"name\"]}\n\nprint(shelter_plan(districts, homes, floodplain, shelters))"
+   },
+   "solucao": {
+    "pt": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\nbairros = gpd.GeoDataFrame({\"bairro\": [\"Cais\", \"Alto\"], \"pessoas\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nvarzea = box(0, 0, 500, 100)\ncasas = gpd.GeoDataFrame(geometry=[Point(20, 50), Point(120, 60), Point(280, 90), Point(200, 220), Point(350, 50), Point(450, 200)], crs=31985)\nabrigos = gpd.GeoDataFrame({\"nome\": [\"Igreja\", \"Escola\", \"Cais\"]}, geometry=[Point(100, 250), Point(400, 250), Point(150, 40)], crs=31985).to_crs(4674)\n\ndef plano_abrigos(bairros, casas, varzea, abrigos):\n    abrigos = abrigos.to_crs(bairros.crs)\n    secos = abrigos[~abrigos.intersects(varzea)]\n    r = {nome: 0.0 for nome in secos[\"nome\"]}\n    for forma, pessoas in zip(bairros.geometry, bairros[\"pessoas\"]):\n        daqui = casas[casas.within(forma)]\n        for casa in daqui.geometry[daqui.within(varzea)]:\n            perto = secos.distance(casa).idxmin()\n            r[secos[\"nome\"][perto]] += pessoas / len(daqui)\n    return r\n\nprint(plano_abrigos(bairros, casas, varzea, abrigos))",
+    "en": "import geopandas as gpd\nfrom shapely.geometry import Point, box\n\ndistricts = gpd.GeoDataFrame({\"district\": [\"Cais\", \"Alto\"], \"people\": [900, 400]}, geometry=[box(0, 0, 300, 300), box(300, 0, 500, 300)], crs=31985)\nfloodplain = box(0, 0, 500, 100)\nhomes = gpd.GeoDataFrame(geometry=[Point(20, 50), Point(120, 60), Point(280, 90), Point(200, 220), Point(350, 50), Point(450, 200)], crs=31985)\nshelters = gpd.GeoDataFrame({\"name\": [\"Church\", \"School\", \"Quay\"]}, geometry=[Point(100, 250), Point(400, 250), Point(150, 40)], crs=31985).to_crs(4674)\n\ndef shelter_plan(districts, homes, floodplain, shelters):\n    shelters = shelters.to_crs(districts.crs)\n    dry_ones = shelters[~shelters.intersects(floodplain)]\n    r = {name: 0.0 for name in dry_ones[\"name\"]}\n    for shape, people in zip(districts.geometry, districts[\"people\"]):\n        these = homes[homes.within(shape)]\n        for home in these.geometry[these.within(floodplain)]:\n            near = dry_ones.distance(home).idxmin()\n            r[dry_ones[\"name\"][near]] += people / len(these)\n    return r\n\nprint(shelter_plan(districts, homes, floodplain, shelters))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"plano_abrigos\"))",
+      "fb": "Falta a função `plano_abrigos`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "set(plano_abrigos(*_e1)) == {\"I\", \"E\"}",
+      "fb": "O abrigo do cais também alaga. Só entram os abrigos **secos**, inclusive o que receber zero."
+     },
+     {
+      "teste": "_igual(plano_abrigos(*_e1), {\"I\": 450, \"E\": 425})",
+      "fb": "No exemplo dá 450 na igreja e 425 na escola. Confira se os abrigos passaram para metros, no CRS dos bairros, antes de medir distância."
+     },
+     {
+      "teste": "_igual(plano_abrigos(*_e2), _r2, 1e-6)",
+      "fb": "Falhou num caso com quatro bairros e quatro abrigos. O valor de uma casa muda de bairro para bairro."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"shelter_plan\"))",
+      "fb": "The function `shelter_plan` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "set(shelter_plan(*_e1)) == {\"I\", \"E\"}",
+      "fb": "The quayside shelter floods too. Only **dry** shelters go in, even one that takes in nobody."
+     },
+     {
+      "teste": "_igual(shelter_plan(*_e1), {\"I\": 450, \"E\": 425})",
+      "fb": "In the example it is 450 at the church and 425 at the school. Check that the shelters were moved to metres, in the districts' CRS, before measuring distance."
+     },
+     {
+      "teste": "_igual(shelter_plan(*_e2), _r2, 1e-6)",
+      "fb": "It failed on a case with four districts and four shelters. What a home is worth changes from district to district."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quais abrigos continuam de pé quando a água chega?",
+     "en": "Which shelters are still usable when the water arrives?"
+    },
+    {
+     "pt": "Reprojete os abrigos, tire os molhados, some por casa. `secos.distance(casa).idxmin()` dá o mais próximo.",
+     "en": "Reproject the shelters, drop the wet ones, add up per home. `dry_ones.distance(home).idxmin()` gives the nearest."
+    },
+    {
+     "pt": "Dividir convidados entre hotéis: primeiro risque os lotados, depois mande cada família para o mais perto dela.",
+     "en": "Sending guests to hotels: first cross out the full ones, then send each family to the one nearest to them."
+    }
+   ],
+   "certo": {
+    "pt": "875 pessoas com endereço certo para dormir, e nenhuma mandada para um abrigo alagado.",
+    "en": "875 people with a proper place to sleep, and nobody sent to a flooded shelter."
+   },
+   "pacotes": [
+    "geopandas"
+   ],
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\nimport geopandas as _g\nfrom shapely.geometry import box as _x, Point as _P\n_f = lambda ps, gs: _g.GeoDataFrame({\"pessoas\": ps, \"bairro\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_pt = lambda ps: _g.GeoDataFrame(geometry=[_P(*p) for p in ps], crs=31985)\n_ab = lambda ns, ps: _pt(ps).assign(nome=ns).to_crs(4674)\n_e1 = (_f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)]), _pt([(20, 50), (120, 60), (280, 90), (200, 220), (350, 50), (450, 200)]), _x(0, 0, 500, 100), _ab([\"I\", \"E\", \"C\"], [(100, 250), (400, 250), (150, 40)]))\n_z = _r.Random(8)\n_ps, _qs = [700, 90, 1500, 333], [(0, 0), (400, 0), (0, 400), (400, 400)]\n_hs = [(q[0] + _z.uniform(5, 395), q[1] + _z.uniform(5, 395), i) for i, q in enumerate(_qs) for _ in range(4 + 5 * i)]\n_as = [(\"a\", 30, 700), (\"b\", 780, 60), (\"c\", 700, 760), (\"d\", 200, 100)]\n_e2 = (_f(_ps, [_x(a, b, a + 400, b + 400) for a, b in _qs]), _pt([h[:2] for h in _hs]), _x(0, 0, 600, 500), _ab([a[0] for a in _as], [a[1:] for a in _as]))\n_r2 = {\"a\": 0.0, \"b\": 0.0, \"c\": 0.0}\nfor _h in _hs:\n    if _h[0] < 600 and _h[1] < 500:\n        _k = min((math.dist(_h[:2], a[1:]), a[0]) for a in _as[:3])[1]\n        _r2[_k] += _ps[_h[2]] / (4 + 5 * _h[2])",
+    "en": "import random as _r\nimport geopandas as _g\nfrom shapely.geometry import box as _x, Point as _P\n_f = lambda ps, gs: _g.GeoDataFrame({\"people\": ps, \"district\": [str(i) for i in range(len(ps))]}, geometry=gs, crs=31985)\n_pt = lambda ps: _g.GeoDataFrame(geometry=[_P(*p) for p in ps], crs=31985)\n_ab = lambda ns, ps: _pt(ps).assign(name=ns).to_crs(4674)\n_e1 = (_f([900, 400], [_x(0, 0, 300, 300), _x(300, 0, 500, 300)]), _pt([(20, 50), (120, 60), (280, 90), (200, 220), (350, 50), (450, 200)]), _x(0, 0, 500, 100), _ab([\"I\", \"E\", \"C\"], [(100, 250), (400, 250), (150, 40)]))\n_z = _r.Random(8)\n_ps, _qs = [700, 90, 1500, 333], [(0, 0), (400, 0), (0, 400), (400, 400)]\n_hs = [(q[0] + _z.uniform(5, 395), q[1] + _z.uniform(5, 395), i) for i, q in enumerate(_qs) for _ in range(4 + 5 * i)]\n_as = [(\"a\", 30, 700), (\"b\", 780, 60), (\"c\", 700, 760), (\"d\", 200, 100)]\n_e2 = (_f(_ps, [_x(a, b, a + 400, b + 400) for a, b in _qs]), _pt([h[:2] for h in _hs]), _x(0, 0, 600, 500), _ab([a[0] for a in _as], [a[1:] for a in _as]))\n_r2 = {\"a\": 0.0, \"b\": 0.0, \"c\": 0.0}\nfor _h in _hs:\n    if _h[0] < 600 and _h[1] < 500:\n        _k = min((math.dist(_h[:2], a[1:]), a[0]) for a in _as[:3])[1]\n        _r2[_k] += _ps[_h[2]] / (4 + 5 * _h[2])"
+   },
+   "id": "a05.6"
+  }
+ ],
+ "diario": {
+  "pt": "Para passar um **total** de uma divisão para outra, reparta pela fração da área de **origem** e confira a soma. Com os pontos das casas, reparta por eles. Dois métodos que discordam mostram o tamanho da dúvida.",
+  "en": "To move a **total** from one set of areas to another, share by the fraction of the **source** area and check the sum. With the points of the homes, share by them. Two methods that disagree show the size of the doubt."
+ },
+ "figura": "a05"
+}

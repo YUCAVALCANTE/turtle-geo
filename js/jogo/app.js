@@ -1,6 +1,7 @@
 // Turtle.geo: entrada do jogo. O endereço raiz abre o jogo: uma folha comprida de cordel com a Turtle no mar, o varal de
 // folhetos (revisão, caderno, coleção, diagnóstico) e o mapa dos 10 mundos. Mundo por fazer mostra só a chapa preta;
-// ao abrir, a cor é impressa. Telas: #/, #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
+// ao abrir, a cor é impressa. Telas: #/, #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado,
+// e o nível avançado em #/mar-alto e #/mar-alto/<id> (mar-alto.js).
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, rico, icone, bicho, cena, reagir } from './ui.js';
 import * as E from './estado.js';
@@ -13,6 +14,7 @@ import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { registrarBases } from './mapa-dados.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { aberta, carregarIndice, carregarMissao, garrafa, noite, rascunhos, secaoCaderno, secaoColecao, telaMarAlto } from './mar-alto.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -21,10 +23,10 @@ let C = null, encerrarTela = null;
 async function carregarConteudo() {
   const base = new URL('../../conteudo/jogo/', import.meta.url);
   const pega = async u => { const r = await fetch(new URL(u, base)); if (!r.ok) throw new Error(u); return r.json(); };
-  const j = await pega('mundos.json');
+  const [j, avancado] = await Promise.all([pega('mundos.json'), carregarIndice().catch(() => ({ aguas: [], missoes: [] }))]); // sem o Mar Alto, o curso abre igual
   registrarBases(j.bases);
   const licoes = Object.fromEntries((await Promise.all(j.mundos.map(m => pega(`mundo-${m.numero}.json`)))).flat().map(l => [l.id, l]));
-  return { mundos: j.mundos, licoes, ordem: j.mundos.flatMap(m => [...m.licoes, m.desafio]) };
+  return { mundos: j.mundos, licoes, ordem: j.mundos.flatMap(m => [...m.licoes, m.desafio]), avancado };
 }
 
 function aplicarAjustes() {
@@ -93,7 +95,7 @@ function abrirAjustes() {
   let confirmar = false;
   const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
-    E.limparProgresso(); anunciar(t('apagado')); fechar(); montarTopo(); rota();
+    E.limparProgresso(); rascunhos.apagar(); anunciar(t('apagado')); fechar(); montarTopo(); rota();
   } }, t('apagarProgresso'));
   const fechar = () => { dlg.close(); dlg.remove(); if (voltar?.isConnected) voltar.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
@@ -156,8 +158,10 @@ function telaInicio() {
       capa,
       cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, icone('estrela'), L('Você concluiu os 10 mundos. Ver e emitir o certificado', 'You completed all 10 worlds. View and issue the certificate')) : null,
       varal,
+      garrafa(C),
       h('h2', { class: 'visualmente-oculto', id: 'mundos-t' }, L('Mapa dos 10 mundos', 'Map of the 10 worlds')),
-      h('ol', { class: 'atlas', 'aria-labelledby': 'mundos-t' }, C.mundos.map((x, k) => faixa(x, k, prox)))),
+      h('ol', { class: 'atlas', 'aria-labelledby': 'mundos-t' }, C.mundos.map((x, k) => faixa(x, k, prox))),
+      noite(C)),
     rodape());
 }
 
@@ -222,6 +226,7 @@ function telaCaderno() {
     h('h1', { tabindex: '-1' }, L('Caderno de conceitos', 'Concept notebook')),
     h('p', { class: 'lead' }, L('As palavras e as regras de cada lição concluída, para consultar quando quiser.', 'The words and rules from each completed lesson, to look up whenever you like.')),
     ...blocos,
+    secaoCaderno(C),
     h('section', { class: 'cartao calibracao', 'aria-labelledby': 'cal-t' },
       h('h2', { id: 'cal-t' }, L('Suas previsões', 'Your predictions')),
       cal.total ? h('table', { class: 'tab-dados tab-mini' },
@@ -236,7 +241,8 @@ function telaColecao() {
   limpar(raiz).append(h('article', { class: 'pagina envelope' },
     h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
     h('h1', { tabindex: '-1' }, L('Coleção', 'Collection')),
-    secaoConquistas(C, E.estado())));
+    secaoConquistas(C, E.estado()),
+    secaoColecao(C)));
 }
 
 // ---------- diagnóstico "Já sei um pouco" ----------
@@ -284,6 +290,19 @@ function telaDiagnostico(alvo) {
   });
 }
 
+// ---------- uma missão do Mar Alto ----------
+async function abrirAvancada(m) {
+  const aqui = location.hash;
+  limpar(raiz).append(h('div', { class: 'envelope vazio', role: 'status' }, h('p', {}, L('Chegando à ilha…', 'Reaching the island…'))));
+  let def;
+  try { def = await carregarMissao(m.id); }
+  catch { if (location.hash === aqui) limpar(raiz).append(h('div', { class: 'envelope vazio' }, h('p', {}, t('erroCarregar')), h('button', { class: 'btn primario', type: 'button', onclick: rota }, L('Tentar de novo', 'Try again')))); return; }
+  if (location.hash !== aqui) return;
+  encerrarTela = abrirLicao(def, raiz, { C, refazer: rota, mundo: tx(def.titulo), avancado: { rascunhos }, aoSair: () => { montarTopo(); location.hash = '#/mar-alto'; } });
+  raiz.querySelector('h1')?.focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+
 // ---------- rotas ----------
 function rota() {
   encerrarTela?.(); encerrarTela = null;
@@ -297,6 +316,12 @@ function rota() {
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Turtle.geo`;
     encerrarTela = abrirLicao(def, raiz, { C, refazer: rota, certificado: () => cursoCompleto(C), mundo: tx(m.titulo), lugar: m.lugar, aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
+  } else if (tela === 'mar-alto' && C.avancado.missoes.length) {
+    const m = C.avancado.missoes.find(x => x.id === id);
+    if (id && (!m || !aberta(C, m))) { location.replace('#/mar-alto'); return; }
+    document.title = `${m ? tx(m.titulo) : L('O Mar Alto', 'The High Seas')} · Turtle.geo`;
+    if (m) { abrirAvancada(m); return; }
+    encerrarTela = telaMarAlto(C, raiz, rodape());
   } else if (tela === 'revisao') {
     document.title = `${L('Revisão', 'Review')} · Turtle.geo`;
     encerrarTela = telaRevisao(C, raiz, { aoSair: () => { montarTopo(); voltar(); } });
@@ -331,7 +356,7 @@ async function iniciar() {
   iniciarConta(() => {
     montarTopo();
     const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1];
-    if (!['licao', 'revisao', 'diagnostico'].includes(tela)) rota();
+    if (!['licao', 'revisao', 'diagnostico'].includes(tela) && !/^#\/mar-alto\/./.test(location.hash)) rota();
   });
 }
 iniciar();

@@ -1,0 +1,600 @@
+{
+ "id": "a12",
+ "tipo": "desafio",
+ "titulo": {
+  "pt": "Outra pessoa chega ao mesmo número?",
+  "en": "Would someone else get the same number?"
+ },
+ "minutos": 45,
+ "mundo": "10",
+ "resumo": {
+  "pt": "Dar impressão digital aos dados, fixar o sorteio, barrar arquivo estranho e deixar o rastro de cada passo.",
+  "en": "Fingerprint the data, fix the draw, stop strange files and leave a trail of every step."
+ },
+ "quem": "siri",
+ "cartoes": [
+  {
+   "titulo": {
+    "pt": "\"Na minha máquina deu 412\"",
+    "en": "\"I got 412 on my machine\""
+   },
+   "texto": [
+    {
+     "pt": "Seis meses depois do relatório, alguém roda o seu código e encontra 398. Ninguém mentiu. O arquivo no site mudou, a biblioteca mudou de versão ou um sorteio saiu diferente. Sem rastro, não dá para saber qual.",
+     "en": "Six months after the report, someone runs your code and finds 398. Nobody lied. The file on the site changed, the library changed version or a draw came out differently. With no trail, you cannot tell which."
+    },
+    {
+     "pt": "No Mundo 10 você publicou fonte, licença e ressalva. Aqui a máquina passa a **conferir** o que o texto promete.",
+     "en": "In World 10 you published source, licence and caveat. Here the machine starts to **check** what the text promises."
+    }
+   ]
+  },
+  {
+   "titulo": {
+    "pt": "A impressão digital do dado",
+    "en": "The data's fingerprint"
+   },
+   "texto": [
+    {
+     "pt": "Um **hash** transforma qualquer texto em 64 caracteres. Mudou uma vírgula, muda tudo. Guarde o hash do arquivo que você usou: quem repetir a conta descobre em um segundo se partiu do mesmo lugar.",
+     "en": "A **hash** turns any text into 64 characters. Change one comma and it all changes. Keep the hash of the file you used: whoever repeats the sum finds out in a second whether they started from the same place."
+    },
+    {
+     "pt": "Cuidado: a mesma tabela com as linhas em outra ordem dá outro hash. Antes de carimbar, ponha linhas e colunas numa ordem combinada.",
+     "en": "Careful: the same table with its rows in another order gives another hash. Before stamping, put rows and columns in an agreed order."
+    }
+   ],
+   "quem": "iara",
+   "termo": {
+    "termo": {
+     "pt": "Hash",
+     "en": "Hash"
+    },
+    "def": {
+     "pt": "Resumo de tamanho fixo calculado do conteúdo. O mesmo conteúdo dá sempre o mesmo resumo, e na prática conteúdos diferentes dão resumos diferentes.",
+     "en": "A fixed-size digest worked out from the content. The same content always gives the same digest, and in practice different contents give different digests."
+    }
+   },
+   "trecho": {
+    "pt": "import hashlib\n\ndef h(t):\n    return hashlib.sha256(t.encode()).hexdigest()[:8]\n\nprint(h(\"Natal,90\"), h(\"Natal,91\"))\nprint(h(\"Natal,90\") == h(\"Natal,90\"))   # True",
+    "en": "import hashlib\n\ndef h(t):\n    return hashlib.sha256(t.encode()).hexdigest()[:8]\n\nprint(h(\"Natal,90\"), h(\"Natal,91\"))\nprint(h(\"Natal,90\") == h(\"Natal,90\"))   # True"
+   }
+  },
+  {
+   "titulo": {
+    "pt": "Sorteio que se repete",
+    "en": "A draw that repeats"
+   },
+   "texto": [
+    {
+     "pt": "Amostra, embaralho e modelo usam sorteio. Com **semente**, a sequência é sempre a mesma, desde que a versão do Python também seja: por isso ela vai anotada. Crie um sorteador seu, `random.Random(42)`, em vez de mexer no geral: outra parte do programa pode usá-lo no meio do caminho.",
+     "en": "Samples, shuffles and models use random draws. With a **seed**, the sequence is always the same, as long as the Python version is too: that is why you write it down. Create your own generator, `random.Random(42)`, rather than touching the global one: another part of the program may use it halfway through."
+    },
+    {
+     "pt": "A semente fixa os números, e não a lista. Se os itens chegam em outra ordem, os sorteados mudam. Ordene antes.",
+     "en": "The seed fixes the numbers, not the list. If the items arrive in another order, the ones drawn change. Sort first."
+    }
+   ],
+   "quem": "siri"
+  },
+  {
+   "titulo": {
+    "pt": "Contrato na porta",
+    "en": "A contract at the door"
+   },
+   "texto": [
+    {
+     "pt": "Um **contrato de dados** diz o que cada coluna precisa ser: tipo e limites. Arquivo que não cumpre para na entrada, com a linha e o motivo, em vez de virar um mapa torto dois passos depois.",
+     "en": "A **data contract** says what each column must be: type and limits. A file that breaks it stops at the entrance, with the row and the reason, instead of becoming a crooked map two steps later."
+    },
+    {
+     "pt": "Latitude e longitude trocadas, por exemplo, quase sempre furam os limites do Brasil: a latitude vai de −34 a 6, e a longitude, de −74 a −28.",
+     "en": "Swapped latitude and longitude, for example, nearly always break Brazil's limits: latitude runs from −34 to 6, and longitude from −74 to −28."
+    }
+   ],
+   "quem": "iara"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O que fixa o resultado, e o que o deixa solto?",
+    "en": "What pins the result down, and what leaves it loose?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "f",
+      "texto": {
+       "pt": "Fixa o resultado",
+       "en": "Pins the result"
+      }
+     },
+     {
+      "id": "s",
+      "texto": {
+       "pt": "Deixa solto",
+       "en": "Leaves it loose"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Guardar o hash do arquivo de entrada e conferir antes de rodar",
+       "en": "Storing the input file's hash and checking it before running"
+      },
+      "certa": "f",
+      "fb": {
+       "pt": "Se o arquivo mudar, o programa avisa na hora.",
+       "en": "If the file changes, the program warns you at once."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Baixar do site, a cada execução, a versão mais recente da tabela",
+       "en": "Downloading the latest version of the table from the site on each run"
+      },
+      "certa": "s",
+      "fb": {
+       "pt": "O dado muda sem aviso. Guarde a cópia usada e o dia em que baixou.",
+       "en": "The data changes without warning. Keep the copy you used and the day you downloaded it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Anotar as versões exatas das bibliotecas num arquivo do projeto",
+       "en": "Recording the exact library versions in a project file"
+      },
+      "certa": "f",
+      "fb": {
+       "pt": "Uma versão nova pode mudar um padrão da conta.",
+       "en": "A new version may change a default in the calculation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Percorrer um `set` de nomes para numerar os bairros",
+       "en": "Looping over a `set` of names to number the districts"
+      },
+      "certa": "s",
+      "fb": {
+       "pt": "O Python não promete a ordem de um conjunto de textos, e ela muda de uma execução para outra. Use `sorted`.",
+       "en": "Python does not promise the order of a set of strings, and it changes from one run to the next. Use `sorted`."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Corrigir três valores na planilha e seguir com o código",
+       "en": "Fixing three values in the spreadsheet and carrying on with the code"
+      },
+      "certa": "s",
+      "fb": {
+       "pt": "A correção não deixou rastro. Faça-a no código, com o motivo.",
+       "en": "The fix left no trail. Do it in the code, with the reason."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Se outra pessoa repetir amanhã, isso pode sair diferente?",
+     "en": "If someone else repeats it tomorrow, could it come out differently?"
+    },
+    {
+     "pt": "Procure o que depende de um lugar, de uma hora ou de uma mão que ninguém anotou.",
+     "en": "Look for whatever depends on a place, a time or a hand that nobody recorded."
+    },
+    {
+     "pt": "Receita: \"200 g de farinha\" fixa. \"Farinha até dar o ponto\" deixa solto.",
+     "en": "Recipe: \"200 g of flour\" pins it down. \"Flour until it feels right\" leaves it loose."
+    }
+   ],
+   "explicacao": {
+    "pt": "O que ninguém anotou é o que vai mudar.",
+    "en": "Whatever nobody recorded is what will change."
+   },
+   "id": "a12.1"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `impressao(linhas)`: o SHA-256, em hexadecimal, de uma lista de dicionários. A mesma tabela com as linhas **ou as colunas** em outra ordem deve dar o mesmo hash. Qualquer valor diferente, ou linha a mais, deve mudar.",
+    "en": "Write `fingerprint(rows)`: the SHA-256, in hexadecimal, of a list of dictionaries. The same table with its rows **or columns** in another order must give the same hash. Any different value, or an extra row, must change it."
+   },
+   "base": {
+    "pt": "import hashlib\nimport json\n\ndef impressao(linhas):\n    return hashlib.sha256(json.dumps(linhas).encode()).hexdigest()\n\na = [{\"codigo\": 1, \"casos\": 7}, {\"codigo\": 2, \"casos\": 0}]\nb = [{\"casos\": 0, \"codigo\": 2}, {\"casos\": 7, \"codigo\": 1}]\nprint(impressao(a)[:12], impressao(b)[:12])",
+    "en": "import hashlib\nimport json\n\ndef fingerprint(rows):\n    return hashlib.sha256(json.dumps(rows).encode()).hexdigest()\n\na = [{\"code\": 1, \"cases\": 7}, {\"code\": 2, \"cases\": 0}]\nb = [{\"cases\": 0, \"code\": 2}, {\"cases\": 7, \"code\": 1}]\nprint(fingerprint(a)[:12], fingerprint(b)[:12])"
+   },
+   "solucao": {
+    "pt": "import hashlib\nimport json\n\ndef impressao(linhas):\n    textos = sorted(json.dumps(l, sort_keys=True, ensure_ascii=False) for l in linhas)\n    return hashlib.sha256(\"\\n\".join(textos).encode()).hexdigest()\n\na = [{\"codigo\": 1, \"casos\": 7}, {\"codigo\": 2, \"casos\": 0}]\nb = [{\"casos\": 0, \"codigo\": 2}, {\"casos\": 7, \"codigo\": 1}]\nprint(impressao(a)[:12], impressao(b)[:12])",
+    "en": "import hashlib\nimport json\n\ndef fingerprint(rows):\n    texts = sorted(json.dumps(l, sort_keys=True, ensure_ascii=False) for l in rows)\n    return hashlib.sha256(\"\\n\".join(texts).encode()).hexdigest()\n\na = [{\"code\": 1, \"cases\": 7}, {\"code\": 2, \"cases\": 0}]\nb = [{\"cases\": 0, \"code\": 2}, {\"cases\": 7, \"code\": 1}]\nprint(fingerprint(a)[:12], fingerprint(b)[:12])"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"impressao\"))",
+      "fb": "Falta a função `impressao`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "isinstance(impressao(_a), str) and len(impressao(_a)) == 64 and impressao(_a) == impressao([dict(reversed(list(l.items()))) for l in _a])",
+      "fb": "Trocar a ordem das colunas mudou o hash. `json.dumps(linha, sort_keys=True)` põe as chaves em ordem."
+     },
+     {
+      "teste": "impressao(_a) == impressao(_a[::-1]) == impressao(_a[1:] + _a[:1])",
+      "fb": "Trocar a ordem das linhas mudou o hash. Transforme cada linha em texto e ordene os textos."
+     },
+     {
+      "teste": "len({impressao(t) for t in _ts}) == len(_ts)",
+      "fb": "Duas tabelas diferentes deram o mesmo hash. Linha repetida conta, o nome da coluna faz parte, e texto com 1 dentro não é o número 1."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"fingerprint\"))",
+      "fb": "The function `fingerprint` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "isinstance(fingerprint(_a), str) and len(fingerprint(_a)) == 64 and fingerprint(_a) == fingerprint([dict(reversed(list(l.items()))) for l in _a])",
+      "fb": "Swapping the column order changed the hash. `json.dumps(row, sort_keys=True)` puts the keys in order."
+     },
+     {
+      "teste": "fingerprint(_a) == fingerprint(_a[::-1]) == fingerprint(_a[1:] + _a[:1])",
+      "fb": "Swapping the row order changed the hash. Turn each row into text and sort the texts."
+     },
+     {
+      "teste": "len({fingerprint(t) for t in _ts}) == len(_ts)",
+      "fb": "Two different tables gave the same hash. A repeated row counts, the column name is part of it, and text holding a 1 is not the number 1."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Por que `a` e `b`, que têm o mesmo conteúdo, dão hashes diferentes?",
+     "en": "Why do `a` and `b`, with the same content, give different hashes?"
+    },
+    {
+     "pt": "Um texto por linha com `sort_keys=True`, `sorted(...)` nos textos, junte com uma quebra de linha e calcule um hash só.",
+     "en": "One text per row with `sort_keys=True`, `sorted(...)` on the texts, join with a line break and compute a single hash."
+    },
+    {
+     "pt": "Para comparar duas malas, tire tudo e ponha na cama na mesma ordem. Só então olhe.",
+     "en": "To compare two suitcases, take everything out and lay it on the bed in the same order. Only then look."
+    }
+   ],
+   "certo": {
+    "pt": "Mesma tabela, mesma impressão, venha como vier.",
+    "en": "Same table, same fingerprint, however it arrives."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "_a = [{\"codigo\": 1, \"casos\": 7, \"nome\": \"Foz\"}, {\"codigo\": 2, \"casos\": 0, \"nome\": \"Açu\"}, {\"codigo\": 3, \"casos\": None, \"nome\": \"Ilha\"}]\n_ts = [_a, _a[:2], _a + _a[:1], [], [{\"codigo\": 1, \"casos\": 8, \"nome\": \"Foz\"}] + _a[1:], [{\"codigo\": 1, \"obitos\": 7, \"nome\": \"Foz\"}] + _a[1:], [{\"codigo\": 7, \"casos\": 1, \"nome\": \"Foz\"}] + _a[1:], [{\"codigo\": \"1\", \"casos\": 7, \"nome\": \"Foz\"}] + _a[1:]]",
+    "en": "_a = [{\"code\": 1, \"cases\": 7, \"name\": \"Foz\"}, {\"code\": 2, \"cases\": 0, \"name\": \"Açu\"}, {\"code\": 3, \"cases\": None, \"name\": \"Ilha\"}]\n_ts = [_a, _a[:2], _a + _a[:1], [], [{\"code\": 1, \"cases\": 8, \"name\": \"Foz\"}] + _a[1:], [{\"code\": 1, \"deaths\": 7, \"name\": \"Foz\"}] + _a[1:], [{\"code\": 7, \"cases\": 1, \"name\": \"Foz\"}] + _a[1:], [{\"code\": \"1\", \"cases\": 7, \"name\": \"Foz\"}] + _a[1:]]"
+   },
+   "id": "a12.2"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `amostra(itens, n, semente)`: sorteie `n` itens diferentes e devolva-os em ordem alfabética. Mesmos itens e mesma semente dão sempre a mesma amostra, **venha a lista na ordem que vier**. Não mexa no sorteio geral do Python nem na lista recebida.",
+    "en": "Write `sample_of(items, n, seed)`: draw `n` different items and return them in alphabetical order. The same items and the same seed always give the same sample, **whatever order the list arrives in**. Do not touch Python's global random state or the list you received."
+   },
+   "base": {
+    "pt": "import random\n\ndef amostra(itens, n, semente):\n    return random.sample(itens, n)\n\nprint(amostra([\"Foz\", \"Ilha\", \"Vila\", \"Cais\", \"Alto\"], 2, 7))\nprint(amostra([\"Alto\", \"Cais\", \"Foz\", \"Ilha\", \"Vila\"], 2, 7))",
+    "en": "import random\n\ndef sample_of(items, n, seed):\n    return random.sample(items, n)\n\nprint(sample_of([\"Foz\", \"Ilha\", \"Vila\", \"Cais\", \"Alto\"], 2, 7))\nprint(sample_of([\"Alto\", \"Cais\", \"Foz\", \"Ilha\", \"Vila\"], 2, 7))"
+   },
+   "solucao": {
+    "pt": "import random\n\ndef amostra(itens, n, semente):\n    return sorted(random.Random(semente).sample(sorted(itens), n))\n\nprint(amostra([\"Foz\", \"Ilha\", \"Vila\", \"Cais\", \"Alto\"], 2, 7))\nprint(amostra([\"Alto\", \"Cais\", \"Foz\", \"Ilha\", \"Vila\"], 2, 7))",
+    "en": "import random\n\ndef sample_of(items, n, seed):\n    return sorted(random.Random(seed).sample(sorted(items), n))\n\nprint(sample_of([\"Foz\", \"Ilha\", \"Vila\", \"Cais\", \"Alto\"], 2, 7))\nprint(sample_of([\"Alto\", \"Cais\", \"Foz\", \"Ilha\", \"Vila\"], 2, 7))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"amostra\"))",
+      "fb": "Falta a função `amostra`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_forma()",
+      "fb": "A amostra precisa ter `n` itens diferentes da lista, em ordem alfabética."
+     },
+     {
+      "teste": "len({tuple(amostra(list(_i), 5, 3)) for _ in range(6)}) == 1",
+      "fb": "Com a mesma semente, a amostra mudou de uma chamada para outra. Use `random.Random(semente)`."
+     },
+     {
+      "teste": "amostra(list(_i), 5, 3) == amostra(_i[::-1], 5, 3) == amostra(_i[7:] + _i[:7], 5, 3)",
+      "fb": "Os mesmos itens em outra ordem deram outra amostra. Ordene antes de sortear."
+     },
+     {
+      "teste": "len({tuple(amostra(list(_i), 5, s)) for s in range(12)}) > 6",
+      "fb": "Sementes diferentes precisam dar amostras diferentes. Você está mesmo usando a semente?"
+     },
+     {
+      "teste": "_quieto()",
+      "fb": "A função mexeu na lista recebida ou no sorteio geral. Crie um sorteador só seu e use `sorted`, que devolve uma lista nova."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"sample_of\"))",
+      "fb": "The function `sample_of` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_forma()",
+      "fb": "The sample must have `n` different items from the list, in alphabetical order."
+     },
+     {
+      "teste": "len({tuple(sample_of(list(_i), 5, 3)) for _ in range(6)}) == 1",
+      "fb": "With the same seed, the sample changed from one call to the next. Use `random.Random(seed)`."
+     },
+     {
+      "teste": "sample_of(list(_i), 5, 3) == sample_of(_i[::-1], 5, 3) == sample_of(_i[7:] + _i[:7], 5, 3)",
+      "fb": "The same items in another order gave another sample. Sort before drawing."
+     },
+     {
+      "teste": "len({tuple(sample_of(list(_i), 5, s)) for s in range(12)}) > 6",
+      "fb": "Different seeds must give different samples. Are you really using the seed?"
+     },
+     {
+      "teste": "_quieto()",
+      "fb": "The function touched the list it received or the global random state. Create your own generator and use `sorted`, which returns a new list."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que duas coisas mudam entre uma chamada e outra?",
+     "en": "Which two things change between one call and the next?"
+    },
+    {
+     "pt": "`random.Random(semente).sample(lista, n)`, com a lista já em ordem.",
+     "en": "`random.Random(seed).sample(the_list, n)`, with the list already sorted."
+    },
+    {
+     "pt": "Tirar sempre a 3ª e a 7ª carta só dá a mesma mão se o baralho estiver na mesma ordem.",
+     "en": "Always taking the 3rd and 7th card only gives the same hand if the deck is in the same order."
+    }
+   ],
+   "certo": {
+    "pt": "Sorteio que qualquer pessoa repete, e que não estraga o dos outros.",
+    "en": "A draw anyone can repeat, and that does not spoil anyone else's."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import random as _r\n_i = [f\"casa {k:02d}\" for k in range(30)]\n_r.Random(2).shuffle(_i)\ndef _forma():\n    a = amostra(list(_i), 6, 1)\n    return len(a) == 6 and len(set(a)) == 6 and set(a) <= set(_i) and list(a) == sorted(a)\ndef _quieto():\n    e, l = _r.getstate(), list(_i)\n    amostra(l, 4, 9)\n    return _r.getstate() == e and l == _i",
+    "en": "import random as _r\n_i = [f\"home {k:02d}\" for k in range(30)]\n_r.Random(2).shuffle(_i)\ndef _forma():\n    a = sample_of(list(_i), 6, 1)\n    return len(a) == 6 and len(set(a)) == 6 and set(a) <= set(_i) and list(a) == sorted(a)\ndef _quieto():\n    e, l = _r.getstate(), list(_i)\n    sample_of(l, 4, 9)\n    return _r.getstate() == e and l == _i"
+   },
+   "id": "a12.3"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "Escreva `conferir_contrato(linhas, contrato)`. O contrato diz, para cada coluna, `(tipo, mínimo, máximo)`. Devolva a lista de problemas `(número da linha, coluna, motivo)`, linha por linha, na ordem das colunas do contrato. Motivos: `\"falta\"` (ausente, `None` ou `nan`), `\"tipo\"` e `\"fora\"` dos limites.",
+    "en": "Write `check_contract(rows, contract)`. The contract gives, for each column, `(type, minimum, maximum)`. Return the list of problems `(row number, column, reason)`, row by row, in the order of the contract's columns. Reasons: `\"missing\"` (absent, `None` or `nan`), `\"type\"` and `\"out\"` of limits."
+   },
+   "base": {
+    "pt": "def conferir_contrato(linhas, contrato):\n    return []\n\ncontrato = {\"lat\": (float, -34, 6), \"lon\": (float, -74, -28), \"casos\": (int, 0, 100000)}\nlinhas = [{\"lat\": -5.8, \"lon\": -35.2, \"casos\": 12}, {\"lat\": -35.2, \"lon\": -5.8, \"casos\": \"7\"}, {\"lat\": -9.6, \"lon\": -35.7}]\nprint(conferir_contrato(linhas, contrato))",
+    "en": "def check_contract(rows, contract):\n    return []\n\ncontract = {\"lat\": (float, -34, 6), \"lon\": (float, -74, -28), \"cases\": (int, 0, 100000)}\nrows = [{\"lat\": -5.8, \"lon\": -35.2, \"cases\": 12}, {\"lat\": -35.2, \"lon\": -5.8, \"cases\": \"7\"}, {\"lat\": -9.6, \"lon\": -35.7}]\nprint(check_contract(rows, contract))"
+   },
+   "solucao": {
+    "pt": "def conferir_contrato(linhas, contrato):\n    r = []\n    for i, linha in enumerate(linhas):\n        for coluna, (tipo, minimo, maximo) in contrato.items():\n            valor = linha.get(coluna)\n            if valor is None or valor != valor:\n                r.append((i, coluna, \"falta\"))\n            elif not isinstance(valor, tipo):\n                r.append((i, coluna, \"tipo\"))\n            elif not minimo <= valor <= maximo:\n                r.append((i, coluna, \"fora\"))\n    return r\n\ncontrato = {\"lat\": (float, -34, 6), \"lon\": (float, -74, -28), \"casos\": (int, 0, 100000)}\nlinhas = [{\"lat\": -5.8, \"lon\": -35.2, \"casos\": 12}, {\"lat\": -35.2, \"lon\": -5.8, \"casos\": \"7\"}, {\"lat\": -9.6, \"lon\": -35.7}]\nprint(conferir_contrato(linhas, contrato))",
+    "en": "def check_contract(rows, contract):\n    r = []\n    for i, line in enumerate(rows):\n        for column, (kind, minimum, maximum) in contract.items():\n            value = line.get(column)\n            if value is None or value != value:\n                r.append((i, column, \"missing\"))\n            elif not isinstance(value, kind):\n                r.append((i, column, \"type\"))\n            elif not minimum <= value <= maximum:\n                r.append((i, column, \"out\"))\n    return r\n\ncontract = {\"lat\": (float, -34, 6), \"lon\": (float, -74, -28), \"cases\": (int, 0, 100000)}\nrows = [{\"lat\": -5.8, \"lon\": -35.2, \"cases\": 12}, {\"lat\": -35.2, \"lon\": -5.8, \"cases\": \"7\"}, {\"lat\": -9.6, \"lon\": -35.7}]\nprint(check_contract(rows, contract))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"conferir_contrato\"))",
+      "fb": "Falta a função `conferir_contrato`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_confere(conferir_contrato, [([{\"lat\": -5.8, \"casos\": 12}], _k), ([{\"lat\": -35.2, \"casos\": 3}, {\"lat\": 6.5, \"casos\": -1}], _k), ([{\"lat\": 6.0, \"casos\": 0}], _k)], _ref)",
+      "fb": "Os limites falharam. O valor igual ao mínimo ou ao máximo está dentro."
+     },
+     {
+      "teste": "_confere(conferir_contrato, [([{\"lat\": -5.0}, {\"casos\": 3, \"lat\": None}, {\"casos\": 1, \"lat\": float(\"nan\")}], _k)], _ref)",
+      "fb": "Coluna ausente, `None` e `nan` são todos \"falta\". Use `linha.get(coluna)`, e lembre que `nan != nan`."
+     },
+     {
+      "teste": "_confere(conferir_contrato, [([{\"lat\": \"-5.0\", \"casos\": 3}, {\"lat\": -99.0, \"casos\": 2.5}, {\"extra\": 1}], _k)], _ref)",
+      "fb": "Texto onde se espera número deve virar \"tipo\", sem quebrar na comparação. Confira o tipo antes dos limites."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"check_contract\"))",
+      "fb": "The function `check_contract` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_confere(check_contract, [([{\"lat\": -5.8, \"cases\": 12}], _k), ([{\"lat\": -35.2, \"cases\": 3}, {\"lat\": 6.5, \"cases\": -1}], _k), ([{\"lat\": 6.0, \"cases\": 0}], _k)], _ref)",
+      "fb": "The limits failed. A value equal to the minimum or maximum is inside."
+     },
+     {
+      "teste": "_confere(check_contract, [([{\"lat\": -5.0}, {\"cases\": 3, \"lat\": None}, {\"cases\": 1, \"lat\": float(\"nan\")}], _k)], _ref)",
+      "fb": "An absent column, `None` and `nan` are all \"missing\". Use `row.get(column)`, and remember that `nan != nan`."
+     },
+     {
+      "teste": "_confere(check_contract, [([{\"lat\": \"-5.0\", \"cases\": 3}, {\"lat\": -99.0, \"cases\": 2.5}, {\"extra\": 1}], _k)], _ref)",
+      "fb": "Text where a number is expected should become \"type\", without breaking in the comparison. Check the type before the limits."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Em que ordem testar os três motivos para o código não quebrar?",
+     "en": "In what order should you test the three reasons so the code does not break?"
+    },
+    {
+     "pt": "Dois laços, e dentro `if` falta, `elif` tipo, `elif` fora. `isinstance(valor, tipo)` confere o tipo.",
+     "en": "Two loops, and inside `if` missing, `elif` type, `elif` out. `isinstance(value, kind)` checks the type."
+    },
+    {
+     "pt": "Na portaria: primeiro \"tem ingresso?\", depois \"é desta festa?\", e só então \"é a sua idade?\".",
+     "en": "At the door: first \"do you have a ticket?\", then \"is it for this party?\", and only then \"are you old enough?\"."
+    }
+   ],
+   "certo": {
+    "pt": "A linha 1, com latitude e longitude trocadas, foi pega sem nenhum mapa.",
+    "en": "Row 1, with latitude and longitude swapped, was caught with no map at all."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "_k = {\"lat\": (float, -34, 6), \"casos\": (int, 0, 100000)}\ndef _ref(ls, k):\n    r = []\n    for i, l in enumerate(ls):\n        for c, (t, a, b) in k.items():\n            v = l.get(c)\n            m = \"falta\" if v is None or v != v else \"tipo\" if not isinstance(v, t) else None if a <= v <= b else \"fora\"\n            if m:\n                r.append((i, c, m))\n    return r",
+    "en": "_k = {\"lat\": (float, -34, 6), \"cases\": (int, 0, 100000)}\ndef _ref(ls, k):\n    r = []\n    for i, l in enumerate(ls):\n        for c, (t, a, b) in k.items():\n            v = l.get(c)\n            m = \"missing\" if v is None or v != v else \"type\" if not isinstance(v, t) else None if a <= v <= b else \"out\"\n            if m:\n                r.append((i, c, m))\n    return r"
+   },
+   "id": "a12.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O número do seu relatório é 412. Uma colega rodou o mesmo código e achou 398. O que conferir **primeiro**?",
+    "en": "Your report says 412. A colleague ran the same code and got 398. What do you check **first**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Cada linha do código, até achar o ponto em que os valores se separam",
+      "en": "Each line of the code, until you find the point where the values part ways"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode chegar lá, mas o código é o mesmo. Comece pelo que pode ter mudado sem ninguém ver.",
+      "en": "It may get there, but the code is the same. Start with what may have changed without anyone seeing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A sua máquina, rodando de novo várias vezes para ver se o 412 se repete",
+      "en": "Your own machine, running it again several times to see if 412 repeats"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se repetir, você só sabe que o seu dado e a sua versão não mudaram. Falta o lado dela.",
+      "en": "If it repeats, all you know is that your data and version did not change. Their side is missing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O hash do arquivo de entrada nas duas máquinas, antes de abrir o código",
+      "en": "The hash of the input file on both machines, before opening the code"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Leva segundos e corta metade das causas: ou o dado mudou, ou foi o processamento.",
+      "en": "It takes seconds and cuts out half the causes: either the data changed, or the processing did."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que é igual nas duas máquinas, e o que ninguém garantiu que é?",
+     "en": "What is the same on both machines, and what has nobody guaranteed?"
+    },
+    {
+     "pt": "Procure o teste mais barato que divide as causas em duas.",
+     "en": "Look for the cheapest test that splits the causes in two."
+    },
+    {
+     "pt": "Dois bolos da mesma receita saíram diferentes. Antes de reler a receita, confira se a farinha é a mesma.",
+     "en": "Two cakes from the same recipe came out different. Before rereading the recipe, check that the flour is the same."
+    }
+   ],
+   "explicacao": {
+    "pt": "Primeiro a entrada, depois as versões, por fim o código.",
+    "en": "First the input, then the versions, and the code last."
+   },
+   "id": "a12.5"
+  },
+  {
+   "tipo": "codigo",
+   "pergunta": {
+    "pt": "O maestro. Escreva `rodar_tudo(linhas, passos, semente)`: aplique os passos em ordem e devolva `(resultado, manifesto)`. Cada passo é uma função `passo(linhas, sorte)` que devolve a tabela nova. **Um** sorteador com a semente serve a todos. O manifesto tem `\"entrada\"` e `\"saida\"` (as impressões), `\"passos\"` (os nomes das funções) e `\"semente\"`. Os dados originais não podem mudar, mesmo que um passo os altere.",
+    "en": "The conductor. Write `run_all(rows, steps, seed)`: apply the steps in order and return `(result, manifest)`. Each step is a function `step(rows, luck)` that returns the new table. **One** generator with the seed serves them all. The manifest has `\"input\"` and `\"output\"` (the fingerprints), `\"steps\"` (the function names) and `\"seed\"`. The original data must not change, even if a step alters it."
+   },
+   "base": {
+    "pt": "import hashlib\nimport copy\nimport json\nimport random\n\ndef impressao(linhas):\n    textos = sorted(json.dumps(l, sort_keys=True, ensure_ascii=False) for l in linhas)\n    return hashlib.sha256(\"\\n\".join(textos).encode()).hexdigest()\n\ndef tirar_vazios(linhas, sorte):\n    return [l for l in linhas if l[\"casos\"] is not None]\n\ndef sortear_visitas(linhas, sorte):\n    for l in linhas:\n        l[\"visita\"] = sorte.randint(1, 5)\n    return linhas\n\ndados = [{\"codigo\": 1, \"casos\": 7}, {\"codigo\": 2, \"casos\": None}, {\"codigo\": 3, \"casos\": 2}]\n\ndef rodar_tudo(linhas, passos, semente):\n    return linhas, {}\n\nresultado, manifesto = rodar_tudo(dados, [tirar_vazios, sortear_visitas], 42)\nprint(resultado)\nprint(json.dumps(manifesto, indent=1))",
+    "en": "import hashlib\nimport copy\nimport json\nimport random\n\ndef fingerprint(rows):\n    texts = sorted(json.dumps(l, sort_keys=True, ensure_ascii=False) for l in rows)\n    return hashlib.sha256(\"\\n\".join(texts).encode()).hexdigest()\n\ndef drop_blanks(rows, luck):\n    return [l for l in rows if l[\"cases\"] is not None]\n\ndef draw_visits(rows, luck):\n    for l in rows:\n        l[\"visit\"] = luck.randint(1, 5)\n    return rows\n\ndata = [{\"code\": 1, \"cases\": 7}, {\"code\": 2, \"cases\": None}, {\"code\": 3, \"cases\": 2}]\n\ndef run_all(rows, steps, seed):\n    return rows, {}\n\nresult, manifest = run_all(data, [drop_blanks, draw_visits], 42)\nprint(result)\nprint(json.dumps(manifest, indent=1))"
+   },
+   "solucao": {
+    "pt": "import hashlib\nimport copy\nimport json\nimport random\n\ndef impressao(linhas):\n    textos = sorted(json.dumps(l, sort_keys=True, ensure_ascii=False) for l in linhas)\n    return hashlib.sha256(\"\\n\".join(textos).encode()).hexdigest()\n\ndef tirar_vazios(linhas, sorte):\n    return [l for l in linhas if l[\"casos\"] is not None]\n\ndef sortear_visitas(linhas, sorte):\n    for l in linhas:\n        l[\"visita\"] = sorte.randint(1, 5)\n    return linhas\n\ndados = [{\"codigo\": 1, \"casos\": 7}, {\"codigo\": 2, \"casos\": None}, {\"codigo\": 3, \"casos\": 2}]\n\ndef rodar_tudo(linhas, passos, semente):\n    sorte = random.Random(semente)\n    atual = copy.deepcopy(linhas)\n    for passo in passos:\n        atual = passo(atual, sorte)\n    return atual, {\n        \"entrada\": impressao(linhas),\n        \"passos\": [passo.__name__ for passo in passos],\n        \"semente\": semente,\n        \"saida\": impressao(atual),\n    }\n\nresultado, manifesto = rodar_tudo(dados, [tirar_vazios, sortear_visitas], 42)\nprint(resultado)\nprint(json.dumps(manifesto, indent=1))",
+    "en": "import hashlib\nimport copy\nimport json\nimport random\n\ndef fingerprint(rows):\n    texts = sorted(json.dumps(l, sort_keys=True, ensure_ascii=False) for l in rows)\n    return hashlib.sha256(\"\\n\".join(texts).encode()).hexdigest()\n\ndef drop_blanks(rows, luck):\n    return [l for l in rows if l[\"cases\"] is not None]\n\ndef draw_visits(rows, luck):\n    for l in rows:\n        l[\"visit\"] = luck.randint(1, 5)\n    return rows\n\ndata = [{\"code\": 1, \"cases\": 7}, {\"code\": 2, \"cases\": None}, {\"code\": 3, \"cases\": 2}]\n\ndef run_all(rows, steps, seed):\n    luck = random.Random(seed)\n    now = copy.deepcopy(rows)\n    for step in steps:\n        now = step(now, luck)\n    return now, {\n        \"input\": fingerprint(rows),\n        \"steps\": [step.__name__ for step in steps],\n        \"seed\": seed,\n        \"output\": fingerprint(now),\n    }\n\nresult, manifest = run_all(data, [drop_blanks, draw_visits], 42)\nprint(result)\nprint(json.dumps(manifest, indent=1))"
+   },
+   "verifica": {
+    "pt": [
+     {
+      "teste": "callable(globals().get(\"rodar_tudo\"))",
+      "fb": "Falta a função `rodar_tudo`. Mantenha o nome e os parâmetros do enunciado."
+     },
+     {
+      "teste": "_igual(_roda(_d1, [_dobra, _corta], 5)[0], _ref(_d1, [_dobra, _corta], 5)[0]) and _igual(_roda(_d1, [_corta, _dobra], 5)[0], _ref(_d1, [_corta, _dobra], 5)[0])",
+      "fb": "O resultado não bate. A saída de um passo é a entrada do próximo, na ordem da lista."
+     },
+     {
+      "teste": "_guarda()",
+      "fb": "Os dados originais mudaram. Copie com `copy.deepcopy` antes do primeiro passo: `list(linhas)` copia a lista, mas não os dicionários."
+     },
+     {
+      "teste": "_igual(_roda(_d1, [_sorteia, _sorteia], 8)[0], _ref(_d1, [_sorteia, _sorteia], 8)[0])",
+      "fb": "Com dois passos que sorteiam, o resultado não bate. Crie **um** `random.Random(semente)` antes do laço e passe o mesmo a todos."
+     },
+     {
+      "teste": "_igual(_roda(_d1, [_corta, _estraga], 3)[1], _ref(_d1, [_corta, _estraga], 3)[1])",
+      "fb": "O manifesto não bate. São quatro chaves, e as impressões são da entrada **original** e da saída final."
+     }
+    ],
+    "en": [
+     {
+      "teste": "callable(globals().get(\"run_all\"))",
+      "fb": "The function `run_all` is missing. Keep the name and parameters given in the task."
+     },
+     {
+      "teste": "_igual(_roda(_d1, [_dobra, _corta], 5)[0], _ref(_d1, [_dobra, _corta], 5)[0]) and _igual(_roda(_d1, [_corta, _dobra], 5)[0], _ref(_d1, [_corta, _dobra], 5)[0])",
+      "fb": "The result does not match. One step's output is the next one's input, in the order of the list."
+     },
+     {
+      "teste": "_guarda()",
+      "fb": "The original data changed. Copy with `copy.deepcopy` before the first step: `list(rows)` copies the list, but not the dictionaries."
+     },
+     {
+      "teste": "_igual(_roda(_d1, [_sorteia, _sorteia], 8)[0], _ref(_d1, [_sorteia, _sorteia], 8)[0])",
+      "fb": "With two steps that draw, the result does not match. Create **one** `random.Random(seed)` before the loop and pass the same one to all."
+     },
+     {
+      "teste": "_igual(_roda(_d1, [_corta, _estraga], 3)[1], _ref(_d1, [_corta, _estraga], 3)[1])",
+      "fb": "The manifest does not match. It has four keys, and the fingerprints are of the **original** input and the final output."
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que precisa existir antes do laço, e o que se calcula depois dele?",
+     "en": "What must exist before the loop, and what is worked out after it?"
+    },
+    {
+     "pt": "Antes: sorteador e cópia. No laço: `atual = passo(atual, sorte)`. Depois: o dicionário, com `passo.__name__`.",
+     "en": "Before: generator and copy. In the loop: `now = step(now, luck)`. After: the dictionary, with `step.__name__`."
+    },
+    {
+     "pt": "Linha de montagem: a peça sai de uma mesa e entra na outra. Na etiqueta vão a matéria-prima, as mesas e o produto.",
+     "en": "Assembly line: the part leaves one bench and enters the next. The label lists the raw material, the benches and the product."
+    }
+   ],
+   "certo": {
+    "pt": "Com esse manifesto no pé do mapa, qualquer pessoa confere o seu número sem falar com você.",
+    "en": "With this manifest at the foot of the map, anyone can check your number without talking to you."
+   },
+   "semMapa": true,
+   "provas": {
+    "pt": "import copy as _cp, json as _js, random as _r, hashlib as _hl\ndef _dobra(ls, s):\n    return [{**l, \"casos\": l[\"casos\"] * 2} for l in ls]\ndef _corta(ls, s):\n    return [l for l in ls if l[\"casos\"] > 5]\ndef _sorteia(ls, s):\n    return [{**l, \"s\": l.get(\"s\", 0) * 10 + s.randint(1, 9)} for l in ls]\ndef _estraga(ls, s):\n    for l in ls:\n        l[\"casos\"] = 0\n    return ls\n_d1 = [{\"codigo\": i, \"casos\": i * 7 % 11} for i in range(8)]\n_im = lambda ls: _hl.sha256(\"\\n\".join(sorted(_js.dumps(l, sort_keys=True, ensure_ascii=False) for l in ls)).encode()).hexdigest()\ndef _ref(ls, ps, s):\n    r, a = _r.Random(s), _cp.deepcopy(ls)\n    for p in ps:\n        a = p(a, r)\n    return a, {\"entrada\": _im(ls), \"passos\": [p.__name__ for p in ps], \"semente\": s, \"saida\": _im(a)}\ndef _roda(ls, ps, s):\n    r = rodar_tudo(_cp.deepcopy(ls), ps, s)\n    return list(r[0]), dict(r[1])\ndef _guarda():\n    a = _cp.deepcopy(_d1)\n    rodar_tudo(a, [_estraga], 1)\n    return a == _d1",
+    "en": "import copy as _cp, json as _js, random as _r, hashlib as _hl\ndef _dobra(ls, s):\n    return [{**l, \"cases\": l[\"cases\"] * 2} for l in ls]\ndef _corta(ls, s):\n    return [l for l in ls if l[\"cases\"] > 5]\ndef _sorteia(ls, s):\n    return [{**l, \"s\": l.get(\"s\", 0) * 10 + s.randint(1, 9)} for l in ls]\ndef _estraga(ls, s):\n    for l in ls:\n        l[\"cases\"] = 0\n    return ls\n_d1 = [{\"code\": i, \"cases\": i * 7 % 11} for i in range(8)]\n_im = lambda ls: _hl.sha256(\"\\n\".join(sorted(_js.dumps(l, sort_keys=True, ensure_ascii=False) for l in ls)).encode()).hexdigest()\ndef _ref(ls, ps, s):\n    r, a = _r.Random(s), _cp.deepcopy(ls)\n    for p in ps:\n        a = p(a, r)\n    return a, {\"input\": _im(ls), \"steps\": [p.__name__ for p in ps], \"seed\": s, \"output\": _im(a)}\ndef _roda(ls, ps, s):\n    r = run_all(_cp.deepcopy(ls), ps, s)\n    return list(r[0]), dict(r[1])\ndef _guarda():\n    a = _cp.deepcopy(_d1)\n    run_all(a, [_estraga], 1)\n    return a == _d1"
+   },
+   "id": "a12.6"
+  }
+ ],
+ "diario": {
+  "pt": "Carimbe a entrada com um **hash**, sorteie com um gerador **seu**, com semente e lista em ordem, barre na porta o que fere o contrato e guarde um manifesto com cada passo.",
+  "en": "Stamp the input with a **hash**, draw with **your own** seeded generator from a sorted list, stop at the door whatever breaks the contract and keep a manifest of every step."
+ },
+ "figura": "a12"
+}
