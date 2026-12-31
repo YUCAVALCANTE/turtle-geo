@@ -7,6 +7,7 @@ import { t, tx, L } from './i18n.js';
 import { h, limpar, anunciar, rico, fala, icone, bicho, cena, reagir, posar, tabelaDados } from './ui.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
+import { vozDoBicho } from './voz.js';
 import * as E from './estado.js';
 import { mapaDados } from './mapa-dados.js';
 import { trecho } from './editor.js';
@@ -81,6 +82,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   const lugar = opts.lugar || 'farol', figura = def.figura || lugar;
   const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''} ${av ? 'foco-noite' : ''}` }, topo, h('div', { class: 'foco-mesa' }, lado, palco), rodape);
   // quem fala aparece grande ao lado da folha: a Turtle e a Dona Iara na água, o Siri na ilhota dele
+  lado.addEventListener('click', e => { const b = e.target.closest('.vivo-turtle'); if (b) { reagir(b, 'feliz'); vozDoBicho(); } });
   let quemLado = null;
   function porLado(quem) {
     if (quemLado === quem && lado.querySelector('.foco-cena')) return;
@@ -365,6 +367,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
       avisoNovas(novas)));
     setTimeout(() => { som(nDepois > nAntes ? 'nivel' : novas.length ? 'conquista' : 'fim'); som('prensa'); reagir(guia, 'festa'); }, 120);
+    setTimeout(() => { if (guia.isConnected) vozDoBicho(); }, 1900); // depois da música, o bicho comemora
     anunciar(av ? L('Missão concluída.', 'Mission complete.') : L('Lição concluída.', 'Lesson complete.'));
     palco.querySelector('h2').focus({ preventScroll: true });
     if (opts.proxima || opts.certificado) aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
