@@ -518,7 +518,7 @@
  "mvp": {
   "texto": {
    "pt": "O jogo completo está no ar: 10 mundos, 40 lições e 10 missões, com Python de verdade rodando no navegador. Não precisa instalar nada nem criar conta. Quem conclui recebe certificado com código de validação.",
-   "en": "The full game is live: 10 worlds, 40 lessons and 10 missions, with real Python running in the browser. No install and no account needed. Finishing earns a certificate with a verification code."
+   "en": "The full game is live: 10 worlds, 40 lessons and 10 missions, with real Python running in the browser. Nothing to install, and the first mission needs no account. Finishing earns a certificate with a verification code."
   },
   "mundos": [
    "Compass",
