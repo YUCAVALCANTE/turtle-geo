@@ -41,6 +41,52 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 
   const botao = p.locator('a.btn.primario.grande, .capa a.btn').first(); await botao.waitFor(); const c = await botao.boundingBox();
   ok(c.y + c.height <= viewport.height, `botão de começar na primeira tela em ${viewport.width}x${viewport.height} (termina em ${Math.round(c.y + c.height)})`);
 }
+// o bicho anda no mapa: da lição de antes até a de agora, uma vez só, quando ela aparece na tela
+{
+  const { mundos } = await (await fetch(`${BASE}conteudo/jogo/mundos.json`)).json();
+  const ordem = mundos.filter(m => m.jogavel !== false).flatMap(m => [...m.licoes, m.desafio]);
+  const mapa = async (feitas, antes, opcoes = {}) => {
+    const p = await (await b.newContext({ locale: 'pt-BR', viewport: { width: 1280, height: 800 }, ...opcoes })).newPage();
+    const licoes = Object.fromEntries(ordem.slice(0, feitas).map(id => [id, { concluida: true, concluidaEm: Date.now(), passo: 0 }]));
+    await p.addInitScript(([licoes, antes]) => {
+      if (localStorage.getItem('turtle-geo-caminho')) return;
+      localStorage.setItem('turtle-geo:v1', JSON.stringify({ v: 1, ajustes: {}, licoes, xp: 100, dias: [], meta: { porSemana: 3 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: true }));
+      localStorage.setItem('turtle-geo-caminho', antes);
+    }, [licoes, ordem[antes]]);
+    await p.goto(BASE); await p.locator('.marco.atual').waitFor({ state: 'attached' }); return p;
+  };
+  const guardado = p => p.evaluate(() => localStorage.getItem('turtle-geo-caminho'));
+  const anda = p => p.evaluate(() => document.querySelectorAll('.marco-anda.andando').length);
+  for (const [feitas, antes, oque] of [[2, 1, 'da lição de antes'], [mundos[0].licoes.length + 1, mundos[0].licoes.length, 'de um mundo para o outro']]) for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const p = await mapa(feitas, antes, { viewport }); await p.waitForTimeout(300);
+    ok(await anda(p) === 0 && await guardado(p) === ordem[antes], `${oque}: espera a lição aparecer na tela (${viewport.width})`);
+    await p.locator('.marco.atual > a').evaluate(e => e.scrollIntoView({ block: 'center' })); await p.locator('.marco-anda.andando').waitFor({ timeout: 3000 });
+    const longe = await p.evaluate(() => { const m = new DOMMatrix(getComputedStyle(document.querySelector('.marco-anda')).transform); return Math.hypot(m.e, m.f); });
+    ok(longe > 15, `${oque}: sai do lugar antigo (${Math.round(longe)} px, ${viewport.width})`);
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${oque}: sem rolagem lateral (${viewport.width})`);
+    await p.waitForFunction(() => !document.querySelector('.marco-anda.andando'), null, { timeout: 8000 });
+    ok(await guardado(p) === ordem[feitas], `${oque}: chega e guarda o lugar novo (${viewport.width})`);
+    await p.reload(); await p.locator('.marco.atual > a').evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(500);
+    ok(await anda(p) === 0, `${oque}: não repete (${viewport.width})`);
+  }
+  const p = await mapa(2, 1, { reducedMotion: 'reduce' }); await p.locator('.marco.atual > a').evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(500);
+  ok(await anda(p) === 0 && await guardado(p) === ordem[2], 'com movimento reduzido, já aparece no lugar certo');
+}
+// a voz do bicho tem controle separado dos sons do jogo, e o botão do topo cala os dois
+{
+  const p = await (await b.newContext({ locale: 'pt-BR', viewport: { width: 1280, height: 800 } })).newPage(); const erros = []; p.on('pageerror', e => erros.push(e.message));
+  await p.addInitScript(() => { window.TOQUES = 0; const o = OscillatorNode.prototype.start, s = AudioBufferSourceNode.prototype.start; OscillatorNode.prototype.start = function (...x) { window.TOQUES++; return o.apply(this, x); }; AudioBufferSourceNode.prototype.start = function (...x) { window.TOQUES++; return s.apply(this, x); }; });
+  await p.goto(BASE); const bichinho = p.locator('.capa-turtle'); await bichinho.waitFor();
+  const toca = async () => { await p.waitForTimeout(950); await p.evaluate(() => { window.TOQUES = 0; }); await bichinho.dispatchEvent('click'); return p.evaluate(() => window.TOQUES); };
+  const guardado = () => p.evaluate(() => { const a = JSON.parse(localStorage.getItem('turtle-geo:v1')).ajustes; return [a.sons, a.somBicho].join(); });
+  ok(await toca() > 0, 'clicar no bicho faz ele falar');
+  const topo = p.locator('.controles button[aria-pressed]').first(); await topo.click();
+  ok(await toca() === 0 && await guardado() === 'false,false', 'o botão do topo cala tudo');
+  await p.getByRole('button', { name: 'Ajustes' }).first().click(); await p.getByLabel('Som do bicho').check(); await p.keyboard.press('Escape');
+  ok(await toca() > 0 && await guardado() === 'false,true', 'só o som do bicho ligado');
+  ok(await topo.getAttribute('aria-pressed') === 'true', 'com um dos dois ligado, o botão do topo mostra som');
+  ok(!erros.length, `sem erro na página ${erros}`);
+}
 await b.close();
 console.log(`${oks} conferências ok, ${falhas} falharam`);
 process.exit(falhas ? 1 : 0);
