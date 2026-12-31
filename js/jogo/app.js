@@ -9,7 +9,7 @@ import { abrirLicao, nomeNivel } from './licao.js';
 import { nivelPorXP, calibracao } from './logica.js';
 import { folhetoRevisao, telaRevisao } from './revisao.js';
 import { secaoConquistas, calcularConquistas } from './conquistas.js';
-import { iniciarConta, botaoConta } from './conta.js';
+import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { registrarBases } from './mapa-dados.js';
@@ -95,8 +95,8 @@ function abrirAjustes() {
   let confirmar = false;
   const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
-    E.limparProgresso(); rascunhos.apagar(); anunciar(t('apagado')); fechar(); montarTopo(); rota();
-  } }, t('apagarProgresso'));
+    E.limparProgresso(usuario()?.id); rascunhos.apagar(); anunciar(t('apagado')); fechar(); montarTopo(); rota();
+  } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagarProgresso'));
   const fechar = () => { dlg.close(); dlg.remove(); if (voltar?.isConnected) voltar.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, icone('errado'))),
@@ -353,10 +353,21 @@ async function iniciar() {
   addEventListener('hashchange', rota);
   rota();
   iniciarMetricas();
-  iniciarConta(() => {
+  const aoMudarConta = () => {
     montarTopo();
     const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1];
     if (!['licao', 'revisao', 'diagnostico'].includes(tela) && !/^#\/mar-alto\/./.test(location.hash)) rota();
-  });
+  };
+  // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.
+  let quem = usuario()?.id;
+  const semAtrapalhar = () => {
+    const trocou = quem !== usuario()?.id, foco = document.activeElement, campos = 'input, textarea, select, [contenteditable="true"]';
+    quem = usuario()?.id;
+    const ocupada = raiz.contains(foco) && (trocou ? foco.matches(campos) : foco !== raiz && !foco.matches('h1'));
+    if (ocupada || (!trocou && (!telaDeConsulta() || raiz.querySelector('input[type="text"], textarea, [contenteditable="true"]')))) { montarTopo(); return; }
+    const y = scrollY; aoMudarConta(); if (!trocou) scrollTo(0, y);
+  };
+  E.quandoVierDeFora(() => { aplicarAjustes(); semAtrapalhar(); });
+  iniciarConta(semAtrapalhar);
 }
 iniciar();
