@@ -2,6 +2,7 @@
 // À esquerda fica a cena do mundo (ou o mapa de dados, quando há código); à direita, a folha impressa com a pergunta.
 // Pistas em três degraus, "Revisar conceito" sempre à mão. Errou de primeira? A explicação aparece e a pergunta volta
 // uma vez no fim. Nas missões de código, o Python roda no navegador e cada verificação que falha explica o motivo.
+import { oiDaTela } from './espera.js';
 import { t, tx, L } from './i18n.js';
 import { h, limpar, anunciar, rico, fala, icone, bicho, cena, reagir, posar, tabelaDados } from './ui.js';
 import { criarBancada } from './bancadas.js';
@@ -91,6 +92,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   if (comCodigo.length) preparar([...new Set(comCodigo.flatMap(x => x.pacotes || []))]);
   limpar(raiz).append(tela);
   document.body.classList.add('em-foco');
+  oiDaTela(tela, () => [...lado.querySelectorAll('.lado-bicho .vivo'), ...palco.querySelectorAll('.fala-bicho')], b => reagir(b, 'feliz'));
 
   let acaoPrincipal = () => {};
   principal.addEventListener('click', () => acaoPrincipal());
@@ -103,6 +105,11 @@ export function abrirLicao(def, raiz, opts = {}) {
   function atualizarBarra() {
     const total = fila.length;
     const p = Math.round((Math.min(pos, total) / total) * 100);
+    // a tartaruga da barra nada enquanto o progresso avança
+    if (p > 0 && String(p) !== barra.style.getPropertyValue('--p')) {
+      const nada = barra.querySelector('.foco-nada');
+      nada.classList.add('nadando'); clearTimeout(nada._t); nada._t = setTimeout(() => nada.classList.remove('nadando'), 1200);
+    }
     barra.style.setProperty('--p', p);
     barra.setAttribute('aria-valuenow', String(p));
     const novos = fila.filter(x => !x.repetida).length;
