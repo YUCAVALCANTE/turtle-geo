@@ -370,3 +370,11 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var
 .capa-turtle, .lado-bicho .vivo-turtle { cursor: pointer; }
 .marco-anda { display: block; position: relative; z-index: 3; } .andando .marco-turtle { animation: nada .7s ease-in-out infinite; }
 @keyframes nada { 0%, 100% { rotate: none; translate: 0 0; } 30% { rotate: 7deg; translate: 0 -4px; } 70% { rotate: -5deg; translate: 0 2px; } }
+
+/* conquista nova: o carimbo sobe da areia, um lado de cada vez, como a tartaruga chegando à praia; uma vez só */
+.conq-nova-item > :first-child { animation: praia-sobe 1.35s ease-in-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes praia-sobe { 0% { opacity: 0; transform: translate(-20px, 30px) rotate(-12deg); } 25% { opacity: 1; transform: translate(-14px, 20px) rotate(9deg); } 50% { transform: translate(-8px, 11px) rotate(-7deg); } 75% { transform: translate(-3px, 4px) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }

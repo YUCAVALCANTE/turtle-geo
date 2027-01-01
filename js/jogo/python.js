@@ -1,5 +1,6 @@
 // Turtle.geo: conversa com o Python que roda no worker (js/python/trabalhador.js).
 // preparar(pacotes) adianta o download; rodar(pedido) devolve { ok, saida, erro, camadas, verifica } ou { falha } se o Python não abriu.
+import { trabalhando } from './espera.js';
 let W = null, n = 0;
 const espera = new Map();
 const TEMPO = 15000; // depois de começar a rodar; o download não conta
@@ -28,4 +29,4 @@ function pedir(tipo, pedido, aoRodar) {
   });
 }
 export const preparar = pacotes => pedir('preparar', { pacotes });
-export const rodar = (pedido, aoRodar) => pedir('rodar', pedido, aoRodar);
+export const rodar = (pedido, aoRodar) => trabalhando(pedir('rodar', pedido, aoRodar));
