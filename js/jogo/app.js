@@ -3,7 +3,7 @@
 // ao abrir, a cor é impressa. Telas: #/, #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado,
 // e o nível avançado em #/mar-alto e #/mar-alto/<id> (mar-alto.js).
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, anunciar, limpar, rico, icone, bicho, cena, reagir } from './ui.js';
+import { h, anunciar, limpar, rico, icone, bicho, cena, reagir, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
 import { abrirLicao, nomeNivel } from './licao.js';
 import { nivelPorXP, calibracao } from './logica.js';
@@ -96,8 +96,9 @@ function abrirAjustes() {
   const voltar = document.activeElement;
   const caixa = (rotulo, valor, aoMudar) => h('label', { class: 'ajuste' },
     h('input', { type: 'checkbox', checked: valor, onchange: e => { aoMudar(e.target.checked); aplicarAjustes(); montarTopo(); } }), h('span', {}, rotulo));
-  let confirmar = false;
-  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
+  let confirmar = false; const separado = cliqueSeparado();
+  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: e => {
+    if (!separado(e)) return;
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
     E.limparProgresso(usuario()?.id); rascunhos.apagar(); anunciar(t('apagado')); fechar(); montarTopo(); rota();
   } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagarProgresso'));
