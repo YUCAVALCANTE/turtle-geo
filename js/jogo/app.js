@@ -2,6 +2,7 @@
 // folhetos (revisão, caderno, coleção, diagnóstico) e o mapa dos 10 mundos. Mundo por fazer mostra só a chapa preta;
 // ao abrir, a cor é impressa. Telas: #/, #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado,
 // e o nível avançado em #/mar-alto e #/mar-alto/<id> (mar-alto.js).
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, rico, icone, bicho, cena, reagir, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
@@ -319,7 +320,7 @@ function rota() {
   document.title = t('titulo');
   const voltar = () => { location.hash = '#/'; };
   if (tela === 'licao' && C.licoes[id]) {
-    if (!liberada(id)) { location.replace('#/'); return; }
+    if (!liberada(id)) { aindaFechada(); location.replace('#/'); return; }
     const def = C.licoes[id], m = mundoDe(id);
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Turtle.geo`;
